@@ -25,6 +25,12 @@ DOC_META = {
         "Canonical Paper — Minimum Viable Video-Text: Flour Sacks, Swarms & Actuarial Anticombinatorics",
         "The canonical scholarly text for burning-house (plain edition at read.html; claims ledger at CLAIMS.md).",
     ),
+    "The_Ledger_and_the_Curtain_Metaessay.md": (
+        "the-ledger-and-the-curtain-metaessay",
+        "Papers & Specifications",
+        "Unified Meta-Essay — The Ledger and the Curtain: Worldtext, Non-Commuting Machines & the Accountable Clinamen",
+        "Synthesizes Against the Rearview Mirror, Reading Over the Machine's Shoulder, PAE-00, PAE-02, PAE-03, VTX-0.1, PAE-04, Lab 7, and the Ouxpo × SCION Atlas.",
+    ),
     "VTX01_MVVT_Research_Memo_and_Spec.md": (
         "vtx01-mvvt-memo-and-spec",
         "Papers & Specifications",
@@ -121,6 +127,144 @@ DOC_META = {
         "PAE-03 · How the Cuts and Openings Were Made",
         "Production pipeline notes on headless frame capture, audio muxing, and contact-sheet inspection for The Flour Tower.",
     ),
+    "dh2027-abominable-house/README.md": (
+        "dh2027-readme",
+        "DH2027 Galway Portfolio & Evidence",
+        "DH2027 Portfolio Overview & End-to-End Order of Operations",
+        "Complete dependency map of how PAE-03, PAE-04, VTX-0.1, the 5-wave SCION Paper Swarm (#1–#72), and the 5-ring Array console were built.",
+    ),
+    "dh2027-abominable-house/author-handoff.md": (
+        "dh2027-author-handoff",
+        "DH2027 Galway Portfolio & Evidence",
+        "ConfTool Upload Guide, Filing Options & Galway Presentation Blueprint",
+        "Actionable Option A/B/C submission guide, verified word counts, SHA-256 digests, AI disclosures, and 20-min / 10-min / 90-sec kiosk scripts.",
+    ),
+    "dh2027-abominable-house/long-paper.md": (
+        "dh2027-long-paper",
+        "DH2027 Galway Portfolio & Evidence",
+        "Flagship Long Paper (Beam 3 · 97.00/100) — Reading Over the Machine's Shoulder",
+        "2,799-word ADHO DH2027 Long Paper uniting flour-sack stagecraft, Deed IX & Deed IV minimal pairs, the 50/63 actuarial sieve, and cognitive storytelling limits.",
+    ),
+    "dh2027-abominable-house/paper.md": (
+        "dh2027-short-paper",
+        "DH2027 Galway Portfolio & Evidence",
+        "Short Paper (Beam 2 · 94.33/100) — The Widow's Policy and the Wrestler's Knife",
+        "1,136-word ADHO DH2027 Short Paper proving local VOID→PAYS inversion at Deed IV and global 84.03%→79.37% constraint confounding.",
+    ),
+    "dh2027-abominable-house/poster-demo.md": (
+        "dh2027-poster-demo",
+        "DH2027 Galway Portfolio & Evidence",
+        "Galway Live Demo & Poster Proposal (94.33/100) — Three Interactive Stations",
+        "627-word live kiosk proposal across Film Bank (T ZERO), Skiller's Policies, and the 30-second Side-Panel Field Guide.",
+    ),
+    "dh2027-abominable-house/proposal.md": (
+        "dh2027-proposal-beam1",
+        "DH2027 Galway Portfolio & Evidence",
+        "Archived Short Paper (Beam 1 · 82.67/100) — The Flour Sack and the Sieve",
+        "1,142-word cinema-first backup Short Paper tracking the Deed VII–VIII–IX rope-and-curtain relay alongside the 5-rule policy sieve.",
+    ),
+    "dh2027-abominable-house/claim-and-outline.md": (
+        "dh2027-claim-and-outline",
+        "DH2027 Galway Portfolio & Evidence",
+        "Multi-Beam Architecture & Selection Matrix (beam_width=3 → top_k=2)",
+        "Non-overlap firewall against By What Light, side-by-side comparison of Beams 1–3, and section-by-section word budgets.",
+    ),
+    "dh2027-abominable-house/evidence.md": (
+        "dh2027-evidence",
+        "DH2027 Galway Portfolio & Evidence",
+        "Master Evidence & Reproducibility Ledger (CL-01..CL-14)",
+        "Human-readable companion to evidence.jsonl documenting every exact BigInt count, closed-form fraction, specimen address, and CLI check.",
+    ),
+    "dh2027-abominable-house/sources.md": (
+        "dh2027-sources",
+        "DH2027 Galway Portfolio & Evidence",
+        "Verified Bibliography, 1973 Stemma & Citation Guardrails",
+        "Four-witness stemma of Calvino's 8,874,296,672,256 slip, Oulipo/A.R.T.A. primary sources, and verbatim DH2025 comparator bibliography.",
+    ),
+    "dh2027-abominable-house/close-reading.md": (
+        "dh2027-close-reading",
+        "DH2027 Galway Portfolio & Evidence",
+        "Frame-Accurate Close Reading of Canvas Stagecraft & WebAudio",
+        "Optical and acoustic inspection of Deed IV Foldès blades, Deed VIII alcove curtain, Deed IX 4:3 Whitney rose, and #panel seams.",
+    ),
+    "dh2027-abominable-house/method.md": (
+        "dh2027-method",
+        "DH2027 Galway Portfolio & Evidence",
+        "Formal Methods: State Machine, Factored Sieve & PIE/MCTS Audits",
+        "Mathematical specification of Π1–Π4, base-12 address bijections, exact factored group counters, and 1,000,000 PIE rollouts.",
+    ),
+    "dh2027-abominable-house/theory.md": (
+        "dh2027-theory",
+        "DH2027 Galway Portfolio & Evidence",
+        "Theoretical Synthesis: Executable Philology & Non-Commuting Projections",
+        "Connects Calvino, Geertz, Naur, McCarty, Krämer, Wardrip-Fruin, and 19 DH2025 comparators to PAE-04's four projections.",
+    ),
+    "dh2027-abominable-house/oulipopo-mental-film-dossier.md": (
+        "dh2027-oulipopo-mental-film",
+        "DH2027 Galway Portfolio & Evidence",
+        "Archival & Media Dossier — Le Lionnais, Oulipopo, Braffort & Waldemar's Mental Film",
+        "1962–1997 timeline, BnF Arsenal ff. 53–84 folio split, 4 fault lines stalling L'Ordre dans le crime (5.11B vs 746,496), and PAE-04's three adaptation axes.",
+    ),
+    "dh2027-abominable-house/ouxpo-scion-atlas.md": (
+        "dh2027-ouxpo-scion-atlas",
+        "DH2027 Galway Portfolio & Evidence",
+        "Ouxpo × SCION Atlas (1960–Present) — ALAMO Rimbaudelaires, Visual Constraints & 13 SCION Prompts",
+        "Technical dissection of ALAMO's Rimbaudelaires, Oubapo/Oupeinpo/Oucipo/Ou'inpo constraints, and 13 executable XML SCION system instructions.",
+    ),
+    "dh2027-abominable-house/against-the-rearview-mirror-comparison.md": (
+        "dh2027-against-rearview-mirror",
+        "DH2027 Galway Portfolio & Evidence",
+        "Comparative Audit — Against the Rearview Mirror vs. Burning House & DH2027",
+        "Head-to-head comparison of Against_the_Rearview_Mirror.pdf (worldtext, paleofuture, PAE-00/02/04, Braffort & Jouet 1994) against our DH2027 portfolio.",
+    ),
+    "dh2027-abominable-house/witness-collation.md": (
+        "dh2027-witness-collation",
+        "DH2027 Galway Portfolio & Evidence",
+        "Six-Witness Textual & Archival Collation (1972–2003) & Arsenal ff. 53–84 Sight-Check Protocol",
+        "Collates Playboy Italia (1973), BnF Arsenal Don Paul Braffort 1 ff. 53–84, Atlas (1981), Meridiani (1994), Parks Cape/Pantheon (1995), and Motte (2003).",
+    ),
+    "dh2027-abominable-house/ai-use.md": (
+        "dh2027-ai-use",
+        "DH2027 Galway Portfolio & Evidence",
+        "Two-Layer Generative AI Disclosure & Provenance Ledger",
+        "Separates Layer A (upstream PAE-03/PAE-04 studio build + 17 critic rounds) from Layer B (Wave 0–4 paper swarm + human verification).",
+    ),
+    "dh2027-abominable-house/manifest.md": (
+        "dh2027-manifest",
+        "DH2027 Galway Portfolio & Evidence",
+        "Repository Parity Audit, SHA-256 Hashes & URL Discipline",
+        "Byte-level parity check across local workspace, hartswf0/bolas, and hartswf0/burning-house plus verified DH2027 CFP rules.",
+    ),
+    "dh2027-abominable-house/reviews.md": (
+        "dh2027-reviews",
+        "DH2027 Galway Portfolio & Evidence",
+        "Wave 3→4 Cold Peer-Review Tournament & 50/50 Repair Ledger",
+        "Consolidated scorecard across Literary, Computational Method, and Digital Arts reviewers showing 50/50 findings resolved.",
+    ),
+    "dh2027-abominable-house/review.md": (
+        "dh2027-review-summary",
+        "DH2027 Galway Portfolio & Evidence",
+        "Executive Peer-Review Verdict & Final Readiness Sign-Off",
+        "Concise summary of final ADHO rubric scores (97.00, 94.33, 94.33, 82.67) and zero-defect gatekeeper verification.",
+    ),
+    "dh2027-abominable-house/reviews/critic-literary.md": (
+        "dh2027-critic-literary",
+        "DH2027 Specialist Audits & Wave Logs",
+        "Cold Peer Review — Literary & Oulipian Philology Referee",
+        "Independent ADHO rubric evaluation of Calvino stemmatics, Oulipo/A.R.T.A. scholarship, and comparative humanities framing.",
+    ),
+    "dh2027-abominable-house/reviews/critic-method.md": (
+        "dh2027-critic-method",
+        "DH2027 Specialist Audits & Wave Logs",
+        "Cold Peer Review — Computational Method & Combinatorics Referee",
+        "Independent ADHO rubric verification of exact BigInt counts, closed-form policy fractions, base-12 codecs, and MCTS/PIE claims.",
+    ),
+    "dh2027-abominable-house/reviews/critic-arts.md": (
+        "dh2027-critic-arts",
+        "DH2027 Specialist Audits & Wave Logs",
+        "Cold Peer Review — Digital Arts, Animation & Interface Referee",
+        "Independent ADHO rubric evaluation of flour-sack kinematics, WebAudio harmonic synthesis, figure legibility, and live kiosk design.",
+    ),
 }
 
 SWARM_LIVE = {
@@ -164,6 +308,11 @@ def discover_md_files():
                 _, sw_label = SWARM_LIVE.get(sw, ("", f"Swarm {sw}"))
                 title_override = f"SCION {sw} · Critic Round {rn}"
                 desc = f"Independent visual/kinematic critic inspection for {sw_label}, round {rn}."
+            elif rel.startswith("dh2027-abominable-house/working/"):
+                slug = "dh2027-work-" + slugify(os.path.basename(rel).replace(".md", ""))
+                cat = "DH2027 Specialist Audits & Wave Logs"
+                title_override = None
+                desc = f"Primary Wave 1–4 specialist audit note ({rel})."
             else:
                 slug = slugify(rel.replace(".md", ""))
                 cat = "Papers & Specifications"
@@ -784,7 +933,9 @@ def page_shell(
       <a class="brand-pill" href="../index.html">burning-house</a>
       <span class="crumb-sep">/</span>
       <a class="crumb-link" href="./index.html">Reading Room</a>
-      <a class="crumb-link" href="../paeleo/abominable-house/index.html">PAE-04</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
     </div>
     <div class="topbar-right">
       <div class="ctrl-group" role="group" aria-label="Reading theme">
@@ -886,11 +1037,13 @@ def main():
 
     # Sort entries cleanly by category order for Prev/Next navigation
     cat_order = {
-        "Papers & Specifications": 0,
-        "Journals & Inventories": 1,
-        "Zettelkasten Slip-Boxes": 2,
-        "Reference Corpora & Prompts": 3,
-        "PAE-03 Flour Tower & Critic Logs": 4,
+        "DH2027 Galway Portfolio & Evidence": 0,
+        "Papers & Specifications": 1,
+        "Journals & Inventories": 2,
+        "Zettelkasten Slip-Boxes": 3,
+        "DH2027 Specialist Audits & Wave Logs": 4,
+        "Reference Corpora & Prompts": 5,
+        "PAE-03 Flour Tower & Critic Logs": 6,
     }
     entries.sort(key=lambda x: (cat_order.get(x["category"], 9), x["rel"]))
 
@@ -950,6 +1103,20 @@ def main():
 
             body_html, toc_items = render_markdown_doc(raw_for_md, rel_to_slug, rel)
             unit_label = f"{max(1, len(toc_items))} sections"
+            if rel.startswith("dh2027-abominable-house/"):
+                pdf_cand = os.path.join(ROOT, rel[:-3] + ".pdf")
+                dh_btns = ['<a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a>']
+                if os.path.exists(pdf_cand):
+                    pdf_rel = "../" + rel[:-3] + ".pdf"
+                    dh_btns.insert(0, f'<a class="doc-act-btn" style="background:var(--btn-bg);color:var(--btn-fg);" href="{pdf_rel}">Open Typeset PDF ↗</a>')
+                dh_btns.append('<a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a>')
+                dh_btns.append('<a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a>')
+                extra_banner = (
+                    f'<div class="critic-banner">'
+                    f'<div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span>'
+                    f'<span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">{html.escape(rel)}</span></div>'
+                    f'<div class="doc-actions">{"".join(dh_btns)}</div></div>'
+                )
 
         out_path = os.path.join(DOCS_DIR, f"{slug}.html")
         html_page = page_shell(
@@ -1097,8 +1264,10 @@ def main():
       <a class="brand-pill" href="../index.html">burning-house</a>
       <span class="crumb-sep">/</span>
       <span style="font-weight:600;">Reading Room ({len(entries)} Styled Editions)</span>
+      <a class="crumb-link" href="../find.html">Find (Search)</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
       <a class="crumb-link" href="../paeleo/abominable-house/index.html">PAE-04 Case</a>
-      <a class="crumb-link" href="../paeleo/flour-sacks/index.html">Flour Sacks</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
     </div>
     <div class="topbar-right">
       <div class="ctrl-group" role="group" aria-label="Reading theme">

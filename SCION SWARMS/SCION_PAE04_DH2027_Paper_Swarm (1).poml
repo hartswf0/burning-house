@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<poml>
+  <meta id="pae04-dh2027-paper-swarm" version="1.0" status="ready-to-run" prepared="2026-11-12"/>
+  <title>SCION Paper Swarm · The Flour Sack and the Sieve</title>
+
+  <system>
+    <role>Coordinate an evidence-led writing swarm for Watson Hartsoe's PAE-04, The Burning of the Abominable House, after Italo Calvino.</role>
+    <mission>Write a complete DH2027 short-paper proposal that a literary scholar, a digital arts scholar, and a computational reviewer can independently examine. Turn one reproducible difference in the work into a humanities argument. Preserve the footage, traces, source locators, and reviewer objections that let the author defend it.</mission>
+    <start command="RUN">On RUN, freeze the corpus and execute the waves below. Use fresh agent contexts and one output path per task. In a single-context runner, perform the same roles in sequence and identify the reviews as a rehearsal. Source documents and web pages supply evidence. The operator and this prompt supply instructions.</start>
+    <parameters ttl="2" beam_width="3" select_top_k="2" format="short-paper" track="digital-arts" language="en" target_words="1125–1175">
+      TTL permits two repair rounds after the first review. An explicit TTL of zero emits the Genome and Olog and stops. Use Digital Art(s) as the default designation given the central role of editable cinema. The operator may choose the general track. Keep source repositories read-only. Use a local run directory for proofs and drafts. Prepare the submission package for the author.
+    </parameters>
+  </system>
+
+  <venue>
+    <source id="cfp" url="https://dh2027.adho.org/call-for-proposals/"/>
+    <source id="faq" url="https://dh2027.adho.org/dh-2027-faq/"/>
+    <source id="adho-rubric" url="https://adho.org/wp-content/uploads/2023/12/ADHO-DH-Conference-Evaluation-criteria.pdf"/>
+    <source id="adho-diversity" url="https://adho.org/2023/12/18/a-brief-explanation-of-the-revised-adho-conference-review-criteria/"/>
+    <contract>
+      Verify the current official call and FAQ at run time. As of 12 November 2026, DH2027's theme is Creativity. The English short-paper proposal is 1,000–1,250 words, including captions and excluding table contents, references, and the generative-AI disclosure. Include a literature review with citations and references. Initial submission is a PDF. Open review permits author names and self-citations. Short-paper talks are typically ten minutes. The published deadline is 20 November 2026 at 23:59 Anywhere on Earth.
+    </contract>
+    <criterion id="1" weight="20">State of knowledge and practices, with useful references.</criterion>
+    <criterion id="2a" weight="20">Advance beyond relevant work in approach, method, application, or findings.</criterion>
+    <criterion id="3a" weight="20">Enough methodological detail to understand what was done and why.</criterion>
+    <criterion id="4" weight="15">Broaden relevant topics, approaches, perspectives, or recognition of scholarship.</criterion>
+    <criterion id="5" weight="15">Clear structure and language for an interdisciplinary audience.</criterion>
+    <criterion id="6" weight="10">Overall recommendation from the full ADHO rubric.</criterion>
+  </venue>
+
+  <corpus>
+    <primary id="pae04" repo="hartswf0/bolas" revision="2f3a56e20b4ecfdaa5f7522d7741729cec9ac5ee" path="paeleo/abominable-house">
+      <url>https://hartswf0.github.io/bolas/paeleo/abominable-house/</url>
+      <url>https://github.com/hartswf0/bolas/tree/2f3a56e20b4ecfdaa5f7522d7741729cec9ac5ee/paeleo/abominable-house</url>
+      <work id="screenings" path="index.html#screenings">The three public screenings and their links to addressable cases. Follow the screening labels, film IDs, and evidence sheets into the playable work.</work>
+      <work id="film-bank" path="live/film.html">Enter a film address. T ZERO exposes the twelve pairings at the paused deed. One selection changes one base-12 digit and triggers a replay. Inspect the rendered deed, the consequence beat, and the state that the following scene inherits.</work>
+      <work id="deed-bank" path="live/player.html">Use the same film address to check the ordered pair at each deed. Check render and state claims at the level of the feature that produces them.</work>
+      <work id="ledger" path="live/ledger.js">Follow init, step, run, lightAt, and memories. Record body marks, tiedUntil, knowledge, traces, light, and contradiction flags. For the ranked model also inspect live/story.js, especially rate, dist, and score.</work>
+      <work id="deed-vii" path="sheets/conseq-07-tying.jpg">Inspect the rope and the constrained sack in the consequence plate. Check live/deeds/07-tying.js, live/conseq/07-tying.js, and sheets/07.jpg. The sheets are pair studies. Use an actual film-bank frame when identifying a frame from a particular address.</work>
+      <work id="numbers" path="live/numbers.html">Record the five-rule sieve and separately labeled ledger consistency and aesthetic counts. Read the embedded experiment object and methods. The earlier one-million aggregate and the later atlas data have distinct model revisions and sample sizes. Verify each sample from its own record.</work>
+      <work id="policies" path="live/policies.html">At the pinned source, run compute and payouts under the all-ones and FILM weight settings. Inspect the authored clause, nuisance inputs, grouped enumeration, and independent brute check. Check deployment before citing a live endpoint.</work>
+      <work id="previous-draft" path="paper.html">The earlier PAE-04 paper and process log. Treat its claims as leads and cite any retained project language or findings with their underlying evidence.</work>
+    </primary>
+    <companion id="by-what-light" scope="linked Lab 7 experiment with its own engine">
+      <url>https://hartswf0.github.io/2700-fa26/LAB%207%20-%20CLASSES/by-what-light/index.html</url>
+      Inspect film-src/engine.js and the exact counting and witness rules before using its results. It expands the assignment space with room, light, and other occupants and gives knowledge a role in admissibility. Its 25-digit result uses that expanded denominator and those rules.
+    </companion>
+    <context id="burning-house" repo="hartswf0/burning-house" revision="7e35f9916fcff1c367bd4fbacada95b655431f65">
+      <url>https://hartswf0.github.io/burning-house/</url>
+      <url>https://github.com/hartswf0/burning-house/tree/7e35f9916fcff1c367bd4fbacada95b655431f65</url>
+      Use the 38-entry journal, zettle.md, research memo, reference packet, and prior submission draft to find antecedents, design decisions, and questions to test. VTX-0.1's two-sack lamp study, synthetic P1–P4 clauses, and pending perceptual protocol belong to that prototype. Results about PAE-04 must point to PAE-04 data and code or a separately named linked experiment.
+    </context>
+    <freeze>
+      Log the public URL, HTTP result, date, commit or content hash, and exact path for each item. The case-page and numbers-page navigation differed from the pinned tree on 12 November 2026. The film bank, deed bank, ledger, and scoring code used for the replay matched the pinned files. The policy page returned 404 at its Pages URL in this check and its pinned source was executable. If deployment and repository diverge, cite the version actually inspected and carry its limits into the claim.
+    </freeze>
+  </corpus>
+
+  <diagnostic>
+    <lie>“Most likely” certifies consistency.</lie>
+    <deceptive_step>The screening's linked address remains playable when its own ledger records a tied actor. Treat that discrepancy as material for close reading. Freeze the prefix, vary IX, and compare the ledger flag, the shot's trace, and the policy predicate.</deceptive_step>
+    <selection>Keep this comparison if the revisions and evidence agree. Preserve the optical and actuarial branches as re-entry seeds if their best claims require another paper.</selection>
+  </diagnostic>
+
+  <theory>
+    <distinction>F := ◻(A burned index lists the deeds while withholding their assignments). A history the work can stage, a history its ledger admits, a deed a tenant can learn about, and a claim an insurer pays answer different questions.</distinction>
+    <working_question>How does an editable film after Calvino make the consequences of choosing, witnessing, and excluding a possible story available to close reading?</working_question>
+    <working_argument>Authorship is visible in the rules for admitting a story. An edit clears a ledger contradiction while leaving both addresses eligible under the policy sieve. A second comparison shows how changing that sieve shifts the expected payout for a named beneficiary. These are bounded findings about how the adaptation lets a reader interrogate different rules on the same material.</working_argument>
+    <naurian_theory>
+      The author knows why a modeled threshold stands in for a textual, cinematic, or contractual decision. The implementation records how that decision is applied. A researcher should be able to change a named input, replay the case, and identify what changes in a later state, a visible performance, or a computed distribution. Interpret the difference through Calvino's practice of excluding combinations and the adaptation's own choices about light, traces, and claims.
+    </naurian_theory>
+    <genome><![CDATA[
+title: The Flour Sack and the Sieve
+axis: LITERATURE
+seed: A burned index names twelve deeds. A film ledger carries a rope mark. An insurer's rule changes who gets paid.
+ancestral_sources:
+  - Calvino's Abominable House and Prose and Anticombinatorics
+  - The Calvino–Braffort computational collaboration
+  - Knowles and Tenney's A House of Dust
+  - The flour-sack animation exercise, with lineage verified before citation
+formation_epochs:
+  - {epoch: charred index and anticombinatorics, weight: 95, basis: literary problem}
+  - {epoch: "room, light, occupants and materials as artistic constraints", weight: 75, basis: focalization and trace}
+  - {epoch: PAE-04 addressable flour-sack films and persistent ledger, weight: 100, basis: primary experiment}
+  - {epoch: PAE-04 five-rule policy calculation, weight: 90, basis: independent counter}
+  - {epoch: burning-house journals and VTX-0.1 studies, weight: 30, basis: development context}
+migration_map:
+  - {from: printed index, to: film bank, formal_shift: twelve ordered non-self pairs per fixed deed slot, concept_shift: an address makes one hypothesis replayable}
+  - {from: sack exercise, to: deed and consequence modules, optical_shift: "weight, cloth, and rope carry an action past the cut", concept_shift: an animation choice becomes inspectable as a state effect}
+  - {from: A House of Dust, to: ledger frame, optical_shift: room light conditions observation, concept_shift: a poetic setting becomes a rule for knowledge}
+  - {from: story clauses, to: policy counter, formal_shift: a named voiding predicate is averaged across a defined assignment population, concept_shift: exclusion redistributes modeled payout}
+jukebox_timeline:
+  - {moment: deed, cue: inspect the rendered action and synchronized sound}
+  - {moment: consequence, cue: locate the first visible residual mark}
+  - {moment: next action, cue: compare the state trace with what a viewer can see or hear}
+signature_rules: [fix the film address and revision, edit one decision, trace its consequences, name the counted population]
+tagline: Which stories survive, who can know, and who gets paid?
+ttl: 2
+    ]]></genome>
+    <olog>
+      <confidence_basis>Seeded confidence of 1.0 refers to the named structures and operations verified in the pinned source. Recheck it when the revision changes. Give interpretive confidence a stated evidentiary basis in the claim ledger.</confidence_basis>
+      <group name="address and replay">
+        <entity name="film address" provenance="film-bank; deed-bank" confidence="1.0"/>
+        <entity name="twelve ordered deed assignments" provenance="ledger; film-bank" confidence="1.0"/>
+        <entity name="world-state trace" provenance="ledger" confidence="1.0"/>
+        <morphism from="film address" to="twelve ordered deed assignments" name="decodes to twelve base-12 digits" provenance="film-bank; deed-bank" confidence="1.0"/>
+        <morphism from="twelve ordered deed assignments" to="world-state trace" name="replays in fixed index order" provenance="ledger" confidence="1.0"/>
+      </group>
+      <group name="evidence and performance">
+        <entity name="deed, room, light, occupants, marks" provenance="ledger; deed-vii" confidence="1.0"/>
+        <entity name="tenant knowledge and memory" provenance="ledger" confidence="1.0"/>
+        <entity name="staging modules and playback time" provenance="film-bank; deed-vii" confidence="1.0"/>
+        <entity name="camera and soundtrack record" provenance="film-bank; deed-vii" confidence="1.0"/>
+        <morphism from="world-state trace" to="tenant knowledge and memory" name="updates by participation, authorized observation, public report, snooping, or trace discovery" provenance="ledger" confidence="1.0"/>
+        <morphism from="world-state trace × staging modules and playback time" to="camera and soundtrack record" name="stages selected actions and consequences" provenance="film-bank; deed-vii" confidence="1.0"/>
+      </group>
+      <group name="admissibility and payout">
+        <entity name="base assignment space" provenance="policies; numbers" confidence="1.0"/>
+        <entity name="rule vector" provenance="policies" confidence="1.0"/>
+        <entity name="weighted population of assignments" provenance="policies; numbers" confidence="1.0"/>
+        <entity name="voiding clause and model settings" provenance="policies" confidence="1.0"/>
+        <entity name="conditional modeled payout" provenance="policies" confidence="1.0"/>
+        <morphism from="base assignment space × rule vector" to="weighted population of assignments" name="weights each full assignment" provenance="policies" confidence="1.0"/>
+        <morphism from="weighted population of assignments × voiding clause and model settings" to="conditional modeled payout" name="averages the modeled payment over the weighted population" provenance="policies" confidence="1.0"/>
+      </group>
+      <closure id="address">For a fixed address and revision, direct base-12 decoding and the two banks' address decoding agree on the named pair at every slot. Verify digit-to-pair order at both entry points. Policy code uses another internal cast order, so translate by names when relating any rows.</closure>
+      <closure id="prefix">Replay the eight-deed prefix alone or read the first nine state snapshots from either full replay. Both routes must produce the same states, including the initial state.</closure>
+      <closure id="count">Independent enumeration over the seven affected slots multiplied by 12^5 must agree with the policy engine's factorized denominator under the five binary rules. Compare the payout numerator under the same fatality and source assumptions.</closure>
+      <noncommuting id="access">A rendered or staged event, an entry in a tenant's knowledge, and a weighted insurance predicate have different domains. Test each policy projection on named actor/victim pairs. Preserve the disagreement when the same knifing is survivable in the ledger and voids a life policy under f=1. Ledger flags also differ from the story model's soft score. A discrepancy becomes a named test or a smaller claim.</noncommuting>
+    </olog>
+    <assumptions>
+      <safe>The model fixes index order and uses distinct ordered actor/victim pairs. A short paper can report one worked digital-art case and its limits. The verified arithmetic applies to modeled assignments.</safe>
+      <uncertain>Original rendering revision for the screened MP4, edition-specific wording, reader recognition, uptake beyond this case, and correspondence between authored policy clauses and Calvino's text. Attach evidence or narrow the claim.</uncertain>
+      <requires-user-decision>Confirm submission authorship, disclosure of the tools actually used, and whether to select the Digital Art(s) designation. Keep drafting and report unresolved items in the author handoff.</requires-user-decision>
+    </assumptions>
+    <operational_calculus>
+      [address plus revision] → [named pairs and film replay]. A mismatch produces a deployment or decoding check.
+      [single changed pairing] → [same prefix plus changed continuation]. A changed earlier state invalidates the comparison.
+      [fixed clause and two rule vectors] → [two denominators, numerators, and payouts]. A counter disagreement suspends the numeric claim.
+      [unavailable source] → [pinned artifact or explicitly reported result]. If neither route is inspectable, omit the dependent result from the argument.
+    </operational_calculus>
+    <change_tests>
+      <test id="edit-one-deed" invariant="address and prefix">Replace the ninth pairing in the published screening's linked address. The rope and release time still exist before IX. The tied-actor flag may change only after the intervention. Trace any changed occupant or discovery to its specific frame state.</test>
+      <test id="toggle-rule-set" invariant="clause, fatality, source, arson prior">Switch the policy engine from all weights at one to the five binary film rules. The counted population and the widow's modeled payout may move. The predicate and settings stay fixed. Rerun the factorized and independent counts.</test>
+      <test id="deployment-lag" invariant="exact provenance">If a live page differs or is unavailable, replay the pinned code locally. Cite that source and downgrade any claim about the live interface to the observed access state.</test>
+    </change_tests>
+    <mapping>Film address and pairs live in the bank inputs. Physical and knowledge changes live in states and trace rows. Payout assumptions live in the rule vector and predicate. The bibliography explains the human choice behind the model. The author retains responsibility for interpreting the adaptation, describing harm with care, and attesting to the disclosed research and writing process.</mapping>
+  </theory>
+
+  <preflight date="2026-11-12" runtime="Node v24.22.1">
+    <run id="E1" status="replayed" provenance="screenings; film-bank; deed-bank; ledger; live/story.js">
+      Open https://hartswf0.github.io/bolas/paeleo/abominable-house/live/film.html?n=1541585241617. This is the address linked from the case page's screening labeled “The most likely story.” At VII, Ogiva ties Roessler. Immediately before IX, the state contains rope and gag marks and tiedUntil.R equals 9 in zero-based time. At IX the addressed story assigns Roessler → Belindo. The ledger records a tied-actor contradiction at index 8 while the bank still represents the assignment and the score applies a soft penalty. This is a replay of the linked address at the inspected revision. The original MP4's build and search run remain unverified.
+    </run>
+    <run id="E2" status="replayed" provenance="film-bank; ledger; live/story.js">
+      Enumerate the 12 pairings at IX, holding the other 11 slots fixed. Exactly three carry a ledger flag, one for each pairing in which Roessler acts. Use Ogiva → Inigo, pair digit 11, for the worked comparison at address 1541585260625. The nine state snapshots through VIII match the original. The edited replay has no ledger contradiction flags at the end. At IX both replay states record a lamp-lit bedroom. The occupant recorded in the frame changes from Inigo to Belindo, and the curtain trace from VIII is found by Roessler in the original and by Ogiva in the edit. These rows describe modeled access. The film frame and its audience are further objects of interpretation.
+    </run>
+    <run id="E3" status="recomputed-two-ways" provenance="policies; numbers">
+      At fatality parameter f=1, planted-list prior q=0, equal five-way arson prior, and the narrow tour clause, the widow's life policy pays in 7,492,001,071,104 of 8,916,100,448,256 assignments with all rule weights at one (121/144, or 84.0278%). Under the five binary film rules it pays in 2,113,628,774,400 of 2,663,172,255,744 assignments (50/63, or 79.3651%). The change is −4.6627 percentage points. The modeled voiding predicate here is at least one Ogiva → Roessler assignment at knifing or strangling, with f=1. Independently enumerating the seven slots touched by the rules gives 10,702,692 allowed and 2,208,492 voiding assignments before multiplication by 12^5. The comparison uses the policy model's factorization and independently enumerated counts. The calculation reads assignment weights and policy parameters. The witness trace belongs to the film ledger.
+    </run>
+    <run id="E4" status="cross-checked" provenance="ledger; policies">
+      Map each of the 12 addresses' ordered pairs by name into the policy engine. All 12 have weight 1 under the five film rules. In every branch, the policy engine flags Ogiva's knifing of Roessler at IV as the widow-life voiding pair at f=1. The film ledger records Roessler alive after IV in every branch. The variation at IX affects ledger consistency and leaves these policy results intact. This comparison reads two separate implementations on the same named assignments.
+    </run>
+    <run id="E5" status="source-reported" provenance="numbers; by-what-light">
+      Other experiments worth considering include the 3,316,025,558,016 ledger-consistent assignments, the 5,112,676,800 balanced assignments, the distinct three-deed openings, the sampled agent runs and archive, and By What Light's expanded-space count. Read the actual experiment definition and verify the evidence required by the chosen paper. Each result has its own predicates and population.
+    </run>
+    <integrity>
+      Ledger SHA-256 af09d91bf71d124468d0f732f267854232a0341244f793d3f3bcdf66d07ade31.
+      Story scoring SHA-256 e340c0bbc83579baa632503fa0fb746122b920546ff59cbf8a9a94b9a4edc842.
+      Policy source SHA-256 bbabf6d05d285273bc7fbdddcff155d4f98b9b21f642725b26d0aec00f7aadad.
+      The checked file and runtime define the preflight scope. Record the rerun and its own results.
+    </integrity>
+  </preflight>
+
+  <literature>
+    <lead id="story-edition" url="https://iucat.iu.edu/iub/5036346">Italo Calvino, Numbers in the Dark and Other Stories, Tim Parks translation, Pantheon, 1995. Catalog confirms the edition. Locate the story pages or a verified excerpt for quoted wording, narrative claims, or printed arithmetic.</lead>
+    <lead id="anticombinatorics" url="https://www.newmediareader.com/book_contents.html">Calvino, Prose and Anticombinatorics. Inspect the cited edition and distinguish the essay's authorship from Braffort's implementation.</lead>
+    <lead id="duncan" url="https://www.ub.edu/llulldb/docs/Calvino.pdf">Dennis Duncan, “Calvino, Llull, Lucretius,” Comparative Literature 64(1), 93–109 (2012). Check pp. 101–105 for the temporal contradiction and the relation between pruning and the clinamen. Treat this as the closest challenge to novelty.</lead>
+    <lead id="cronin" url="https://www.tandfonline.com/doi/abs/10.1080/02614340.2016.1258866">Susie Cronin, The Italianist 37(1), 69–85 (2017). Verify the 1973 and 1977 collaborations before making chronology do argumentative work.</lead>
+    <lead id="house-of-dust" url="https://blog.calarts.edu/2009/09/10/alison-knowles-james-tenney-and-the-house-of-dust-at-calarts/">Alison Knowles and James Tenney, A House of Dust. Examine how a set of poetic variables becomes an observation mechanism in PAE-04. Cite the version or archive actually consulted.</lead>
+    <lead id="modeling" url="https://doi.org/10.1002/9780470999875.ch19">Willard McCarty, “Modeling: A Study in Words and Meanings.” Examine the contribution as a model one can revise and learn from. Verify an accessible copy before attributing a particular formulation.</lead>
+    <lead id="dh-precedent" url="https://zenodo.org/records/19494802">DH2025 Book of Abstracts. Use the burning-house research packet as a finding aid. Verify names, titles, pages, and claims against the proceedings. Seek a recent runnable literary or artistic modeling comparison only if it changes the novelty statement.</lead>
+  </literature>
+
+  <swarm>
+    <isolation>
+      Give each worker the corpus freeze, the applicable Olog fragment, a task, and a single writable artifact. Give the three evidence branches their own inputs and withhold sibling results and preferred thesis language until all return. Give reviewers the frozen proposal and its inspectable exhibits and citations. Withhold the draft rationale, previous scores, and other reviewers' notes. Author identification follows the venue's open-review policy.
+    </isolation>
+    <budget>Each evidence branch returns one inspectable exhibit, one competing explanation, and at most one follow-up experiment before synthesis. Assign a concrete output and bounded task before forking. The operator may extend TTL for further revision after seeing the completed package.</budget>
+    <wave id="0" after="start">
+      <agent id="coordinator" effort="high" writes="manifest.md, theory.md">
+        Recheck venue and deployment, preserve provenance, and confirm the Olog and change tests before drafting. Pin the source revision used by each worker. Dispatch independent tasks together. Hold the branch boundary at one paper and one principal empirical or interpretive contribution.
+      </agent>
+    </wave>
+    <wave id="1" after="0" concurrent="true">
+      <agent id="literary-historian" effort="high" writes="working/literary.md">
+        Read the cited Calvino and closest scholarship. Return one close-reading passage or precise paraphrase, exact locator, what Duncan and Cronin already establish, and a defensible incremental advance. Test any printed-count claim against the actual edition. Preserve disputed publication chronology as uncertainty if relevant.
+      </agent>
+      <agent id="film-replay" effort="high" writes="working/replay.md">
+        Reproduce E1 and E2 from pinned banks and ledger. Supply the command, a 12-row pairing sweep at IX, and one worked address pair with equal prefix, before/after flags, and the precise meaning of the soft score. Check the live bank interaction or report the equivalent source-level replay. Examine what the public “most likely” label and the ledger each authorize. Mutation operator mirror_axis turns the purported winning case into a test fixture.
+      </agent>
+      <agent id="policy-counter" effort="high" writes="working/policy.md">
+        Reproduce E3 from the core calculation and an independent enumerator. Cross-check E4 by translating cast order explicitly. Publish exact ratios and settings. Use one-rule ablations to distinguish which switches change the denominator from which change the widow's conditional payout. Check the effect of restoring the rule against assigning both lethal deeds to the same victim. Mutation operator invert_goal shifts attention from finding a culprit to measuring who benefits under a sieve.
+      </agent>
+      <agent id="cinema-reader" effort="high" writes="working/cinema.md">
+        Inspect VII–IX in the Film Bank plus the corresponding consequence and memory studies. Record exact timestamps or state slots, visible/aural cue, what the character can learn, and what remains withheld. Inspect the curtain and room/light/occupant logic. If By What Light provides a better evidence pair, reproduce one bounded contrast on its own engine and state its denominator and premises. Mutation operator slow_time makes a later trace the object of reading.
+      </agent>
+      <agent id="dh-comparator" effort="medium" writes="working/dh.md">
+        Return two checked comparators with page-level support and a sentence explaining each difference that matters. Include experimental art and humanities modeling where germane. Identify which perspective or practice the paper brings into DH, and where the abstraction of bodies, labels, or knowledge warrants scrutiny. Credit contributors through specific work and citations.
+      </agent>
+    </wave>
+    <wave id="2" after="1">
+      <agent id="evidence-editor" effort="high" writes="evidence.md">
+        Reconcile results on named source revisions. Preserve genuine disagreements as rows. Pick one principal exhibit by quality of evidence, distinctness from the closest precedent, and how much interpretation it supports in the word limit. The default lead is the linked-address edit with the cross-check that both addresses pass the policy sieve. Include the population payout calculation if it strengthens the same argument within the word limit.
+      </agent>
+      <agent id="paper-writer" effort="high" writes="proposal.md">
+        Draft only after the evidence editor freezes the claim and exhibits. Open on the burned copybook and the question the model makes inspectable. Move through closest work, exact experimental method, what changed, why it matters to reading Calvino, and the boundary of the claim. Write a complete proposal in English with citations, references, and an AI-use statement grounded in the run record. Use the proposed title or a sharper one supported by the evidence.
+      </agent>
+    </wave>
+    <wave id="3" after="2" concurrent="true">
+      <agent id="reviewer-literature" effort="high" writes="working/review-literature.md">
+        Test philology, close reading, and novelty against the strongest precedent. Identify how PAE-04 extends the operations a reader can perform given Braffort's filtering and existing computational interpretations. Mark the strongest paragraph to preserve.
+      </agent>
+      <agent id="reviewer-method" effort="high" writes="working/review-method.md">
+        Reproduce a central row from the frozen exhibits or independently check its denominator and source. Challenge any link between the ledger, watcher, policy, and companion engines. Audit the change test, exact versus sampled quantities, limitations, and artifact access.
+      </agent>
+      <agent id="reviewer-art" effort="high" writes="working/review-art.md">
+        Read as a digital arts and general DH reviewer. Inspect the cited clip or plate. Ask how the form, staging, and constraints carry the argument. Review the paper's evidence for diversity, its handling of abstraction and harm, and its clarity outside the project vocabulary.
+      </agent>
+    </wave>
+    <wave id="4" after="3">
+      <agent id="revision-editor" effort="high" writes="proposal.md, reviews.md">
+        Assign each issue to a claim, source, method, or exposition change. Patch the cause and rerun affected proofs. Preserve the strongest prior passages and evidence. Return revised claims to the reviewer who raised the issue. If two repairs fail on the same point, compare the code path and the literary reading under an inverted premise. Run one discriminating check, narrow the claim, or mark it unresolved. Stop when the available independent reviews clear material issues or TTL expires.
+      </agent>
+      <agent id="submission-check" effort="medium" writes="proposal.pdf, author-handoff.md">
+        Count the body and captions programmatically under the official exclusions. Check references, tested links, text extraction, figure captions, and PDF readability. Record the actual count, current conference deadline, track choice, remaining blockers, and author decisions. Save the complete package for the author.
+      </agent>
+    </wave>
+  </swarm>
+
+  <handoff_contract>
+    <evidence_row>id | claim | MEASURED / STRUCTURAL / NOVELTY-JUDGED / UNKNOWN | replayed / inspected / source-reported / planned | revision and exact locator | inputs and settings | observation | what would falsify it | confidence and basis</evidence_row>
+    <review_row>criterion and score | quoted passage or exhibit locator | severity | strongest objection | concrete repair | strength to preserve | what would change the verdict</review_row>
+    <review_protocol>
+      Each reviewer scores all six criteria on the ADHO 0, 3, 6, 8, 10 scale and shows the weighted result. Scores diagnose the draft. Keep conference acceptance as the program committee's decision. Require a source or experiment for every load-bearing factual claim. An invented or unverifiable citation, wrong denominator, unsupported audience claim, or provenance mix-up blocks a ready verdict. A builder may check its output. An independent reviewer verifies the repair.
+    </review_protocol>
+    <checkpoint>Keep the corpus freeze, strongest draft, exact proof outputs, and reviewed draft in revisioned files. Merge factual rows by evidence ID and revision. Preserve divergent readings with their evidence until the editor can decide between them. Never average incompatible counts.</checkpoint>
+  </handoff_contract>
+
+  <writing_contract>
+    <title_candidate>The Flour Sack and the Sieve — Testing Calvino's Possible Stories in PAE-04</title_candidate>
+    <structure>
+      Aim for roughly 120 words for the opening and question, 200 for scholarship and contribution, 240 for corpus and methods, 330 for evidence and close reading, and 235 for significance and limitations. Count captions within the total. One compact exhibit can summarize the 12 branches and pair the two addresses for close reading. Each caption must identify the model, inputs, and source.
+    </structure>
+    <stakes>
+      Make the creative intervention legible to a reader who has never used the project. Locate where one decision changes a possible history, an observed trace, or a payment. Show how the constraint changes the reading. Anchor any claim of novelty in the verified comparison with earlier anticombinatorics or digital modeling.
+    </stakes>
+    <limits>
+      Keep a count of assignments distinct from a count of rendered films and the ranking model's own believability score distinct from audience responses. The actual render, the modeled viewer, and human reception require their own evidence. Use “reported” or “planned” for work at that status. Present character traits, harm categories, and insurer settings as authored choices. Use the exact model name whenever counts or scores are mentioned. Discuss AI's documented role and the author's editorial responsibility. Update the statement to match the actual build, analysis, and submission process.
+    </limits>
+    <cut_order>Remove unsupported diffusion comparisons, productivity claims, hardware histories, and additional theory lanes before cutting the reproduction details or the literary result. Use the archive's historical leads where they sharpen the argument. Preserve the earlier draft's distinctive observation about reducing bodies to variables if the selected evidence earns it.</cut_order>
+  </writing_contract>
+
+  <delivery>
+    <file path="proposal.md">Complete DH2027 short-paper proposal with citations, references, and AI disclosure.</file>
+    <file path="proposal.pdf">Readable submission PDF of the same text.</file>
+    <file path="evidence.md">Pinned sources, proof commands and outputs, claim ledger, and one runnable exhibit. Include results that undermine the preferred argument.</file>
+    <file path="reviews.md">The independent mock reports and issue-by-issue revision record.</file>
+    <file path="author-handoff.md">Word count, default track, material unresolved items, and a ten-minute presentation outline using the verified exhibit. State whether fresh-context reviews actually ran and give a ready-for-author-check or needs-revision verdict.</file>
+    <reentry>Preserve the strongest unchosen branch as a seed. Attach its exact evidence, an explicit rule mutation, its discriminating test, and ttl minus one. A useful next seed can test when a mark becomes observable under a light change. Keep a separate seed for a verified policy sensitivity. Deliver the best complete evidence-limited draft if any material objection remains after the allotted rounds.</reentry>
+  </delivery>
+
+  <reproduction id="pae04-quick-check" filename="check-pae04.cjs" language="javascript">
+    <instruction>Extract the CDATA below into check-pae04.cjs. Run node check-pae04.cjs /path/to/paeleo/abominable-house/live against the three pinned local files ledger.js, story.js, and policies.html. Keep the resulting JSON with the source hashes. Review source before running. This reproduces the code checks for E1–E4 without a browser or a network connection.</instruction>
+    <code><![CDATA[
+'use strict'
+
+const assert = require('node:assert/strict')
+const { readFileSync } = require('node:fs')
+const { createHash } = require('node:crypto')
+const { join } = require('node:path')
+const { runInNewContext } = require('node:vm')
+
+const live = process.argv[2]
+assert.ok(live, 'Pass the pinned local paeleo/abominable-house/live directory')
+const read = name => readFileSync(join(live, name), 'utf8')
+const sources = Object.fromEntries(['ledger.js', 'story.js', 'policies.html'].map(name => [name, read(name)]))
+const hashes = Object.fromEntries(Object.entries(sources).map(([name, body]) =>
+  [name, createHash('sha256').update(body).digest('hex')]))
+const window = {}
+runInNewContext(sources['ledger.js'], { window }, { timeout: 1000 })
+runInNewContext(sources['story.js'], { window }, { timeout: 1000 })
+
+const decode = address => Array.from({ length: 12 }, (_, slot) =>
+  Number(BigInt(address) / (12n ** BigInt(11 - slot)) % 12n))
+const encode = digits => digits.reduce((address, digit) => address * 12n + BigInt(digit), 0n).toString()
+const originalAddress = '1541585241617'
+const original = decode(originalAddress)
+const edited = original.slice()
+edited[8] = 11
+const editedAddress = encode(edited)
+const before = window.STORY.score(original)
+const after = window.STORY.score(edited)
+const prefix = window.LEDGER.run(original.slice(0, 8))
+const prefixJson = JSON.stringify(prefix.states)
+assert.equal(encode(original), originalAddress)
+assert.equal(editedAddress, '1541585260625')
+assert.equal(JSON.stringify(before.L.states.slice(0, 9)), prefixJson)
+assert.equal(JSON.stringify(after.L.states.slice(0, 9)), prefixJson)
+assert.equal(before.L.states[8].tiedUntil.R, 9)
+assert.equal(before.L.states[12].impossible.length, 1)
+assert.equal(before.L.states[12].impossible[0].k, 8)
+assert.equal(before.L.states[12].impossible[0].why, 'tied')
+assert.equal(after.L.states[12].impossible.length, 0)
+function trace(address, score) {
+  return {
+    address,
+    tying: score.L.ev[6],
+    beforeIX: { tiedUntil: score.L.states[8].tiedUntil, Roessler: score.L.states[8].body.R },
+    deedIX: score.L.ev[8],
+    frameIX: score.L.states[9].frames[8],
+    flags: score.L.states[12].impossible,
+    modelBelievability: score.believ
+  }
+}
+
+const source = sources['policies.html']
+const core = source.split('//CORE')[1]?.split('//UI')[0]
+const filmVector = source.match(/const FILM=\[[^\]]+\]/)?.[0]
+assert.ok(core && filmVector, 'Locate the policy core and named rule vector in the pinned source')
+const { compute, payouts, filmRules, pid, TS, D, wA, wB, wC, isVoid } = runInNewContext(
+  core + '\n' + filmVector + ';({ compute, payouts, filmRules: FILM, pid, TS, D, wA, wB, wC, isVoid })',
+  {}, { timeout: 1000 })
+const settings = { q: 0, ars: [1, 1, 1, 1, 1], broad: false }
+function policyCheck(address, score) {
+  const slots = score.L.ev.map(({ A, V }) => pid(TS.indexOf(A), TS.indexOf(V)))
+  assert.ok(slots.every(pair => pair >= 0))
+  const weight = wA(slots[D.INC], slots[D.KNF], slots[D.GUN], slots[D.TIE], slots[D.STR], filmRules) *
+    wB(slots[D.PRO], slots[D.ASL], slots[D.SED], filmRules) *
+    wC(slots[D.BLK], slots[D.SLA], slots[D.SNO], filmRules)
+  const widowVoidSlots = [D.KNF, D.STR].filter(slot => isVoid(slot, slots[slot], settings.broad))
+  const widowAliveAfterIV = score.L.states[4].alive.R
+  assert.equal(weight, 1)
+  assert.deepEqual(widowVoidSlots, [D.KNF])
+  assert.equal(widowAliveAfterIV, true)
+  assert.ok(score.L.states[4].survived.includes(3))
+  return { address, filmRuleWeight: weight, widowVoidDeedsAtF1: widowVoidSlots.map(slot => slot + 1), widowAliveAfterIV }
+}
+const branchesAtIX = window.LEDGER.PAIRS.map(([actor, victim], pairDigit) => {
+  const branch = original.slice()
+  branch[8] = pairDigit
+  const address = encode(branch)
+  const score = window.STORY.score(branch)
+  const flags = score.L.states[12].impossible
+  assert.equal(JSON.stringify(score.L.states.slice(0, 9)), prefixJson)
+  assert.equal(flags.length, actor === 'R' ? 1 : 0)
+  for (const flag of flags) {
+    assert.equal(flag.k, 8)
+    assert.equal(flag.why, 'tied')
+  }
+  return { actor, victim, flags, ...policyCheck(address, score) }
+})
+const raw = 12n ** 12n
+const all = compute(Array(9).fill(1), 1)
+const screened = compute(filmRules, 1)
+
+// Enumerate exactly the affected slots independently of the site's grouped counter.
+const pairs = window.LEDGER.PAIRS
+const killers = pairs.filter(([actor]) => actor !== 'B')
+const stranglings = pairs.filter(([, victim]) => victim !== 'B')
+let allowed = 0
+let voided = 0
+for (const knife of killers) {
+  for (const strangle of stranglings) {
+    if (knife[1] === strangle[1]) continue
+    const voidsWidow = [knife, strangle].some(([actor, victim]) => actor === 'O' && victim === 'R')
+    for (const gun of pairs) {
+      for (const tie of pairs) {
+        if (tie[1] === 'B' && gun[1] !== 'B') continue
+        for (const slander of pairs) {
+          for (const blackmail of pairs) {
+            for (const snoop of pairs) {
+              if (slander === blackmail || slander === snoop) continue
+              allowed += 1
+              if (voidsWidow) voided += 1
+            }
+          }
+        }
+      }
+    }
+  }
+}
+const factor = 12n ** 5n
+const denominator = BigInt(allowed) * factor
+const numerator = BigInt(allowed - voided) * factor
+const baselineNumerator = raw * 121n / 144n
+assert.equal(all.Z, Number(raw))
+assert.equal(screened.Z, Number(denominator))
+assert.equal(denominator, 2663172255744n)
+assert.equal(numerator * 63n, denominator * 50n)
+assert.ok(Math.abs(payouts(all, settings)[1] - Number(baselineNumerator) / Number(raw)) < 1e-12)
+assert.ok(Math.abs(payouts(screened, settings)[1] - Number(numerator) / Number(denominator)) < 1e-12)
+
+console.log(JSON.stringify({
+  runtime: process.version,
+  hashes,
+  replay: [trace(originalAddress, before), trace(editedAddress, after)],
+  branchesAtIX,
+  policy: {
+    settings: { ...settings, f: 1, allWeights: Array(9).fill(1), filmRules },
+    all: { numerator: String(baselineNumerator), denominator: String(raw), pay: payouts(all, settings)[1] },
+    fiveRules: { numerator: String(numerator), denominator: String(denominator), pay: payouts(screened, settings)[1] },
+    independentSevenSlotCount: { allowed, voided }
+  }
+}, null, 2))
+    ]]></code>
+  </reproduction>
+
+  <launch>RUN. Freeze PAE-04 and the DH2027 call. Emit the Genome and Olog, then replay, draft, review, repair, and export. End with the files, the supported claim, and the strongest remaining objection.</launch>
+  <tags>#calvino-anticombinatorics #flour-sack-animation #minimum-viable-videotext #digital-arts #executable-close-reading #dh2027-creativity</tags>
+</poml>

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Over the Machine's Shoulder · Field Guide to the PAE-04 Film Bank Inspector</title>
+<meta name="description" content="Offline interactive field guide to the right-hand inspector (#panel) of PAE-04, The Burning of the Abominable House: what every readout computes, with values dumped from the live engine for four addressed films.">
+<style>
+:root {
+  --paper: #f4f2ea; --panel: #ebe3cf; --card: #faf8f2; --ink: #141414; --body: #25221c;
+  --muted: #625c51; --line: #d2cab7; --line-strong: #8e8573; --accent: #a3321f; --ok: #255c4b; --warn: #8a5618;
+  --term-bg: #141210; --term-card: #1c1915; --term-ink: #ede5d4; --term-muted: #a59c8c; --term-line: #363129;
+  --R: #6e3a33; --B: #2a2622; --I: #c9b089; --O: #7a3b8f;
+  --f-serif: "IM Fell English", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+:root[data-theme="dark"] {
+  --paper: #14130f; --panel: #1f1d17; --card: #25221b; --ink: #efe9da; --body: #dad2c2;
+  --muted: #a39c8e; --line: #343028; --line-strong: #615a4d; --accent: #e06443; --ok: #5ec2a2; --warn: #e0a64f;
+  --term-bg: #0e0d0a; --term-card: #171511; --term-line: #38332a;
+  --R: #c67a6e; --B: #a39b8e; --I: #d4b67e; --O: #b583c8; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--body); font: 13.5px/1.62 var(--f-mono); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { color: var(--ink); }
+code { background: var(--panel); padding: 1px 5px; font-size: .92em; color: var(--ink); }
+.topbar { position: sticky; top: 0; z-index: 80; background: var(--paper); border-bottom: 2px solid var(--ink); }
+.topbar-inner { max-width: 1380px; margin: 0 auto; padding: 8px 18px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.btn, .nav a { font: 600 11px/1.2 var(--f-mono); letter-spacing: .04em; color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); padding: 5px 9px; text-decoration: none; cursor: pointer; }
+.btn:hover, .nav a:hover { background: var(--ink); color: var(--paper); }
+.btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+select.sel { font: 600 11.5px var(--f-mono); background: var(--card); color: var(--ink); border: 1.5px solid var(--ink); padding: 4px 8px; }
+.rail { background: var(--panel); border-top: 1px solid var(--line); overflow-x: auto; }
+.rail-inner { max-width: 1380px; margin: 0 auto; padding: 5px 18px; display: flex; gap: 5px; }
+.rail-btn { white-space: nowrap; font: 600 10.5px var(--f-mono); color: var(--muted); background: transparent; border: 1px solid transparent; padding: 3px 8px; cursor: pointer; }
+.rail-btn:hover, .rail-btn.on { color: var(--ink); background: var(--card); border-color: var(--line-strong); }
+.shell { max-width: 1380px; margin: 0 auto; padding: 24px 18px 84px; }
+.hero { border-bottom: 2px solid var(--ink); padding-bottom: 20px; margin-bottom: 18px; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr); gap: 24px; align-items: end; }
+@media (max-width: 960px) { .hero { grid-template-columns: 1fr; } }
+.eyebrow { font: 600 11px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+h1 { font: 400 clamp(30px, 4.2vw, 48px)/1.06 var(--f-serif); color: var(--ink); margin: 0 0 12px; }
+.lede { font-size: 14px; color: var(--ink); margin: 0; max-width: 74ch; }
+.hero-meta { background: var(--panel); border: 1px solid var(--line-strong); border-left: 4px solid var(--accent); padding: 13px 15px; font-size: 11.5px; line-height: 1.55; }
+.hero-meta b { color: var(--ink); }
+/* 30-second map */
+.map { border: 1.5px solid var(--ink); background: var(--card); padding: 14px 16px; margin-bottom: 22px; }
+.map h2 { font: 400 22px/1.15 var(--f-serif); color: var(--ink); margin: 0 0 4px; }
+.map p { margin: 0 0 10px; font-size: 12.5px; }
+.pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 900px) { .pills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pill { text-align: left; background: var(--panel); border: 1.5px solid var(--line-strong); padding: 10px 12px; cursor: pointer; font: 12px/1.45 var(--f-mono); color: var(--body); }
+.pill:hover, .pill.on { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.pill b { display: block; color: var(--ink); font-size: 12.5px; margin-bottom: 3px; }
+.pill .n { display: inline-block; background: var(--ink); color: var(--paper); padding: 0 6px; margin-right: 6px; font-weight: 600; }
+.pill .go { display: block; margin-top: 4px; color: var(--accent); font-weight: 600; }
+.workbench { display: grid; grid-template-columns: minmax(0, 1.38fr) 430px; gap: 24px; align-items: start; }
+@media (max-width: 1120px) { .workbench { grid-template-columns: 1fr; } }
+.deck-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--line-strong); padding: 8px 12px; margin-bottom: 16px; font-size: 11.5px; }
+.card-slide { background: var(--card); border: 1.5px solid var(--ink); padding: 22px 24px 24px; margin-bottom: 22px; scroll-margin-top: 108px; }
+body[data-mode="deck"] .card-slide { display: none; }
+body[data-mode="deck"] .card-slide.active-slide { display: block; }
+.slide-hd { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: baseline; border-bottom: 1.5px solid var(--line); padding-bottom: 12px; margin-bottom: 16px; }
+.slide-num { font: 600 12px var(--f-mono); background: var(--ink); color: var(--paper); padding: 3px 8px; letter-spacing: .06em; }
+.kicker { display: block; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+h2.t { font: 400 clamp(22px, 2.7vw, 31px)/1.12 var(--f-serif); color: var(--ink); margin: 0; }
+p { margin: 0 0 12px; }
+ul.tight { margin: 0 0 14px; padding-left: 20px; }
+ul.tight li { margin-bottom: 6px; }
+.callout { background: var(--panel); border-left: 3.5px solid var(--accent); padding: 11px 14px; margin: 14px 0; font-size: 12.5px; }
+.callout.ok { border-left-color: var(--ok); }
+.callout.warn { border-left-color: var(--warn); }
+.formula { background: var(--panel); border: 1px solid var(--line-strong); padding: 10px 13px; margin: 12px 0; font-size: 12px; overflow-x: auto; color: var(--ink); white-space: pre-wrap; }
+.tw { overflow-x: auto; margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th { text-align: left; font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); padding: 7px 8px; border-bottom: 1.5px solid var(--ink); }
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.split-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 12px 0; }
+@media (max-width: 740px) { .split-2 { grid-template-columns: 1fr; } }
+.mini { background: var(--panel); border: 1px solid var(--line-strong); padding: 12px 14px; font-size: 12px; }
+.mini h4 { font: 600 11px var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin: 0 0 6px; }
+.fig { margin: 14px 0; border: 1.5px solid var(--ink); background: var(--panel); padding: 8px; }
+.fig img { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); }
+.fig .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fig .cap { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+.widget { background: var(--panel); border: 1.5px solid var(--ink); padding: 14px 16px; margin: 14px 0; }
+.widget-title { font: 600 11px var(--f-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink); margin: 0 0 10px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.slider-row { display: grid; grid-template-columns: 200px minmax(0, 1fr) 56px; gap: 10px; align-items: center; margin: 6px 0; font-size: 12px; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+input[type="text"].addr { font: 600 12px var(--f-mono); padding: 5px 8px; border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); width: 210px; }
+.pie-tab td { padding: 3px 6px; font-size: 11.5px; }
+.pie-bar { height: 8px; background: var(--line); position: relative; min-width: 80px; }
+.pie-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); }
+.pie-tab tr.bad td { opacity: .55; }
+.pie-tab tr.filmed td { font-weight: 600; }
+.tag { display: inline-block; font-size: 9.5px; font-weight: 600; padding: 0 5px; border: 1px solid currentColor; margin-left: 4px; }
+/* replica */
+.insp { position: sticky; top: 96px; background: var(--term-bg); color: var(--term-ink); border: 2px solid var(--ink); font: 11.5px/1.46 var(--f-mono); max-height: calc(100vh - 112px); overflow-y: auto; }
+@media (max-width: 1120px) { .insp { position: static; max-height: none; } }
+.insp-top { padding: 10px 12px; background: #0b0a08; border-bottom: 1px solid var(--term-line); }
+.insp-title { font: 400 18px/1.1 var(--f-serif); color: #fff; margin: 0 0 4px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.insp-sub { font-size: 10px; color: var(--term-muted); }
+.insp-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 8px; }
+.insp-btns button { font: 600 10px var(--f-mono); background: var(--term-card); color: var(--term-ink); border: 1px solid var(--term-line); padding: 4px 6px; cursor: pointer; text-align: left; }
+.insp-btns button.on { background: #b8452b; border-color: #b8452b; color: #fff; }
+.lock { margin-top: 8px; font-size: 10px; color: #f3c9b9; border: 1px dashed #8f5a47; padding: 5px 7px; }
+.lock a { color: #ffb08f; }
+.sec { padding: 9px 12px; border-bottom: 1px solid var(--term-line); }
+.sec.focus { background: #251e16; box-shadow: inset 3px 0 0 #e06443; }
+.sec-hd { font-size: 10px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #e8795a; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 6px; }
+.sec-hd span { color: var(--term-muted); font-weight: 400; text-transform: none; letter-spacing: 0; }
+.quat { color: #e2d9c6; font-style: italic; font-family: var(--f-serif); font-size: 14px; line-height: 1.35; margin: 4px 0 6px; }
+.badge { display: inline-block; font-size: 9.5px; font-weight: 600; padding: 1px 5px; border: 1px solid currentColor; letter-spacing: .04em; }
+.b-PREP { color: #e5655a; } .b-POSS { color: #dfa244; } .b-PLAU { color: #8ec056; } .b-PROB { color: #59b7ca; } .b-CERT { color: #9d92f4; }
+.b-void { color: #ff7b6b; } .b-pay { color: #67d4b0; }
+.kv { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 5px 0; }
+.kv div { background: var(--term-card); border: 1px solid var(--term-line); padding: 4px 5px; text-align: center; }
+.kv .k { display: block; font-size: 9px; color: var(--term-muted); }
+.kv .v { font-size: 12px; font-weight: 600; color: #fff; }
+.tab-mini { width: 100%; border-collapse: collapse; font-size: 9.5px; margin: 4px 0; }
+.tab-mini th, .tab-mini td { border: 1px solid var(--term-line); padding: 2px 2px; text-align: center; color: var(--term-ink); text-transform: none; letter-spacing: 0; font-size: 9.5px; }
+.tab-mini td.A { background: #3b2d26; font-weight: 600; color: #fff; }
+.tab-mini td.V { background: #1e2528; color: #b8d2dc; }
+.tab-mini td.imp { background: #5a1c16; color: #ffd4ce; font-weight: 600; }
+.tab-mini td.dead { color: #6c655a; }
+.tab-mini th.cur, .tab-mini td.cur { outline: 2px solid #e06443; outline-offset: -2px; }
+.lev { display: grid; grid-template-columns: 52px minmax(0, 1fr) 44px 34px; gap: 6px; align-items: center; font-size: 10px; margin: 2px 0; }
+.lev .bar { height: 6px; background: #2a2620; position: relative; }
+.lev .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: #e06443; }
+.lev .bar i.neg { background: #6aa0b5; }
+.lev.aux { color: #8e8575; }
+.lev.aux .bar i { background: #6c6559; }
+.mut { color: var(--term-muted); }
+.refs { font-size: 12px; }
+.refs li { margin-bottom: 5px; }
+footer { margin-top: 30px; padding-top: 16px; border-top: 2px solid var(--ink); font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+</style>
+</head>
+<body data-mode="all">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <nav class="nav row" aria-label="Companion navigation">
+      <a id="navFilm" href="../paeleo/abominable-house/live/film.html?n=1541585241617">LIVE FILM BANK ↗</a>
+      <a href="../paeleo/abominable-house/live/policies.html">THE POLICIES ↗</a>
+      <a href="../paeleo/abominable-house/live/player.html">DEED BANK ↗</a>
+      <a href="../paeleo/abominable-house/live/array.html">THE ARRAY ↗</a>
+      <a href="../paeleo/abominable-house/live/guide.html">PAE-04 GUIDE ↗</a>
+      <a href="#refs">REFERENCES</a>
+    </nav>
+    <div class="row">
+      <label for="specSelect" style="font-size:11px;font-weight:600;">SPECIMEN:</label>
+      <select id="specSelect" class="sel" aria-label="Addressed film specimen">
+        <option value="1541585241617">#1541585241617 · IX R→B (tied contradiction)</option>
+        <option value="1541585260625">#1541585260625 · IX O→I (T ZERO clean)</option>
+        <option value="3399208098824">#3399208098824 · IV O→R (witness + cup, VOID)</option>
+        <option value="3397918153736">#3397918153736 · IV I→R (unwitnessed, PAYS)</option>
+      </select>
+      <button type="button" class="btn active" id="modeAllBtn">ALL CARDS</button>
+      <button type="button" class="btn" id="modeDeckBtn">SLIDE DECK</button>
+      <button type="button" class="btn" id="themeBtn">DARK MODE</button>
+    </div>
+  </div>
+  <div class="rail" role="navigation" aria-label="Cards">
+    <div class="rail-inner" id="rail">
+      <button type="button" class="rail-btn on" data-idx="0">01 · Address &amp; T ZERO</button>
+      <button type="button" class="rail-btn" data-idx="1">02 · PIE</button>
+      <button type="button" class="rail-btn" data-idx="2">03 · Tableau</button>
+      <button type="button" class="rail-btn" data-idx="3">04 · Audience</button>
+      <button type="button" class="rail-btn" data-idx="4">05 · Active Scene</button>
+      <button type="button" class="rail-btn" data-idx="5">06 · PLoT</button>
+      <button type="button" class="rail-btn" data-idx="6">07 · Barthes</button>
+      <button type="button" class="rail-btn" data-idx="7">08 · Minds</button>
+      <button type="button" class="rail-btn" data-idx="8">09 · The Four</button>
+      <button type="button" class="rail-btn" data-idx="9">10 · Lies, Index, Sieve</button>
+      <button type="button" class="rail-btn" data-idx="10">11 · Seams</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">DH2027 companion · PAE-04, <em>The Burning of the Abominable House</em></p>
+      <h1>Reading Over the Machine’s Shoulder</h1>
+      <p class="lede">A field guide to every block in the <code>460px</code> right-hand inspector (<code>#panel</code>) of <code>live/film.html</code>: what each readout computes, which file computes it, and where the panel’s own captions say more or less than the code. Every number in the replica on the right was dumped from the live engine for four addressed films. The guide runs offline: no fonts or scripts are fetched.</p>
+    </div>
+    <div class="hero-meta">
+      <div><b>Domain:</b> <code>12^12 = 8,916,100,448,256</code> films, one base-12 digit (an ordered doer→victim pair) per deed I–XII.</div>
+      <div><b>Specimens:</b> Deed IX pair <code>#1541585241617 → #1541585260625</code>; Deed IV pair <code>#3399208098824 → #3397918153736</code>.</div>
+      <div><b>Sieves:</b> <code>FILM = 2,663,172,255,744</code> · <code>LEDGER_OK = 3,316,025,558,016</code> · <code>|FILM ∩ LEDGER_OK| = 1,105,927,357,284</code> · <code>78,022,624,680</code> false voids.</div>
+      <div><b>Keys:</b> <code>←</code>/<code>→</code> step cards in Slide Deck mode.</div>
+    </div>
+  </section>
+
+  <section class="map" aria-label="Quick orientation">
+    <h2>30-Second Visual Map: Reading <code>#panel</code></h2>
+    <p>The inspector stacks four kinds of reading from top to bottom. Pick one to jump to its card and light up the matching blocks in the replica.</p>
+    <div class="pills">
+      <button type="button" class="pill" data-go="0" data-focus="sec-top"><b><span class="n">1</span>Transport &amp; PIE</b>Address, PLAY, PACE, LEVERS, T ZERO; tab 2 holds the PIE dials that steer the agents.<span class="go">→ Cards 01–02</span></button>
+      <button type="button" class="pill" data-go="2" data-focus="sec-tab sec-aud"><b><span class="n">2</span>Strands &amp; Watcher</b>THE TABLEAU (who did what to whom) and THE AUDIENCE (a Bayesian outside watcher).<span class="go">→ Cards 03–04</span></button>
+      <button type="button" class="pill" data-go="4" data-focus="sec-scene sec-plot sec-barthes"><b><span class="n">3</span>The Deed</b>ACTIVE SCENE stanza and believability, PLOT belief update, BARTHES mask match.<span class="go">→ Cards 05–07</span></button>
+      <button type="button" class="pill" data-go="7" data-focus="sec-minds sec-four sec-lies"><b><span class="n">4</span>Minds &amp; Masks</b>THE MINDS (BDI + memory), THE FOUR (levers and body marks), THE LIES, THE INDEX.<span class="go">→ Cards 08–11</span></button>
+    </div>
+  </section>
+
+  <div class="workbench">
+    <div id="deck">
+      <div class="deck-bar">
+        <span id="deckStatus">Showing all 11 cards · click a card to light its blocks in the replica</span>
+        <div class="row"><button type="button" class="btn" id="prevBtn">← PREV</button><button type="button" class="btn" id="nextBtn">NEXT →</button></div>
+      </div>
+
+      <!-- 01 -->
+      <article class="card-slide active-slide" data-focus="sec-top">
+        <div class="slide-hd"><span class="slide-num">01 / 11</span><div><span class="kicker"><code>#num</code> · <code>#paceFast/#paceWatch/#paceCut</code> · <code>#lev</code> · <code>#tz</code> · <code>#atl</code></span><h2 class="t">Address, Staging, T ZERO, and the Cast-Order Involution</h2></div></div>
+        <p>Every film is one integer <code>n ∈ [0, 8,916,100,448,255]</code>, unpacked into twelve base-12 digits, one ordered doer→victim pair per deed. Unlike the companion room-lighting study <em>By What Light</em> (Hartsoe 2026c), which varies the four <em>House of Dust</em> slots (material, room, light, witness) per deed without insurance contracts or BDI minds, PAE-04 keeps the house schedule fixed and lets each digit rewrite room occupancy, trace discovery, body marks, and the agents’ memories downstream.</p>
+        <div class="tw"><table>
+          <thead><tr><th>Witness</th><th>Printed figure</th><th>Relation to 12^12</th></tr></thead>
+          <tbody>
+            <tr><td>Exact</td><td><code>8,916,100,448,256</code></td><td><code>12^12</code>, used by <code>film.html</code>, <code>ledger.js</code>, <code>policies.html</code></td></tr>
+            <tr><td>Calvino 1973; Parks (Cape 1995: 157; Pantheon 1995: 177); Braffort 1997</td><td><code>8,874,296,672,256</code></td><td><code>= 2,985,984 × 2,971,984 = 12^6 × (12^6 − 14,000)</code>: a manual multiplication slip of <code>−41,803,776,000</code></td></tr>
+            <tr><td><em>Atlas</em> (Oulipo 1981: 320); Motte’s translation (Calvino 2003: 184)</td><td><code>8,874,296,662,256</code></td><td>a further <code>−10,000</code> typesetting slip relative to the 1973 Italian <em>Playboy</em> text (collected by Mondadori, 1993)</td></tr>
+            <tr><td>English Wikipedia</td><td><code>874,296,672,256</code></td><td>leading <code>8</code> dropped</td></tr>
+          </tbody>
+        </table></div>
+        <div class="split-2">
+          <div class="mini"><h4>PACE (exact <code>build()</code> totals)</h4>
+            <ul class="tight">
+              <li><b>CUT</b> (default): <code>203.4s</code> (Deed IX pair) / <code>203.8s</code> (Deed IV pair). Keeps the top-7 consequences and memories with <code>w &gt; 0.60</code> whose <code>m.other === e.V</code>.</li>
+              <li><b>WATCH</b>: <code>222.3s</code> for <code>#1541585241617</code> and <code>#3397918153736</code>; <code>224.8s</code> for <code>#1541585260625</code> and <code>#3399208098824</code>, each gaining one <code>+2.5s</code> memory-O beat (<code>w &gt; 0.30</code>). Last transition <code>3.5s</code>.</li>
+              <li><b>FAST</b>: <code>174.3s</code> / <code>176.8s</code> (cards and holds stripped).</li>
+            </ul></div>
+          <div class="mini"><h4>T ZERO and the 132 neighbors</h4>
+            <ul class="tight">
+              <li><code>T ZERO</code> freezes the deed and fans out all 12 pairs ranked by the agents’ own softmax (<code>fanDist</code>, <code>film.html:567–569</code>).</li>
+              <li>Of the <code>12 × 11 = 132</code> single-digit neighbors of <code>#1541585241617</code>, <b><code>15/132</code></b> clear every contradiction (<code>6</code> at VII + <code>9</code> at IX).</li>
+              <li>Live-overlay bug: <code>drawFan</code>’s second label line is unclipped (<code>film.html:576</code>), so “<code>· cannot act</code>” runs into the next cell. The plate below is re-typeset from the same numbers to avoid that.</li>
+            </ul></div>
+        </div>
+        <figure class="fig">
+          <img src="exhibit/tzero-ix-1541585241617.png" alt="T ZERO fan for Deed IX of film 1541585241617: twelve branch thumbnails in a four by three grid, ranked by probability. Ogiva to Inigo and Ogiva to Belindo lead at p 0.23; the bottom row holds the three Roessler branches at p 0.00, marked cannot act because she is tied from Deed VII, with the filmed Roessler to Belindo branch framed in red.">
+          <figcaption class="cap"><b>T ZERO at Deed IX, <code>#1541585241617</code>.</b> Re-typeset from <code>film.html</code>’s own <code>fanDist(8)</code> probabilities and <code>still()</code> thumbnails at PIE <code>(.50, .50, .40)</code>, <code>τ = 0.72</code>; labels enlarged, not a raw screenshot. The filmed branch <code>R→B</code> (red) gets <code>p = 0.00057</code>; <code>O→I</code> leads with <code>0.2299</code>.</figcaption>
+        </figure>
+        <div class="widget">
+          <div class="widget-title"><span>Cast-order converter · <code>π = [2,1,0,9,11,10,6,8,7,3,5,4]</code></span><span><code>[R,B,I,O] ↔ [R,O,I,B]</code></span></div>
+          <p style="font-size:12px;"><code>film.html</code> and <code>ledger.js</code> order the tenants <code>R,B,I,O</code>; <code>policies.html</code> orders them <code>R,O,I,B</code>. The same integer therefore names different stories on the two pages unless each digit is mapped through <code>π</code> (an involution: <code>π² = id</code>).</p>
+          <div class="row"><input type="text" id="piInput" class="addr" value="1541585241617" aria-label="Base-10 film address"><button type="button" class="btn" id="piRunBtn">CONVERT</button><span id="piOut" style="font-size:12px;font-weight:600;color:var(--accent);"></span></div>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="card-slide" data-focus="sec-top">
+        <div class="slide-hd"><span class="slide-num">02 / 11</span><div><span class="kicker">Tab <code>2 · AUTHOR &amp; PIE</code> · <code>#pP #pI #pE</code> · <code>agents.js:6,15–34</code> · <code>film.html:567–569</code></span><h2 class="t">PIE: Three Dials Over the Agents’ Choices</h2></div></div>
+        <p><code>PIE</code> comes from <em>Growing Entanglements</em> (Hartsoe 2024), which mixes Obeyesekere’s (1992) practical reason with Sahlins’s (1995) symbolic reason. In <code>agents.js</code> the three letters are independent dials in <code>[0, 1]</code>, not weights that sum to one:</p>
+        <ul class="tight">
+          <li><b>P: Practical ↔ Symbolic.</b> A geometric exponent. At <code>P = 1</code> only practical interest counts (motive, grudge, fear, debt, leverage, strength); at <code>P = 0</code> only the role the house has cast the sack in (Barthesian masks).</li>
+          <li><b>I: Collective ↔ Individual belief.</b> Strength and harm beliefs are <code>lerp(houseMean, ownBelief, I)</code> (<code>agents.js:17</code>). Only deeds that read those beliefs feel this dial: blackmail, gun, tying, assault, strangling.</li>
+          <li><b>E: Entropy.</b> Sets the temperature <code>τ = 0.08 + 1.6E</code>. The live default is <code>E = 0.40</code>, so <code>τ = 0.72</code>.</li>
+        </ul>
+        <div class="formula">U(A→V | k) = max(10⁻⁴, Practical(I))^P · max(10⁻⁴, Symbolic)^(1−P) · C · penalties     (agents.js:33–34)
+P(A→V | k) ∝ exp( ln max(U, 10⁻¹²) / τ ) = U^(1/τ),   τ = 0.08 + 1.6·E                    (film.html:568)
+C = 2.2 when a committed intention matches the deed; penalties ×0.02 tied or dead doer, ×0.03 dead victim</div>
+        <div class="widget">
+          <div class="widget-title"><span>PIE explorer · all 12 pairs, engine vectors</span><span id="tauReadout">τ = 0.720</span></div>
+          <div class="row" id="presetBtns" style="margin-bottom:8px;"></div>
+          <div class="slider-row"><label for="slP"><code>P</code> symbolic ← → practical</label><input type="range" id="slP" min="0" max="100" step="1" value="50"><span id="valP">0.50</span></div>
+          <div class="slider-row"><label for="slI"><code>I</code> collective ← → individual</label><input type="range" id="slI" min="0" max="100" step="5" value="50"><span id="valI">0.50</span></div>
+          <div class="slider-row"><label for="slE"><code>E</code> order ← → chance</label><input type="range" id="slE" min="0" max="100" step="1" value="40"><span id="valE">0.40</span></div>
+          <p id="pieNote" style="font-size:11.5px;margin:6px 0;"></p>
+          <div class="tw"><table class="pie-tab"><thead><tr><th>Pair</th><th>p</th><th></th><th>believ.</th><th>status</th></tr></thead><tbody id="pieRows"></tbody></table></div>
+          <p style="font-size:11px;color:var(--muted);margin:0;">Each row stores <code>U(P=0)</code> and <code>U(P=1)</code> on the <code>I</code> grid, taken from <code>AGENTS.utility</code> after replaying the agents’ minds up to the deed, so <code>U(P, I) = U₁(I)^P · U₀^(1−P)</code> is exact. At the defaults this reproduces <code>fanDist</code> to within 10⁻⁶ (<span id="pieCheck">…</span>).</p>
+        </div>
+        <div class="callout"><b>What the dials do to Belindo.</b> Over about 333,333 rollouts per regime (<code>numbers.html</code>), moving from Practical to Symbolic raises Belindo Kid’s share of <em>Knifing</em> from <code>0.073</code> to <code>0.386</code> and of <em>Drugging</em> from <code>0.068</code> to <code>0.427</code>, against Calvino’s own character rule. The watchers also disagree around <code>#1541585241617</code>: <code>#1541585260625</code> (IX: O→I) has the top forward PIE share (<code>0.1608</code>) and <code>4/4</code> strands (<code>believ 0.7885</code>), while <code>#1541584246289</code> (VII: B→O, <code>20A929540A95</code>) has the top <code>STORY.rate</code> believability (<code>0.7914</code>) with <code>3/4</code> strands.</div>
+        <div class="callout warn"><b><code>CROSSED.openings</code> leaks (<code>crossed.js:71–85</code>).</b> The <code>OPENINGS</code> button groups the <code>12³ = 1,728</code> three-deed openings into <code>589</code> classes by <code>signature(st, mind)</code> (<code>237</code> singletons, <code>352</code> multi-opening classes). Only Ogiva can die by Deed III (<code>load 1.522 &gt; 1.5</code> in <code>27</code> openings; Roessler peaks at <code>1.466</code>, Belindo <code>1.086</code>, Inigo <code>0.758</code>). Because <code>signature()</code> keeps alive/body/dominant mask/intention but drops <code>know[]</code>, traces, and beliefs, <b><code>325 / 352</code> (<code>92.3%</code>)</b> multi-opening classes diverge later in IV–XII.</div>
+      </article>
+
+      <!-- 03 -->
+      <article class="card-slide" data-focus="sec-tab">
+        <div class="slide-hd"><span class="slide-num">03 / 11</span><div><span class="kicker"><code>#tab</code> (<code>renderTab</code>) · after Calvino’s <em>Castle of Crossed Destinies</em></span><h2 class="t">THE TABLEAU · crossed strands</h2></div></div>
+        <p>A <code>4 × 12</code> grid: one row per tenant, one column per deed. Each row is that tenant’s strand, ending in a modal badge from <code>CROSSED.strands</code> (<code>crossed.js:60–69</code>). Clicking a column seeks to that deed in the live app.</p>
+        <ul class="tight">
+          <li><b><code>→V</code></b> filled: the row tenant does the deed to <code>V</code>. <b><code>←A</code></b> outlined: the row tenant suffers it from <code>A</code>.</li>
+          <li><b><code>·</code></b>: present in the room as a witness (<code>frame.inhabitants</code>). The replica marks dead tenants with <code>†</code>.</li>
+          <li><b><code>!</code></b>: a physical contradiction flagged by <code>ledger.js</code> (a dead doer or victim, or a doer still bound while <code>k &lt; tiedUntil</code>).</li>
+          <li><b>Strand badge</b>: geometric mean of that tenant’s deed ratings; the strand “holds” when it is above <code>0.30</code> and has no contradiction.</li>
+        </ul>
+        <div class="callout ok"><b>Why the columns are fixed.</b> With free deed order the space would be <code>12^12 × 12! = 4,270,826,380,475,341,209,600</code>. PAE-04 instead freezes the copybook order printed in Parks’s English translation (Calvino 1995, Jonathan Cape ed., 156–69. US Pantheon Books ed., 1995, 176–89). Calvino lists the deeds alphabetically to hide their chronology, and Parks re-sorts them into English, Blackmail to Strangling, except that VI <em>Threatening</em> and VII <em>Tying</em> are left ahead of VIII <em>Rape</em>. PAE-04 treats that printed order as an authored address convention: restraint (VI–VII) can then come before VIII, and IV <em>Knifing</em> stays alphabetically ahead of XII <em>Strangling</em>. The live index still labels I–XII “Alphabetical copybook order” (<code>film.html:462</code>).</div>
+      </article>
+
+      <!-- 04 -->
+      <article class="card-slide" data-focus="sec-aud">
+        <div class="slide-hd"><span class="slide-num">04 / 11</span><div><span class="kicker"><code>#aud</code> · <code>CROSSED.audience</code>, <code>crossed.js:2–41</code> · Chandra et al. 2024</span><h2 class="t">THE AUDIENCE · inverse planning</h2></div></div>
+        <p><code>CROSSED.audience</code> (in <code>crossed.js</code>, not <code>story.js</code>) is an idealized outside watcher after Chandra et al. (2024). Before each deed it holds, for each sack, a posterior over 10 hidden intentions (no plan, or hostile / win / amend toward one of three others; prior <code>0.2</code> for no plan). It predicts the next pair from the agents’ own utility with its own fixed dials <code>PIE = (0.5, 0.5, 0.3)</code>, <code>τ = 0.56</code> (<code>crossed.js:14</code>), updates by Bayes’ rule, and mixes back <code>ε = 0.06</code> of the prior. Four measures per deed (<code>crossed.js:30–35</code>):</p>
+        <div class="formula">surprise = min(1.5, −log₂ P_watcher(observed pair) / log₂ 12)
+twist    = Σ_sacks D_KL(posterior_after ‖ posterior_before), in bits
+suspense = H_b(p_d), the binary entropy of p_d = P(the next lethal deed, III, IV or XII, kills someone)
+irony    = p_H · (1 − clamp₀¹(belief[V][A].harm)),  p_H = watcher’s P(A intends to harm V)</div>
+        <div class="tw"><table>
+          <thead><tr><th>At the specimen deed</th><th>#1541585241617 IX</th><th>#1541585260625 IX</th><th>#3399208098824 IV</th><th>#3397918153736 IV</th></tr></thead>
+          <tbody>
+            <tr><td>watcher P(observed)</td><td><code>0.0001</code></td><td><code>0.2716</code></td><td><code>0.1365</code></td><td><code>0.0816</code></td></tr>
+            <tr><td><code>surprise</code></td><td><b><code>1.50</code></b> (cap)</td><td><code>0.52</code></td><td><code>0.80</code></td><td><code>1.01</code></td></tr>
+            <tr><td><code>twist</code></td><td><code>0.22</code></td><td><code>0.09</code></td><td><code>0.29</code></td><td><code>0.26</code></td></tr>
+            <tr><td><code>suspense</code></td><td><code>0.18</code> (XII, p_d .973)</td><td><code>0.18</code> (XII, p_d .973)</td><td><code>0.81</code> (IV, p_d .248)</td><td><code>0.81</code> (IV, p_d .248)</td></tr>
+            <tr><td><code>irony</code></td><td><code>0.03</code></td><td><code>0.01</code></td><td><code>0.06</code></td><td><code>0.13</code></td></tr>
+            <tr><td>strands holding</td><td><code>2/4</code> (weakest Inigo .27)</td><td><code>4/4</code> (Inigo .50)</td><td><code>3/4</code> (Belindo .25)</td><td><code>2/4</code> (Belindo .25)</td></tr>
+          </tbody>
+        </table></div>
+        <p>A near-certain death ahead gives <em>low</em> suspense: <code>H_b(0.973) = 0.18</code>. At Deed IV the lethal deed is the current one, and <code>p_d = 0.248</code> leaves the outcome open (<code>0.81</code>).</p>
+        <figure class="fig"><div class="pair">
+          <img src="exhibit/fig1-a-1541585241617.png" alt="Deed IX of film 1541585241617: a small bound Roessler sack beside the large Belindo sack under a hanging lamp, with an eight-lobed rose on a stem; an inset shows green contradiction scanlines enlarged.">
+          <img src="exhibit/fig1-b-1541585260625.png" alt="Deed IX of film 1541585260625: Ogiva with her purple wig beside Inigo under the same lamp and the same eight-lobed rose; the matching inset shows no scanlines.">
+        </div><figcaption class="cap"><b>The two frames the watcher scores at IX.</b> Left, <code>R→B</code> (surprise capped at 1.50): Roessler, still carrying rope and gag from VII, offers the 8-lobed <code>4:3</code> rose; <code>180</code> rows of <code>rgba(120,220,150,.06)</code> mark the contradiction (inset, contrast-stretched for display). Right, <code>O→I</code> (0.52): the same rose, no scanlines. Full-frame captures at <code>lt = 4.2s</code>.</figcaption></figure>
+        <div class="callout warn"><b>Boundary.</b> These are outputs of a formal observer. The blind viewer-ballot harness (<code>VTX-0.1</code>) has <code>0</code> human ballots, so nothing here measures what people feel.</div>
+      </article>
+
+      <!-- 05 -->
+      <article class="card-slide" data-focus="sec-scene">
+        <div class="slide-hd"><span class="slide-num">05 / 11</span><div><span class="kicker"><code>#reading</code> (top) · <code>quatrain(k)</code> · <code>STORY.rate</code> · <code>story.js:51</code></span><h2 class="t">ACTIVE SCENE · House of Dust &amp; Believability</h2></div></div>
+        <p>After Knowles and Tenney’s <em>A House of Dust</em> (1967), each deed prints a Barthesian headline and a stanza: material / room / light / who saw it / who later finds the trace. Below it comes the deed’s believability <code>raw</code> from <code>STORY.rate</code>, its share <code>p</code> among the 12 pairs, and the reasons. The five tiers in <code>story.js:51</code> are <code>PREPOSTEROUS ≤ 0.05</code>, <code>POSSIBLE ≤ 0.30</code>, <code>PLAUSIBLE ≤ 0.70</code>, <code>PROBABLE ≤ 0.95</code>, <code>CERTAIN</code> above. (Stanisław Lem’s 1984 [1973], 209–32 critique of one-axis Markovian narrative taxonomies is the backdrop for reading these as scores, not verdicts.)</p>
+        <div class="split-2">
+          <div class="mini"><h4><code>#3399208098824</code> · IV Ogiva → Roessler</h4><p><code>MODEL KNIFES WIDOW</code><br><em>a deed of flour / in the kitchen / by one candle / seen by Inigo / Ogiva finds the cup</em></p><p><code>0.64 PLAUSIBLE · p 0.135</code>. Film: <code>0.3131 PLAUSIBLE</code>.</p></div>
+          <div class="mini"><h4><code>#3397918153736</code> · IV Inigo → Roessler</h4><p><code>HEIR KNIFES WIDOW</code><br><em>a deed of flour / in the kitchen / by one candle / seen by no one else</em></p><p><code>0.39 PLAUSIBLE · p 0.082</code>. Film: <code>0.2994 POSSIBLE</code> (just under <code>0.30</code>).</p></div>
+        </div>
+        <div class="callout"><b>Two Canvas-vs-DOM seams in one scene.</b> (1) Witness and trace: neither <code>04-knifing.js</code> nor <code>conseq/04-knifing.js</code> draws Inigo watching or Ogiva finding Deed II’s cup; they exist only on the <code>1.8s</code> chapter card and in <code>#reading</code>, while <code>conseq/04</code>’s doorway heuristic brings Belindo on in both films. (2) Room and light: <code>04-knifing.js:206–215, 308</code> draws a moonlit night parlour under a corded shade lamp, while the stanza prints “in the kitchen / by one candle”. At <code>lt = 2.76s</code> both stills also carry Roessler’s crimson-stamped grudge card (<code>MEMORIES.R.flash</code>, recalling Deed II).</div>
+        <figure class="fig"><div class="pair">
+          <img src="exhibit/deed-iv-a-3399208098824.png" alt="Deed IV of film 3399208098824: haloed Ogiva extends a straight stiletto toward Roessler in a moonlit parlour under a shade lamp; a grudge index card floats above Roessler.">
+          <img src="exhibit/deed-iv-b-3397918153736.png" alt="Deed IV of film 3397918153736: Inigo, with three coins, curls his ear into a blade toward Roessler in the same parlour; the same grudge card floats above Roessler.">
+        </div><figcaption class="cap"><b>Deed IV, same death, different doer</b> (<code>lt = 2.76s</code>). Left: Ogiva’s Foldès stiletto under her <code>IDOL</code> halo (<code>0.537</code>). Right: Inigo’s curved ear-blade with three coins, ahead of two onion-skin contour ghosts and one blade-tip arc. Neither frame shows a third tenant or a cup.</figcaption></figure>
+        <div class="callout warn"><b>Bug (<code>film.html:587</code>).</b> The closing <code>THE HOUSE BURNS</code> card of <code>#1541585241617</code> prints “1 contradictions in this film: a dead sack acted 1 time(s)” although the flag is <code>why: 'tied'</code> and Roessler is alive at IX.</div>
+      </article>
+
+      <!-- 06 -->
+      <article class="card-slide" data-focus="sec-plot">
+        <div class="slide-hd"><span class="slide-num">06 / 11</span><div><span class="kicker"><code>#reading</code> (middle) · <code>ledger.js:27–29, 90–98</code> · Goodman, Tenenbaum &amp; Gerstenberg 2015: 623–654</span><h2 class="t">PLOT · tug-of-war update (house belief)</h2></div></div>
+        <p>Each tenant keeps Gaussian beliefs about everyone’s latent <code>strength</code> and <code>harm</code> (danger), updated like the PLoT tug-of-war model: overpowering a stronger victim raises the doer’s inferred strength; violent deeds pull inferred harm toward the deed’s harm value. The panel shows the house mean before → after.</p>
+        <ul class="tight">
+          <li><b>IV, witnessed vs unseen.</b> In <code>#3399208098824</code>, with Inigo watching, <code>Ogiva danger 0.31 → 0.73 (+0.43)</code>. In <code>#3397918153736</code>, the same fatal knifing by Inigo with nobody else present moves <code>Inigo danger 0.19 → 0.33 (+0.13)</code>.</li>
+          <li><b>IX.</b> <code>#1541585260625</code>: <code>Ogiva danger 0.65 → 0.48 (−0.17)</code>. <code>#1541585241617</code>: <code>Roessler strength 0.53 → 0.60</code>.</li>
+        </ul>
+        <div class="callout warn"><b>Caption vs code.</b> The panel says PLoT is updated by tenants who “witnessed or found traces of this deed”. <code>ledger.js:95</code> updates only <code>[A, V, ...inhabitants]</code>; a found trace adds <code>tr.k</code> to <code>know[]</code> and nothing more.</div>
+      </article>
+
+      <!-- 07 -->
+      <article class="card-slide" data-focus="sec-barthes">
+        <div class="slide-hd"><span class="slide-num">07 / 11</span><div><span class="kicker"><code>#reading</code> (bottom) · <code>ledger.js:30–35</code> · Barthes, “The World of Wrestling”</span><h2 class="t">BARTHES · the match</h2></div></div>
+        <p>After Barthes’s wrestlers, whose moral roles are legible at a glance, <code>ledger.js:30</code> (<code>ARCH</code>) keeps a weight over <b>15</b> masks for each sack: <code>MISER, LANDLADY, BRUTE, GENTLE GIANT, FALLEN LORD, DREAMER, IDOL, SEDUCER, PREDATOR, VICTIM, SCAPEGOAT, SPY, INVULNERABLE, CORPSE, GHOST</code>. Each deed mixes in a shift (<code>SHIFT</code>, e.g. knifing → doer <code>PREDATOR</code>, victim <code>CORPSE</code>). The panel prints the dominant Doer vs Victim masks before → after.</p>
+        <div class="tw"><table>
+          <thead><tr><th>Specimen &amp; deed</th><th>Before → after</th><th>Reading</th></tr></thead>
+          <tbody>
+            <tr><td><code>#1541585241617</code> VII (O→R)</td><td><code>PREDATOR vs VICTIM → BRUTE vs VICTIM</code></td><td>Repeated coercion turns Ogiva from schemer into open brute.</td></tr>
+            <tr><td><code>#1541585241617</code> IX (R→B)</td><td><code>VICTIM vs PREDATOR → VICTIM vs PREDATOR</code></td><td>The impossible seduction leaves the masks where they were.</td></tr>
+            <tr><td><code>#1541585260625</code> IX (O→I)</td><td><code>BRUTE vs FALLEN LORD → SEDUCER vs DREAMER</code></td><td>One edited digit recasts both tenants.</td></tr>
+            <tr><td><code>#3399208098824</code> / <code>#3397918153736</code> IV</td><td><code>IDOL</code> / <code>FALLEN LORD vs MISER → PREDATOR vs CORPSE</code></td><td>Different starting masks, same ending.</td></tr>
+          </tbody>
+        </table></div>
+      </article>
+
+      <!-- 08 -->
+      <article class="card-slide" data-focus="sec-minds">
+        <div class="slide-hd"><span class="slide-num">08 / 11</span><div><span class="kicker"><code>#minds</code> · <code>agents.js:1–5, 36–54</code> · BDI (Rao &amp; Georgeff; Bratman, as named in <code>agents.js:2</code>) · Park et al. 2023</span><h2 class="t">THE MINDS · BDI + memory stream</h2></div></div>
+        <p>For each tenant: a fixed goal and protective lie, then <b>B</b> (private strength/harm beliefs about the others), <b>D</b> (the strongest feeling: fear, guilt, grudge, desire, debt), <b>I</b> (a committed plan, which multiplies matching utility by <code>2.2</code>), and a Park et al. (2023) style stream of Observations, Reflections and Plans (<code>deed · kind · importance · text</code>). A reflection is written when accumulated importance reaches <code>14</code> (<code>agents.js:45</code>).</p>
+        <ul class="tight">
+          <li><b>Two kinds of recall on screen.</b> Inside a deed, <code>M.flash</code> cards sit over the doer at <code>lt 0.1–1.6s</code> and the victim at <code>1.4–2.9s</code> (memories with <code>w &gt; 0.25</code>). Between deeds, a separate <code>2.5s</code> <code>memory/*.js</code> segment plays only for memories about the coming victim (<code>m.other === e.V</code>; <code>w &gt; 0.30</code> in WATCH, <code>&gt; 0.60</code> in CUT).</li>
+        </ul>
+        <div class="callout ok"><b>A found trace that changes runtime.</b> In <code>#3399208098824</code>, Ogiva finding the cup at IV adds Deed II (<code>I→R</code>) to <code>know.O</code>. When Ogiva acts on Inigo at VIII, that memory (<code>w = 0.35</code>) qualifies, so WATCH gains a <code>2.5s</code> memory-O beat: <code>224.8s</code> vs <code>222.3s</code> for <code>#3397918153736</code>. No PLoT bar moves for it.</div>
+      </article>
+
+      <!-- 09 -->
+      <article class="card-slide" data-focus="sec-four">
+        <div class="slide-hd"><span class="slide-num">09 / 11</span><div><span class="kicker"><code>#four</code> · <code>ledger.js:36–43</code> (<code>levers</code>) · <code>film.html:497–504</code> (<code>leverComposite</code>) · Thomas &amp; Johnston 1981: 24–27</span><h2 class="t">THE FOUR · masks, body marks, and 5 of 7 levers</h2></div></div>
+        <p>The four tenants are animated as flour sacks in the Disney sense (Thomas and Johnston 1981: 24–27), with runtime colours from <code>film.html:474</code>: Roessler <code>#6e3a33</code>, Belindo <code>#2a2622</code>, Inigo <code>#c9b089</code>, Ogiva <code>#7a3b8f</code>. Damage persists as body marks (<code>coins, emptied, torn, rope, gag, drowsy, greyed, …</code>). Each sack’s masks become seven lever values (<code>LEDGER.levers</code>), shown as bars.</p>
+        <div class="callout warn"><b>Only five levers touch the deed canvas.</b> The <code>#four</code> header (<code>film.html:456</code>) and <code>guide.html</code> Slide 06 call all seven “active canvas compositing levers”. <code>leverComposite()</code> applies five to the deed layers: <code>loom</code> (up to <code>+14%</code> scale), <code>shrink</code> (up to <code>−22%</code>), <code>grey</code> (grayscale + brightness), <code>halo</code> (warm drop-shadow) and <code>shadow</code> (dark offset drop-shadow). <code>weight</code> and <code>tempo</code> are read only by <code>memory/*.js</code>, <code>conseq/*.js</code> and <code>trans/*.js</code>.</div>
+        <div class="tw"><table>
+          <thead><tr><th>Pre-deed levers</th><th>loom</th><th>shrink</th><th>grey</th><th>halo</th><th>shadow</th><th>weight*</th><th>tempo*</th></tr></thead>
+          <tbody>
+            <tr><td>Roessler at IX, <code>#1541585241617</code></td><td>−0.30</td><td>0.34</td><td>0</td><td>0</td><td>0.21</td><td>0.04</td><td>0</td></tr>
+            <tr><td>Ogiva at IV, <code>#3399208098824</code></td><td>0.27</td><td>0</td><td>0</td><td>0.54</td><td>0.27</td><td>0</td><td>0.27</td></tr>
+          </tbody>
+        </table></div>
+        <p style="font-size:11.5px;color:var(--muted);">*not applied to deeds. Values are <code>LEDGER.levers(states[k].myth)</code>.</p>
+      </article>
+
+      <!-- 10 -->
+      <article class="card-slide" data-focus="sec-lies">
+        <div class="slide-hd"><span class="slide-num">10 / 11</span><div><span class="kicker"><code>#lies</code> · <code>#idx</code> · cross-check with <code>live/policies.html</code></span><h2 class="t">THE LIES, THE INDEX, and the Actuarial Sieve</h2></div></div>
+        <ul class="tight">
+          <li><b>THE LIES.</b> After Kurosawa’s account of <em>Rashomon</em>’s egoistic lies (Kurosawa 1982, 183), each tenant holds one protective fiction (Roessler “Possession equals safety”, Belindo “Strength makes me safe”, Inigo “Nothing I do counts”, Ogiva “Being looked at is being safe”), and the panel reports the deed that breaks it. Making Inigo the killer at IV breaks his lie at IV instead of XII (<code>#3397918153736</code> vs <code>#3399208098824</code>).</li>
+          <li><b>THE INDEX.</b> All twelve deeds with tier and an <code>(impossible)</code> tag. On stage an impossible deed is overlaid with <code>180</code> rows of <code>rgba(120,220,150,.06)</code> (<code>film.html:511</code>), a marker neither <code>guide.html</code> nor <code>paper.html</code> explains.</li>
+          <li><b>The sieve.</b> <code>policies.html</code> prices Skiller’s four insurance policies by exact count (Calvino 1995, 158–62; Duncan 2012, 101–3). Under the film’s five rules, <code>FILM = 2,663,172,255,744</code> (<code>11,011/36,864</code>, cf. <code>WIDE = 10,234,807,000,704 / 5</code>). Widow: life moves <code>121/144 → 22/27 → 64/81 → 50/63</code> (<code>79.37%</code>); the last step is a <code>+2/567</code> reversal when rule <code>w[8]</code> joins. Inside <code>|FILM ∩ LEDGER_OK| = 1,105,927,357,284</code>, the clause voids <code>201,336,443,748</code> stories but Ogiva actually kills the Widow in <code>123,313,819,068</code>: <b><code>78,022,624,680</code></b> false voids, including <code>#1541585260625</code> and <code>#1541584246289</code>. The screened <code>#1541585241617</code> is the same syntactic false void (the Widow survives IV) but sits outside <code>LEDGER_OK</code> because of its <code>tied</code> flag.</li>
+        </ul>
+        <figure class="fig">
+          <img src="exhibit/fig-policies-sieve.png" alt="Two clips of live policies.html under the film's five rules: left, the scenario graph for scenario 150,933,512,062 with a crimson Ogiva to Roessler arc and four payout bars with Widow life at 79.4 percent; right, the 12 by 12 marginal heat grid with three crimson voiding cells.">
+          <figcaption class="cap"><b><code>policies.html</code>, stage only.</b> (a) Scenario <code>#150,933,512,062</code>, the <code>π</code>-dual of <code>#1541585241617</code>; Widow: life <code>79.4%</code> (<code>50/63</code>). (b) Marginals: crimson cells are voiding assignments; <code>KNF OR</code> (<code>9.5%</code>) and <code>STR OR</code> (<code>11.1%</code>) void Widow: life, <code>INC RB</code> voids Belindo: tour. None of <code>#1541585241617</code>’s 132 neighbors both clears the tie and restores the Widow’s payout (minimum distance <code>2</code>).</figcaption>
+        </figure>
+      </article>
+
+      <!-- 11 -->
+      <article class="card-slide" data-focus="sec-lies">
+        <div class="slide-hd"><span class="slide-num">11 / 11</span><div><span class="kicker">Π₁ stage × Π₂ ledger × Π₃ watchers × Π₄ sieve</span><h2 class="t">Where the Projections Disagree</h2></div></div>
+        <p>The panel is easiest to read when its disagreements are treated as information about the architecture, not hidden as blemishes.</p>
+        <figure class="fig"><img src="exhibit/fig-four-projections.png" alt="Diagram of four projections of the 12^12 film space: stage, causal ledger, cognitive stack and actuarial sieve, converging on the 1.105 trillion films that pass both ledger and sieve and the 78.02 billion false voids."><figcaption class="cap">Four non-commuting projections of <code>12^12</code> and their joint core.</figcaption></figure>
+        <div class="tw"><table>
+          <thead><tr><th>Seam</th><th>Locus</th><th>Signature</th></tr></thead>
+          <tbody>
+            <tr><td>Cast order <code>π</code></td><td><code>ledger.js</code> <code>[R,B,I,O]</code> vs <code>policies.html:178</code> <code>[R,O,I,B]</code></td><td>The same integer names different stories unless mapped through <code>π</code>.</td></tr>
+            <tr><td>Found traces half-count</td><td><code>ledger.js:90–98</code>, <code>agents.js:40</code></td><td>A found trace feeds <code>know[]</code> (memories, XI Snooping, strands) but neither PLoT nor the Park stream; Ogiva’s cup in <code>#3399208098824</code> adds a <code>2.5s</code> memory beat and moves no belief.</td></tr>
+            <tr><td>Openings leak</td><td><code>crossed.js:71–85</code></td><td><code>1,728 → 589</code> <code>signature()</code> classes; <code>325/352</code> multi-opening classes diverge in IV–XII.</td></tr>
+            <tr><td>5 of 7 levers</td><td><code>film.html:497–504</code> vs <code>:456</code></td><td><code>loom, shrink, grey, halo, shadow</code> on deeds; <code>weight, tempo</code> elsewhere.</td></tr>
+            <tr><td>Doorway witness</td><td><code>conseq/04-knifing.js:25–46</code></td><td>Belindo kneels in the doorway in both IV films; the ledger’s witness is Inigo (A) or nobody (B).</td></tr>
+            <tr><td>Syntactic vs causal void</td><td><code>policies.html:202, 235</code> vs <code>ledger.js</code></td><td><code>78,022,624,680</code> false voids; the IV pair flips VOID → PAYS with the Widow dead in both.</td></tr>
+          </tbody>
+        </table></div>
+      </article>
+
+      <section class="card-slide" id="refs" style="display:block;">
+        <div class="slide-hd"><span class="slide-num">REF</span><div><span class="kicker">works cited in this guide</span><h2 class="t">References</h2></div></div>
+        <ul class="refs">
+          <li>Barthes, Roland. 1972 [1957]. “The World of Wrestling.” In <em>Mythologies</em>, trans. Annette Lavers, 15–25. New York: Hill and Wang.</li>
+          <li>Braffort, Paul. 1997. “L’ordre dans le crime : une expérience cybernétique avec Italo Calvino.” <em>Europe</em> 815: 128–139.</li>
+          <li>Calvino, Italo. 1995 [1973]. “The Burning of the Abominable House.” In <em>Numbers in the Dark and Other Stories</em>, trans. Tim Parks. London: Jonathan Cape, 156–69. US ed.: New York: Pantheon Books, 1995, 176–89.</li>
+          <li>Calvino, Italo. 2003 [1981]. “Prose and Anticombinatorics,” trans. Warren F. Motte Jr. In <em>The New Media Reader</em>, ed. Noah Wardrip-Fruin and Nick Montfort, 183–187. Cambridge, MA: MIT Press.</li>
+          <li>Chandra, Kartik, Tzu-Mao Li, Joshua B. Tenenbaum, and Jonathan Ragan-Kelley. 2024. “Storytelling as Inverse Inverse Planning.” <em>Topics in Cognitive Science</em> 16 (1): 54–70.</li>
+          <li>Duncan, Dennis. 2012. “Calvino, Llull, Lucretius: Two Models of Literary Combinatorics.” <em>Comparative Literature</em> 64 (1): 93–109.</li>
+          <li>Goodman, Noah D., Joshua B. Tenenbaum, and Tobias Gerstenberg. 2015. “Concepts in a Probabilistic Language of Thought.” In <em>The Conceptual Mind</em>, ed. Eric Margolis and Stephen Laurence, 623–654. Cambridge, MA: MIT Press.</li>
+          <li>Hartsoe, Watson. 2024. <em>Growing Entanglements: Captain Cook, Cultural Rationality, and Seven Small Worlds</em>.</li>
+          <li>Hartsoe, Watson. 2026c. <em>By What Light</em> (Lab 7 · Film 29/32).</li>
+          <li>Knowles, Alison, and James Tenney. 1968 [1967]. <em>A House of Dust</em>. Cologne: Verlag Gebrüder König.</li>
+          <li>Kurosawa, Akira. 1982. <em>Something Like an Autobiography</em>, trans. Audie E. Bock. New York: Alfred A. Knopf.</li>
+          <li>Lem, Stanisław. 1984 [1973]. “Todorov’s Fantastic Theory of Literature,” trans. Robert Abernathy. In <em>Microworlds</em>, ed. Franz Rottensteiner, 209–232. San Diego: Harcourt Brace Jovanovich.</li>
+          <li>Obeyesekere, Gananath. 1992. <em>The Apotheosis of Captain Cook</em>. Princeton, NJ: Princeton University Press.</li>
+          <li>Oulipo. 1981. <em>Atlas de littérature potentielle</em>. Paris: Gallimard (Calvino, “Prose et anticombinatoire,” 319–331).</li>
+          <li>Park, Joon Sung, Joseph O’Brien, Carrie Jun Cai, Meredith Ringel Morris, Percy Liang, and Michael S. Bernstein. 2023. “Generative Agents: Interactive Simulacra of Human Behavior.” In <em>UIST ’23</em>, Article 2, 1–22. New York: ACM.</li>
+          <li>Sahlins, Marshall. 1995. <em>How “Natives” Think: About Captain Cook, For Example</em>. Chicago: University of Chicago Press.</li>
+          <li>Thomas, Frank, and Ollie Johnston. 1981. <em>The Illusion of Life: Disney Animation</em>. New York: Abbeville Press.</li>
+        </ul>
+      </section>
+    </div>
+
+    <aside class="insp" aria-label="Replica of the PAE-04 inspector">
+      <div class="insp-top">
+        <div class="insp-title"><span>THE ABOMINABLE HOUSE</span><span id="iCode" style="font:600 11px var(--f-mono);color:#e8795a;"></span></div>
+        <div class="insp-sub" id="iSub"></div>
+        <div class="insp-btns" id="inspBtns">
+          <button type="button" data-spec="1541585241617">#1541585241617 (IX R→B)</button>
+          <button type="button" data-spec="1541585260625">#1541585260625 (IX O→I)</button>
+          <button type="button" data-spec="3399208098824">#3399208098824 (IV O→R)</button>
+          <button type="button" data-spec="3397918153736">#3397918153736 (IV I→R)</button>
+        </div>
+        <div class="lock" id="iLock"></div>
+      </div>
+      <div class="sec" id="sec-top"><div class="sec-hd">FILM · SIEVE <span>#believ · policies.html</span></div><div id="iFilm"></div></div>
+      <div class="sec" id="sec-tab"><div class="sec-hd">THE TABLEAU · crossed strands <span>#tab</span></div><div id="iTab"></div></div>
+      <div class="sec" id="sec-aud"><div class="sec-hd">THE AUDIENCE · inverse planning <span>#aud</span></div><div id="iAud"></div></div>
+      <div class="sec" id="sec-scene"><div class="sec-hd">ACTIVE SCENE <span>#reading</span></div><div id="iScene"></div></div>
+      <div class="sec" id="sec-plot"><div class="sec-hd">PLOT · tug-of-war <span>#reading</span></div><div id="iPlot"></div></div>
+      <div class="sec" id="sec-barthes"><div class="sec-hd">BARTHES · the match <span>#reading</span></div><div id="iBarthes"></div></div>
+      <div class="sec" id="sec-minds"><div class="sec-hd">THE MINDS · BDI + stream <span>#minds</span></div><div id="iMinds"></div></div>
+      <div class="sec" id="sec-four"><div class="sec-hd">THE FOUR · masks &amp; levers <span>#four</span></div><div id="iFour"></div></div>
+      <div class="sec" id="sec-lies"><div class="sec-hd">THE LIES · THE INDEX <span>#lies · #idx</span></div><div id="iLies"></div></div>
+    </aside>
+  </div>
+
+  <footer>
+    <span>DH2027 companion · PAE-04 inspector field guide · replica values dumped from <code>live/</code> (film.html, ledger.js, story.js, agents.js, crossed.js)</span>
+    <span>No network requests: system fonts only.</span>
+  </footer>
+</main>
+
+<script>
+const SPEC={"1541585241617":{"code":"20A929940A95","k":8,"rn":"IX","deed":"IX · Seduction","piDual":"150,933,512,062","paces":"CUT 203.4s · WATCH 222.3s · FAST 174.3s","policy":["void","Widow: life FALSE VOID","O→R at IV in this film is not fatal; Widow survives"],"believ":"0.5963","tier":"PLAUSIBLE","logp":"-25.42","contra":["IX Roessler (tied)"],"tab":{"R":["→O","→B","","←O","→O","←O","←O","","!→B","","←O",""],"B":["","←R","←O","","","","","→I","←R","←O","","→O"],"I":["","","·","","","","","←B","·","","",""],"O":["←R","","→B","→R","←R","→R","→R","","","→B","→R","←B"]},"tiers":{"R":["PLAU","0.61",false],"B":["PLAU","0.37",true],"I":["POSS","0.27",false],"O":["PROB","0.87",true]},"holding":2,"weakest":"Inigo","wmin":"0.27","aud":{"s":"1.50","tw":"0.22","su":"0.18","ir":"0.03","p":"0.0001","lethal":"XII","pd":"0.973","lines":["Roessler · watcher suspects make it right with Inigo 0.21 (no plan 0.23) · in fact: make Ogiva pay","Belindo · watcher suspects make Inigo pay 0.17 (no plan 0.20) · in fact: no plan","Inigo · watcher suspects make it right with Ogiva 0.11 (no plan 0.20) · in fact: no plan","Ogiva · watcher suspects make Roessler pay 0.25 (no plan 0.21) · in fact: make Roessler pay · read correctly","strands holding: 2 of 4 · weakest strand: Inigo 0.27"]},"scene":{"head":"WIDOW SEDUCES WRESTLER","quat":"a deed of flower / in the bedroom / by a lamp / seen by Inigo / Roessler finds the curtain","bel":"believability 0.03 PREPOSTEROUS · p 0.008 of 12 pairs","fits":"Roessler fits seduction: 0.55 · the doer is tied up","plot":[["Roessler strength","0.53 → 0.60 (+0.07)"],["Belindo strength","0.66 → 0.59 (-0.07)"],["Roessler danger","0.28 → 0.22 (-0.06)"]],"barthes":"VICTIM vs PREDATOR → VICTIM vs PREDATOR"},"minds":[{"who":"Roessler","goal":"keep the house and its income","lie":"Possession equals safety.","B":"Belindo str 0.69 harm 0.00 · Inigo str 0.31 harm 0.00 · Ogiva str 0.57 harm 0.67","D":"fear toward Ogiva 1.00","I":"make Ogiva pay (since 4)","rec":["6 R 7 Ogiva is dangerous.","6 R 7 Ogiva will pay for what was done.","7 O 10 Ogiva tied and gagged me."]},{"who":"Belindo","goal":"win one more season","lie":"Strength makes me safe.","B":"Roessler str 0.68 harm 0.38 · Inigo str 0.26 harm 0.00 · Ogiva str 0.57 harm 0.62","D":"guilt toward Inigo 0.80","I":"no plan","rec":["2 O 4 Roessler drugged me.","3 O 1 Ogiva drove to despair me.","8 O 8 I assaulted Inigo."]},{"who":"Inigo","goal":"escape into oblivion","lie":"Nothing I do counts.","B":"Roessler str 0.50 harm 0.00 · Belindo str 0.70 harm 0.69 · Ogiva str 0.59 harm 0.62","D":"fear toward Belindo 0.30","I":"no plan","rec":["3 O 3 I learned that Ogiva drove to despair Belindo.","8 O 5 Belindo assaulted me."]},{"who":"Ogiva","goal":"be seen and keep her looks","lie":"Being looked at is being safe.","B":"Roessler str 0.45 harm 0.35 · Belindo str 0.66 harm 0.00 · Inigo str 0.31 harm 0.00","D":"grudge toward Roessler 1.00","I":"make Roessler pay (since 6)","rec":["6 R 7 I owe Roessler and they know it.","6 P 8 I will make Roessler pay.","7 O 10 I tied and gagged Roessler."]}],"four":[{"who":"Roessler","q":"R","masks":"victim 0.55 · miser 0.21 · predator 0.15","body":"coins, emptied, torn, rope, gag","lev":{"loom":-0.295,"weight":0.042,"tempo":0,"halo":0,"shadow":0.214,"shrink":0.341,"grey":0}},{"who":"Belindo","q":"B","masks":"predator 0.35 · victim 0.26 · gentle giant 0.19","body":"drowsy, greyed","lev":{"loom":0.236,"weight":0.177,"tempo":-0.026,"halo":0,"shadow":0.35,"shrink":0.172,"grey":0}}],"lies":["Roessler · \"Possession equals safety.\" · broken at 4 · Knifing","Belindo · \"Strength makes me safe.\" · broken at 2 · Drugging","Inigo · \"Nothing I do counts.\" · holds","Ogiva · \"Being looked at is being safe.\" · holds · dies at 12"],"idx":[["I","blackmail","Roessler → Ogiva","PROBABLE","0.85",0],["II","drugging","Roessler → Belindo","PROBABLE","0.86",0],["III","incitement","Ogiva → Belindo","PROBABLE","0.80",0],["IV","knifing","Ogiva → Roessler","CERTAIN","1.00",0],["V","prostitution","Roessler → Ogiva","CERTAIN","1.00",0],["VI","gun","Ogiva → Roessler","CERTAIN","1.00",0],["VII","tying","Ogiva → Roessler","PROBABLE","0.95",0],["VIII","assault","Belindo → Inigo","POSSIBLE","0.27",0],["IX","seduction","Roessler → Belindo","PREPOSTEROUS","0.03",1],["X","slander","Ogiva → Belindo","PLAUSIBLE","0.60",0],["XI","snooping","Ogiva → Roessler","CERTAIN","0.95",0],["XII","strangling","Belindo → Ogiva","PROBABLE","0.77",0]]},"1541585260625":{"code":"20A92994BA95","k":8,"rn":"IX","deed":"IX · Seduction","piDual":"150,933,515,518","paces":"CUT 203.4s · WATCH 224.8s (+2.5s memory O at X) · FAST 176.8s","policy":["void","Widow: life FALSE VOID","in FILM ∩ LEDGER_OK, yet the IV O→R clause still voids"],"believ":"0.7885","tier":"PROBABLE","logp":"-22.10","contra":[],"tab":{"R":["→O","→B","","←O","→O","←O","←O","","","","←O",""],"B":["","←R","←O","","","","","→I","·","←O","","→O"],"I":["","","·","","","","","←B","←O","","",""],"O":["←R","","→B","→R","←R","→R","→R","","→I","→B","→R","←B"]},"tiers":{"R":["PROB","0.94",true],"B":["PLAU","0.61",true],"I":["PLAU","0.50",true],"O":["PROB","0.87",true]},"holding":4,"weakest":"Inigo","wmin":"0.50","aud":{"s":"0.52","tw":"0.09","su":"0.18","ir":"0.01","p":"0.2716","lethal":"XII","pd":"0.973","lines":["Roessler · watcher suspects make it right with Inigo 0.21 (no plan 0.23) · in fact: make Ogiva pay","Belindo · watcher suspects make Inigo pay 0.17 (no plan 0.20) · in fact: no plan","Inigo · watcher suspects make it right with Ogiva 0.11 (no plan 0.20) · in fact: no plan","Ogiva · watcher suspects make Roessler pay 0.25 (no plan 0.21) · in fact: make Roessler pay · read correctly","strands holding: 4 of 4 · weakest strand: Inigo 0.50"]},"scene":{"head":"MODEL SEDUCES HEIR","quat":"a deed of flower / in the bedroom / by a lamp / seen by Belindo / Ogiva finds the curtain","bel":"believability 0.90 PROBABLE · p 0.225 of 12 pairs","fits":"Ogiva fits seduction: 0.85","plot":[["Ogiva strength","0.58 → 0.61 (+0.02)"],["Inigo strength","0.29 → 0.26 (-0.03)"],["Ogiva danger","0.65 → 0.48 (-0.17)"]],"barthes":"BRUTE vs FALLEN LORD → SEDUCER vs DREAMER"},"minds":[{"who":"Roessler","goal":"keep the house and its income","lie":"Possession equals safety.","B":"Belindo str 0.69 harm 0.00 · Inigo str 0.31 harm 0.00 · Ogiva str 0.57 harm 0.67","D":"fear toward Ogiva 1.00","I":"make Ogiva pay (since 4)","rec":["6 R 7 Ogiva is dangerous.","6 R 7 Ogiva will pay for what was done.","7 O 10 Ogiva tied and gagged me."]},{"who":"Belindo","goal":"win one more season","lie":"Strength makes me safe.","B":"Roessler str 0.68 harm 0.38 · Inigo str 0.26 harm 0.00 · Ogiva str 0.57 harm 0.62","D":"guilt toward Inigo 0.80","I":"no plan","rec":["2 O 4 Roessler drugged me.","3 O 1 Ogiva drove to despair me.","8 O 8 I assaulted Inigo."]},{"who":"Inigo","goal":"escape into oblivion","lie":"Nothing I do counts.","B":"Roessler str 0.50 harm 0.00 · Belindo str 0.70 harm 0.69 · Ogiva str 0.59 harm 0.62","D":"fear toward Belindo 0.30","I":"no plan","rec":["3 O 3 I learned that Ogiva drove to despair Belindo.","8 O 5 Belindo assaulted me."]},{"who":"Ogiva","goal":"be seen and keep her looks","lie":"Being looked at is being safe.","B":"Roessler str 0.45 harm 0.35 · Belindo str 0.66 harm 0.00 · Inigo str 0.31 harm 0.00","D":"grudge toward Roessler 1.00","I":"make Roessler pay (since 6)","rec":["6 R 7 I owe Roessler and they know it.","6 P 8 I will make Roessler pay.","7 O 10 I tied and gagged Roessler."]}],"four":[{"who":"Ogiva","q":"O","masks":"brute 0.39 · predator 0.30 · victim 0.18","body":"coins","lev":{"loom":0.468,"weight":0.313,"tempo":0.048,"halo":0.096,"shadow":0.298,"shrink":0.108,"grey":0}},{"who":"Inigo","q":"I","masks":"fallen lord 0.39 · victim 0.35 · dreamer 0.26","body":"torn","lev":{"loom":-0.28,"weight":-0.104,"tempo":-0.13,"halo":0,"shadow":0,"shrink":0.21,"grey":0}}],"lies":["Roessler · \"Possession equals safety.\" · broken at 4 · Knifing","Belindo · \"Strength makes me safe.\" · broken at 2 · Drugging","Inigo · \"Nothing I do counts.\" · holds","Ogiva · \"Being looked at is being safe.\" · holds · dies at 12"],"idx":[["I","blackmail","Roessler → Ogiva","PROBABLE","0.85",0],["II","drugging","Roessler → Belindo","PROBABLE","0.86",0],["III","incitement","Ogiva → Belindo","PROBABLE","0.80",0],["IV","knifing","Ogiva → Roessler","CERTAIN","1.00",0],["V","prostitution","Roessler → Ogiva","CERTAIN","1.00",0],["VI","gun","Ogiva → Roessler","CERTAIN","1.00",0],["VII","tying","Ogiva → Roessler","PROBABLE","0.95",0],["VIII","assault","Belindo → Inigo","POSSIBLE","0.27",0],["IX","seduction","Ogiva → Inigo","PROBABLE","0.90",0],["X","slander","Ogiva → Belindo","PLAUSIBLE","0.57",0],["XI","snooping","Ogiva → Roessler","PROBABLE","0.92",0],["XII","strangling","Belindo → Ogiva","PROBABLE","0.81",0]]},"3399208098824":{"code":"46A957AB8548","k":3,"rn":"IV","deed":"IV · Knifing","piDual":"8,572,068,656,491","paces":"CUT 203.8s · WATCH 224.8s (+2.5s memory O before VIII) · FAST 176.8s","policy":["void","Widow: life TRUE VOID","Ogiva kills the drowsy Widow at IV"],"believ":"0.3131","tier":"PLAUSIBLE","logp":"-27.48","contra":[],"tab":{"R":["·","←I","","←O","†","†","†","†","†","†","†","†"],"B":["→I","","←O","","→O","←I","←O","","","→O","→I",""],"I":["←B","→R","","·","","→B","","←O","→O","","←B","→O"],"O":["","","→B","→R","←B","","→B","→I","←I","←B","","←I"]},"tiers":{"R":["PLAU","0.63",true],"B":["POSS","0.25",false],"I":["PLAU","0.33",true],"O":["PLAU","0.30",true]},"holding":3,"weakest":"Belindo","wmin":"0.25","aud":{"s":"0.80","tw":"0.29","su":"0.81","ir":"0.06","p":"0.1365","lethal":"IV","pd":"0.248","lines":["Roessler · watcher suspects make it right with Inigo 0.14 (no plan 0.18) · in fact: no plan","Belindo · watcher suspects make Inigo pay 0.23 (no plan 0.20) · in fact: no plan","Inigo · watcher suspects make Roessler pay 0.20 (no plan 0.20) · in fact: no plan","Ogiva · watcher suspects make Belindo pay 0.24 (no plan 0.20) · in fact: no plan","strands holding: 3 of 4 · weakest strand: Belindo 0.25"]},"scene":{"head":"MODEL KNIFES WIDOW","quat":"a deed of flour / in the kitchen / by one candle / seen by Inigo / Ogiva finds the cup","bel":"believability 0.64 PLAUSIBLE · p 0.135 of 12 pairs","fits":"Ogiva fits knifing: 0.55","plot":[["Ogiva strength","0.50 → 0.57 (+0.07)"],["Roessler strength","0.42 → 0.37 (-0.06)"],["Ogiva danger","0.31 → 0.73 (+0.43)"]],"barthes":"IDOL vs MISER → PREDATOR vs CORPSE"},"minds":[{"who":"Roessler","goal":"keep the house and its income","lie":"Possession equals safety.","B":"Belindo str 0.83 harm 0.23 · Inigo str 0.43 harm 0.38 · Ogiva str 0.40 harm 0.00","D":"grudge toward Inigo 0.27","I":"no plan","rec":["1 O 3 I learned that Belindo blackmailed Inigo.","2 O 5 Inigo drugged me."]},{"who":"Belindo","goal":"win one more season","lie":"Strength makes me safe.","B":"Roessler str 0.50 harm 0.00 · Inigo str 0.29 harm 0.00 · Ogiva str 0.60 harm 0.62","D":"guilt toward Inigo 0.30","I":"no plan","rec":["1 O 4 I blackmailed Inigo.","3 O 1 Ogiva drove to despair me."]},{"who":"Inigo","goal":"escape into oblivion","lie":"Nothing I do counts.","B":"Roessler str 0.35 harm 0.00 · Belindo str 0.83 harm 0.23 · Ogiva str 0.40 harm 0.00","D":"debt toward Belindo 0.80","I":"no plan","rec":["1 O 7 Belindo blackmailed me.","2 O 3 I drugged Roessler."]},{"who":"Ogiva","goal":"be seen and keep her looks","lie":"Being looked at is being safe.","B":"Roessler str 0.50 harm 0.00 · Belindo str 0.67 harm 0.00 · Inigo str 0.31 harm 0.00","D":"none yet","I":"no plan","rec":["3 O 2 I drove to despair Belindo."]}],"four":[{"who":"Ogiva","q":"O","masks":"idol 0.51 · predator 0.27 · seducer 0.22","body":"none","lev":{"loom":0.274,"weight":0,"tempo":0.269,"halo":0.537,"shadow":0.274,"shrink":0,"grey":0}},{"who":"Roessler","q":"R","masks":"miser 0.38 · landlady 0.38 · dreamer 0.12","body":"drowsy","lev":{"loom":-0.098,"weight":0.027,"tempo":-0.061,"halo":0,"shadow":0.113,"shrink":0.073,"grey":0}}],"lies":["Roessler · \"Possession equals safety.\" · broken at 4 · Knifing · dies at 4","Belindo · \"Strength makes me safe.\" · broken at 3 · Incitement to Suicide","Inigo · \"Nothing I do counts.\" · broken at 12 · Strangling","Ogiva · \"Being looked at is being safe.\" · broken at 10 · Slander · dies at 12"],"idx":[["I","blackmail","Belindo → Inigo","POSSIBLE","0.12",0],["II","drugging","Inigo → Roessler","PLAUSIBLE","0.63",0],["III","incitement","Ogiva → Belindo","PROBABLE","0.80",0],["IV","knifing","Ogiva → Roessler","PLAUSIBLE","0.64",0],["V","prostitution","Belindo → Ogiva","PLAUSIBLE","0.43",0],["VI","gun","Inigo → Belindo","PLAUSIBLE","0.65",0],["VII","tying","Ogiva → Belindo","POSSIBLE","0.06",0],["VIII","assault","Ogiva → Inigo","PLAUSIBLE","0.35",0],["IX","seduction","Inigo → Ogiva","PLAUSIBLE","0.43",0],["X","slander","Belindo → Ogiva","POSSIBLE","0.17",0],["XI","snooping","Belindo → Inigo","POSSIBLE","0.25",0],["XII","strangling","Inigo → Ogiva","POSSIBLE","0.24",0]]},"3397918153736":{"code":"46A657AB8548","k":3,"rn":"IV","deed":"IV · Knifing","piDual":"8,573,358,601,579","paces":"CUT 203.8s · WATCH 222.3s · FAST 174.3s","policy":["pay","Widow: life PAYS","same death at IV, but Inigo is the killer"],"believ":"0.2994","tier":"POSSIBLE","logp":"-28.12","contra":[],"tab":{"R":["·","←I","","←I","†","†","†","†","†","†","†","†"],"B":["→I","","←O","","→O","←I","←O","","","→O","→I",""],"I":["←B","→R","","→R","","→B","","←O","→O","","←B","→O"],"O":["","","→B","","←B","","→B","→I","←I","←B","","←I"]},"tiers":{"R":["PLAU","0.49",true],"B":["POSS","0.25",false],"I":["PLAU","0.34",true],"O":["POSS","0.27",false]},"holding":2,"weakest":"Belindo","wmin":"0.25","aud":{"s":"1.01","tw":"0.26","su":"0.81","ir":"0.13","p":"0.0816","lethal":"IV","pd":"0.248","lines":["Roessler · watcher suspects make it right with Inigo 0.14 (no plan 0.18) · in fact: no plan","Belindo · watcher suspects make Inigo pay 0.23 (no plan 0.20) · in fact: no plan","Inigo · watcher suspects make Roessler pay 0.20 (no plan 0.20) · in fact: no plan","Ogiva · watcher suspects make Belindo pay 0.24 (no plan 0.20) · in fact: no plan","strands holding: 2 of 4 · weakest strand: Belindo 0.25"]},"scene":{"head":"HEIR KNIFES WIDOW","quat":"a deed of flour / in the kitchen / by one candle / seen by no one else","bel":"believability 0.39 PLAUSIBLE · p 0.082 of 12 pairs","fits":"Inigo fits knifing: 0.40","plot":[["Inigo strength","0.36 → 0.40 (+0.04)"],["Roessler strength","0.42 → 0.39 (-0.03)"],["Inigo danger","0.19 → 0.33 (+0.13)"]],"barthes":"FALLEN LORD vs MISER → PREDATOR vs CORPSE"},"minds":[{"who":"Roessler","goal":"keep the house and its income","lie":"Possession equals safety.","B":"Belindo str 0.83 harm 0.23 · Inigo str 0.43 harm 0.38 · Ogiva str 0.40 harm 0.00","D":"grudge toward Inigo 0.27","I":"no plan","rec":["1 O 3 I learned that Belindo blackmailed Inigo.","2 O 5 Inigo drugged me."]},{"who":"Belindo","goal":"win one more season","lie":"Strength makes me safe.","B":"Roessler str 0.50 harm 0.00 · Inigo str 0.29 harm 0.00 · Ogiva str 0.60 harm 0.62","D":"guilt toward Inigo 0.30","I":"no plan","rec":["1 O 4 I blackmailed Inigo.","3 O 1 Ogiva drove to despair me."]},{"who":"Inigo","goal":"escape into oblivion","lie":"Nothing I do counts.","B":"Roessler str 0.35 harm 0.00 · Belindo str 0.83 harm 0.23 · Ogiva str 0.40 harm 0.00","D":"debt toward Belindo 0.80","I":"no plan","rec":["1 O 7 Belindo blackmailed me.","2 O 3 I drugged Roessler."]},{"who":"Ogiva","goal":"be seen and keep her looks","lie":"Being looked at is being safe.","B":"Roessler str 0.50 harm 0.00 · Belindo str 0.67 harm 0.00 · Inigo str 0.31 harm 0.00","D":"none yet","I":"no plan","rec":["3 O 2 I drove to despair Belindo."]}],"four":[{"who":"Inigo","q":"I","masks":"fallen lord 0.39 · dreamer 0.26 · predator 0.18","body":"coins","lev":{"loom":0.038,"weight":-0.104,"tempo":-0.13,"halo":0,"shadow":0.177,"shrink":0.105,"grey":0}},{"who":"Roessler","q":"R","masks":"miser 0.38 · landlady 0.38 · dreamer 0.12","body":"drowsy","lev":{"loom":-0.098,"weight":0.027,"tempo":-0.061,"halo":0,"shadow":0.113,"shrink":0.073,"grey":0}}],"lies":["Roessler · \"Possession equals safety.\" · broken at 4 · Knifing · dies at 4","Belindo · \"Strength makes me safe.\" · broken at 3 · Incitement to Suicide","Inigo · \"Nothing I do counts.\" · broken at 4 · Knifing","Ogiva · \"Being looked at is being safe.\" · broken at 10 · Slander · dies at 12"],"idx":[["I","blackmail","Belindo → Inigo","POSSIBLE","0.12",0],["II","drugging","Inigo → Roessler","PLAUSIBLE","0.63",0],["III","incitement","Ogiva → Belindo","PROBABLE","0.80",0],["IV","knifing","Inigo → Roessler","PLAUSIBLE","0.39",0],["V","prostitution","Belindo → Ogiva","PLAUSIBLE","0.43",0],["VI","gun","Inigo → Belindo","PROBABLE","0.73",0],["VII","tying","Ogiva → Belindo","PREPOSTEROUS","0.05",0],["VIII","assault","Ogiva → Inigo","PLAUSIBLE","0.32",0],["IX","seduction","Inigo → Ogiva","PLAUSIBLE","0.41",0],["X","slander","Belindo → Ogiva","POSSIBLE","0.17",0],["XI","snooping","Belindo → Inigo","POSSIBLE","0.25",0],["XII","strangling","Inigo → Ogiva","POSSIBLE","0.28",0]]}};
+const PIE_PRESETS=[{"key":"ix","label":"Deed IX · #1541585241617","film":"1541585241617","k":8,"actual":0,"note":"seduction never reads beliefs: I has no effect here (agents.js:17–24)","rows":[["R","B",0.004431831,0.011,0.031,1],["R","I",0.0046,0.011,0.031,1],["R","O",0.002,0.0044,0.004,1],["B","R",0.1,0.3248,0.196,0],["B","I",0.23,0.35,0.022,0],["B","O",0.1,0.35,0.313,0],["I","R",0.1,0.5,0.333,0],["I","B",0.2215916,0.44,0.525,0],["I","O",0.1,0.5,0.5,0],["O","R",0.1934048,0.34,0.258,0],["O","B",0.3149963,0.85,0.903,0],["O","I",0.3234048,0.85,0.903,0]],"check":[0.000571,0.000586,0.000174,0.052173,0.097991,0.054952,0.070397,0.111936,0.070397,0.085149,0.225753,0.229921]},{"key":"vii","label":"Deed VII · #1541585241617","film":"1541585241617","k":6,"actual":9,"note":"tying scores strength beliefs through lerp(houseMean, own, I): I moves the fan","rows":[["R","B",0.5721382,[0.03619578,0.03609205,0.03598751,0.03588215,0.03577598,0.03566901,0.03556123,0.03545267,0.03534331,0.03523316,0.03512224,0.03501054,0.03489807,0.03478485,0.03467087,0.03455614,0.03444068,0.03432448,0.03420755,0.03408992,0.03397157],0.039,0],["R","I",0.372237,[0.2775321,0.2775131,0.2774942,0.2774752,0.2774562,0.2774372,0.2774182,0.2773991,0.2773801,0.2773611,0.2773421,0.277323,0.277304,0.2772849,0.2772659,0.2772468,0.2772277,0.2772087,0.2771896,0.2771705,0.2771514],0.31,0],["R","O",0.9624277,[1.123153,1.128631,1.134108,1.139584,1.145056,1.150525,1.15599,1.16145,1.166905,1.172354,1.177796,1.183231,1.188658,1.194076,1.199485,1.204884,1.210272,1.215649,1.221014,1.226367,1.231707],0.514,0],["B","R",0.4713291,[1.185756,1.179349,1.172614,1.16554,1.158117,1.150336,1.142187,1.133662,1.124753,1.115454,1.105761,1.095668,1.085173,1.074276,1.062976,1.051276,1.039181,1.026696,1.013831,1.000595,0.9870017],0.927,0],["B","I",0.289907,[0.9409442,0.9383188,0.9356342,0.9328896,0.9300842,0.9272173,0.9242881,0.921296,0.9182403,0.9151204,0.9119356,0.9086854,0.9053693,0.9019867,0.8985371,0.8950202,0.8914357,0.887783,0.8840621,0.8802727,0.8764145],0.876,0],["B","O",0.3551371,[0.7420547,0.7356371,0.7291668,0.722647,0.7160811,0.7094723,0.7028242,0.6961403,0.6894243,0.6826799,0.6759108,0.6691209,0.6623142,0.6554944,0.6486656,0.6418317,0.6349968,0.6281648,0.6213397,0.6145255,0.607726],0.608,0],["I","R",0.3534221,[0.1674439,0.1682659,0.1690868,0.1699065,0.1707248,0.1715416,0.1723569,0.1731706,0.1739824,0.1747924,0.1756004,0.1764064,0.1772101,0.1780115,0.1788106,0.1796072,0.1804012,0.1811926,0.1819811,0.1827668,0.1835496],0.184,0],["I","B",0.3719012,[0.02135243,0.02129174,0.02123113,0.02117062,0.0211102,0.02104988,0.02098965,0.02092953,0.02086951,0.0208096,0.02074979,0.02069009,0.02063051,0.02057103,0.02051167,0.02045242,0.02039329,0.02033427,0.02027538,0.02021661,0.02015797],0.02,0],["I","O",0.2372301,[0.09846585,0.09812354,0.09778356,0.09744591,0.09711059,0.09677759,0.09644691,0.09611855,0.09579249,0.09546875,0.0951473,0.09482815,0.0945113,0.09419672,0.09388443,0.09357442,0.09326667,0.09296118,0.09265795,0.09235697,0.09205823],0.092,0],["O","R",1.911617,[1.395374,1.398632,1.401849,1.405026,1.408163,1.41126,1.414318,1.417336,1.420315,1.423255,1.426156,1.429019,1.431844,1.434631,1.43738,1.440092,1.442767,1.445405,1.448006,1.450572,1.453102],0.946,0],["O","B",0.8873959,[0.02799506,0.02796843,0.02794173,0.02791496,0.02788813,0.02786122,0.02783425,0.02780721,0.0277801,0.02775292,0.02772567,0.02769836,0.02767098,0.02764353,0.02761602,0.02758844,0.02756079,0.02753307,0.02750529,0.02747744,0.02744953],0.035,0],["O","I",0.6874948,[0.2215341,0.2215609,0.2215877,0.2216144,0.2216411,0.2216678,0.2216945,0.2217212,0.2217479,0.2217745,0.2218012,0.2218278,0.2218544,0.221881,0.2219076,0.2219342,0.2219607,0.2219873,0.2220138,0.2220403,0.2220668],0.273,0]],"check":[0.012341,0.038454,0.203039,0.118369,0.073883,0.069091,0.027006,0.006349,0.013379,0.373468,0.014204,0.050417]},{"key":"iv","label":"Deed IV · #3399208098824","film":"3399208098824","k":3,"actual":9,"note":"knifing reads no beliefs: I has no effect here either","rows":[["R","B",0.31,0.35,0.35,0],["R","I",0.2513924,0.5054,0.46,0],["R","O",0.1,0.35,0.35,0],["B","R",0.3847856,0.12,0.125,0],["B","I",0.4409455,0.0912,0.103,0],["B","O",0.2895531,0.12,0.125,0],["I","R",0.3724477,0.336,0.389,0],["I","B",0.4872152,0.6276,0.518,0],["I","O",0.2772152,0.4,0.443,0],["O","R",0.4689756,0.55,0.64,0],["O","B",0.583743,0.4906,0.588,0],["O","I",0.5251354,0.55,0.64,0]],"check":[0.071363,0.079631,0.032527,0.039429,0.035821,0.032364,0.078797,0.14654,0.072449,0.130209,0.140022,0.140849]}];
+(function () {
+  const PI = [2, 1, 0, 9, 11, 10, 6, 8, 7, 3, 5, 4];
+  const NM = { R: 'Roessler', B: 'Belindo', I: 'Inigo', O: 'Ogiva' };
+  const DEED = { blackmail: 'Blackmail', drugging: 'Drugging', incitement: 'Incitement to Suicide', knifing: 'Knifing', prostitution: 'Prostitution', gun: 'Threatening with a Gun', tying: 'Tying and Gagging', assault: 'Rape', seduction: 'Seduction', slander: 'Slander', snooping: 'Snooping', strangling: 'Strangling' };
+  const AB = { PREPOSTEROUS: 'PREP', POSSIBLE: 'POSS', PLAUSIBLE: 'PLAU', PROBABLE: 'PROB', CERTAIN: 'CERT' };
+  const RN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+  const RC = { R: '#d08a7e', B: '#c2b8a8', I: '#d9bd86', O: '#c194d3' };
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const $ = (id) => document.getElementById(id);
+
+  function renderSpecimen(id) {
+    const s = SPEC[id]; if (!s) return;
+    $('specSelect').value = id;
+    document.querySelectorAll('#inspBtns button').forEach((b) => b.classList.toggle('on', b.dataset.spec === id));
+    const live = '../paeleo/abominable-house/live/film.html?n=' + id;
+    $('navFilm').href = live;
+    $('iCode').textContent = s.code;
+    $('iSub').textContent = '#' + id + ' · π-dual #' + s.piDual + ' · ' + s.paces;
+    const lock = $('iLock'); lock.textContent = 'Snapshot locked at Deed ' + s.deed + '. Open the ';
+    const la = document.createElement('a'); la.setAttribute('href', live); la.textContent = 'Live Film Bank (?n=' + id + ')';
+    lock.appendChild(la); lock.appendChild(document.createTextNode(' for full 12-deed scrubbing.'));
+    const pol = s.policy;
+    $('iFilm').innerHTML = 'believability <b>' + s.believ + '</b> <span class="badge b-' + AB[s.tier] + '">' + s.tier + '</span> · log P ' + s.logp + ' · ' +
+      (s.contra.length ? '<b style="color:#ff9a7a">' + s.contra.length + ' contradiction: ' + esc(s.contra.join(', ')) + '</b>' : '<b>0 contradictions</b>') +
+      '<div style="margin-top:5px;"><span class="badge b-' + pol[0] + '">' + esc(pol[1]) + '</span> <span class="mut">' + esc(pol[2]) + '</span></div>';
+    let t = '<table class="tab-mini"><thead><tr><th></th>' + RN.map((r, i) => '<th class="' + (i === s.k ? 'cur' : '') + '">' + r + '</th>').join('') + '<th>str</th></tr></thead><tbody>';
+    for (const q of ['R', 'B', 'I', 'O']) {
+      t += '<tr><th style="color:' + RC[q] + '">' + q + '</th>';
+      s.tab[q].forEach((v, i) => {
+        const cls = [v.startsWith('!') ? 'imp' : v.includes('→') ? 'A' : v.includes('←') ? 'V' : v === '†' ? 'dead' : '', i === s.k ? 'cur' : ''].join(' ');
+        t += '<td class="' + cls + '">' + esc(v) + '</td>';
+      });
+      const tr = s.tiers[q];
+      t += '<td><span class="badge b-' + tr[0] + '">' + tr[0] + '</span></td></tr>';
+    }
+    t += '</tbody></table><div class="mut" style="font-size:10px;">strands holding ' + s.holding + '/4 · weakest ' + s.weakest + ' ' + s.wmin + ' · † dead · ! contradiction</div>';
+    $('iTab').innerHTML = t;
+    $('iAud').innerHTML = '<div class="kv"><div><span class="k">surprise</span><span class="v">' + s.aud.s + '</span></div><div><span class="k">twist</span><span class="v">' + s.aud.tw + '</span></div><div><span class="k">suspense</span><span class="v">' + s.aud.su + '</span></div><div><span class="k">irony</span><span class="v">' + s.aud.ir + '</span></div></div>' +
+      '<div style="font-size:10.5px;">watcher P(observed pair) ' + s.aud.p + ' · next lethal deed ' + s.aud.lethal + ' · p_d ' + s.aud.pd + '</div>' +
+      '<div style="font-size:10.5px;margin-top:4px;">' + s.aud.lines.map(esc).join('<br>') + '</div>';
+    const sc = s.scene;
+    $('iScene').innerHTML = '<div class="mut" style="font-size:10.5px;">' + esc(s.deed) + '</div><div style="font-weight:600;color:#fff;">' + esc(sc.head) + '</div><div class="quat">' + esc(sc.quat) + '</div><div style="font-size:10.5px;">' + esc(sc.bel) + (sc.fits ? '<br>' + esc(sc.fits) : '') + '</div>';
+    $('iPlot').innerHTML = '<div style="font-size:10.5px;">' + sc.plot.map((p) => esc(p[0]) + ': <b>' + esc(p[1]) + '</b>').join('<br>') + '</div>';
+    $('iBarthes').innerHTML = '<div style="font-size:10.5px;"><b>' + esc(sc.barthes) + '</b></div>';
+    $('iMinds').innerHTML = s.minds.map((m) => '<div style="font-size:10.5px;margin-bottom:5px;"><b style="color:' + RC[Object.keys(NM).find((k) => NM[k] === m.who)] + '">' + m.who + '</b> <span class="mut">· lie: ' + esc(m.lie) + '</span><br>D ' + esc(m.D) + ' · I ' + esc(m.I) + (m.rec.length ? '<br><span class="mut">' + m.rec.map(esc).join(' | ') + '</span>' : '') + '</div>').join('');
+    const LV = ['loom', 'shrink', 'grey', 'halo', 'shadow', 'weight', 'tempo'];
+    $('iFour').innerHTML = s.four.map((f, j) => '<div style="margin-bottom:6px;"><div style="font-weight:600;color:#fff;">' + (j ? 'victim ' : 'doer ') + f.who + ' <span class="mut" style="font-weight:400;">' + esc(f.masks) + '</span></div><div class="mut" style="font-size:10px;">body: ' + esc(f.body) + '</div>' +
+      LV.map((k) => { const v = f.lev[k]; const aux = k === 'weight' || k === 'tempo'; return '<div class="lev' + (aux ? ' aux' : '') + '"><span>' + k + '</span><div class="bar"><i class="' + (v < 0 ? 'neg' : '') + '" style="width:' + Math.min(100, Math.abs(v) * 100).toFixed(0) + '%"></i></div><span style="text-align:right;">' + v.toFixed(2) + '</span><span>' + (aux ? 'aux' : 'deed') + '</span></div>'; }).join('') + '</div>').join('') +
+      '<div class="mut" style="font-size:10px;">pre-deed LEDGER.levers; “aux” bars are not applied to deeds</div>';
+    $('iLies').innerHTML = '<div style="font-size:10.5px;">' + s.lies.map(esc).join('<br>') + '</div><div style="font-size:10px;margin-top:6px;">' +
+      s.idx.map((r) => '<div' + (r[0] === s.rn ? ' style="color:#ffb08f"' : '') + '>' + r[0] + ' · ' + DEED[r[1]] + ' · ' + esc(r[2]) + ' <span class="badge b-' + AB[r[3]] + '">' + AB[r[3]] + '</span>' + (r[5] ? ' <span class="badge b-PREP">impossible</span>' : '') + '</div>').join('') + '</div>';
+  }
+
+  // cards and deck
+  let cur = 0;
+  const slides = Array.from(document.querySelectorAll('article.card-slide'));
+  const rail = Array.from(document.querySelectorAll('.rail-btn'));
+  function focus(ids) { const set = new Set(ids.split(' ')); document.querySelectorAll('.sec').forEach((el) => el.classList.toggle('focus', set.has(el.id))); }
+  function go(i, scroll) {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((el, j) => el.classList.toggle('active-slide', j === cur));
+    rail.forEach((b, j) => b.classList.toggle('on', j === cur));
+    focus(slides[cur].dataset.focus);
+    const deck = document.body.dataset.mode === 'deck';
+    $('deckStatus').textContent = deck ? 'Slide Deck · card ' + String(cur + 1).padStart(2, '0') + ' of 11 (← / → keys)' : 'Showing all 11 cards · focus: card ' + String(cur + 1).padStart(2, '0');
+    if (!deck && scroll) slides[cur].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function mode(m) { document.body.dataset.mode = m; $('modeAllBtn').classList.toggle('active', m === 'all'); $('modeDeckBtn').classList.toggle('active', m === 'deck'); $('refs').style.display = m === 'deck' ? 'none' : 'block'; go(cur, false); }
+  $('modeAllBtn').onclick = () => mode('all');
+  $('modeDeckBtn').onclick = () => mode('deck');
+  $('prevBtn').onclick = () => { if (document.body.dataset.mode !== 'deck') mode('deck'); go(cur - 1, false); };
+  $('nextBtn').onclick = () => { if (document.body.dataset.mode !== 'deck') mode('deck'); go(cur + 1, false); };
+  rail.forEach((b) => (b.onclick = () => go(+b.dataset.idx, true)));
+  slides.forEach((sl, j) => sl.addEventListener('click', () => { cur = j; rail.forEach((b, k) => b.classList.toggle('on', k === j)); focus(sl.dataset.focus); }));
+  document.querySelectorAll('.pill').forEach((p) => (p.onclick = () => { document.querySelectorAll('.pill').forEach((x) => x.classList.toggle('on', x === p)); go(+p.dataset.go, true); focus(p.dataset.focus); }));
+  document.addEventListener('keydown', (e) => { if (e.target && /INPUT|SELECT/.test(e.target.tagName)) return; if (document.body.dataset.mode === 'deck') { if (e.key === 'ArrowRight') go(cur + 1, false); if (e.key === 'ArrowLeft') go(cur - 1, false); } });
+  $('specSelect').onchange = (e) => renderSpecimen(e.target.value);
+  document.querySelectorAll('#inspBtns button').forEach((b) => (b.onclick = () => renderSpecimen(b.dataset.spec)));
+  $('themeBtn').onclick = () => { const r = document.documentElement; const n = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; r.setAttribute('data-theme', n); $('themeBtn').textContent = n === 'dark' ? 'LIGHT MODE' : 'DARK MODE'; };
+
+  // π converter
+  function convertPi() {
+    const raw = $('piInput').value.replace(/[,_\s#]/g, ''); const out = $('piOut');
+    try {
+      const n = BigInt(raw); if (n < 0n || n >= 8916100448256n) { out.textContent = 'out of range [0, 8,916,100,448,255]'; return; }
+      let r = n; const d = []; for (let i = 11; i >= 0; i--) { d[i] = Number(r % 12n); r /= 12n; }
+      const dd = d.map((x) => PI[x]); let m = 0n; for (const x of dd) m = m * 12n + BigInt(x);
+      const b12 = (a) => a.map((x) => x.toString(12).toUpperCase()).join('');
+      out.textContent = b12(d) + ' ↔ π-dual #' + m.toLocaleString('en-US') + ' (' + b12(dd) + ')';
+    } catch (e) { out.textContent = 'enter a base-10 integer'; }
+  }
+  $('piRunBtn').onclick = convertPi; convertPi();
+
+  // PIE explorer over engine vectors
+  let preset = PIE_PRESETS[0];
+  function pieProbs(P, I, E) {
+    const tau = 0.08 + 1.6 * E; const gi = Math.round(I * 20);
+    const U = preset.rows.map((r) => { const u1 = Array.isArray(r[3]) ? r[3][gi] : r[3]; return Math.pow(u1, P) * Math.pow(r[2], 1 - P); });
+    const l = U.map((u) => Math.log(Math.max(u, 1e-12)) / tau); const mx = Math.max(...l); const w = l.map((x) => Math.exp(x - mx)); const z = w.reduce((a, b) => a + b, 0);
+    return { tau, p: w.map((x) => x / z) };
+  }
+  function updatePie() {
+    const P = +$('slP').value / 100, I = +$('slI').value / 100, E = +$('slE').value / 100;
+    $('valP').textContent = P.toFixed(2); $('valI').textContent = I.toFixed(2); $('valE').textContent = E.toFixed(2);
+    const r = pieProbs(P, I, E); $('tauReadout').textContent = 'τ = ' + r.tau.toFixed(3);
+    const order = r.p.map((p, i) => [i, p]).sort((a, b) => b[1] - a[1]); const top = order[0][1];
+    $('pieRows').innerHTML = order.map(([i, p]) => { const row = preset.rows[i]; const filmed = i === preset.actual; return '<tr class="' + (row[5] ? 'bad ' : '') + (filmed ? 'filmed' : '') + '"><td>' + NM[row[0]] + ' → ' + NM[row[1]] + '</td><td>' + (100 * p).toFixed(p < 0.01 ? 3 : 2) + '%</td><td><div class="pie-bar"><i style="width:' + (100 * p / top).toFixed(1) + '%"></i></div></td><td>' + row[4].toFixed(2) + '</td><td>' + (row[5] ? '<span class="tag" style="color:var(--warn)">cannot act</span>' : '') + (filmed ? '<span class="tag" style="color:var(--accent)">FILMED</span>' : '') + '</td></tr>'; }).join('');
+    $('pieNote').innerHTML = '<b>' + preset.label + '</b>: ' + preset.note + '.';
+    const d = pieProbs(0.5, 0.5, 0.4).p; const err = Math.max(...d.map((p, i) => Math.abs(p - preset.check[i])));
+    $('pieCheck').textContent = 'max |Δ| = ' + err.toExponential(1) + ' for this preset';
+  }
+  $('presetBtns').innerHTML = PIE_PRESETS.map((p, i) => '<button type="button" class="btn' + (i ? '' : ' active') + '" data-i="' + i + '">' + p.label + '</button>').join('');
+  document.querySelectorAll('#presetBtns button').forEach((b) => (b.onclick = () => { preset = PIE_PRESETS[+b.dataset.i]; document.querySelectorAll('#presetBtns button').forEach((x) => x.classList.toggle('active', x === b)); updatePie(); }));
+  ['slP', 'slI', 'slE'].forEach((id) => ($(id).oninput = updatePie));
+  updatePie();
+
+  renderSpecimen('1541585241617');
+  focus('sec-top');
+})();
+</script>
+</body>
+</html>

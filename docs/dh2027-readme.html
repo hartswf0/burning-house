@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DH2027 Portfolio Overview &amp; End-to-End Order of Operations — burning-house</title>
+  <meta name="description" content="Complete dependency map of how PAE-03, PAE-04, VTX-0.1, the 5-wave SCION Paper Swarm (#1–#72), and the 5-ring Array console were built." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Galway Portfolio &amp; Evidence</div>
+        <div class="rail-stats">
+          <span>907 words</span>
+          <span>· ~4 min read</span>
+          <span>· 4 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#1-end-to-end-order-of-operations-how-everything-was-made">1. End-to-End Order of Operations (How Everything Was Made)</a></li>
+<li class="toc-item lvl-3"><a href="#phase-a-upstream-executable-artwork-counterfactual-stack-octnov-2026">Phase A · Upstream Executable Artwork &amp; Counterfactual Stack (Oct.–Nov. 2026)</a></li>
+<li class="toc-item lvl-3"><a href="#phase-b-persistent-5-wave-scion-paper-evidence-swarm-board-172-nov-1213">Phase B · Persistent 5-Wave SCION Paper &amp; Evidence Swarm (Board #1–#72, Nov. 12–13, 2026)</a></li>
+<li class="toc-item lvl-2"><a href="#2-fast-entry-points-by-task">2. Fast Entry Points by Task</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Galway Portfolio &amp; Evidence · dh2027-abominable-house/README.md</div>
+        <h1 class="doc-title">DH2027 Portfolio Overview &amp; End-to-End Order of Operations</h1>
+        <p class="doc-subtitle">Complete dependency map of how PAE-03, PAE-04, VTX-0.1, the 5-wave SCION Paper Swarm (#1–#72), and the 5-ring Array console were built.</p>
+        <div class="doc-byline">
+          <span>907 words · ~4 min read · 4 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/README.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/README.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="dh2027-galway-portfolio-evidence-ledger-order-of-operations-pae-04">DH2027 Galway Portfolio, Evidence Ledger, &amp; Order of Operations (<code>PAE-04</code>)</h1>
+<ul>
+<li><strong>Interactive Hub &amp; Search:</strong> <a href="../dh2027-abominable-house/index.html">index.html</a> <em>(instant search across all manuscripts, <code>CL-01..CL-14</code>, specimens, plates, and swarm waves)</em></li>
+<li><strong>Universal Repository Search:</strong> <a href="../find.html">../find.html</a> · <strong>Styled Reading Room:</strong> <a href="./index.html">../docs/index.html</a></li>
+<li><strong>Live Workbenches:</strong> <a href="../paeleo/abominable-house/live/film.html">Film Bank (<code>film.html</code>)</a> · <a href="../paeleo/abominable-house/live/array.html">The Array (<code>12¹²</code> + 5-Ring Barrel)</a> · <a href="../paeleo/abominable-house/live/policies.html">The Policies (<code>policies.html</code>)</a> · <a href="../paeleo/abominable-house/live/numbers.html">The Numbers (<code>numbers.html</code>)</a> · <a href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Field Guide (<code>side-panel-guide.html</code>)</a></li>
+</ul>
+<hr />
+<h2 id="1-end-to-end-order-of-operations-how-everything-was-made">1. End-to-End Order of Operations (How Everything Was Made)<a class="h-anchor" href="#1-end-to-end-order-of-operations-how-everything-was-made" aria-label="Link to section">#</a></h2>
+<h3 id="phase-a-upstream-executable-artwork-counterfactual-stack-octnov-2026">Phase A · Upstream Executable Artwork &amp; Counterfactual Stack (<code>Oct.–Nov. 2026</code>)<a class="h-anchor" href="#phase-a-upstream-executable-artwork-counterfactual-stack-octnov-2026" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Step</th>
+<th style="text-align: left;">Layer</th>
+<th style="text-align: left;">Core Artifacts</th>
+<th style="text-align: left;">What Was Built &amp; Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>A1</strong></td>
+<td style="text-align: left;"><strong>Single-Sack Rigging &amp; Critic Contract (<code>PAE-03</code>)</strong></td>
+<td style="text-align: left;"><a href="../paeleo/flour-sacks/index.html">paeleo/flour-sacks/</a>, <a href="./pae03-brief.html">paeleo/flour-tower/critic/</a></td>
+<td style="text-align: left;">Stripped acting to faceless weighted Canvas 2D flour sacks (<code>Thomas &amp; Johnston 1981</code>). Enforced <strong>builder <span class="md-math">\neq</span> critic</strong> across 6 animation-lineage swarms (<code>02</code> Reiniger, <code>06</code> Whitney, <code>07</code> Foldès, <code>08</code> Sutherland, <code>14</code> Pose-to-Pose, <code>41</code> Soft-Body) with <strong><code>17</code> logged independent critic rounds</strong>.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>A2</strong></td>
+<td style="text-align: left;"><strong>96-Rig / 144-Pair Stagecraft (<span class="md-math">\Pi<sub>1</sub></span>)</strong></td>
+<td style="text-align: left;"><code>kit.js</code>, <code>12</code> <code>deeds/*.js</code>, <code>12</code> <code>conseq/*.js</code>, <code>4</code> <code>memory/*.js</code>, <code>13</code> <code>trans/*.js</code>, <a href="../paeleo/abominable-house/live/player.html">player.html</a></td>
+<td style="text-align: left;">Built <code>96</code> single-sack role rigs (<code>12 deeds × 4 sacks × 2 roles</code>) composing <code>144</code> playable ordered-pair cells, including Foldès <code>stiletto</code> vs. <code>ear</code> blades (<code>04-knifing.js</code>), <code>destination-out</code> alcove curtain (<code>08-assault.js</code>), and Whitney <code>4:3</code> polar rose + WebAudio unison (<code>09-seduction.js</code>).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>A3</strong></td>
+<td style="text-align: left;"><strong>Physical &amp; Epistemic House Ledger (<span class="md-math">\Pi<sub>2</sub></span>)</strong></td>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/ledger.js">ledger.js</a></td>
+<td style="text-align: left;">Exact deterministic 12-deed state machine over <code>IDS = ['R','B','I','O']</code> tracking <code>alive</code>, <code>drowsy</code>, <code>tiedUntil</code>, room <code>inhabitants</code>, discovered props, <code>curtain</code> trace (<code>ledger.js:90</code>), and <code>impossible</code> flags (<strong><code>3,316,025,558,016</code></strong> contradiction-free histories, <span class="md-math">37.19\%</span>).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>A4</strong></td>
+<td style="text-align: left;"><strong>Closed-Form Actuarial Policy Sieve (<span class="md-math">\Pi<sub>4</sub></span>)</strong></td>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/policies.html">policies.html</a> (<code>//CORE</code> <code>SHA-256: 2684d528...</code>)</td>
+<td style="text-align: left;">Factored <span class="md-math">12<sup>12</sup> = 8,916,100,448,256</span> into independent groups (<span class="md-math">63  ×  117  ×  1,452  ×  12<sup>5</sup> = \mathbf{2,663,172,255,744}</span>, <span class="md-math">29.87\%</span>), proving Belindo&rsquo;s wrestler rules + Waldemar&rsquo;s <code>w[8]=0</code> shift <code>Widow: life</code> from <strong><span class="md-math">121/144</span> (<code>84.03%</code>) <span class="md-math"> →  64/81</span> (<code>79.01%</code>) <span class="md-math"> →  50/63</span> (<code>79.37%</code>)</strong>, and isolating <strong><code>78,022,624,680</code></strong> syntactic false-void stories inside <code>FILM ∩ LEDGER_OK</code> (<code>1,105,927,357,284</code>).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>A5</strong></td>
+<td style="text-align: left;"><strong>Cognitive, Mythic, &amp; Spatial Stack (<span class="md-math">\Pi<sub>3</sub></span>)</strong></td>
+<td style="text-align: left;"><code>story.js</code>, <code>agents.js</code>, <code>crossed.js</code>, <code>atlas.js</code>, <a href="../paeleo/abominable-house/live/film.html">film.html</a>, <a href="../paeleo/abominable-house/live/numbers.html">numbers.html</a>, <a href="../paeleo/abominable-house/live/array.html">array.html</a></td>
+<td style="text-align: left;">Tenenbaum inverse planning, PLoT tug-of-war, BDI + Park memory stream, Kurosawa lies, Barthes mythos (<code>1,000,000</code> <code>PIE</code> rollouts), <code>6,030</code>-film <em>Six Memos</em> <code>MAP-Elites</code> archive, and the <code>12¹²</code> recursive <code>5 ADDRESS</code> + <code>6 BEHAVIOUR</code> console.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>A6</strong></td>
+<td style="text-align: left;"><strong>Minimal Counterfactual &amp; Room-Light Sibling (<code>VTX-0.1</code>, <code>Lab 7</code>)</strong></td>
+<td style="text-align: left;"><a href="../vtx01_build/viewer/index.html">vtx01_build/</a>, <a href="../lab7/index.html">lab7/</a></td>
+<td style="text-align: left;">Built 2-sack 1-line <code>goal</code> patch benchmark (<code>Take A</code> vs. <code>Take B</code>) and architectural lighting DP (<code>3.79 × 10²⁴</code> histories, strictly firewalled into companion paper <code>Hartsoe 2026c</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="phase-b-persistent-5-wave-scion-paper-evidence-swarm-board-172-nov-1213">Phase B · Persistent 5-Wave SCION Paper &amp; Evidence Swarm (<code>Board #1–#72</code>, <code>Nov. 12–13, 2026</code>)<a class="h-anchor" href="#phase-b-persistent-5-wave-scion-paper-evidence-swarm-board-172-nov-1213" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Wave</th>
+<th style="text-align: left;">Swarm Roster</th>
+<th style="text-align: left;">Inputs Consumed</th>
+<th style="text-align: left;">Key Operations &amp; Gate Checks</th>
+<th style="text-align: left;">Outputs Produced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>Wave 0</strong></td>
+<td style="text-align: left;"><code>@coordinator</code></td>
+<td style="text-align: left;"><code>SCION SWARMS/*.poml/.xml</code>, live ADHO CFP/FAQ, frozen <code>paeleo/</code> &amp; <code>lab7/</code></td>
+<td style="text-align: left;">Verified Open Peer Review + sole-presenting-author rule; froze <code>50</code> <code>.js</code> SHA-256 hashes; ran deterministic seed checks on <code>#1541585241617 → #1541585260625</code> and <code>#3399208098824 → #3397918153736</code>.</td>
+<td style="text-align: left;"><a href="../dh2027-abominable-house/check-pae04.cjs">check-pae04.cjs</a>, <a href="../dh2027-abominable-house/reproduce-deed-iv.cjs">reproduce-deed-iv.cjs</a>, <code>proof-output.json</code>, <code>reentry-deed-iv-output.json</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Wave 1</strong> (<code>#1–#26</code>)</td>
+<td style="text-align: left;"><code>@replay-lab</code>, <code>@policy-sieve</code>, <code>@cinema-eye</code>, <code>@historian</code>, <code>@dh-comparator</code>, <code>@verifier</code></td>
+<td style="text-align: left;">Frozen <code>PAE-04</code> modules, <code>BoA_DH2025.pdf</code>, Calvino editions (<code>1973–1995</code>)</td>
+<td style="text-align: left;">Exhaustive <code>132</code>-neighbor sphere &amp; <code>FILM ∩ LEDGER_OK</code> exact audit; closed-form <code>50/63</code> &amp; <code>+2/567</code> ablation algebra; 10 Retina exhibit plates (<code>1920×1080+</code>); 4-witness 1973 multiplication-slip stemma (<code>8,874,296,672,256</code>); <code>beam_width=3 → select_top_k=2</code> design.</td>
+<td style="text-align: left;"><a href="../dh2027-abominable-house/reproduce.cjs">reproduce.cjs</a>, <a href="./dh2027-manifest.html">manifest.md</a>, <a href="./dh2027-sources.html">sources.md</a>, <a href="./dh2027-theory.html">theory.md</a>, <a href="./dh2027-claim-and-outline.html">claim-and-outline.md</a>, <a href="./dh2027-close-reading.html">close-reading.md</a>, <code>exhibit/*</code>, <code>working/wave1-audit.md</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Wave 2</strong> (<code>#27–#42</code>)</td>
+<td style="text-align: left;"><code>@dh-comparator</code>, <code>@historian</code>, <code>@policy-sieve</code>, <code>@cinema-eye</code>, <code>@replay-lab</code>, <code>@verifier</code></td>
+<td style="text-align: left;">Wave 1 primary audits + verified claim table</td>
+<td style="text-align: left;">Competitive drafting of 3 paper beams + Galway live demo; standalone zero-network field guide to <code>#panel</code>; machine-checkable <code>CL-01..CL-14</code> ledger; automated word-count, citation, &amp; firewall gatekeeper.</td>
+<td style="text-align: left;"><a href="./dh2027-long-paper.html">long-paper.md</a>, <a href="./dh2027-short-paper.html">paper.md</a>, <a href="./dh2027-poster-demo.html">poster-demo.md</a>, <a href="./dh2027-proposal-beam1.html">proposal.md</a>, <a href="./dh2027-evidence.html">evidence.md</a>, <a href="../dh2027-abominable-house/evidence.jsonl">evidence.jsonl</a>, <a href="./dh2027-method.html">method.md</a>, <a href="./dh2027-ai-use.html">ai-use.md</a>, <a href="../dh2027-abominable-house/side-panel-guide.html">side-panel-guide.html</a>, <code>working/check-all-manuscripts.cjs</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Wave 3</strong> (<code>#43–#47</code>)</td>
+<td style="text-align: left;"><code>@critic-literary</code>, <code>@critic-method</code>, <code>@critic-arts</code> <em>(fresh isolated contexts)</em></td>
+<td style="text-align: left;">Blind read of Wave 2 manuscripts + <code>reproduce.cjs</code></td>
+<td style="text-align: left;">Scored all 4 manuscripts against the 6 weighted ADHO criteria (<code>20/20/20/15/15/10</code>), surfacing <code>50</code> concrete literary, mathematical, and visual-arts repair items.</td>
+<td style="text-align: left;"><a href="./dh2027-critic-literary.html">reviews/critic-literary.md</a>, <a href="./dh2027-critic-method.html">reviews/critic-method.md</a>, <a href="./dh2027-critic-arts.html">reviews/critic-arts.md</a></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Wave 4</strong> (<code>#48–#72</code>)</td>
+<td style="text-align: left;">Full 10-agent swarm</td>
+<td style="text-align: left;">Wave 3 reviews + Wave 2 drafts</td>
+<td style="text-align: left;">Closed <strong><code>50 / 50</code></strong> critic findings; rendered 4 publication PDFs (<code>18</code> pages total); passed cold re-verification (<code>97.00</code>, <code>94.33</code>, <code>94.33</code>, <code>82.67</code>, <code>0</code> defects); packaged ConfTool handoff &amp; <code>run.json</code>.</td>
+<td style="text-align: left;"><a href="../dh2027-abominable-house/long-paper.pdf">long-paper.pdf</a>, <a href="../dh2027-abominable-house/paper.pdf">paper.pdf</a>, <a href="../dh2027-abominable-house/poster-demo.pdf">poster-demo.pdf</a>, <a href="../dh2027-abominable-house/proposal.pdf">proposal.pdf</a>, <a href="./dh2027-reviews.html">reviews.md</a>, <a href="./dh2027-author-handoff.html">author-handoff.md</a>, <a href="../dh2027-abominable-house/run.json">run.json</a></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Post-Wave UI</strong></td>
+<td style="text-align: left;">Hardware Console Pass</td>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/array.html">array.html</a></td>
+<td style="text-align: left;">Replaced external Stelline iframe with native in-page 5-ring cylindrical barrel + 4-panel sieve bridge wired bi-directionally to Views <code>1–6</code> and <code>?orb</code> phone pairing (<code>0</code> JS/digest changes).</td>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/array.html">array.html</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-fast-entry-points-by-task">2. Fast Entry Points by Task<a class="h-anchor" href="#2-fast-entry-points-by-task" aria-label="Link to section">#</a></h2>
+<ol>
+<li><strong>Uploading to ConfTool / Choosing Your Submission Pair:</strong> Start at <a href="./dh2027-author-handoff.html">author-handoff.md</a>
+   - <strong>Flagship Long Paper (<code>2,778w</code>, <code>97.00/100</code>):</strong> <a href="../dh2027-abominable-house/long-paper.pdf">long-paper.pdf</a> · <a href="./dh2027-long-paper.html">long-paper.md</a>
+   - <strong>Short Paper Beam 2 (<code>1,124w</code>, <code>94.33/100</code>):</strong> <a href="../dh2027-abominable-house/paper.pdf">paper.pdf</a> · <a href="./dh2027-short-paper.html">paper.md</a>
+   - <strong>Galway Poster / Live Kiosk Demo (<code>672w</code>, <code>94.33/100</code>):</strong> <a href="../dh2027-abominable-house/poster-demo.pdf">poster-demo.pdf</a> · <a href="./dh2027-poster-demo.html">poster-demo.md</a>
+   - <strong>Archived Short Paper Beam 1 (<code>1,131w</code>, <code>82.67/100</code>):</strong> <a href="../dh2027-abominable-house/proposal.pdf">proposal.pdf</a> · <a href="./dh2027-proposal-beam1.html">proposal.md</a></li>
+<li><strong>Checking Every Number, Formula, &amp; Citation (<code>CL-01..CL-14</code>):</strong>
+   - Run <code>node dh2027-abominable-house/reproduce.cjs</code> and <code>node dh2027-abominable-house/working/check-all-manuscripts.cjs</code>
+   - Read <a href="./dh2027-evidence.html">evidence.md</a>, <a href="../dh2027-abominable-house/evidence.jsonl">evidence.jsonl</a>, and <a href="./dh2027-sources.html">sources.md</a></li>
+<li><strong>Inspecting Canonical Base-12 Film Specimens Live:</strong>
+   - <code>#1541585241617</code> (<code>20A929940A95</code>, Screened MAP Cut): <a href="../paeleo/abominable-house/live/film.html?n=1541585241617">Film Bank</a> · <a href="../paeleo/abominable-house/live/array.html?n=1541585241617#address">Array <code>5 ADDRESS</code></a>
+   - <code>#1541585260625</code> (<code>20A92994BA95</code>, Deed IX <code>O→I</code> Repair): <a href="../paeleo/abominable-house/live/film.html?n=1541585260625">Film Bank</a> · <a href="../paeleo/abominable-house/live/array.html?n=1541585260625#address">Array <code>5 ADDRESS</code></a>
+   - <code>#3399208098824</code> (<code>55A295788548</code>, Deed IV <code>O→R</code> Widow VOID): <a href="../paeleo/abominable-house/live/film.html?n=3399208098824">Film Bank</a> · <a href="../paeleo/abominable-house/live/array.html?n=3399208098824#address">Array <code>5 ADDRESS</code></a>
+   - <code>#3397918153736</code> (<code>55A265788548</code>, Deed IV <code>I→R</code> Widow PAYS): <a href="../paeleo/abominable-house/live/film.html?n=3397918153736">Film Bank</a> · <a href="../paeleo/abominable-house/live/array.html?n=3397918153736#address">Array <code>5 ADDRESS</code></a></li>
+</ol>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-against-rearview-mirror.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Comparative Audit — Against the Rearview Mirror vs. Burning House &amp; DH2027</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

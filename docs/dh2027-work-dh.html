@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deep DH2025 &amp; Digital Arts Comparator Audit (working/dh.md) — burning-house</title>
+  <meta name="description" content="Primary Wave 1–4 specialist audit note (dh2027-abominable-house/working/dh.md)." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Specialist Audits &amp; Wave Logs</div>
+        <div class="rail-stats">
+          <span>3,629 words</span>
+          <span>· ~16 min read</span>
+          <span>· 7 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#1-critical-citation-hygiene-alerts-mandatory-rules-for-wave-2-drafters">1. Critical Citation Hygiene Alerts (Mandatory Rules for Wave 2 Drafters)</a></li>
+<li class="toc-item lvl-3"><a href="#11-primary-source-resolution-pierazzo-2025-vs-pierazzo-and-gyde-2025">1.1 Primary-Source Resolution: Pierazzo (2025) vs. Pierazzo and Gyde (2025)</a></li>
+<li class="toc-item lvl-3"><a href="#12-paraphrased-fabricated-title-hazard-in-abominable-house-submission-dr">1.2 Paraphrased / Fabricated Title Hazard in Abominable_House_Submission_Draft.md</a></li>
+<li class="toc-item lvl-2"><a href="#2-complete-audit-of-all-19-extracted-dh2025-papers-2-keynotes-boa-dh2025">2. Complete Audit of All 19 Extracted DH2025 Papers + 2 Keynotes (BoA_DH2025.pdf)</a></li>
+<li class="toc-item lvl-2"><a href="#3-digital-arts-procedural-cinema-humanities-modeling-lineage">3. Digital Arts, Procedural Cinema, &amp; Humanities Modeling Lineage</a></li>
+<li class="toc-item lvl-2"><a href="#4-audit-of-existing-local-drafts-reading-over-the-machines-shoulder-dh20">4. Audit of Existing Local Drafts (Reading_Over_the_Machines_Shoulder_DH2027.pdf &amp; ESSAY-TRACES/*.pdf)</a></li>
+<li class="toc-item lvl-2"><a href="#5-satisfying-adho-evaluation-criterion-4-4-15-diversity-inclusion-ethica">5. Satisfying ADHO Evaluation Criterion 4 ([4, 15%] Diversity, Inclusion, &amp; Ethical Representation)</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Specialist Audits &amp; Wave Logs · dh2027-abominable-house/working/dh.md</div>
+        <h1 class="doc-title">Deep DH2025 &amp; Digital Arts Comparator Audit (working/dh.md)</h1>
+        <p class="doc-subtitle">Primary Wave 1–4 specialist audit note (dh2027-abominable-house/working/dh.md).</p>
+        <div class="doc-byline">
+          <span>3,629 words · ~16 min read · 7 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/working/dh.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/working/dh.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="deep-dh2025-digital-arts-comparator-audit-workingdhmd">Deep DH2025 &amp; Digital Arts Comparator Audit (<code>working/dh.md</code>)</h1>
+<p><strong>Author</strong>: <code>dh-comparator</code><br />
+<strong>Primary Sources Verified</strong>:
+- <a href="https://doi.org/10.5281/zenodo.19494802">BoA_DH2025.pdf</a> (<em>Digital Humanities 2025: Book of Abstracts</em>, eds. Gimena del Rio Riande, Manuel Portela, Daniel Alves, &amp; Joana Vieira Paulino, Lisbon: NOVA FCSH, <code>doi:10.5281/zenodo.19494802</code>, 1,464 PDF pages)
+- <a href="./dh2025-concrete-papers.html">DH2025_Concrete_Papers_and_Works_Cited.md</a> &amp; <a href="../DH2025_Concrete_Papers_Packet.pdf">DH2025_Concrete_Papers_Packet.pdf</a> (71 PDF pages)
+- <a href="../Reading_Over_the_Machines_Shoulder_DH2027.pdf">Reading_Over_the_Machines_Shoulder_DH2027.pdf</a> (<code>b14a30756a8d...</code>)
+- All 5 PDFs in <code>/Users/gaia/burning house/ESSAY-TRACES/</code>:
+  1. <a href="../ESSAY-TRACES/DH2027_Abominable_House.pdf">DH2027_Abominable_House.pdf</a> (<em>&ldquo;Who Can Act Next? Executable Witness Rules in Calvino&rsquo;s Abominable House&rdquo;</em>, <code>ca82eabc5fcb...</code> — <em>By What Light</em> companion paper)
+  2. <a href="../ESSAY-TRACES/DH2027_Abominable_House%20(1).pdf">DH2027_Abominable_House (1).pdf</a> (<em>&ldquo;The Flower and the Filter in Calvino&rsquo;s Abominable House&rdquo;</em>, <code>98bac21f8c8e...</code>)
+  3. <a href="../ESSAY-TRACES/The_Flour_Sack_and_the_Sieve_DH2027.pdf">The_Flour_Sack_and_the_Sieve_DH2027.pdf</a> (<em>&ldquo;The Flour Sack and the Sieve: Reading Calvino through an editable film&rdquo;</em>, <code>c56758d30f9b...</code>)
+  4. <a href="../ESSAY-TRACES/The_Flour_Sack_and_the_Sieve_DH2027%20(1).pdf">The_Flour_Sack_and_the_Sieve_DH2027 (1).pdf</a> (<em>&ldquo;The Flour Sack and the Sieve: Translating Calvino&rsquo;s constraints into an editable film&rdquo;</em>, <code>25ffa4d53ddb...</code>)
+  5. <a href="../ESSAY-TRACES/AlbaniCalvinoConferenceInglese%20(1).pdf">AlbaniCalvinoConferenceInglese (1).pdf</a> (Paolo Albani, <em>&ldquo;Calvino Oulipiano: Rules and Inventions&rdquo;</em>, pp. 49–56, <code>98d5bc34cdd7...</code>)
+- <a href="https://dh2027.adho.org/wp-content/uploads/2026/10/DH2027-Digital_Arts_Track_Evaluation_Criteria.pdf">DH2027-Digital_Arts_Track_Evaluation_Criteria.pdf</a> (<code>622016c8e5f9...</code>)</p>
+<hr />
+<h2 id="1-critical-citation-hygiene-alerts-mandatory-rules-for-wave-2-drafters">1. Critical Citation Hygiene Alerts (Mandatory Rules for Wave 2 Drafters)<a class="h-anchor" href="#1-critical-citation-hygiene-alerts-mandatory-rules-for-wave-2-drafters" aria-label="Link to section">#</a></h2>
+<h3 id="11-primary-source-resolution-pierazzo-2025-vs-pierazzo-and-gyde-2025">1.1 Primary-Source Resolution: <code>Pierazzo (2025)</code> vs. <code>Pierazzo and Gyde (2025)</code><a class="h-anchor" href="#11-primary-source-resolution-pierazzo-2025-vs-pierazzo-and-gyde-2025" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>The Discrepancy</strong>: <a href="../SCION%20SWARMS/SCION_DH2027_Abominable_House.xml#L159">SCION_DH2027_Abominable_House.xml</a> (line 159) cites <em>&ldquo;Elena Pierazzo and Alice Gyde, &lsquo;What do you do with 8 thousand billion variants? Toward structural and quantitative philology,&rsquo; DH2025.&rdquo;</em> By contrast, <a href="../SCION%20SWARMS/SCION_PAE04_DH2027_Paper_Swarm.poml#L240">SCION_PAE04_DH2027_Paper_Swarm.poml</a> and <a href="./dh2025-concrete-papers.html">DH2025_Concrete_Papers_and_Works_Cited.md</a> list <strong><code>Pierazzo, Elena</code></strong> alone.</li>
+<li><strong>Primary-Document Verification</strong>: Direct <code>pdftotext</code> extraction of <a href="https://doi.org/10.5281/zenodo.19494802">BoA_DH2025.pdf</a> (PDF pp. 1022–1023, printed BoA pp. 1014–1015) confirms that the published byline in the official Zenodo Book of Abstracts is <strong>solely</strong>:<blockquote>
+<p><code>Pierazzo, Elena</code><br />
+<code>elena.pierazzo@univ-tours.fr</code><br />
+<code>University of Tours, France</code>
+  Furthermore, a full-text regex scan across <strong>all 1,464 pages</strong> of <code>BoA_DH2025.pdf</code> returns <strong>zero occurrences</strong> of the string <code>Gyde</code> anywhere in the volume.</p>
+</blockquote>
+</li>
+<li><strong>Why the Drift Happened</strong>: Alice Gyde is a collaborator on Pierazzo&rsquo;s ERC <code>PRIMA</code> project (<em>Manuscripts in the Age of Print</em>, CESR, University of Tours; hence Pierazzo&rsquo;s plural <code>"we have located..."</code> in the abstract) and was associated with conference/project web metadata outside the published BoA.</li>
+<li><strong>Binding Citation Rule</strong>: When citing the published DH2025 Book of Abstracts (<code>doi:10.5281/zenodo.19494802</code>, pp. 1014–1015), <strong>cite <code>Pierazzo (2025)</code> (<code>Pierazzo, Elena</code>) as sole author</strong>. Never append <code>and Alice Gyde</code> to the <code>BoA_DH2025</code> bibliographic entry (if mentioning the ERC <code>PRIMA</code> team in prose, write <em>&ldquo;Pierazzo (2025), working within the PRIMA project&hellip;&rdquo;</em>).</li>
+</ul>
+<h3 id="12-paraphrased-fabricated-title-hazard-in-abominable-house-submission-dr">1.2 Paraphrased / Fabricated Title Hazard in <code>Abominable_House_Submission_Draft.md</code><a class="h-anchor" href="#12-paraphrased-fabricated-title-hazard-in-abominable-house-submission-dr" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Hazard Found</strong>: Lines 174–183 of <a href="./abominable-house-submission-draft.html">Abominable_House_Submission_Draft.md</a> contain <strong>paraphrased placeholder titles</strong> instead of actual DH2025 titles (e.g., <code>"Combinatorial genetic editions at the trillion-variant scale"</code> for Pierazzo; <code>"Operationalizing narrative focalization with large language models"</code> for Pichler &amp; Pagel; <code>"Agent-based simulation of classical dramatic character interactions"</code> for Camps et al.; <code>"Sluice-gate interfaces for exploring large humanities collections"</code> for Casavola et al.).</li>
+<li><strong>Binding Citation Rule</strong>: <strong>NEVER copy DH2025 bibliography strings from <code>Abominable_House_Submission_Draft.md</code> lines 174–183.</strong> Use <strong>ONLY</strong> the verbatim published titles and page ranges verified in Section 2 below!</li>
+</ul>
+<hr />
+<h2 id="2-complete-audit-of-all-19-extracted-dh2025-papers-2-keynotes-boa-dh2025">2. Complete Audit of All 19 Extracted DH2025 Papers + 2 Keynotes (<code>BoA_DH2025.pdf</code>)<a class="h-anchor" href="#2-complete-audit-of-all-19-extracted-dh2025-papers-2-keynotes-boa-dh2025" aria-label="Link to section">#</a></h2>
+<p>Every paper below is verified directly against <code>BoA_DH2025.pdf</code> (<code>doi:10.5281/zenodo.19494802</code>) and <a href="./dh2025-concrete-papers.html">DH2025_Concrete_Papers_and_Works_Cited.md</a>:</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th style="text-align: left;">Verbatim Authors (2025) &amp; Exact Published Title</th>
+<th style="text-align: center;">BoA Pages (PDF Pages)</th>
+<th style="text-align: left;">Core Method &amp; Empirical Claim in DH2025</th>
+<th style="text-align: left;">Exact Comparative Lever for <code>PAE-04</code> (What We Extend, Foil, or Operationalize)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>K1</strong></td>
+<td style="text-align: left;"><strong>Cha, Javier</strong> — Opening Keynote: <em>&ldquo;DeepPast and Modular AI for Multiscale Historical Inquiry&rdquo;</em></td>
+<td style="text-align: center;">Front matter (<code>PDF pp. 6–7</code>)</td>
+<td style="text-align: left;">Advocates pluggable, task-specific, low-power modular AI (<em>DeepPast</em>) for multiscale <code>"digital (re)reading"</code> that preserves human interpretive agency over monolithic hyperscale black boxes.</td>
+<td style="text-align: left;">Grounds <code>PAE-04</code>&lsquo;s modular client-side browser architecture (<code>ledger.js</code>, <code>story.js</code>, <code>agents.js</code>, <code>crossed.js</code>, <code>policies.html</code>) running with zero hyperscale runtime API calls while keeping human criticism in the loop.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>K2</strong></td>
+<td style="text-align: left;"><strong>Risam, Roopika</strong> — Closing Keynote: <em>(Justice, Access, Accountability, and Care in Digital Humanities)</em></td>
+<td style="text-align: center;">Front matter (<code>PDF p. 7</code>)</td>
+<td style="text-align: left;">Tying open access to accountability, repair to care, and refusing extractive systems in favor of accessible, human-accountable scholarship.</td>
+<td style="text-align: left;">Grounds ADHO Criterion 4: zero-install open-access browser deployment, non-exploitative flour-sack abstraction of sexual/lethal violence, and audited SCION critic loops (<code>17</code> Flour Tower critic rounds) where builders cannot pass their own work.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>01</strong></td>
+<td style="text-align: left;"><strong>Pierazzo, Elena</strong> — <em>&ldquo;What do you do with 8 thousand billion variants? Toward structural and quantitative philology&rdquo;</em></td>
+<td style="text-align: center;"><code>1014–1015</code> (<code>1022–1023</code>)</td>
+<td style="text-align: left;">Examines 140 of 250+ MSS of Sebastiano Chiesa&rsquo;s <em>Il Capitolo dei Frati</em> (16 cantos), yielding <span class="md-math">8,255,648,563,200</span> (<span class="md-math">2<sup>24</sup> ·  3<sup>9</sup> ·  5<sup>2</sup></span>) incipit/explicit combinations (<code>modern mouvance</code>). Clusters witnesses in SciPy/scikit-learn to select an <code>"average manuscript"</code> centroid per cluster for TEI editing.</td>
+<td style="text-align: left;"><strong>Primary Philological Foil (All 3 Beams)</strong>: Exact <span class="md-math">25:27</span> prime-lattice twin of <span class="md-math">12<sup>12</sup> = 8,916,100,448,256</span> (<span class="md-math">2<sup>24</sup> ·  3<sup>12</sup></span>). Whereas fluid manuscript philology reduces noise via an <code>"average manuscript"</code> centroid, Oulipian detective fiction and insurance liability <strong>collapse under centroid averaging</strong>: the culprit and voiding clause live in exact constraint-satisfying structural paths (<code>policies.html</code> exact enumeration + <code>atlas.js</code> <em>Six Memos</em> behavioral extremes).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>02</strong></td>
+<td style="text-align: left;"><strong>Šeļa, Artjoms, Thomas Haider, &amp; Petr Plecháč</strong> — <em>&ldquo;The Unnatural Language of Poetic Meters, Or Why You Should Be Afraid of Counting Words&rdquo;</em></td>
+<td style="text-align: center;"><code>116–119</code> (<code>124–127</code>)</td>
+<td style="text-align: left;">Demonstrates across poetic traditions and synthetic baselines that local formal/metrical rules mechanically warp word-length and structural distributions without authorial intent.</td>
+<td style="text-align: left;"><strong>Primary Constraint-Confounding Comparator (All 3 Beams)</strong>: Explains <em>structural non-locality</em> in <code>policies.html</code>—why imposing Belindo&rsquo;s local rules (never knifes, never strangled, plus distinct knifing/strangling victims) mechanically concentrates murder mass onto <code>Ogiva -&gt; Widow Roessler</code> and drops Widow Roessler&rsquo;s rational life-policy payout from <span class="md-math">121/144</span> (<code>84.0%</code>) to <span class="md-math">50/63</span> (<code>79.4%</code>).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>03</strong></td>
+<td style="text-align: left;"><strong>Charlesworth, Ellen &amp; Claire Warwick</strong> — <em>&ldquo;Embracing absence in the digital humanities&rdquo;</em></td>
+<td style="text-align: center;"><code>198–199</code> (<code>206–207</code>)</td>
+<td style="text-align: left;">Theorizes missingness, silence, and archival destruction (drawing on Fowles 2010, Bode 2020, Kestemont et al. 2022) as <strong>constitutive relational structure</strong> rather than defects to impute away.</td>
+<td style="text-align: left;"><strong>Primary Epistemic-Absence Comparator (All 3 Beams)</strong>: Calvino&rsquo;s burned copybook (12 verbs without actors), the 4 shut-door un-witnessable deeds (<code>incitement</code>, <code>prostitution</code>, <code>assault</code>, <code>seduction</code>), and unindexed <code>Deed XIII</code> (<code>Arson</code>) are load-bearing relational absences: removing them destroys both the mystery and the policy market.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>04</strong></td>
+<td style="text-align: left;"><strong>Camps, Jean-Baptiste, Kelly Christensen, Ulysse Godreau, &amp; Théo Moins</strong> — <em>&ldquo;One tree to Yule them all? Reflexions on intertextuality and text transmission&rdquo;</em></td>
+<td style="text-align: center;"><code>956–959</code> (<code>964–967</code>)</td>
+<td style="text-align: left;">Applies Bayesian birth-death / simulation-based inference (Cranmer et al. 2020; Kestemont et al. 2022) to unobserved witness transmission trees and contaminated/non-tree witnesses.</td>
+<td style="text-align: left;"><strong>Bayesian Witness &amp; Fraud Comparator (Beams 2 &amp; 3)</strong>: Directly parallels <code>policies.html</code>&lsquo;s source-authenticity prior <code>q</code> (<code>Chance the list was planted</code>, L219: <code>pay = q + (1-q)*(1-v)</code>) and <code>crossed.js</code>&lsquo;s Bayesian posterior updates over unobserved actor intentions.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>05</strong></td>
+<td style="text-align: left;"><strong>Cugliana, Elisa, Øyvind Eide, Lukas Wilkens, Nadjim Noori, Pascale Boisvert, &amp; Julia Haschke</strong> — <em>&ldquo;Playing the Past, Predicting the Future: Sortes Texts in Virtual Reality&rdquo;</em></td>
+<td style="text-align: center;"><code>209–211</code> (<code>217–219</code>)</td>
+<td style="text-align: left;">Models medieval/early-modern <em>Sortes</em> books of fortune (Cugliana, Enns, &amp; Kuczera 2024; Ciula et al. 2023) as embodied, spatialized procedural editions navigated by conditional rules.</td>
+<td style="text-align: left;"><strong>Performative Combinatorial-Book Lineage (Beam 3)</strong>: Positions Calvino&rsquo;s charred 12-deed index within pre-modern <em>Sortes</em> rule-books where reading is conditional path traversal staged in space rather than linear page-turning.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>06</strong></td>
+<td style="text-align: left;"><strong>Enns, Sebastian, Maximilian Michel, &amp; Andreas Kuczera</strong> — <em>&ldquo;Algorithmic Edition&rdquo;</em></td>
+<td style="text-align: center;"><code>231–234</code> (<code>239–242</code>)</td>
+<td style="text-align: left;">Proposes <strong>algorithmic, Git-versioned graph/standoff editions</strong> (<code>ATAG</code> + Explicitly Notated Citations <code>ENC</code>; Krämer 2023) where edition states are specified and generated rather than frozen in static TEI XML.</td>
+<td style="text-align: left;"><strong>Algorithmic-Edition Comparator (All 3 Beams)</strong>: Frames <code>PAE-04</code>&lsquo;s URL-addressable <code>film.html?n=&lt;base12-rank&gt;</code> and Git-pinned browser code (<code>2f3a56e20b4e</code>) as an executable algorithmic edition where any of <span class="md-math">12<sup>12</sup></span> films is synthesized deterministically on demand.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>07</strong></td>
+<td style="text-align: left;"><strong>Roeder, Torsten</strong> — <em>&ldquo;Retrocomputing as an Integral Part of Digital Humanities Practice?&rdquo;</em></td>
+<td style="text-align: center;"><code>1041–1043</code> (<code>1049–1051</code>)</td>
+<td style="text-align: left;">Reconstructs 1970s discrete computing models and punched-card media practices to recover historical algorithmic constraints and hardware artifacts.</td>
+<td style="text-align: left;"><strong>Material Media-Archaeology Comparator (Beam 3)</strong>: Contextualizes programmer Waldemar&rsquo;s 1973 IBM punched-card deck, Braffort &amp; Calvino&rsquo;s 1977 A.R.T.A. compatibility-matrix run (<code>SELEC1</code>/<code>SELEC2</code>), <code>player.html</code>&lsquo;s <code>12 × 12</code> Hollerith punch-card UI, and Calvino&rsquo;s <code>8,874,296,672,256 = 12^6(12^6 - 14,000)</code> squaring slip.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>08</strong></td>
+<td style="text-align: left;"><strong>Pianzola, Federico, Franziska Pannach, Luotong Cheng, &amp; Xiaoyan Yang</strong> — <em>&ldquo;The GOLEM Ontology for Narrative and Fiction&rdquo;</em></td>
+<td style="text-align: center;"><code>200–203</code> (<code>208–211</code>)</td>
+<td style="text-align: left;">Formalizes narrative ontology across <em>fabula</em>, <em>syuzhet</em>, character goals/plans (Damiano et al. 2019; Swartjes &amp; Theune 2006), and competing reader/fan interpretive attributions.</td>
+<td style="text-align: left;"><strong>Narrative Ontology Comparator (Beam 3)</strong>: Maps directly onto <code>story.js</code>&lsquo;s <code>LEGOS</code> YAML export (<code>entities</code>, <code>goals</code>, <code>obstacles</code>, <code>shifts</code>, <code>relations</code>, <code>timeline</code>, L72–81) and <code>PAE-04</code>&lsquo;s separation of fixed <em>syuzhet</em> copybook order from <span class="md-math">12<sup>12</sup></span> competing <em>fabula</em> assignments.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>09</strong></td>
+<td style="text-align: left;"><strong>Yeager, Sean A.</strong> — <em>&ldquo;Postclassical Time Maps: Theory and Interpretation&rdquo;</em></td>
+<td style="text-align: center;"><code>558–560</code> (<code>566–568</code>)</td>
+<td style="text-align: left;">Operationalizes Genettean (1980) narrative duration and postclassical temporal mapping (Wittenberg 2013), isolating <strong>pause</strong> (discourse time <span class="md-math">&gt; 0</span> while fabula time <span class="md-math">= 0</span>).</td>
+<td style="text-align: left;"><strong>Temporal Poetics Comparator (Beam 3)</strong>: Grounds <code>film.html</code>&lsquo;s <strong><code>T ZERO</code></strong> freeze-frame mode (after Calvino&rsquo;s <em>Ti con zero</em>, 1967), which halts fabula progression (<span class="md-math">v<sub>fabula</sub> = 0</span>) before Deed <span class="md-math">k</span> to fan out all 12 counterfactual continuations simultaneously.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>10</strong></td>
+<td style="text-align: left;"><strong>Jokisch, Jan Niklas &amp; Antonio Rojas Castro</strong> — <em>&ldquo;Revisiting Network Analysis in Drama: Operational Challenges and Methodological Insights&rdquo;</em></td>
+<td style="text-align: center;"><code>798–799</code> (<code>806–807</code>)</td>
+<td style="text-align: left;">Critiques standard co-presence drama networks using Solomon Marcus&rsquo;s (1973) <em>Mathematische Poetik</em> stage-presence matrices—specifically <strong>dead, bound, or silent bodies onstage</strong> whose physical presence diverges from active agency.</td>
+<td style="text-align: left;"><strong>Stage Vitality &amp; Restraint Comparator (Beam 3)</strong>: Directly parallels <code>ledger.js</code>&lsquo;s vitality/restraint state (<code>alive[s]</code>, <code>tiedUntil[V] = k + 3</code>) and <code>conseq/04-knifing.js</code> / <code>07-tying.js</code>, where dead or rope-bound sacks remain materially onstage across subsequent deeds without acting!</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>11</strong></td>
+<td style="text-align: left;"><strong>Giovannini, Luca</strong> — <em>&ldquo;A Modest Proposal for Operationalising Dramatic Texts&rdquo;</em></td>
+<td style="text-align: center;"><code>261–264</code> (<code>269–272</code>)</td>
+<td style="text-align: left;">Operationalizes Boris Yarkho&rsquo;s (2006) exact literary methodology and Sybille Krämer&rsquo;s (2023) <code>"cultural technique of flattening"</code> to measure dramatic character agency and self-interest.</td>
+<td style="text-align: left;"><strong>Quantitative Dramaturgy Comparator (Beam 3)</strong>: Parallels <code>agents.js</code>&lsquo;s <code>PIE</code> (<code>Practical</code> Obeyesekere self-interest vs. <code>Symbolic</code> Sahlins/Barthes house-mythos) utility dial (<code>numbers.html</code> slopegraphs showing Belindo&rsquo;s knifing share jumping <code>0.073 -&gt; 0.386</code> when switched from practical motive to symbolic <code>BRUTE</code> casting).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>12</strong></td>
+<td style="text-align: left;"><strong>Pichler, Axel &amp; Janis Pagel</strong> — <em>&ldquo;Investigating Conceptual Plasticity: On Detecting a Re-Conceptualization of Focalization with Large Language Models&rdquo;</em></td>
+<td style="text-align: center;"><code>1011–1013</code> (<code>1019–1021</code>)</td>
+<td style="text-align: left;">Tests Kablitz&rsquo;s (1988) two-part focalization (story-world perception vs. narrator information distribution; Pichler &amp; Reiter 2022) across 5 frontier LLMs (<code>GPT-4.1</code>, <code>o3-mini</code>, <code>GPT-4o</code>, <code>Claude Haiku</code>, <code>Claude 3.7 Sonnet</code>) and DSPy optimization; <strong>all models fail (<code>F1 = 0.25–0.56</code>)</strong>, collapsing focalization into pretraining priors.</td>
+<td style="text-align: left;"><strong>Primary Narratological &amp; AI-Critique Comparator (Beams 1 &amp; 3)</strong>: Proves why single-pass LLM prompting cannot maintain story-world epistemic boundaries (<code>who knows what</code>). <code>PAE-04</code> (<code>ledger.js</code> <code>know[s]</code> vs. <code>crossed.js</code> Bayesian watcher <code>irony</code>) enforces Kablitz&rsquo;s split architecturally in deterministic state transitions rather than prompt text.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>13</strong></td>
+<td style="text-align: left;"><strong>Onal, Ugur, Sanem Sariel, Metin Sezgin, &amp; Ergun Akleman</strong> — <em>&ldquo;Comparing Human and AI Performance in Visual Storytelling through Creation of Comic Strips: A Case Study&rdquo;</em></td>
+<td style="text-align: center;"><code>120–125</code> (<code>128–133</code>)</td>
+<td style="text-align: left;">Evaluates generative visual AI against human sequential comic artists using classical animation principles (<strong>Johnston &amp; Thomas 1981</strong>; Blair 1995), documenting AI&rsquo;s systematic failures in pose staging, character consistency, and cross-panel continuity.</td>
+<td style="text-align: left;"><strong>Digital Arts / Procedural Animation Justification (All 3 Beams)</strong>: Directly cites <em>The Illusion of Life</em> (Johnston &amp; Thomas 1981) inside DH2025! Explains why diffusion video cannot execute an editable 12-deed mystery: only procedural state-coupled Canvas flour-sack rigs (<code>deeds/*.js</code> + <code>conseq/*.js</code>) preserve exact continuity across <span class="md-math">12<sup>12</sup></span> edits.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>14</strong></td>
+<td style="text-align: left;"><strong>Broadwell, Peter, Michael Rau, Simon Wiles, &amp; Vijoy Abraham</strong> — <em>&ldquo;The Director’s Signature: Stylometry of Theater Choreography via Pose and Action Estimation&rdquo;</em></td>
+<td style="text-align: center;"><code>173–177</code> (<code>181–185</code>)</td>
+<td style="text-align: left;">Extracts whole-body pose and blocking trajectories from stage performance video (Arnold &amp; Tilton 2019; Bardiot 2021) to show how choreographicblocking and posture carry directorial action signatures without facial detail.</td>
+<td style="text-align: left;"><strong>Embodied Flour-Sack Blocking Comparator (Beams 1 &amp; 3)</strong>: Empirically backs <code>PAE-04</code>&lsquo;s faceless Canvas 2D flour sacks: center-of-mass lean, squash-and-stretch volume, and interpersonal blocking carry legible dramatic action across 12 violent deeds without faces.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>15</strong></td>
+<td style="text-align: left;"><strong>Casavola, Silvia, Gabriele Colombo, &amp; Marian Dörk</strong> — <em>&ldquo;Stereoscopic Journals: An archive interface entangling diary segments with photo series&rdquo;</em></td>
+<td style="text-align: center;"><code>194–197</code> (<code>202–205</code>)</td>
+<td style="text-align: left;">Introduces <strong>stereoscopic archive interfaces</strong> (building on Drucker 2014; Hayles 2012; Whitelaw 2015) that entangle sequential visual strips with parallel textual readings in dual synchronized registers.</td>
+<td style="text-align: left;"><strong>Watch/Read Split-Screen Comparator (All 3 Beams)</strong>: Directly names the stereoscopic architecture of <code>film.html</code> (<code>1920×1080</code> visual flour-sack stage on the left entangled beat-for-beat with textual ledger/cognitive/policy telemetry on the right).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>16</strong></td>
+<td style="text-align: left;"><strong>Richardson, Andrew &amp; Alex Butterworth</strong> — <em>&ldquo;‘Flow Filter’: Introducing an upstream exploratory visualisation and filtering of large and detailed datasets.&rdquo;</em></td>
+<td style="text-align: center;"><code>1034–1036</code> (<code>1042–1044</code>)</td>
+<td style="text-align: left;">Designs <strong>upstream sluice-gate flow filters</strong> (Whitelaw 2015; Hinrichs et al. 2019) that make successive rule exclusions and surviving subset proportions visually explicit before downstream close inspection.</td>
+<td style="text-align: left;"><strong>Sluice-Gate Rule-Bar Comparator (All 3 Beams)</strong>: Directly grounds <code>policies.html</code> (9 rule sliders showing live survivor count <code>Z</code>, marginal heat-grid cells, and rule-sweep brackets <code>[lo, hi]</code>) and <code>numbers.html</code>&lsquo;s logarithmic ruler.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>17</strong></td>
+<td style="text-align: left;"><strong>Jacomy, Mathieu, Matilde Ficozzi, Anders K. Munk, Dario Rodighiero, Johan I. Søltoft, Sarah Feldes, Ainoa Pubill Unzeta, Barbara N. Carreras, &amp; Paul Girard</strong> — <em>&ldquo;The irreductionist hermeneutics of the Grounded AI Map&rdquo;</em></td>
+<td style="text-align: center;"><code>1286–1288</code> (<code>1294–1296</code>)</td>
+<td style="text-align: left;">Draws on Latour&rsquo;s <em>Irreductions</em> and Drucker (2018) to build <strong>irreductionist atlases</strong> that preserve outlier plurality and local hermeneutic neighborhoods against premature summary aggregation.</td>
+<td style="text-align: left;"><strong>Archive Plurality Comparator (Beams 1 &amp; 3)</strong>: Connects directly to <code>atlas.js</code> (<code>6,030</code>-film MAP-Elites quality-diversity archive, Mouret &amp; Clune 2015, indexed by Calvino&rsquo;s <em>Six Memos</em>) and reinforces our refusal to collapse <span class="md-math">12<sup>12</sup></span> stories into Pierazzo&rsquo;s <code>"average manuscript"</code> centroid.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>18</strong></td>
+<td style="text-align: left;"><strong>Battisti, Tommaso &amp; Marilena Daquino</strong> — <em>&ldquo;Simple visualisation techniques for simplified Humanities. A survey of Digital Humanities projects&rdquo;</em></td>
+<td style="text-align: center;"><code>1213–1216</code> (<code>1221–1224</code>)</td>
+<td style="text-align: left;">Surveys 186 DH visualization projects—explicitly citing <em>Atlante Calvino</em>&lsquo;s visual metaphors (<strong>Elli et al. 2021</strong>) and uncertainty communication (<strong>Panagiotidou et al. 2023</strong>)—warning against uncritical chart templates that hide interpretive uncertainty.</td>
+<td style="text-align: left;"><strong>Calvino Visualization &amp; Uncertainty Comparator (Beam 3)</strong>: Links <code>PAE-04</code> directly to the Italian <em>Atlante Calvino</em> visualization lineage (Elli et al. 2021) while answering Battisti &amp; Daquino&rsquo;s call for explicit uncertainty brackets (<code>policies.html</code> <code>[lo, hi]</code> rule-sweep bars).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>19</strong></td>
+<td style="text-align: left;"><strong>Calado, Filipa, Patrick Smyth, Stephen Zweibel, &amp; Rafael Davis Portela</strong> — <em>&ldquo;What Happens When &lsquo;Hacking&rsquo; Becomes Easy? Teaching Python in 2025&rdquo;</em></td>
+<td style="text-align: center;"><code>73–74</code> (<code>81–82</code>)</td>
+<td style="text-align: left;">Examines DH code pedagogy when AI code-generation makes syntax production cheap, shifting human labor from boilerplate typing to <strong>critical reading, specification, and verification of code</strong>. <em>(Paired in <code>PAE-04</code>&lsquo;s edition lineage with Manuel Portela &amp; António Rito Silva&rsquo;s 2017 </em>Arquivo LdoD<em> modular edition.)</em></td>
+<td style="text-align: left;"><strong>Critical Code-Reading &amp; SCION Studio Comparator (Beam 3)</strong>: Directly frames <code>PAE-04</code>&lsquo;s title (<em>&ldquo;Reading Over the Machine&rsquo;s Shoulder&rdquo;</em>) and its 54 SCION specifications (<code>17</code> critic rounds): when agentic coding makes building cheap (Anthropic Scion 2026), humanistic value moves into Naurian theory specification and adversarial verification!</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Verification Reminder for Wave 2 Drafters)</em>: Before pasting any BibTeX entry from the 19 papers above into <code>paper.md</code>, copy the <strong>exact character-for-character <code>@inproceedings</code> block</strong> from Section IV of <a href="./dh2025-concrete-papers.html">DH2025_Concrete_Papers_and_Works_Cited.md</a>, which was extracted verbatim from <code>BoA_DH2025.pdf</code> (and keep <code>Pierazzo, Elena</code> sole-authored per Section 1.1 above!).</p>
+<hr />
+<h2 id="3-digital-arts-procedural-cinema-humanities-modeling-lineage">3. Digital Arts, Procedural Cinema, &amp; Humanities Modeling Lineage<a class="h-anchor" href="#3-digital-arts-procedural-cinema-humanities-modeling-lineage" aria-label="Link to section">#</a></h2>
+<p>To satisfy <code>[1, 20%]</code> and <code>[3a, 20%]</code> of the <strong>DH2027 Digital Art(s) Track Evaluation Criteria</strong>, the paper must pair its DH2025 scholarship with the exact artistic and media-theoretical lineage implemented in the code:</p>
+<ol>
+<li><strong>Oulipian Anticombinatorics &amp; A.R.T.A. Literary Computing</strong>:
+   - <strong>Italo Calvino (1967/1986)</strong>, <em>&ldquo;Cybernetics and Ghosts&rdquo;</em> (<em>Una pietra sopra</em>): Edmond Dantès&rsquo;s negative fortress model (<em>fortezza pensata</em> <span class="md-math">\neq</span> <em>fortezza vera</em>)—escape/discovery occurs where a strict formal model fails to coincide with the text.
+   - <strong>Italo Calvino (1973/1995)</strong>, <em>&ldquo;The Burning of the Abominable House&rdquo;</em> (<em>Playboy</em> Italian ed., Feb.–Mar. 1973, pp. 47–48, 58–60; trans. Tim Parks in <em>Numbers in the Dark</em>, London: Jonathan Cape, 1995, pp. 156–169 [US ed.: New York: Pantheon Books, 1995, pp. 176–189]).
+   - <strong>Italo Calvino (1981 [2003]) &amp; Paul Braffort (1997)</strong>, <em>&ldquo;Prose et anticombinatoire&rdquo;</em> / <em>&ldquo;L&rsquo;ordre dans le crime&rdquo;</em> compatibility-matrix constraint program at A.R.T.A., Centre Pompidou, 15 June 1977 (Calvino in <em>Atlas de littérature potentielle</em>, Gallimard, 1981, pp. 319–331 [trans. Motte in <em>The New Media Reader</em>, MIT Press, 2003, pp. 183–187]; Braffort 1997, <em>Europe</em> 815, March 1997, pp. 128–139; Costagliola d&rsquo;Abele 2024, <em>Chroniques italiennes web</em> 47.2, pp. 73–86; Albani ca. 2024, <em>&ldquo;Calvino Oulipiano: Rules and Inventions&rdquo;</em>, trans. Claire Kolb, pp. 49–56): establishes <strong>anticombinatorics</strong>—constraints as a formal sieve carving <span class="md-math">12<sup>12</sup></span> down toward uniqueness before Calvino&rsquo;s manual clinamen (<code>Deed XIII: Arson</code>).</li>
+<li><strong>Procedural Animation &amp; Flour-Sack Stagecraft</strong>:
+   - <strong>Frank Thomas &amp; Ollie Johnston (1981)</strong>, <em>The Illusion of Life: Disney Animation</em> (Abbeville Press): the canonical half-filled <strong>flour sack</strong> test proving volume conservation, squash-and-stretch, and line of action convey weight, intent, and emotion without a face.
+   - <strong>John Whitney (1980)</strong>, <em>Digital Harmony: On the Complementarity of Music and Visual Art</em> (Byte Books): differential harmonic motion and parameter-coupled visual counterpoint (operationalized in PAE-04&rsquo;s SCION lineages + Web Audio <code>snd.js</code>).
+   - <strong>Alison Knowles &amp; James Tenney (1967)</strong>, <em>A House of Dust</em>: the foundational early computer-art combinatoric house poem (<code>4</code> stanza slots <span class="md-math"> × </span> material/site/light/inhabitants).
+   - <strong>Daniel Benmergui (2023)</strong>, <em>Storyteller</em>, and <strong>Ian Cheng (2021)</strong>, <em>Life After BOB</em>: contemporary playable/generative dramaturgical systems—contrasted with <code>PAE-04</code>&lsquo;s open-box browser code where the combinatorial ledger and actuarial pricing are mathematically exact and inspectable.</li>
+<li><strong>Humanities Modeling, Expressive Processing, &amp; Critical Theory</strong>:
+   - <strong>Willard McCarty (2004/2005)</strong>, <em>Humanities Computing</em> (&ldquo;Modeling: A Study in Words and Meanings&rdquo;): models in the humanities succeed chiefly <strong>where they break down</strong>, exposing the gap between formalization and cultural artifact.
+   - <strong>Peter Naur (1985)</strong>, <em>&ldquo;Programming as Theory Building&rdquo;</em>: code as externalized, modifiable domain theory rather than static output.
+   - <strong>Noah Wardrip-Fruin (2009)</strong>, <em>Expressive Processing</em> (MIT Press): reading operational logics (<code>SimCity</code> vs. <code>Tale-Spin</code> effect)—<code>PAE-04</code> avoids the <code>Tale-Spin</code> trap (hidden internal richness invisible on screen) via stereoscopic Watch/Read coupling, and avoids the <code>Eliza</code> trap (surface illusion without state) via <code>ledger.js</code> + <code>policies.html</code>.
+   - <strong>Johanna Drucker (2011, <em>&ldquo;Humanities Approaches to Graphical Display&rdquo;</em>; 2014, <em>Graphesis</em>)</strong> &amp; <strong>Sybille Krämer (2023)</strong>: <em>capta</em> vs. <em>data</em> and operative diagrammatics—treating visual forms (<code>policies.html</code> scenario graph + heat grid, <code>numbers.html</code> slopegraphs) as epistemic instruments rather than neutral charts.
+   - <strong>Clifford Geertz (1973)</strong>, <em>&ldquo;Thick Description: Toward an Interpretive Theory of Culture&rdquo;</em> (exact 1973 contemporary of Calvino&rsquo;s story!): Gilbert Ryle&rsquo;s twitch vs. wink—identical kinematic motion changes meaning entirely under different state/witness frames (<code>Deed IX</code> / <code>Deed IV</code> recasting).</li>
+</ol>
+<hr />
+<h2 id="4-audit-of-existing-local-drafts-reading-over-the-machines-shoulder-dh20">4. Audit of Existing Local Drafts (<code>Reading_Over_the_Machines_Shoulder_DH2027.pdf</code> &amp; <code>ESSAY-TRACES/*.pdf</code>)<a class="h-anchor" href="#4-audit-of-existing-local-drafts-reading-over-the-machines-shoulder-dh20" aria-label="Link to section">#</a></h2>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Existing PDF Artifact</th>
+<th style="text-align: left;">Format &amp; Length</th>
+<th style="text-align: left;">Core Move &amp; Strengths</th>
+<th style="text-align: left;">Critical Weaknesses / Overlap Risks to Fix in Wave 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>ESSAY-TRACES/DH2027_Abominable_House.pdf</code></strong> (<em>&ldquo;Who Can Act Next? Executable Witness Rules in Calvino&rsquo;s Abominable House&rdquo;</em>)</td>
+<td style="text-align: left;">Short paper (<code>3 pp.</code>, <code>ca82eabc...</code>)</td>
+<td style="text-align: left;"><strong>COMPANION PAPER (<em>By What Light</em>, <code>2700-fa26</code>)</strong>. Covers the <code>85,008</code>-state bitmask DP, <code>6</code> rooms, <code>4</code> shut doors, <code>4</code> light levels, and <span class="md-math">3.79  ×  10<sup>24</sup></span> framed histories.</td>
+<td style="text-align: left;"><strong>STRICT EXCLUSION ZONE</strong>: Our PAE-04 paper must <strong>NOT</strong> re-derive the <span class="md-math">3.79  ×  10<sup>24</sup></span> room-and-lamp DP, reuse its figures, or duplicate its witness-room tables. Cite <em>By What Light</em> in 1 sentence at most as a separate room-lighting study, keeping 100% of our mechanics inside <code>PAE-04</code> (<code>film.html</code>, <code>ledger.js</code>, <code>story.js</code>/<code>agents.js</code>/<code>crossed.js</code>, <code>policies.html</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>ESSAY-TRACES/DH2027_Abominable_House (1).pdf</code></strong> (<em>&ldquo;The Flower and the Filter&hellip;&rdquo;</em>)</td>
+<td style="text-align: left;">Short paper (<code>3 pp.</code>, <code>98bac21f...</code>)</td>
+<td style="text-align: left;">Uses an APL outer-product mask (<code>12×12</code>) + Deed IX (<code>Seduction</code>) flower prop + Homer&rsquo;s Shield of Achilles / SAGA framing.</td>
+<td style="text-align: left;">Mixes eclectic classical metaphors (Shield of Achilles) that dilute the sharp actuarial/philological hook (<code>policies.html</code> is under-used; DH2025 grounding is thin). Superseded by the two <em>Flour Sack and the Sieve</em> traces and <em>Reading Over the Machine&rsquo;s Shoulder</em>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>ESSAY-TRACES/The_Flour_Sack_and_the_Sieve_DH2027.pdf</code></strong> &amp; <strong><code>(1).pdf</code></strong></td>
+<td style="text-align: left;">Short paper (<code>3 pp.</code>, <code>c56758d3...</code> &amp; <code>25ffa4d5...</code>)</td>
+<td style="text-align: left;"><strong>Prototype for Beam 1</strong>: Pairs <code>film.html</code> Deed IX recast (<code>#1541585241617 -&gt; #1541585260625</code>, <code>R-&gt;B</code> to <code>O-&gt;I</code>) propagating into Deed XI (<code>Snooping</code>) with <code>policies.html</code> (<code>12^12 -&gt; 2.66T</code>, Widow life <code>121/144 -&gt; 50/63</code>). <code>(1).pdf</code> adds explicit APL 1-liner reconstruction of Braffort (1977).</td>
+<td style="text-align: left;">Thin on DH2025 comparators (misses Šeļa et al. 2025 on constraint confounding and Pichler &amp; Pagel 2025 on focalization); needs explicit <code>R,B,I,O</code> vs. <code>R,O,I,B</code> hygiene and crisp Digital Arts Track materiality framing.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>Reading_Over_the_Machines_Shoulder_DH2027.pdf</code></strong></td>
+<td style="text-align: left;">Short/mid draft (<code>3 pp.</code>, <code>b14a3075...</code>)</td>
+<td style="text-align: left;"><strong>Prototype for Beam 3</strong>: Brilliant humanistic voice! Opens on 1973 (<code>Calvino</code> + <code>Geertz</code> twitch/wink), proves closed-form <code>121/144 -&gt; 64/81 -&gt; 50/63</code> in <code>policies.html</code>, walks a concrete <code>film.html</code> edit, and delivers a devastatingly smart <strong>humanistic critique of the cognitive watcher</strong> (<code>Chandra et al. 2024</code>, <code>PLoT</code>, <code>BDI</code>/<code>Park 2023</code>, <code>Barthes</code>, <code>Kurosawa</code>) showing how earnest psychological AI models misread Oulipian anti-psychology!</td>
+<td style="text-align: left;">Currently compressed into ~1,500–1,800 words (too long for a <code>1,250w</code> Short Paper, too short for a <code>2,500–3,000w</code> Long Paper!) and lacks the DH2025 comparator spine (Pierazzo 2025, Šeļa et al. 2025, Pichler &amp; Pagel 2025, Camps et al. 2025, Charlesworth &amp; Warwick 2025) and Naur (1985) theory-building synthesis. Expanding this into a <code>2,650–2,850w</code> Long Paper (<code>Beam 3</code>) unlocks the <em>Anthology of Computers and the Humanities</em> proceedings volume!</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-satisfying-adho-evaluation-criterion-4-4-15-diversity-inclusion-ethica">5. Satisfying ADHO Evaluation Criterion 4 (<code>[4, 15%]</code> Diversity, Inclusion, &amp; Ethical Representation)<a class="h-anchor" href="#5-satisfying-adho-evaluation-criterion-4-4-15-diversity-inclusion-ethica" aria-label="Link to section">#</a></h2>
+<p>Both the general ADHO rubric and <code>DH2027-Digital_Arts_Track_Evaluation_Criteria.pdf</code> assign <strong>15%</strong> to Criterion 4: expanding the diversity of topics, methods, linguistic/cultural traditions, and scholarly citations, alongside responsible ethical practice:</p>
+<ol>
+<li><strong>Multilingual &amp; Cross-Tradition Literary Grounding</strong>: Connects Italian Oulipian/cybernetic fiction (<em>Prima che tu dica &ldquo;pronto&rdquo;</em> / <em>Playboy</em> Italia 1973; Seicento Italian manuscript satire in Pierazzo 2025; Luso-Brazilian fragment archives in Portela/Calado et al. 2025), French <em>littérature potentielle</em> and A.R.T.A. compatibility computing at Centre Pompidou (Braffort 1977; Costagliola d&rsquo;Abele 2024), German narratology (Kablitz 1988; Pichler &amp; Pagel 2025; Jokisch &amp; Rojas Castro 2025), Russian quantitative dramaturgy (Yarkho; Giovannini 2025), East European comparative verse metrics (Šeļa, Haider, &amp; Plecháč 2025), Japanese screenwriting structure (Kurosawa in <code>story.js</code>), and Postcolonial/Pacific anthropological debate on practical vs. symbolic rationality (Obeyesekere vs. Sahlins in <code>agents.js</code>).</li>
+<li><strong>Ethical Materiality in Digital Art (Refusal of Figurative Violence)</strong>: Calvino&rsquo;s alphabetical index names sexual and lethal violence (<code>Rape</code>/<code>Assault</code>, <code>Prostitution</code>, <code>Incitement to Suicide</code>, <code>Knifing</code>, <code>Strangling</code>) deliberately as cold, schematic crime-ledger nouns. In an era where generative AI video tools routinely monetize or hallucinate graphic bodily harm (Risam 2025), <code>PAE-04</code> demonstrates <strong>ethical abstraction by construction</strong>: four faceless canvas flour sacks render coercion, blocking, restraint, and forensic residue structurally legible while refusing figurative depiction of gendered or bodily trauma.</li>
+</ol>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-work-cinema.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">Wave 1 Browser Cinema, Visual/Audio Staging &amp; Side-Panel Technical Audit (cinema-eye)</div></a><a class="pager-card" href="./dh2027-work-literary.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Literary &amp; Oulipo Philology Dossier: PAE-04 (The Burning of the Abominable House)</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

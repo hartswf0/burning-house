@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check the Angle &amp; Write Back · Dual-Statement Witness Grammar, Bourguet Rule Terminal &amp; v0.2 Seam Inspector</title>
+<meta name="description" content="Tier 3 PAELEO Studio workbench realizing Against the Rearview Mirror pp. 2, 4, 6: dual-statement grammar validation against room/door/light records, custom BigInt rule authoring with reader co-signature, and non-destructive PAE-04 v0.2 seam patches.">
+<style>
+:root {
+  --paper: #f4f2ea; --panel: #ebe3cf; --card: #faf8f2; --ink: #141414; --body: #25221c;
+  --muted: #625c51; --line: #d2cab7; --line-strong: #8e8573; --accent: #a3321f; --ok: #255c4b; --warn: #8a5618;
+  --code-bg: #151310; --code-ink: #efe8d8;
+  --f-serif: "IM Fell English", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  --paper: #14130f; --panel: #1f1d17; --card: #25221b; --ink: #efe9da; --body: #dad2c2;
+  --muted: #a39c8e; --line: #343028; --line-strong: #615a4d; --accent: #e06443; --ok: #5ec2a2; --warn: #e0a64f;
+  --code-bg: #0d0c09; --code-ink: #efe8d8;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--body); font: 13px/1.6 var(--f-mono); font-variant-numeric: tabular-nums; }
+a { color: var(--accent); }
+code { background: var(--panel); padding: 1px 5px; color: var(--ink); }
+.topbar { position: sticky; top: 0; z-index: 60; background: var(--paper); border-bottom: 2px solid var(--ink); padding: 8px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.btn { font: 600 11px/1.2 var(--f-mono); color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); padding: 5px 9px; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+input, select, textarea { font: 12px var(--f-mono); background: var(--card); color: var(--ink); border: 1.5px solid var(--ink); padding: 5px 8px; }
+.shell { max-width: 1400px; margin: 0 auto; padding: 22px 18px 84px; }
+h1 { font: 400 clamp(27px, 3.8vw, 44px)/1.07 var(--f-serif); color: var(--ink); margin: 4px 0 10px; }
+.sec-bar { border-bottom: 2px solid var(--ink); padding-bottom: 7px; margin: 30px 0 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+.sec-bar h2 { font: 400 25px/1.15 var(--f-serif); color: var(--ink); margin: 0; }
+.box { background: var(--card); border: 1.5px solid var(--ink); padding: 16px 18px; margin-bottom: 18px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+.acct { background: var(--panel); border: 1px solid var(--line-strong); padding: 12px 14px; font-size: 12.5px; }
+.acct h3 { font: 600 11.5px var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin: 0 0 6px; }
+.badge { display: inline-block; font: 600 10.5px var(--f-mono); padding: 2px 6px; color: #fff; }
+.b-ok { background: var(--ok); }
+.b-fail { background: var(--accent); }
+.b-open { background: var(--warn); }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th { text-align: left; font-size: 10.5px; text-transform: uppercase; color: var(--muted); padding: 6px 8px; border-bottom: 1.5px solid var(--ink); background: var(--panel); }
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+pre.folio { background: var(--code-bg); color: var(--code-ink); padding: 13px 15px; overflow: auto; font-size: 11.5px; margin: 10px 0 0; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="row">
+    <strong>CHECK THE ANGLE &amp; WRITE BACK · TIER 3 STUDIO WORKBENCH</strong>
+    <span style="color:var(--muted);font-size:11.5px;">Dual-Statement Grammar · Bourguet Co-Signed Rule Sieve · Non-Destructive v0.2 Patches</span>
+  </div>
+  <div class="row">
+    <a class="btn" href="./index.html">← DH2027 Hub</a>
+    <a class="btn" href="./blind-ballot.html">Blind Ballot (Tier 2)</a>
+    <a class="btn" href="../oulipopo-burned-house/screening.html">4-Reel Screening Room</a>
+    <button type="button" class="btn" onclick="toggleTheme()">Dark / Light</button>
+  </div>
+</header>
+
+<main class="shell">
+  <p style="margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;">Realizing <em>Against the Rearview Mirror</em> (pp. 2, 4, 6) &amp; <em>The Ledger and the Curtain</em></p>
+  <h1>Turn the Page, Check the Angle, and Write Back</h1>
+
+  <!-- ACTIVE FILM SELECTOR -->
+  <div class="box" style="background:var(--panel);">
+    <div class="row" style="justify-content:space-between;">
+      <div class="row">
+        <b>Active Film Address (<code>0 .. 12¹²−1</code>):</b>
+        <input type="text" id="filmInput" value="3399208098824" style="width:190px;" onchange="loadFilmFromInput()">
+        <button type="button" class="btn primary" onclick="loadFilmFromInput()">Load Film</button>
+      </div>
+      <div class="row">
+        <span style="font-size:11.5px;color:var(--muted);">Presets:</span>
+        <button type="button" class="btn" onclick="setFilm('1541585241617')">#1541585241617 (IX Tied)</button>
+        <button type="button" class="btn" onclick="setFilm('1541585260625')">#1541585260625 (IX Repaired)</button>
+        <button type="button" class="btn" onclick="setFilm('3399208098824')">#3399208098824 (IV VOID)</button>
+        <button type="button" class="btn" onclick="setFilm('3397918153736')">#3397918153736 (IV PAYS)</button>
+      </div>
+    </div>
+    <div id="filmBanner" style="margin-top:8px;font-size:12px;"></div>
+  </div>
+
+  <!-- STATION I: DUAL-STATEMENT WITNESS & INSURANCE GRAMMAR VALIDATOR -->
+  <div class="sec-bar">
+    <h2>1. Dual-Statement Witness &amp; Insurance Grammar Validator (<em>Rearview Mirror</em> p. 4)</h2>
+    <span style="font-size:11.5px;color:var(--muted);">Facts checked hard against room/door/light/body ledger · Motives remain open to argument</span>
+  </div>
+
+  <div class="box">
+    <div class="row" style="margin-bottom:10px;justify-content:space-between;">
+      <span>Compare <b>Skiller's Adjuster Report</b> against a tenant's focalized statement (reporting only deeds in <code>st.know[tenant]</code>):</span>
+      <div class="row">
+        <label for="witnessSel"><b>Selected Deponent:</b></label>
+        <select id="witnessSel" onchange="renderDualStatements()">
+          <option value="I">Inigo (disgraced aristocrat)</option>
+          <option value="R">Widow Roessler (landlady)</option>
+          <option value="O">Ogiva (ex-model)</option>
+          <option value="B">Belindo Kid (wrestler)</option>
+        </select>
+        <a class="btn" id="openFilmLink" href="../paeleo/abominable-house/live/film.html?n=3399208098824" target="_blank">Open in Film Bank ↗</a>
+      </div>
+    </div>
+
+    <div class="grid-2" id="dualAccountsMount"></div>
+
+    <div style="margin-top:14px;">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+        <b>Formal Grammar Cross-Examination (edit or add <code>ASSERT</code> / <code>INSINUATE</code> clauses below):</b>
+        <button type="button" class="btn primary" onclick="validateGrammarBox()">Validate Clauses Against House Record</button>
+      </div>
+      <textarea id="grammarInput" rows="6" style="width:100%;line-height:1.5;"></textarea>
+      <div style="font-size:11px;color:var(--muted);margin:4px 0 10px;">
+        Supported predicates: <code>ASSERT present(WHO, ROMAN, ROOM)</code> · <code>ASSERT door(ROMAN, open|shut)</code> · <code>ASSERT light(ROMAN, lit|dark)</code> · <code>ASSERT alive_after(WHO, ROMAN)</code> · <code>ASSERT untied_at(WHO, ROMAN)</code> · <code>ASSERT did(WHO, ROMAN, VICTIM)</code> · <code>INSINUATE motive(WHO, FreeTextReason)</code>
+      </div>
+      <div id="grammarResults"></div>
+    </div>
+  </div>
+
+  <!-- STATION II: CUSTOM RULE AUTHORING & BOURGUET CO-SIGNED TERMINAL -->
+  <div class="sec-bar">
+    <h2>2. Custom Anticombinatorial Rule Sieve &amp; Co-Signed Bourguet Folio (<em>Rearview Mirror</em> pp. 2, 6)</h2>
+    <span style="font-size:11.5px;color:var(--muted);">Author a new constraint, recompute exact <code>BigInt</code> survivors &amp; policy shares, and co-sign your <em>clinamen</em></span>
+  </div>
+
+  <div class="box">
+    <div class="row" style="margin-bottom:12px;">
+      <label><b>Base Regime:</b>
+        <select id="baseRegimeSel" onchange="recomputeCustomSieve()">
+          <option value="FILM">5-Rule FILM Preset (2,663,172,255,744)</option>
+          <option value="ALL">Unconstrained 12¹² (8,916,100,448,256)</option>
+        </select>
+      </label>
+      <label><b>Mode:</b>
+        <select id="cMode">
+          <option value="FORBID">FORBID</option>
+          <option value="REQUIRE">REQUIRE</option>
+        </select>
+      </label>
+      <label><b>Deed:</b>
+        <select id="cDeed"></select>
+      </label>
+      <label><b>Doer:</b>
+        <select id="cDoer">
+          <option value="*">Any (*)</option>
+          <option value="R">Roessler (R)</option>
+          <option value="B">Belindo (B)</option>
+          <option value="I">Inigo (I)</option>
+          <option value="O">Ogiva (O)</option>
+        </select>
+      </label>
+      <label><b>Victim:</b>
+        <select id="cVic">
+          <option value="*">Any (*)</option>
+          <option value="R">Roessler (R)</option>
+          <option value="B">Belindo (B)</option>
+          <option value="I">Inigo (I)</option>
+          <option value="O">Ogiva (O)</option>
+        </select>
+      </label>
+      <button type="button" class="btn primary" onclick="addCustomRule()">+ Add Rule to Sieve</button>
+      <button type="button" class="btn" onclick="clearCustomRules()">Reset Rules</button>
+    </div>
+
+    <div id="customRulesPills" style="margin-bottom:10px;font-size:12px;"></div>
+    <div id="customSieveStats" class="acct" style="margin-bottom:12px;"></div>
+
+    <div class="grid-2">
+      <div>
+        <label style="display:block;font-weight:600;margin-bottom:4px;">Accountable <em>Clinamen</em> Note (Which rule did you add or bend, and why?):</label>
+        <textarea id="clinamenNote" rows="3" style="width:100%;" oninput="renderBourguetFolio()">Exonerating Inigo from Knifing tests whether aristocrat squeamishness shifts Widow Roessler's life-policy risk onto Ogiva.</textarea>
+      </div>
+      <div>
+        <label style="display:block;font-weight:600;margin-bottom:4px;">Reader Co-Signature (after Dominique Bourguet's Centre Pompidou terminal):</label>
+        <div class="row">
+          <input type="text" id="readerSig" value="Reader-Investigator" style="flex:1;" oninput="renderBourguetFolio()">
+          <button type="button" class="btn ok" onclick="downloadBourguetFolio()">Download Co-Signed Folio (.json)</button>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:6px;">Prints a dual-signed verifiable record carrying <code>Italo Calvino · Watson Hartsoe · [Your Signature]</code>.</div>
+      </div>
+    </div>
+    <pre class="folio" id="bourguetPreview"></pre>
+  </div>
+
+  <!-- STATION III: NON-DESTRUCTIVE PAE-04 v0.2 SEAM-REPAIR INSPECTOR -->
+  <div class="sec-bar">
+    <h2>3. Non-Destructive <code>PAE-04 v0.2</code> Seam-Repair Inspector (Frozen <code>2f3a56e2</code> vs. Patched <code>v0.2</code>)</h2>
+    <span style="font-size:11.5px;color:var(--muted);">Leaves <code>paeleo/</code> 100% read-only on disk while repairing all 4 audited engine/UI seams in memory</span>
+  </div>
+
+  <div class="box">
+    <div class="row" style="margin-bottom:10px;">
+      <label for="seamDeedSel"><b>Inspect Room / Witness / Lever Seam at Deed:</b></label>
+      <select id="seamDeedSel" onchange="renderSeamComparison()"></select>
+    </div>
+    <div id="seamComparisonMount"></div>
+  </div>
+</main>
+
+<script src="../paeleo/abominable-house/live/ledger.js"></script>
+<script src="../paeleo/abominable-house/live/story.js"></script>
+<script src="../paeleo/abominable-house/live/agents.js"></script>
+<script src="../paeleo/abominable-house/live/crossed.js"></script>
+<script>
+const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+const DEED_NAMES = ['Blackmail','Drugging','Incitement to Suicide','Knifing','Prostitution','Threatening with a Gun','Tying and Gagging','Rape','Seduction','Slander','Snooping','Strangling'];
+const ROOM_BY_K = ['parlour','kitchen','stair','kitchen','bedroom','hall','cellar','bedroom','bedroom','parlour','study','cellar'];
+const SHUT_DOOR_K = new Set([2, 4, 7, 8]); // III, V, VIII, IX are shut-door private deeds
+const WHO_NAME = { R: 'Widow Roessler', B: 'Belindo Kid', I: 'Inigo', O: 'Ogiva' };
+const LIES_TEXT = {
+  R: 'Possession equals safety.',
+  B: 'Strength makes me safe.',
+  I: 'Nothing I do counts.',
+  O: 'Being looked at is being safe.'
+};
+const DIGS = '0123456789AB';
+const N12 = 8916100448256n;
+
+let curRank = 3399208098824n;
+let curDigits = [];
+let curLedger = null;
+let curScore = null;
+let customRules = [];
+
+function initSelectors() {
+  const cd = document.getElementById('cDeed');
+  const sd = document.getElementById('seamDeedSel');
+  ROMAN.forEach((r, k) => {
+    cd.innerHTML += `<option value="${k}">${r} · ${DEED_NAMES[k]}</option>`;
+    sd.innerHTML += `<option value="${k}" ${k === 3 ? 'selected' : ''}>${r} · ${DEED_NAMES[k]} (${ROOM_BY_K[k]})</option>`;
+  });
+  cd.value = '3';
+}
+
+function decodeRank(bi) {
+  let t = bi;
+  const d = [];
+  for (let k = 0; k < 12; k++) { d.unshift(Number(t % 12n)); t /= 12n; }
+  return d;
+}
+
+function setFilm(str) {
+  document.getElementById('filmInput').value = str;
+  loadFilmFromInput();
+}
+
+function loadFilmFromInput() {
+  const raw = (document.getElementById('filmInput').value || '').replace(/,/g, '').trim();
+  let bi = 3399208098824n;
+  if (/^\d+$/.test(raw)) {
+    const cand = BigInt(raw);
+    if (cand >= 0n && cand < N12) bi = cand;
+  } else if (/^[0-9AB]{12}$/i.test(raw)) {
+    bi = 0n;
+    for (const ch of raw.toUpperCase()) bi = bi * 12n + BigInt(DIGS.indexOf(ch));
+  }
+  curRank = bi;
+  curDigits = decodeRank(bi);
+  curLedger = LEDGER.run(curDigits);
+  curScore = STORY.score(curDigits);
+  document.getElementById('openFilmLink').href = `../paeleo/abominable-house/live/film.html?n=${bi.toString()}`;
+
+  const b12 = curDigits.map(x => DIGS[x]).join('');
+  const endSt = curLedger.states[12];
+  const knfE = curLedger.ev[3], strE = curLedger.ev[11];
+  const synVoid = (knfE.A === 'O' && knfE.V === 'R') || (strE.A === 'O' && strE.V === 'R');
+  const actVoid = (knfE.A === 'O' && knfE.V === 'R' && !curLedger.states[4].alive.R) || (strE.A === 'O' && strE.V === 'R' && !curLedger.states[12].alive.R);
+
+  document.getElementById('filmBanner').innerHTML =
+    `<b>Loaded Film #${bi.toLocaleString('en-US')}</b> (<code>${b12}₁₂</code>) · Believability <b>${curScore.believ.toFixed(3)} ${curScore.tier}</b> · ` +
+    `Ledger flags: <b>${endSt.impossible.length}</b> ${endSt.impossible.length ? '(' + endSt.impossible.map(q => `Deed ${ROMAN[q.k]} ${q.who} ${q.why}`).join(', ') + ')' : '(LEDGER_OK)'} · ` +
+    `Widow: life = <b>${synVoid ? 'SYNTACTIC VOID' : 'PAYS'}</b> ${synVoid && !actVoid ? '<span class="badge b-warn" style="background:var(--warn);">FALSE VOID (Roessler survived IV!)</span>' : ''}`;
+
+  populateDefaultGrammar();
+  renderDualStatements();
+  renderSeamComparison();
+  renderBourguetFolio();
+}
+
+function getRoomWitnessesAt(k) {
+  // Reconstruct room inhabitants & light strictly matching ledger.js
+  const stBefore = curLedger.states[k];
+  const e = curLedger.ev[k];
+  const room = ROOM_BY_K[k];
+  const shut = SHUT_DOOR_K.has(k);
+  // Light in ledger.js: kitchen/parlour/hall lit >=1; fire rises from k>=8
+  const lit = k >= 8 || ['parlour', 'kitchen', 'hall', 'study'].includes(room);
+  const thirdParties = [];
+  if (!shut && lit && stBefore.loc) {
+    for (const p of ['R', 'B', 'I', 'O']) {
+      if (p !== e.A && p !== e.V && stBefore.alive[p] && stBefore.loc[p] === room) thirdParties.push(p);
+    }
+  }
+  return { room, shut, lit, thirdParties };
+}
+
+function populateDefaultGrammar() {
+  const e3 = curLedger.ev[3], e8 = curLedger.ev[8];
+  const w3 = getRoomWitnessesAt(3);
+  const sampleW = w3.thirdParties[0] || 'I';
+  const lines = [
+    `ASSERT did(${e3.A}, IV, ${e3.V})`,
+    `ASSERT present(${sampleW}, IV, kitchen)`,
+    `ASSERT alive_after(R, IV)`,
+    `ASSERT door(VIII, shut)`,
+    `ASSERT untied_at(${e8.A}, IX)`,
+    `INSINUATE motive(${e3.A}, eliminate_creditor_before_fire)`
+  ];
+  document.getElementById('grammarInput').value = lines.join('\n');
+  validateGrammarBox();
+}
+
+function renderDualStatements() {
+  const W = document.getElementById('witnessSel').value;
+  const endSt = curLedger.states[12];
+  const knf = curLedger.ev[3], str = curLedger.ev[11], inc = curLedger.ev[2], sla = curLedger.ev[9];
+  const widowVoid = (knf.A === 'O' && knf.V === 'R') || (str.A === 'O' && str.V === 'R');
+  const widowDiedIV = knf.V === 'R' && !curLedger.states[4].alive.R;
+  const belTourVoid = (inc.V === 'B') || (sla.V === 'B');
+
+  const skillerHtml = `
+    <div class="acct">
+      <h3>Account A · Skiller's Actuarial Loss Report (Company Desk)</h3>
+      <p style="margin:0 0 8px;"><b>1. Widow Roessler Life Policy:</b> Deed IV (<em>Knifing</em>) assigns <code>${knf.A} → ${knf.V}</code>; Deed XII (<em>Strangling</em>) assigns <code>${str.A} → ${str.V}</code>. Under static policy clause <code>f = 1</code>, payout is <b>${widowVoid ? 'VOID ($0)' : 'PAYABLE (100%)'}</b>. ${widowVoid && !widowDiedIV && !(str.A === 'O' && str.V === 'R') ? '<em>[Adjuster Note: House ledger shows Roessler entered Deed IV unweakened and survived—this is one of the 78,022,624,680 syntactic false voids!]</em>' : ''}</p>
+      <p style="margin:0 0 8px;"><b>2. Belindo Kid Tour Policy:</b> Deed III (<code>${inc.A} → ${inc.V}</code>) &amp; Deed X (<code>${sla.A} → ${sla.V}</code>) render tour coverage <b>${belTourVoid ? 'CONTESTED / VOID' : 'CLEAR'}</b>.</p>
+      <p style="margin:0;"><b>3. Physical Consistency Check:</b> ${endSt.impossible.length === 0 ? 'Zero vitality or rope contradictions across I–XII.' : `Flagged ${endSt.impossible.length} physical violation(s): ` + endSt.impossible.map(q => `Deed ${ROMAN[q.k]} (${q.who} acted while ${q.why})`).join('; ') + '.'}</p>
+    </div>
+  `;
+
+  const knownSet = new Set(endSt.know[W] || []);
+  const knownLines = curLedger.ev
+    .filter(e => knownSet.has(e.k))
+    .map(e => {
+      const rw = getRoomWitnessesAt(e.k);
+      const role = e.A === W ? 'I committed' : e.V === W ? 'I suffered' : 'I know of';
+      return `<li><b>Deed ${ROMAN[e.k]} (${DEED_NAMES[e.k]}, ${rw.room}, door ${rw.shut ? 'shut' : 'open'}):</b> ${role} <code>${e.A} → ${e.V}</code>.</li>`;
+    });
+  const blindDeeds = ROMAN.filter((_, k) => !knownSet.has(k));
+  const lieObj = STORY.lies ? STORY.lies(curDigits)[W] : null;
+
+  const witnessHtml = `
+    <div class="acct">
+      <h3>Account B · Sworn Statement of ${WHO_NAME[W]} (Focalized to <code>know.${W}</code>)</h3>
+      <p style="margin:0 0 6px;"><em>Protective Premise (Kurosawa Lie):</em> "${LIES_TEXT[W]}" ${lieObj && lieObj.broken != null ? `— <b>shattered at Deed ${ROMAN[lieObj.broken]}</b>.` : '— <b>held unbroken</b>.'}</p>
+      <ul style="margin:0 0 8px;padding-left:18px;max-height:145px;overflow:auto;">${knownLines.join('') || '<li>No recorded observations.</li>'}</ul>
+      <div style="font-size:11.5px;color:var(--muted);"><b>Epistemic Blindness:</b> ${WHO_NAME[W]} has zero record of ${blindDeeds.length ? 'Deeds ' + blindDeeds.join(', ') : 'any hidden deed (full house knowledge)'}. Any claim placing ${W} as witness to those deeds fails grammar validation.</div>
+    </div>
+  `;
+  document.getElementById('dualAccountsMount').innerHTML = skillerHtml + witnessHtml;
+}
+
+function validateSingleClause(rawLine) {
+  const line = rawLine.trim();
+  if (!line) return null;
+  let m;
+  if ((m = line.match(/^INSINUATE\s+motive\(\s*([RBIO])\s*,\s*([^)]+)\)$/i))) {
+    const who = m[1].toUpperCase(), reason = m[2].trim();
+    return { status: 'OPEN', clause: line, reason: `Motive attribution on ${WHO_NAME[who]} ("${reason}") is grammatically well-formed and unrefuted by room/door/light records, remaining open to interpretive argument.` };
+  }
+  if ((m = line.match(/^ASSERT\s+did\(\s*([RBIO])\s*,\s*([IVX]+)\s*,\s*([RBIO])\s*\)$/i))) {
+    const A = m[1].toUpperCase(), k = ROMAN.indexOf(m[2].toUpperCase()), V = m[3].toUpperCase();
+    if (k < 0) return { status: 'FAIL', clause: line, reason: 'Unknown Roman numeral deed.' };
+    const e = curLedger.ev[k];
+    const ok = e.A === A && e.V === V;
+    return { status: ok ? 'PASS' : 'FAIL', clause: line, reason: ok ? `Matches Deed ${ROMAN[k]} assignment (${A} → ${V}).` : `Refuted: Deed ${ROMAN[k]} was ${e.A} → ${e.V}, not ${A} → ${V}.` };
+  }
+  if ((m = line.match(/^ASSERT\s+present\(\s*([RBIO])\s*,\s*([IVX]+)\s*,\s*([a-z]+)\s*\)$/i))) {
+    const P = m[1].toUpperCase(), k = ROMAN.indexOf(m[2].toUpperCase()), rm = m[3].toLowerCase();
+    if (k < 0) return { status: 'FAIL', clause: line, reason: 'Unknown Roman numeral deed.' };
+    const e = curLedger.ev[k];
+    const rw = getRoomWitnessesAt(k);
+    if (rw.room !== rm) return { status: 'FAIL', clause: line, reason: `Refuted by site record: Deed ${ROMAN[k]} occurred in ${rw.room}, not ${rm}.` };
+    const present = (e.A === P || e.V === P || rw.thirdParties.includes(P)) && curLedger.states[k].alive[P];
+    if (!present) {
+      const why = !curLedger.states[k].alive[P] ? `${WHO_NAME[P]} was already dead before Deed ${ROMAN[k]}` : rw.shut ? `door to ${rw.room} was shut (only ${e.A} and ${e.V} inside)` : `${WHO_NAME[P]} was located in ${curLedger.states[k].loc ? curLedger.states[k].loc[P] : 'another room'}, not ${rm}`;
+      return { status: 'FAIL', clause: line, reason: `Refuted by witness/door record: ${why}.` };
+    }
+    const role = e.A === P ? 'perpetrator' : e.V === P ? 'victim' : 'co-located room witness';
+    return { status: 'PASS', clause: line, reason: `Verified: ${WHO_NAME[P]} was alive and present in ${rm} at Deed ${ROMAN[k]} as ${role}.` };
+  }
+  if ((m = line.match(/^ASSERT\s+door\(\s*([IVX]+)\s*,\s*(open|shut)\s*\)$/i))) {
+    const k = ROMAN.indexOf(m[1].toUpperCase()), want = m[2].toLowerCase();
+    if (k < 0) return { status: 'FAIL', clause: line, reason: 'Unknown deed.' };
+    const actual = SHUT_DOOR_K.has(k) ? 'shut' : 'open';
+    const ok = actual === want;
+    return { status: ok ? 'PASS' : 'FAIL', clause: line, reason: ok ? `Verified: Deed ${ROMAN[k]} (${ROOM_BY_K[k]}) has ${actual} door.` : `Refuted: Deed ${ROMAN[k]} (${ROOM_BY_K[k]}) door is ${actual}, not ${want}.` };
+  }
+  if ((m = line.match(/^ASSERT\s+light\(\s*([IVX]+)\s*,\s*(lit|dark)\s*\)$/i))) {
+    const k = ROMAN.indexOf(m[1].toUpperCase()), want = m[2].toLowerCase();
+    if (k < 0) return { status: 'FAIL', clause: line, reason: 'Unknown deed.' };
+    const rw = getRoomWitnessesAt(k);
+    const actual = rw.lit ? 'lit' : 'dark';
+    const ok = actual === want;
+    return { status: ok ? 'PASS' : 'FAIL', clause: line, reason: ok ? `Verified: ${rw.room} at Deed ${ROMAN[k]} is ${actual}.` : `Refuted: ${rw.room} at Deed ${ROMAN[k]} is ${actual}, not ${want}.` };
+  }
+  if ((m = line.match(/^ASSERT\s+alive_after\(\s*([RBIO])\s*,\s*([IVX]+)\s*\)$/i))) {
+    const P = m[1].toUpperCase(), k = ROMAN.indexOf(m[2].toUpperCase());
+    if (k < 0) return { status: 'FAIL', clause: line, reason: 'Unknown deed.' };
+    const ok = !!curLedger.states[k + 1].alive[P];
+    return { status: ok ? 'PASS' : 'FAIL', clause: line, reason: ok ? `Verified: ${WHO_NAME[P]} is alive after Deed ${ROMAN[k]}.` : `Refuted: ${WHO_NAME[P]} is dead after Deed ${ROMAN[k]}.` };
+  }
+  if ((m = line.match(/^ASSERT\s+untied_at\(\s*([RBIO])\s*,\s*([IVX]+)\s*\)$/i))) {
+    const P = m[1].toUpperCase(), k = ROMAN.indexOf(m[2].toUpperCase());
+    if (k < 0) return { status: 'FAIL', clause: line, reason: 'Unknown deed.' };
+    const tu = curLedger.states[k].tiedUntil ? curLedger.states[k].tiedUntil[P] : -1;
+    const ok = !(k < tu);
+    return { status: ok ? 'PASS' : 'FAIL', clause: line, reason: ok ? `Verified: ${WHO_NAME[P]} is unbound at Deed ${ROMAN[k]} (tiedUntil=${tu}).` : `Refuted: ${WHO_NAME[P]} is still rope-bound at Deed ${ROMAN[k]} (k=${k} < tiedUntil=${tu}).` };
+  }
+  return { status: 'FAIL', clause: line, reason: 'Syntax outside formal witness grammar (use ASSERT present/did/door/light/alive_after/untied_at or INSINUATE motive).' };
+}
+
+function validateGrammarBox() {
+  const lines = (document.getElementById('grammarInput').value || '').split('\n');
+  const res = lines.map(validateSingleClause).filter(Boolean);
+  document.getElementById('grammarResults').innerHTML = `
+    <table>
+      <thead><tr><th>Verdict</th><th>Formal Statement</th><th>House-Record Cross-Examination</th></tr></thead>
+      <tbody>
+        ${res.map(r => `<tr>
+          <td><span class="badge ${r.status === 'PASS' ? 'b-ok' : r.status === 'OPEN' ? 'b-open' : 'b-fail'}">${r.status === 'PASS' ? 'VERIFIED FACT' : r.status === 'OPEN' ? 'OPEN MOTIVE' : 'REFUTED'}</span></td>
+          <td><code>${r.clause.replace(/</g, '&lt;')}</code></td>
+          <td>${r.reason.replace(/</g, '&lt;')}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+// ============================================================================
+// STATION II: EXACT BIGINT CLIQUE COUNTER WITH ARBITRARY USER SLOT MASKS
+// ============================================================================
+// LEDGER.PAIRS order: ['R','B'], ['R','I'], ['R','O'], ['B','R'], ['B','I'], ['B','O'], ['I','R'], ['I','B'], ['I','O'], ['O','R'], ['O','B'], ['O','I']
+function pairAllowedByCustom(k, pIdx) {
+  const [A, V] = LEDGER.PAIRS[pIdx];
+  for (const r of customRules) {
+    if (r.k !== k) continue;
+    const matchA = r.doer === '*' || r.doer === A;
+    const matchV = r.vic === '*' || r.vic === V;
+    const matched = matchA && matchV;
+    if (r.mode === 'FORBID' && matched) return false;
+    if (r.mode === 'REQUIRE' && !matched) return false;
+  }
+  return true;
+}
+
+function gcdBig(a, b) {
+  a = a < 0n ? -a : a; b = b < 0n ? -b : b;
+  while (b > 0n) { const t = a % b; a = b; b = t; }
+  return a || 1n;
+}
+
+function computeExactCustomSieve() {
+  const isFilm = document.getElementById('baseRegimeSel').value === 'FILM';
+  const masks = Array.from({ length: 12 }, (_, k) =>
+    Array.from({ length: 12 }, (__, p) => pairAllowedByCustom(k, p))
+  );
+
+  // Clique 1: {KNF (k=3), STR (k=11)} -> tracks total valid & Widow: life non-void (neither KNF nor STR is O->R, pIdx=9)
+  let zKnfStr = 0n, payWidowKnfStr = 0n;
+  for (let pK = 0; pK < 12; pK++) {
+    if (!masks[3][pK]) continue;
+    const [aK, vK] = LEDGER.PAIRS[pK];
+    if (isFilm && aK === 'B') continue; // w[7]=0: Belindo never knifes
+    for (let pS = 0; pS < 12; pS++) {
+      if (!masks[11][pS]) continue;
+      const [aS, vS] = LEDGER.PAIRS[pS];
+      if (isFilm && vS === 'B') continue; // w[0]=0: Belindo never strangled
+      if (isFilm && vK === vS) continue;  // w[8]=0: distinct knifing & strangling victims
+      zKnfStr++;
+      if (!(aK === 'O' && vK === 'R') && !(aS === 'O' && vS === 'R')) payWidowKnfStr++;
+    }
+  }
+
+  // Clique 2: {GUN (k=5), TIE (k=6)} -> in FILM, VIC[TIE]==B => VIC[GUN]==B
+  let zGunTie = 0n;
+  for (let pG = 0; pG < 12; pG++) {
+    if (!masks[5][pG]) continue;
+    const [, vG] = LEDGER.PAIRS[pG];
+    for (let pT = 0; pT < 12; pT++) {
+      if (!masks[6][pT]) continue;
+      const [, vT] = LEDGER.PAIRS[pT];
+      if (isFilm && vT === 'B' && vG !== 'B') continue;
+      zGunTie++;
+    }
+  }
+
+  // Clique 3: {BLK (k=0), SLA (k=9), SNO (k=10)} -> in FILM, pSLA != pBLK && pSLA != pSNO; also track Belindo narrow non-void on SLA (vSLA != 'B')
+  let zBlkSlaSno = 0n, slaAvoidBelindo = 0n;
+  for (let p0 = 0; p0 < 12; p0++) {
+    if (!masks[0][p0]) continue;
+    for (let p9 = 0; p9 < 12; p9++) {
+      if (!masks[9][p9]) continue;
+      if (isFilm && p9 === p0) continue;
+      const [, v9] = LEDGER.PAIRS[p9];
+      for (let p10 = 0; p10 < 12; p10++) {
+        if (!masks[10][p10]) continue;
+        if (isFilm && p9 === p10) continue;
+        zBlkSlaSno++;
+        if (v9 !== 'B') slaAvoidBelindo++;
+      }
+    }
+  }
+
+  // Independent deeds: DRG(1), INC(2), PRO(4), ASL(7), SED(8)
+  const freeKs = [1, 2, 4, 7, 8];
+  let zFree = 1n;
+  let incTotal = 0n, incAvoidBelindo = 0n;
+  for (const k of freeKs) {
+    let cnt = 0n;
+    for (let p = 0; p < 12; p++) {
+      if (masks[k][p]) {
+        cnt++;
+        if (k === 2 && LEDGER.PAIRS[p][1] !== 'B') incAvoidBelindo++;
+      }
+    }
+    if (k === 2) incTotal = cnt;
+    zFree *= cnt;
+  }
+
+  const Z = zKnfStr * zGunTie * zBlkSlaSno * zFree;
+  const gW = gcdBig(payWidowKnfStr, zKnfStr || 1n);
+  const widowNum = Z === 0n ? 0n : payWidowKnfStr / gW;
+  const widowDen = Z === 0n ? 1n : zKnfStr / gW;
+  const widowPct = Z === 0n ? 0 : (Number(widowNum) / Number(widowDen)) * 100;
+
+  return { Z, widowNum, widowDen, widowPct, isFilm };
+}
+
+function addCustomRule() {
+  const mode = document.getElementById('cMode').value;
+  const k = Number(document.getElementById('cDeed').value);
+  const doer = document.getElementById('cDoer').value;
+  const vic = document.getElementById('cVic').value;
+  if (doer !== '*' && doer === vic) {
+    alert('Self-pairings are already excluded in PAE-04 (doer != victim).');
+    return;
+  }
+  customRules.push({ mode, k, doer, vic });
+  recomputeCustomSieve();
+}
+
+function clearCustomRules() {
+  customRules = [];
+  recomputeCustomSieve();
+}
+
+function removeRuleAt(idx) {
+  customRules.splice(idx, 1);
+  recomputeCustomSieve();
+}
+
+function recomputeCustomSieve() {
+  document.getElementById('customRulesPills').innerHTML = customRules.length
+    ? customRules.map((r, i) => `<span class="btn" style="margin-right:6px;" onclick="removeRuleAt(${i})" title="Click to remove">${r.mode} ${ROMAN[r.k]} (${DEED_NAMES[r.k]}): ${r.doer} → ${r.vic} ✕</span>`).join('')
+    : '<em>No custom user rules added yet (showing baseline preset). Click "+ Add Rule to Sieve" above to author one.</em>';
+
+  const res = computeExactCustomSieve();
+  const sharePct = (Number(res.Z * 1000000n / N12) / 10000).toFixed(4);
+  document.getElementById('customSieveStats').innerHTML =
+    `<b>Exact Surviving Stories Z:</b> <code>${res.Z.toLocaleString('en-US')}</code> (${sharePct}% of $12^{12}$) · ` +
+    `<b>Exact <code>Widow: life</code> Payout (f=1, q=0):</b> <code>${res.widowNum.toString()} / ${res.widowDen.toString()}</code> (<b>${res.widowPct.toFixed(4)}%</b>)`;
+  renderBourguetFolio();
+}
+
+function buildBourguetObject() {
+  const res = computeExactCustomSieve();
+  return {
+    folio: 'PAELEO-BOURGUET-CO-SIGNED-TERMINAL-SLIP/v1',
+    co_authors: ['Italo Calvino (1973/1981)', 'Watson Hartsoe (PAE-04, 2026)', (document.getElementById('readerSig').value || 'Reader').trim()],
+    pinned_engine_commit: '2f3a56e20b4ecfdaa5f7522d7741729cec9ac5ee',
+    inspected_film_address: curRank.toString(),
+    inspected_film_base12: curDigits.map(x => DIGS[x]).join(''),
+    base_regime: res.isFilm ? '5-Rule FILM' : 'Unconstrained ALL',
+    user_rules: customRules.map(r => `${r.mode} ${ROMAN[r.k]} ${r.doer}->${r.vic}`),
+    exact_survivors_Z: res.Z.toString(),
+    widow_life_fraction: `${res.widowNum.toString()}/${res.widowDen.toString()}`,
+    widow_life_percent: Number(res.widowPct.toFixed(4)),
+    accountable_clinamen: (document.getElementById('clinamenNote').value || '').trim()
+  };
+}
+
+function renderBourguetFolio() {
+  const obj = buildBourguetObject();
+  document.getElementById('bourguetPreview').textContent = JSON.stringify(obj, null, 2);
+}
+
+function downloadBourguetFolio() {
+  const obj = buildBourguetObject();
+  const txt = JSON.stringify(obj, null, 2) + '\n';
+  const blob = new Blob([txt], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `bourguet-folio-${curRank.toString()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// ============================================================================
+// STATION III: NON-DESTRUCTIVE v0.2 SEAM-REPAIR COMPARISON
+// ============================================================================
+function renderSeamComparison() {
+  if (!curLedger) return;
+  const k = Number(document.getElementById('seamDeedSel').value || 3);
+  const e = curLedger.ev[k];
+  const st = curLedger.states[k];
+  const endSt = curLedger.states[12];
+  const rw = getRoomWitnessesAt(k);
+  const lvA = st.levers ? st.levers[e.A] : { loom: 0, shrink: 0, weight: 0, tempo: 0.5, grey: 0, halo: 0, shadow: 0 };
+
+  // Seam 1: End-card diagnostic
+  const v01EndLabel = endSt.impossible.length ? '"a dead sack acted" (hardcoded for all impossible flags)' : '"no physical contradictions"';
+  const v02EndLabel = endSt.impossible.length
+    ? endSt.impossible.map(q => q.why === 'tied'
+        ? `"${WHO_NAME[q.who]} acted while rope-bound at Deed ${ROMAN[q.k]} (why:'tied')"`
+        : `"${WHO_NAME[q.who]} acted or suffered post-mortem at Deed ${ROMAN[q.k]} (why:'dead')"`).join('; ')
+    : '"no physical contradictions"';
+
+  // Seam 2: Trace discovery synchronous PLoT + Park update
+  const tracesFoundAtK = [];
+  if (rw.lit && st.traces && st.traces[rw.room]) {
+    for (const tr of st.traces[rw.room]) {
+      if (tr.k < k) tracesFoundAtK.push(tr);
+    }
+  }
+  const traceDelta = tracesFoundAtK.length
+    ? `Discovers ${tracesFoundAtK.map(t => `Deed ${ROMAN[t.k]} trace (${t.prop || DEED_NAMES[t.k]})`).join(', ')} → v0.2 synchronously updates PLoT belief[${e.A}][culprit].harm += 0.12 and appends Observation to Park stream.`
+    : `No prior room trace discovered in ${rw.room} at Deed ${ROMAN[k]} (v0.1 === v0.2 at this step).`;
+
+  // Seam 3: 7-of-7 leverComposite
+  const dyWeight = (18 * (lvA.weight || 0)).toFixed(1);
+  const rateTempo = (0.78 + 0.44 * (lvA.tempo ?? 0.5)).toFixed(3);
+
+  document.getElementById('seamComparisonMount').innerHTML = `
+    <table>
+      <thead><tr><th>Audited Code Seam</th><th>Frozen DH2027 Pin (<code>v0.1 · 2f3a56e2</code>)</th><th>Non-Destructive Studio Patch (<code>v0.2</code>)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>1. Fire End-Card Contradiction Label</b><br><code>live/film.html</code></td>
+          <td>Prints ${v01EndLabel}</td>
+          <td>Prints <b>${v02EndLabel}</b></td>
+        </tr>
+        <tr>
+          <td><b>2. Room Trace Epistemic Sync</b><br><code>live/ledger.js:90</code> (at Deed ${ROMAN[k]})</td>
+          <td>Pushes <code>tr.k</code> to <code>st.know</code> while bypassing synchronous <code>PLoT</code> &amp; <code>Park</code> stream updates.</td>
+          <td><b>${traceDelta}</b></td>
+        </tr>
+        <tr>
+          <td><b>3. Canvas Archetype Levers</b><br><code>leverComposite()</code> on Doer <code>${e.A}</code></td>
+          <td>Applies 5/7 levers (<code>loom=${(lvA.loom||0).toFixed(2)}, shrink=${(lvA.shrink||0).toFixed(2)}, grey=${(lvA.grey||0).toFixed(2)}, halo=${(lvA.halo||0).toFixed(2)}, shadow=${(lvA.shadow||0).toFixed(2)}</code>); ignores <code>weight, tempo</code> during deed.</td>
+          <td>Activates all 7/7 levers: adds vertical gravity settle <code>dy = +${dyWeight} px</code> (<code>weight=${(lvA.weight||0).toFixed(2)}</code>) &amp; phase rate <code>×${rateTempo}</code> (<code>tempo=${(lvA.tempo??0.5).toFixed(2)}</code>).</td>
+        </tr>
+        <tr>
+          <td><b>4. Stage Room / Witness / Symmetry Alignment</b><br>Deed ${ROMAN[k]} (${DEED_NAMES[k]})</td>
+          <td>2-sack Canvas crop omits third-party witnesses; <code>numbers.html</code> prints only <code>5,112,676,800</code> degree balance.</td>
+          <td><b>Site:</b> <code>${rw.room}</code> · <b>Door:</b> <code>${rw.shut ? 'shut' : 'open'}</code> · <b>Light:</b> <code>${rw.lit ? 'lit' : 'dark'}</code> · <b>Room Witnesses:</b> <code>${rw.thirdParties.length ? rw.thirdParties.map(p => WHO_NAME[p]).join(', ') : 'none'}</code> · <b>Symmetry Pair:</b> <code>5,112,676,800</code> (degree) vs. <code>746,496</code> (Calvino 4-class).</td>
+        </tr>
+      </tbody>
+    </table>
+  `;
+}
+
+function toggleTheme() {
+  const r = document.documentElement;
+  r.setAttribute('data-theme', r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+
+initSelectors();
+loadFilmFromInput();
+recomputeCustomSieve();
+</script>
+</body>
+</html>

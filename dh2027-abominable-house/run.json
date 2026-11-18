@@ -1,0 +1,1090 @@
+{
+  "swarm_id": "pae04-dh2027-paper-swarm",
+  "version": "2.0-wave4-final",
+  "executed_at": "2026-11-13T03:33:31-05:00",
+  "swarm_topology": {
+    "orchestration_specs": [
+      "SCION SWARMS/SCION_PAE04_DH2027_Paper_Swarm.poml",
+      "SCION SWARMS/SCION_DH2027_Abominable_House.xml"
+    ],
+    "waves_completed": [
+      "Wave 0: Initial Seed & Proof-Case Verification",
+      "Wave 1: Specialist State-Space Replay, Exact Sieve Algebra, Optical/Sound Audit, & Literature Grounding (#1-#26)",
+      "Wave 2: 3-Beam Competitive Manuscript Drafting + Galway Kiosk Workbench & Companion Demo (#27-#42)",
+      "Wave 3: Isolated 3-Critic Cold ADHO Peer-Review Tournament (#43-#47)",
+      "Wave 4: Surgical Repairs (50/50 Findings Closed), 4-PDF Typeset Production, Re-Verification, & Final Packaging (#48-#66)"
+    ],
+    "beam_width": 3,
+    "select_top_k": 2,
+    "roster": [
+      "coordinator",
+      "replay-lab",
+      "policy-sieve",
+      "cinema-eye",
+      "historian",
+      "dh-comparator",
+      "verifier",
+      "critic-literary",
+      "critic-method",
+      "critic-arts",
+      "monitor"
+    ]
+  },
+  "venue": {
+    "conference": "ADHO Digital Humanities 2027 (University of Galway, Ireland, June 28 - July 3, 2027)",
+    "theme": "Creativity",
+    "track": "Digital Art(s) Track",
+    "deadline": "2026-11-20T23:59:00-12:00",
+    "review_mode": "open",
+    "review_policy_url": "https://dh2027.adho.org/dh-2027-faq/",
+    "formats_built": {
+      "long_paper": {
+        "official_words": [
+          2500,
+          3000
+        ],
+        "excluded": [
+          "References",
+          "Generative AI Disclosure"
+        ]
+      },
+      "short_paper": {
+        "official_words": [
+          1000,
+          1250
+        ],
+        "excluded": [
+          "References",
+          "Generative AI Disclosure"
+        ]
+      },
+      "poster_live_demo": {
+        "official_words": [
+          500,
+          750
+        ],
+        "excluded": [
+          "References",
+          "Generative AI Disclosure"
+        ]
+      }
+    },
+    "author_identity": {
+      "name": "Watson Hartsoe",
+      "affiliation": "Digital Media Program, School of Literature, Media, and Communication, Georgia Institute of Technology, Atlanta, GA, USA",
+      "anonymization": "none (DH2027 Open Peer Review requires named authorship and self-citation)"
+    }
+  },
+  "corpus_freeze": {
+    "node_runtime": "v23.6.0",
+    "read_only_workspaces_clean": {
+      "paeleo": true,
+      "lab7": true
+    },
+    "canonical_artifact_citations": {
+      "Hartsoe_2026a": {
+        "repo": "https://github.com/hartswf0/burning-house",
+        "commit": "7d180ad6fb0d6e1924bdc232cab19d49a64ae159",
+        "role": "PAE-04 live runtime mirror and verification archive"
+      },
+      "Hartsoe_2026b": {
+        "repo": "https://github.com/hartswf0/bolas",
+        "artwork_snapshot_commit": "2f3a56e20b4ecfdaa5f7522d7741729cec9ac5ee",
+        "branch_head_commit": "d57bb5972afc6c4bf82d156f58581501b6cb511d",
+        "role": "Upstream PAE-04 artwork repository (The Burning of the Abominable House)"
+      },
+      "Hartsoe_2026c": {
+        "repo": "https://github.com/hartswf0/by-what-light",
+        "local_mirror": "lab7/by-what-light",
+        "commit": "58d3c5808f1bcdd193a55ad776e55b05ce93f82d",
+        "role": "Sibling combinatorial film architecture (By What Light, 3.79004e24 raw castings)"
+      }
+    },
+    "policies_core_script_sha256": "2684d52855f06adbb155f97d7f4710725368b07b5a1bb55b5fd675b69939e141",
+    "live_runtime_sha256": {
+      "live/kit.js": "32485768b649cccea9d441d16762a50405f9120456762b46480ead04930dd4b5",
+      "live/ledger.js": "af09d91bf71d124468d0f732f267854232a0341244f793d3f3bcdf66d07ade31",
+      "live/story.js": "e340c0bbc83579baa632503fa0fb746122b920546ff59cbf8a9a94b9a4edc842",
+      "live/agents.js": "8f476b139dc06b0d1e82659e6f9ea4bff60e0e6b0d56e1fb508a34307d285807",
+      "live/crossed.js": "31d01cadb96f15d2b4e3edd775fdfa751c7e7cc7ba46e4af67c9351211795456",
+      "live/atlas.js": "f06f388f47a70963fb35a8459838ca62930a9e0cda6a84773d88ccebb03ab528",
+      "live/atlasdata.js": "126fdf51af242f997ba190da542c13d1e347e5695de1d8dd99ea3072f580fc37",
+      "live/deeds/04-knifing.js": "bf164545932a5b375745014694b22fb89deefff21d7a60b52883f837156d902f",
+      "live/deeds/09-seduction.js": "dbb99dd3785f89e781d783c83ce2b8f43b302e74292158732826bec04213f4f0",
+      "live/policies.html": "9f0cbd3960c7fcd544884c256e0c81cadc2d8332d240ea9351b081dc59910ee9",
+      "live/film.html": "ff81b2571008ac0d98d39b599904dae1c0e56868509225d5321560e5ea18c8d1",
+      "live/numbers.html": "61c93c6b77322fb989c6d17767bcad7d7cf37b983c3c6253aecef5238ecb762e"
+    }
+  },
+  "verified_core_constants": {
+    "raw_castings_12_pow_12": 8916100448256,
+    "with_chronology_12_factorial_12_pow_12": "4270826380475341209600",
+    "calvino_1973_printed_slip": 8874296672256,
+    "film_5_rule_admissible": 2663172255744,
+    "film_factorization": "63 * 117 * 1452 * 12^5",
+    "ledger_ok_vitality_consistent": 3316025558016,
+    "film_intersect_ledger_ok": 1105927357284,
+    "balanced_symmetric_castings": 5112676800,
+    "syntactic_false_voids_in_film_ok": 78022624680,
+    "by_what_light_raw_castings": "3790040669283834371506176",
+    "widow_life_void_fractions": {
+      "unconstrained_12_pow_12": {
+        "exact": "121/144",
+        "decimal": 0.8402777777777778
+      },
+      "w7_zero_no_waldemar_victim": {
+        "exact": "22/27",
+        "decimal": 0.8148148148148148
+      },
+      "wrestler_4_rule_no_w8": {
+        "exact": "64/81",
+        "decimal": 0.7901234567901234
+      },
+      "w8_only_waldemar_max_2": {
+        "exact": "5/6",
+        "decimal": 0.8333333333333334
+      },
+      "film_5_rule_with_w8": {
+        "exact": "50/63",
+        "decimal": 0.7936507936507936
+      },
+      "waldemar_confounding_delta_50_63_minus_64_81": {
+        "exact": "+2/567",
+        "decimal": 0.003527336860670194
+      }
+    },
+    "canonical_specimens": {
+      "screened_cut": {
+        "address": "1541585241617",
+        "base12": "20A929940A95",
+        "deed_ix": "R->I (digit 0)",
+        "cut_timestamp_seconds": 141.363,
+        "film_weight": 1,
+        "film_admissible": true,
+        "ledger_impossible": [
+          {
+            "k": 8,
+            "who": "R",
+            "why": "tied"
+          }
+        ],
+        "widow_life": "voids",
+        "widow_discrepancy_with_ledger": true,
+        "hamming_sphere_132_neighbors": {
+          "totalNeighbors": 132,
+          "summaryCounts": {
+            "clearsImpossible": 15,
+            "clearsImpossibleAndKeepsFilm": 15,
+            "worsensImpossible": 9,
+            "keepsImpossibleAt1": 108,
+            "flipsFilmAdmissibility_1to0": 18,
+            "keepsFilmAdmissibility_1to1": 114,
+            "flipsWidowLife_VoidToPay": 11,
+            "flipsBelindoTourNarrow_PayToVoid": 1,
+            "flipsBelindoTourBroad_VoidToPay": 11,
+            "causesActualWidowDeathInLedger": 9,
+            "changesBarthesDominantAtXII": 90,
+            "changesKurosawaLies": 46,
+            "changesFinalBdiIntent": 101,
+            "raisesBelievabilityAboveScreened": 28,
+            "raisesStrandsHoldingTo4": 6
+          },
+          "deed_vii_false_void_neighbor": {
+            "address": "1541584246289",
+            "base12": "20A929540A95",
+            "slot_1_based": 7,
+            "from_pair": "O->R",
+            "to_pair": "B->O",
+            "film_weight": 1,
+            "ledger_impossible_count": 0,
+            "widow_life_syntactic": "voids",
+            "widow_discrepancy_with_ledger": true
+          }
+        }
+      },
+      "deed_ix_seduction_edit": {
+        "address": "1541585260625",
+        "base12": "20A92994BA95",
+        "deed_ix": "O->I (digit B)",
+        "film_weight": 1,
+        "film_admissible": true,
+        "ledger_impossible": [],
+        "widow_life": "voids",
+        "widow_discrepancy_with_ledger": true
+      },
+      "deed_iv_epistemic_pair": {
+        "voids_specimen": {
+          "address": "3399208098824",
+          "base12": "46A957AB8548",
+          "deed_iv": "O->R (digit 9)",
+          "film_admissible": true,
+          "ledger_impossible": [],
+          "kitchen_witnesses": [
+            "I"
+          ],
+          "cup_found_by_O_at_deed_v": true,
+          "know_deed_iv": [
+            "R",
+            "I",
+            "O"
+          ],
+          "widow_life": "voids"
+        },
+        "pays_specimen": {
+          "address": "3397918153736",
+          "base12": "46A657AB8548",
+          "deed_iv": "I->R (digit 6)",
+          "film_admissible": true,
+          "ledger_impossible": [],
+          "kitchen_witnesses": [],
+          "cup_found_by_O_at_deed_v": false,
+          "know_deed_iv": [
+            "R",
+            "I"
+          ],
+          "widow_life": "pays"
+        }
+      }
+    },
+    "crossed_three_deed_openings": {
+      "raw_openings_12_cubed": 1728,
+      "distinct_epistemic_signatures": 589,
+      "ledger_rejections_at_deed_iii": 0,
+      "multi_casting_classes_diverging_under_pie": "325/352"
+    }
+  },
+  "manuscripts_and_pdfs": [
+    {
+      "beam_id": "beam-3-long-paper",
+      "rank": 1,
+      "selection_status": "SELECTED_PICK_1_FLAGSHIP_LONG_PAPER",
+      "format": "Long Paper",
+      "owner": "dh-comparator",
+      "cfp_word_window": [
+        2500,
+        3000
+      ],
+      "swarm_target_word_window": [
+        2680,
+        2830
+      ],
+      "swarm_max_conservative_inline": 2940,
+      "markdown": {
+        "path": "dh2027-abominable-house/long-paper.md",
+        "bytes": 35748,
+        "sha256": "9e870c89b71baea75df1e27e1697593de311ef736bb54d605b4f861702365b61"
+      },
+      "pdf": {
+        "path": "dh2027-abominable-house/long-paper.pdf",
+        "pages": 8,
+        "bytes": 3366444,
+        "sha256": "dd99ae4c10ffd4e7ad337309d15c2619573ee5036945d6efc01230b8f16cc283"
+      },
+      "word_counts": {
+        "official_dh2027_body_headings_captions": 2799,
+        "alphanumeric_tokens": 2733,
+        "figure_captions_included": 193,
+        "title_words": 20,
+        "byline_words": 15,
+        "title_plus_byline": 35,
+        "table_cells": 100,
+        "strictest_conservative_inline": 2934,
+        "generative_ai_disclosure_excluded": 135,
+        "references_excluded": 1340
+      },
+      "citation_parity": {
+        "in_text_keys": 62,
+        "reference_entries": 62,
+        "missing": 0,
+        "uncited": 0
+      },
+      "scores": {
+        "wave_3": {
+          "critic_literary": 81.0,
+          "critic_method": 91.0,
+          "critic_arts": 84.0,
+          "mean": 85.33
+        },
+        "wave_4": {
+          "critic_literary": 97.0,
+          "critic_method": 97.0,
+          "critic_arts": 97.0,
+          "mean": 97.0
+        }
+      }
+    },
+    {
+      "beam_id": "beam-2-short-paper",
+      "rank": 2,
+      "selection_status": "SELECTED_PICK_2_TOP_SHORT_PAPER",
+      "format": "Short Paper",
+      "owner": "historian",
+      "cfp_word_window": [
+        1000,
+        1250
+      ],
+      "swarm_target_word_window": [
+        1115,
+        1155
+      ],
+      "swarm_max_conservative_inline": 1210,
+      "markdown": {
+        "path": "dh2027-abominable-house/paper.md",
+        "bytes": 16557,
+        "sha256": "1e036ab1ed56a6d7d00fd6e1e47f2c626d3c1c20004a798cc4354fc064324911"
+      },
+      "pdf": {
+        "path": "dh2027-abominable-house/paper.pdf",
+        "pages": 4,
+        "bytes": 2241465,
+        "sha256": "631a01dfbc663d09439cd278efef7e7114dd4a7ed49c785c2354edf305f669ac"
+      },
+      "word_counts": {
+        "official_dh2027_body_headings_captions": 1136,
+        "alphanumeric_tokens": 1123,
+        "figure_captions_included": 90,
+        "title_words": 14,
+        "byline_words": 15,
+        "title_plus_byline": 29,
+        "table_cells": 44,
+        "strictest_conservative_inline": 1209,
+        "generative_ai_disclosure_excluded": 124,
+        "references_excluded": 666
+      },
+      "citation_parity": {
+        "in_text_keys": 29,
+        "reference_entries": 29,
+        "missing": 0,
+        "uncited": 0
+      },
+      "scores": {
+        "wave_3": {
+          "critic_literary": 87.0,
+          "critic_method": 83.0,
+          "critic_arts": 79.0,
+          "mean": 83.0
+        },
+        "wave_4": {
+          "critic_literary": 97.0,
+          "critic_method": 93.0,
+          "critic_arts": 93.0,
+          "mean": 94.33
+        }
+      },
+      "companion_files": [
+        "dh2027-abominable-house/ai-use.md"
+      ]
+    },
+    {
+      "beam_id": "companion-live-demo",
+      "rank": "companion",
+      "selection_status": "SELECTED_COMPANION_POSTER_LIVE_DEMO",
+      "format": "Poster / Live Installation Demo Abstract",
+      "owner": [
+        "dh-comparator",
+        "cinema-eye"
+      ],
+      "cfp_word_window": [
+        500,
+        750
+      ],
+      "swarm_target_word_window": [
+        580,
+        680
+      ],
+      "swarm_max_conservative_inline": 729,
+      "markdown": {
+        "path": "dh2027-abominable-house/poster-demo.md",
+        "bytes": 10179,
+        "sha256": "fb4b28fe5d27b26ac97cf86c3d78aec55f95ef8746f528e938c965d27303c31f"
+      },
+      "pdf": {
+        "path": "dh2027-abominable-house/poster-demo.pdf",
+        "pages": 3,
+        "bytes": 1044515,
+        "sha256": "d3bed02cb1e90e3c21e9bb3405427adb4e7b7f04199eba67bffda0da2dcddd8e"
+      },
+      "word_counts": {
+        "official_dh2027_body_headings_captions": 627,
+        "alphanumeric_tokens": 608,
+        "figure_captions_included": 76,
+        "title_words": 15,
+        "byline_words": 17,
+        "title_plus_byline": 32,
+        "table_cells": 0,
+        "strictest_conservative_inline": 659,
+        "generative_ai_disclosure_excluded": 81,
+        "references_excluded": 476
+      },
+      "citation_parity": {
+        "in_text_keys": 20,
+        "reference_entries": 20,
+        "missing": 0,
+        "uncited": 0
+      },
+      "scores": {
+        "wave_3": {
+          "critic_literary": 80.0,
+          "critic_method": 83.0,
+          "critic_arts": 72.5,
+          "mean": 78.5
+        },
+        "wave_4": {
+          "critic_literary": 97.0,
+          "critic_method": 96.0,
+          "critic_arts": 90.0,
+          "mean": 94.33
+        }
+      },
+      "companion_files": [
+        "dh2027-abominable-house/side-panel-guide.html"
+      ]
+    },
+    {
+      "beam_id": "beam-1-short-paper-archived",
+      "rank": 3,
+      "selection_status": "ARCHIVED_HELD_BEAM_1_BACKUP",
+      "format": "Short Paper (Held / Archived)",
+      "owner": "policy-sieve",
+      "cfp_word_window": [
+        1000,
+        1250
+      ],
+      "swarm_target_word_window": [
+        1115,
+        1155
+      ],
+      "swarm_max_conservative_inline": 1210,
+      "markdown": {
+        "path": "dh2027-abominable-house/proposal.md",
+        "bytes": 14019,
+        "sha256": "6aa5a714d7c7f8081ff77a526ba2c02ac3f0efd201675b765ac8c62a20969587"
+      },
+      "pdf": {
+        "path": "dh2027-abominable-house/proposal.pdf",
+        "pages": 3,
+        "bytes": 2927214,
+        "sha256": "04e2d0c1d3b718aa5385c205bf484dea992d59071d20a9759d452cd79066d56c"
+      },
+      "word_counts": {
+        "official_dh2027_body_headings_captions": 1142,
+        "alphanumeric_tokens": 1110,
+        "figure_captions_included": 113,
+        "title_words": 12,
+        "byline_words": 15,
+        "title_plus_byline": 27,
+        "table_cells": 39,
+        "strictest_conservative_inline": 1208,
+        "generative_ai_disclosure_excluded": 127,
+        "references_excluded": 444
+      },
+      "citation_parity": {
+        "in_text_keys": 21,
+        "reference_entries": 21,
+        "missing": 0,
+        "uncited": 0
+      },
+      "scores": {
+        "wave_3": {
+          "critic_literary": 70.0,
+          "critic_method": 73.0,
+          "critic_arts": 75.0,
+          "mean": 72.67
+        },
+        "wave_4": {
+          "critic_literary": 83.0,
+          "critic_method": 83.0,
+          "critic_arts": 82.0,
+          "mean": 82.67
+        }
+      }
+    }
+  ],
+  "cold_peer_review_tournament": {
+    "scale": "Official ADHO DH2027 discrete rubric {0, 3, 6, 8, 10} across 6 weighted criteria -> /100",
+    "isolated_cold_critics": true,
+    "rounds_completed": 2,
+    "findings_total": 50,
+    "findings_closed": 50,
+    "unresolved_blockers_or_majors": 0,
+    "regressions": 0,
+    "critics": [
+      {
+        "id": "critic-literary",
+        "file": {
+          "path": "dh2027-abominable-house/reviews/critic-literary.md",
+          "bytes": 50004,
+          "sha256": "c7cb0715ec5c43aaaee793aa9c7233f22486e2a0f89f11b23f2f5fe1f0e93cfd"
+        },
+        "findings_closed": "20/20",
+        "wave_3_scores": {
+          "long-paper": {
+            "weighted": 81.0,
+            "rubric": [
+              10,
+              8,
+              8,
+              8,
+              6,
+              8
+            ]
+          },
+          "paper": {
+            "weighted": 87.0,
+            "rubric": [
+              10,
+              8,
+              8,
+              10,
+              8,
+              8
+            ]
+          },
+          "proposal": {
+            "weighted": 70.0,
+            "rubric": [
+              8,
+              8,
+              6,
+              6,
+              6,
+              8
+            ]
+          },
+          "poster-demo": {
+            "weighted": 80.0,
+            "rubric": [
+              10,
+              6,
+              8,
+              8,
+              8,
+              8
+            ]
+          }
+        },
+        "wave_4_scores": {
+          "long-paper": {
+            "weighted": 97.0,
+            "rubric": [
+              10,
+              10,
+              10,
+              10,
+              8,
+              10
+            ]
+          },
+          "paper": {
+            "weighted": 97.0,
+            "rubric": [
+              10,
+              10,
+              10,
+              10,
+              8,
+              10
+            ]
+          },
+          "proposal": {
+            "weighted": 83.0,
+            "rubric": [
+              8,
+              10,
+              8,
+              6,
+              8,
+              10
+            ]
+          },
+          "poster-demo": {
+            "weighted": 97.0,
+            "rubric": [
+              10,
+              10,
+              10,
+              8,
+              10,
+              10
+            ]
+          }
+        },
+        "verdict": "UNCONDITIONAL PASS"
+      },
+      {
+        "id": "critic-method",
+        "file": {
+          "path": "dh2027-abominable-house/reviews/critic-method.md",
+          "bytes": 42105,
+          "sha256": "7c961cd8a764f0d3b94a4888393676b9d0f8aa29551f74d80c962b90d2c76a70"
+        },
+        "findings_closed": "10/10",
+        "wave_3_scores": {
+          "long-paper": {
+            "weighted": 91.0,
+            "rubric": [
+              10,
+              10,
+              10,
+              6,
+              8,
+              10
+            ]
+          },
+          "paper": {
+            "weighted": 83.0,
+            "rubric": [
+              10,
+              8,
+              8,
+              6,
+              8,
+              10
+            ]
+          },
+          "proposal": {
+            "weighted": 73.0,
+            "rubric": [
+              8,
+              8,
+              6,
+              6,
+              8,
+              8
+            ]
+          },
+          "poster-demo": {
+            "weighted": 83.0,
+            "rubric": [
+              10,
+              8,
+              8,
+              6,
+              8,
+              10
+            ]
+          }
+        },
+        "wave_4_scores": {
+          "long-paper": {
+            "weighted": 97.0,
+            "rubric": [
+              10,
+              10,
+              10,
+              10,
+              8,
+              10
+            ]
+          },
+          "paper": {
+            "weighted": 93.0,
+            "rubric": [
+              10,
+              8,
+              10,
+              10,
+              8,
+              10
+            ]
+          },
+          "proposal": {
+            "weighted": 83.0,
+            "rubric": [
+              8,
+              8,
+              8,
+              10,
+              8,
+              8
+            ]
+          },
+          "poster-demo": {
+            "weighted": 96.0,
+            "rubric": [
+              10,
+              8,
+              10,
+              10,
+              10,
+              10
+            ]
+          }
+        },
+        "verdict": "UNCONDITIONAL PASS"
+      },
+      {
+        "id": "critic-arts",
+        "file": {
+          "path": "dh2027-abominable-house/reviews/critic-arts.md",
+          "bytes": 22805,
+          "sha256": "5204070ca3f182c9ef390d426b81e7a449e6ba23c2c9410a2774d9edb65702da"
+        },
+        "findings_closed": "20/20",
+        "wave_3_scores": {
+          "long-paper": {
+            "weighted": 84.0,
+            "rubric": [
+              10,
+              8,
+              8,
+              6,
+              10,
+              8
+            ]
+          },
+          "paper": {
+            "weighted": 79.0,
+            "rubric": [
+              10,
+              8,
+              8,
+              6,
+              8,
+              6
+            ]
+          },
+          "proposal": {
+            "weighted": 75.0,
+            "rubric": [
+              8,
+              8,
+              8,
+              6,
+              8,
+              6
+            ]
+          },
+          "poster-demo": {
+            "weighted": 72.5,
+            "rubric": [
+              10,
+              8,
+              6,
+              3,
+              8,
+              8
+            ]
+          }
+        },
+        "wave_4_scores": {
+          "long-paper": {
+            "weighted": 97.0,
+            "rubric": [
+              10,
+              10,
+              10,
+              8,
+              10,
+              10
+            ]
+          },
+          "paper": {
+            "weighted": 93.0,
+            "rubric": [
+              10,
+              8,
+              10,
+              10,
+              8,
+              10
+            ]
+          },
+          "proposal": {
+            "weighted": 82.0,
+            "rubric": [
+              8,
+              8,
+              8,
+              8,
+              8,
+              10
+            ]
+          },
+          "poster-demo": {
+            "weighted": 90.0,
+            "rubric": [
+              10,
+              8,
+              10,
+              8,
+              8,
+              10
+            ]
+          }
+        },
+        "verdict": "UNCONDITIONAL PASS"
+      }
+    ],
+    "portfolio_selection": {
+      "select_top_k": 2,
+      "selected_rank_1": {
+        "beam": "long-paper.md / long-paper.pdf",
+        "wave_3_mean": 85.33,
+        "wave_4_mean": 97.0
+      },
+      "selected_rank_2": {
+        "beam": "paper.md / paper.pdf + ai-use.md",
+        "wave_3_mean": 83.0,
+        "wave_4_mean": 94.33
+      },
+      "selected_companion": {
+        "beam": "poster-demo.md / poster-demo.pdf + side-panel-guide.html",
+        "wave_3_mean": 78.5,
+        "wave_4_mean": 94.33
+      },
+      "archived_rank_3": {
+        "beam": "proposal.md / proposal.pdf",
+        "wave_3_mean": 72.67,
+        "wave_4_mean": 82.67
+      },
+      "conftool_submission_options": {
+        "option_a_flagship_recommended": "Submit long-paper.pdf (Long Paper) + poster-demo.pdf (Companion Live Installation Demo) if PAE-04 is Watson Hartsoe's sole primary paper at DH2027.",
+        "option_b_dual_project_quota_safe": "Submit poster-demo.pdf (Live Installation Demo) for PAE-04 if Watson Hartsoe is already sole presenting author on a Long or Short Paper for By What Light.",
+        "option_c_short_paper_alternative": "Submit paper.pdf (Short Paper) + poster-demo.pdf (Companion Live Installation Demo) if a 10-minute Short Paper slot is preferred over a 20-minute Long Paper slot.",
+        "anti_overlap_rule": "Never submit long-paper.pdf and paper.pdf concurrently."
+      }
+    },
+    "criterion_weights": {
+      "C1_relevance": 0.2,
+      "C2a_scholarly_literary_grounding": 0.2,
+      "C3a_methodological_rigor": 0.2,
+      "C4_argument_and_evidence": 0.15,
+      "C5_clarity_and_craft": 0.15,
+      "C6_open_science_and_artifact_access": 0.1
+    }
+  },
+  "exhibits": [
+    {
+      "path": "dh2027-abominable-house/exhibit/deed-iv-a-3399208098824.png",
+      "bytes": 2136055,
+      "sha256": "da6f2fdd2ebdbc9a5aecb733f7c2ad8ceae5da2aa32e831e4fc7d4d0e1d92a8c",
+      "format": "PNG",
+      "width_px": 1920,
+      "height_px": 1080,
+      "dimensions": "1920x1080"
+    },
+    {
+      "path": "dh2027-abominable-house/exhibit/deed-iv-b-3397918153736.png",
+      "bytes": 2121192,
+      "sha256": "2abead3587840be96e90e6b6cbcc1acc23ab1304960f17c4bca91d43d85a1e38",
+      "format": "PNG",
+      "width_px": 1920,
+      "height_px": 1080,
+      "dimensions": "1920x1080"
+    },
+    {
+      "path": "dh2027-abominable-house/exhibit/deed-vii-tying-1541585241617.png",
+      "bytes": 1491053,
+      "sha256": "f0429bc01858a0202e152887033224a42f868e1d9116643fa26c7c29e017d428",
+      "format": "PNG",
+      "width_px": 1920,
+      "height_px": 1080,
+      "dimensions": "1920x1080"
+    },
+    {
+      "path": "dh2027-abominable-house/exhibit/deed-viii-curtain-1541585241617.png",
+      "bytes": 2665953,
+      "sha256": "3d490c38735a1864a482b3bffe5acc640d21bda0bce1a195ed21a98b8b63af11",
+      "format": "PNG",
+      "width_px": 1920,
+      "height_px": 1080,
+      "dimensions": "1920x1080"
+    },
+    {
+      "path": "dh2027-abominable-house/exhibit/fig-four-projections.png",
+      "bytes": 706820,
+      "sha256": "3582047cb86ba5931baf668f808edc430844132c846746fc9004873ad503eb6a",
+      "format": "PNG",
+      "width_px": 2400,
+      "height_px": 1580,
+      "dimensions": "2400x1580"
+    },
+    {
+      "path": "dh2027-abominable-house/exhibit/fig-four-projections.svg",
+      "bytes": 15015,
+      "sha256": "e7831691b6387ed0a87a3ef9281f9b4d26a79c9a3e4defa0dca19820f20558ea",
+      "format": "SVG",
+      "viewBox": "0 0 1200 790"
+    },
+    {
+      "path": "dh2027-abominable-house/exhibit/fig-policies-sieve.png",
+      "bytes": 207897,
+      "sha256": "9814cae18e96920ba097d978ee6e87ce55bb1e0e3eca4498f80ec3a08cb895a6",
+      "format": "PNG",
+      "width_px": 2012,
+      "height_px": 1523,
+      "dimensions": "2012x1523"
+    },
+    {
+      "path": "dh2027-abominable-house/exhibit/fig1-a-1541585241617.png",
+      "bytes": 2259882,
+      "sha256": "9cc8065b81b1e9c44cc00c054da4497af5d9adecda203760a60ba101fed6f3ea",
+      "format": "PNG",
+      "width_px": 1920,
+      "height_px": 1080,
+      "dimensions": "1920x1080"
+    },
+    {
+      "path": "dh2027-abominable-house/exhibit/fig1-b-1541585260625.png",
+      "bytes": 2212052,
+      "sha256": "3dd25d0b0b202d1d0077bd5d6dfe3a37f0515edcec6017ae10c3bdde6181d272",
+      "format": "PNG",
+      "width_px": 1920,
+      "height_px": 1080,
+      "dimensions": "1920x1080"
+    },
+    {
+      "path": "dh2027-abominable-house/exhibit/tzero-ix-1541585241617.png",
+      "bytes": 1095707,
+      "sha256": "d5c5ca52f75f4dc128c5daaf870f9c9d88ba6d09c4bf18c1b6a10179db57f6da",
+      "format": "PNG",
+      "width_px": 1920,
+      "height_px": 1330,
+      "dimensions": "1920x1330"
+    }
+  ],
+  "deliverables": {
+    "companion_kiosk_workbench": {
+      "path": "dh2027-abominable-house/side-panel-guide.html",
+      "bytes": 91591,
+      "sha256": "00713c5e3813469b6769312caa723961e3e2506fc9ab2b2ac25a809429219514"
+    },
+    "evidence_ledger_jsonl": {
+      "path": "dh2027-abominable-house/evidence.jsonl",
+      "bytes": 17789,
+      "sha256": "b7c493228c99f4e6af9c44e021bc138870638606e7f3a081b118df415578d177",
+      "record_count": 14,
+      "claim_ids": [
+        "CL-01",
+        "CL-02",
+        "CL-03",
+        "CL-04",
+        "CL-05",
+        "CL-06",
+        "CL-07",
+        "CL-08",
+        "CL-09",
+        "CL-10",
+        "CL-11",
+        "CL-12",
+        "CL-13",
+        "CL-14"
+      ]
+    },
+    "evidence_narrative": {
+      "path": "dh2027-abominable-house/evidence.md",
+      "bytes": 22144,
+      "sha256": "a88c5102dc3b5e2875469680426f75787475b7fb4d6910f0e4494c2c16241d3f"
+    },
+    "ai_disclosure_standalone": {
+      "path": "dh2027-abominable-house/ai-use.md",
+      "bytes": 22463,
+      "sha256": "ef90754c357fbc4ae8e6521c972026a9d1150f6a2bc0b8287498bc577973852b"
+    },
+    "verified_bibliography": {
+      "path": "dh2027-abominable-house/sources.md",
+      "bytes": 40548,
+      "sha256": "a3540f7b8dcb57ae669abb3d9ef1520aab63cce88d1e7903827f11b3ffd3e32a"
+    },
+    "computational_method_specification": {
+      "path": "dh2027-abominable-house/method.md",
+      "bytes": 20038,
+      "sha256": "e611985a71ca3b1e76c4184445a368eb20bf9eb9f208b907cf94324ac12e57d9"
+    },
+    "reproduction_and_gate_scripts": {
+      "reproduce_all_beams": {
+        "path": "dh2027-abominable-house/reproduce.cjs",
+        "bytes": 73627,
+        "sha256": "2a04da30c11c4451c220a3f67f6b22f0416bce93429c2279bb9e720327b6f1cf",
+        "read_only_by_default": true,
+        "write_flag": "--write-json <path>",
+        "command": "node dh2027-abominable-house/reproduce.cjs paeleo/abominable-house/live"
+      },
+      "check_pae04_screened_cut": {
+        "path": "dh2027-abominable-house/check-pae04.cjs",
+        "bytes": 9067,
+        "sha256": "697923770252fa737919f2f8faf51f50527c7273886ae5a56dfe0148bf3e4ecc",
+        "command": "node dh2027-abominable-house/check-pae04.cjs paeleo/abominable-house/live"
+      },
+      "reproduce_deed_iv_pair": {
+        "path": "dh2027-abominable-house/reproduce-deed-iv.cjs",
+        "bytes": 3171,
+        "sha256": "24748ccaea5ca82967aefe7297f8419959057e12d653564629cfc7c60a5f0094",
+        "command": "node dh2027-abominable-house/reproduce-deed-iv.cjs paeleo/abominable-house/live"
+      },
+      "check_all_manuscripts_gate": {
+        "path": "dh2027-abominable-house/working/check-all-manuscripts.cjs",
+        "bytes": 54301,
+        "sha256": "b1dccfa67458e57d79dca99d0cee366abf56e0edd6180397bd49980aaacbc7bd",
+        "command": "node dh2027-abominable-house/working/check-all-manuscripts.cjs"
+      },
+      "render_pdfs_pipeline": {
+        "path": "dh2027-abominable-house/working/render-pdfs.py",
+        "bytes": 33168,
+        "sha256": "0fe633e48b0af187c41293cd0bf1d83d93af15100d7d245f4f5b669beaf903f4",
+        "command": "python3 dh2027-abominable-house/working/render-pdfs.py dh2027-abominable-house/long-paper.md dh2027-abominable-house/long-paper.pdf dh2027-abominable-house/paper.md dh2027-abominable-house/paper.pdf dh2027-abominable-house/proposal.md dh2027-abominable-house/proposal.pdf dh2027-abominable-house/poster-demo.md dh2027-abominable-house/poster-demo.pdf"
+      }
+    },
+    "machine_outputs_and_audits": {
+      "replay_metrics_json": {
+        "path": "dh2027-abominable-house/working/replay-metrics.json",
+        "bytes": 523242,
+        "sha256": "4a1078e0ca18ac934ee7bfee284704d456c0e6c2a9cb8ffa0e08f3392c826f3e"
+      },
+      "policy_ablations_json": {
+        "path": "dh2027-abominable-house/working/policy-ablations.json",
+        "bytes": 780545,
+        "sha256": "2fb31a03576d2662a19e098a6061f1226a788039a64b984bf2d3bf7b101231ec"
+      },
+      "proof_output_json": {
+        "path": "dh2027-abominable-house/proof-output.json",
+        "bytes": 7460,
+        "sha256": "69844cb7adb7166360d77d79eed075668047a1993795e0c9e4854c83fae4787e"
+      },
+      "reentry_deed_iv_output_json": {
+        "path": "dh2027-abominable-house/reentry-deed-iv-output.json",
+        "bytes": 1532,
+        "sha256": "2c72c24c4de431e1a023538acc37fd347ee10eed195361d8c946e907227e7ab3"
+      },
+      "replay_audit_markdown": {
+        "path": "dh2027-abominable-house/working/replay.md",
+        "bytes": 38694,
+        "sha256": "d3273264086a8659cfcbfbfb20e6a950ade428c61680ca519fbe6a3b1179e560"
+      },
+      "wave_1_audit": {
+        "path": "dh2027-abominable-house/working/wave1-audit.md",
+        "bytes": 20228,
+        "sha256": "c3d636d28bb888e1e8132b61b766f60322492f805e56aa9803bfac7058464e22"
+      },
+      "wave_2_audit": {
+        "path": "dh2027-abominable-house/working/wave2-audit.md",
+        "bytes": 12090,
+        "sha256": "63601a4cd5abac80f776c346367d961e2dad8023ac3c7a10dab1d5b7d014ad7c"
+      },
+      "wave_4_audit": {
+        "path": "dh2027-abominable-house/working/wave4-audit.md",
+        "bytes": 4174,
+        "sha256": "ab292a4f84fcd6f72b20171aff838ef6c8f7cc749717623753d7e293ebf85ed8"
+      }
+    },
+    "review_synthesis_and_handoff_docs": {
+      "reviews_master": {
+        "path": "dh2027-abominable-house/reviews.md",
+        "bytes": 14771,
+        "sha256": "34c0b4eca19b1df070121c0330fb1a74374caa4d08b8fb69009bb2c4bbaab492"
+      },
+      "review_executive_mirror": {
+        "path": "dh2027-abominable-house/review.md",
+        "bytes": 3676,
+        "sha256": "066ff0896c225697365ed66abeecb4816975cd03b04999183e8d69e74b2c8fba"
+      },
+      "author_handoff_guide": {
+        "path": "dh2027-abominable-house/author-handoff.md",
+        "bytes": 12789,
+        "sha256": "f6b2fc4b7e32d03c94981da86e0cfa2bce2eeedcd2d9b1656769f3ff95ce646d"
+      }
+    }
+  },
+  "verdict": "READY"
+}

@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cold Peer Review — Computational Method &amp; Combinatorics Referee — burning-house</title>
+  <meta name="description" content="Independent ADHO rubric verification of exact BigInt counts, closed-form policy fractions, base-12 codecs, and MCTS/PIE claims." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Specialist Audits &amp; Wave Logs</div>
+        <div class="rail-stats">
+          <span>5,407 words</span>
+          <span>· ~24 min read</span>
+          <span>· 28 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#1-executive-verdict-select-top-k-2-portfolio-ranking">1. Executive Verdict &amp; select_top_k = 2 Portfolio Ranking</a></li>
+<li class="toc-item lvl-3"><a href="#official-adho-dh2027-scoring-matrix-0-3-6-8-10-discrete-scale">Official ADHO DH2027 Scoring Matrix ({0, 3, 6, 8, 10} Discrete Scale)</a></li>
+<li class="toc-item lvl-3"><a href="#justification-for-select-top-k-2-long-papermd-1-papermd-2-proposalmd-dro">Justification for select_top_k = 2 (long-paper.md #1, paper.md #2, proposal.md Dropped)</a></li>
+<li class="toc-item lvl-2"><a href="#2-per-manuscript-criterion-breakdown">2. Per-Manuscript Criterion Breakdown</a></li>
+<li class="toc-item lvl-3"><a href="#21-beam-3-long-papermd-910-100">2.1 Beam 3 — long-paper.md (91.0 / 100)</a></li>
+<li class="toc-item lvl-3"><a href="#22-beam-2-papermd-ai-usemd-830-100">2.2 Beam 2 — paper.md + ai-use.md (83.0 / 100)</a></li>
+<li class="toc-item lvl-3"><a href="#23-beam-1-proposalmd-730-100">2.3 Beam 1 — proposal.md (73.0 / 100)</a></li>
+<li class="toc-item lvl-3"><a href="#24-companion-poster-live-demo-poster-demomd-830-100">2.4 Companion Poster / Live Demo — poster-demo.md (83.0 / 100)</a></li>
+<li class="toc-item lvl-2"><a href="#3-independent-computational-verification-ledger">3. Independent Computational Verification Ledger</a></li>
+<li class="toc-item lvl-3"><a href="#31-combinatorial-stemma-exact-sieves-actuarial-sensitivity-f-1-q-0">3.1 Combinatorial Stemma, Exact Sieves, &amp; Actuarial Sensitivity (f = 1, q = 0)</a></li>
+<li class="toc-item lvl-3"><a href="#32-address-involution-pi-specimens-cognitive-equations-wordsha-audits">3.2 Address Involution \pi, Specimens, Cognitive Equations, &amp; Word/SHA Audits</a></li>
+<li class="toc-item lvl-2"><a href="#4-defect-register-blocker-major-minor-with-exact-locators-fixes">4. Defect Register (BLOCKER, MAJOR, MINOR) with Exact Locators &amp; Fixes</a></li>
+<li class="toc-item lvl-3"><a href="#blocker-defects">BLOCKER Defects</a></li>
+<li class="toc-item lvl-4"><a href="#b-m1-non-anonymized-author-metadata-self-citations-and-github-urls-acros">[B-M1] Non-Anonymized Author Metadata, Self-Citations, and GitHub URLs Across Double-Blind Submission Files</a></li>
+<li class="toc-item lvl-3"><a href="#major-defects">MAJOR Defects</a></li>
+<li class="toc-item lvl-4"><a href="#m-m1-broken-filmhtmln-fragment-syntax-rolls-a-random-film-instead-of-loa">[M-M1] Broken film.html#&lt;n&gt; Fragment Syntax Rolls a Random Film Instead of Loading Specimen n</a></li>
+<li class="toc-item lvl-4"><a href="#m-m2-companion-side-panel-guidehtml-ships-wrong-card-04-equations-wrong">[M-M2] Companion side-panel-guide.html Ships Wrong Card 04 Equations, Wrong Module Attribution, Fabricated AUD / strands / levers Specimen Readouts, Wrong Tier Cutoffs, Nonexistent Archetypes, and an Invariant PIE Mock Calculator</a></li>
+<li class="toc-item lvl-4"><a href="#m-m3-false-algorithmic-prng-provenance-in-ai-usemd-cryptographic-layer-b">[M-M3] False Algorithmic &amp; PRNG Provenance in ai-use.md Cryptographic Layer B Table</a></li>
+<li class="toc-item lvl-4"><a href="#m-m4-offline-kiosk-claim-vs-live-google-fonts-https-dependency-broken-na">[M-M4] Offline Kiosk Claim vs Live Google Fonts HTTPS Dependency &amp; Broken Nav Target</a></li>
+<li class="toc-item lvl-3"><a href="#minor-defects">MINOR Defects</a></li>
+<li class="toc-item lvl-4"><a href="#m-m1-inverted-hartsoe-2026a-vs-hartsoe-2026b-citation-keys-across-manusc">[m-M1] Inverted Hartsoe (2026a) vs Hartsoe (2026b) Citation Keys Across Manuscripts</a></li>
+<li class="toc-item lvl-4"><a href="#m-m2-archive-cardinality-conflation-6030-map-corpus-vs-91125-six-memos-m">[m-M2] Archive Cardinality Conflation (6,030 MAP Corpus vs 91/125 Six Memos MAP-Elites Grid) &amp; Rollout Split Precision</a></li>
+<li class="toc-item lvl-4"><a href="#m-m3-unimplemented-untied-t-zero-conditioning-undefined-pie-axes-in-prop">[m-M3] Unimplemented &quot;untied&quot; T ZERO Conditioning &amp; Undefined PIE Axes in proposal.md</a></li>
+<li class="toc-item lvl-4"><a href="#m-m4-telegraphic-dpaydq-0-notation-in-papermd">[m-M4] Telegraphic dPay/dq &gt; 0 Notation in paper.md</a></li>
+<li class="toc-item lvl-4"><a href="#m-m5-unconditional-workspace-write-side-effect-in-reproducecjs">[m-M5] Unconditional Workspace Write Side-Effect in reproduce.cjs</a></li>
+<li class="toc-item lvl-2"><a href="#5-wave-4-cold-re-verification-final-adho-sign-off">5. Wave 4 Cold Re-Verification &amp; Final ADHO Sign-Off</a></li>
+<li class="toc-item lvl-3"><a href="#51-defect-closure-matrix-10-10-resolved-0-open-defects-0-regressions">5.1 Defect Closure Matrix (10 / 10 Resolved · 0 Open Defects · 0 Regressions)</a></li>
+<li class="toc-item lvl-3"><a href="#52-final-post-repair-adho-discrete-scores-0-3-6-8-10-select-top-k-2-sign">5.2 Final Post-Repair ADHO Discrete Scores ({0, 3, 6, 8, 10}) &amp; select_top_k = 2 Sign-Off</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Specialist Audits &amp; Wave Logs · dh2027-abominable-house/reviews/critic-method.md</div>
+        <h1 class="doc-title">Cold Peer Review — Computational Method &amp; Combinatorics Referee</h1>
+        <p class="doc-subtitle">Independent ADHO rubric verification of exact BigInt counts, closed-form policy fractions, base-12 codecs, and MCTS/PIE claims.</p>
+        <div class="doc-byline">
+          <span>5,407 words · ~24 min read · 28 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/reviews/critic-method.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/reviews/critic-method.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="wave-3-cold-adversarial-peer-review-computational-humanities-probabilist">Wave 3 Cold Adversarial Peer Review — Computational Humanities &amp; Probabilistic Modeling (<code>critic-method</code>)</h1>
+<p><strong>Conference:</strong> ADHO Digital Humanities 2027 (University of Galway · Theme: <em>Creativity</em> · Track: Digital Art(s))<br />
+<strong>Reviewer Role:</strong> <code>critic-method</code> — Computational Humanities, Combinatorial Sieves, &amp; Probabilistic Cognitive Modeling<br />
+<strong>Audit Posture:</strong> Strictly isolated cold audit. Zero working notes or prior reviews consulted; all claims independently tested via read-only execution against <code>/Users/gaia/burning house/paeleo/abominable-house/live/</code> and custom <code>BigInt</code> rational/DP solvers.</p>
+<hr />
+<h2 id="1-executive-verdict-select-top-k-2-portfolio-ranking">1. Executive Verdict &amp; <code>select_top_k = 2</code> Portfolio Ranking<a class="h-anchor" href="#1-executive-verdict-select-top-k-2-portfolio-ranking" aria-label="Link to section">#</a></h2>
+<p>The core mathematical, combinatorial, and algorithmic substrate of <em>The Burning of the Abominable House</em> (<code>PAE-04</code>) is <strong>100% genuine and computationally exact</strong>. Across all four manuscripts, <code>evidence.md</code>, <code>evidence.jsonl</code>, <code>reproduce.cjs</code>, <code>check-pae04.cjs</code>, and <code>reproduce-deed-iv.cjs</code>, <strong>not a single core theorem, <span class="md-math">12<sup>12</sup></span> sieve denominator, exact rational payout fraction, forward-vitality dynamic-programming state count, involution address, Hamming-1 neighbor count, or runtime timeline duration could be falsified</strong> when tested cold against <code>live/ledger.js</code>, <code>live/story.js</code>, <code>live/agents.js</code>, <code>live/crossed.js</code>, <code>live/policies.html</code>, and <code>live/film.html</code>.</p>
+<p>However, cold source-level auditing uncovered <strong>1 <code>BLOCKER</code></strong>, <strong>4 <code>MAJOR</code> defects</strong>, and <strong>5 <code>MINOR</code> defects</strong> concentrated in <strong>reproducibility URLs, algorithmic provenance disclosures, and the companion HTML inspector (<code>side-panel-guide.html</code>)</strong>:
+1. <strong><code>BLOCKER</code> (<code>[B-M1]</code>):</strong> Double-blind anonymization exposure across all four manuscripts and <code>ai-use.md</code> (explicit author byline, self-citations, and <code>hartswf0.github.io</code> URLs).
+2. <strong><code>MAJOR</code> (<code>[M-M1]</code>):</strong> Broken deep-link URL syntax (<code>live/film.html#&lt;n&gt;</code> instead of <code>live/film.html?n=&lt;n&gt;</code>) in <code>long-paper.md:14,18</code>, <code>proposal.md:16</code>, <code>poster-demo.md:12</code>, and <code>evidence.jsonl:3,4,6</code>. Because <code>live/film.html:682-685</code> parses <code>location.search</code> (<code>?n=</code>) and ignores <code>location.hash</code>, clicking <code>film.html#1541585241617</code> in the opening paragraph of <code>long-paper.md</code> rolls a <strong>uniformly random film</strong> instead of specimen <code>#1541585241617</code>.
+3. <strong><code>MAJOR</code> (<code>[M-M2]</code>):</strong> Companion <code>side-panel-guide.html</code> (<code>Card 04: THE AUDIENCE</code>, <code>Card 02: PIE</code>, <code>Card 05</code>, <code>Card 07</code>, and <code>SPECIMENS</code>) states <strong>four mathematically wrong formulas</strong> (<code>-ln P</code> instead of base-12 capped <code>-log2(P)/log2(12)</code>, <code>Jensen–Shannon</code> instead of summed <code>KL</code>, survival hazard instead of binary Shannon entropy <span class="md-math">H<sub>b</sub>(p<sub>d</sub>)</span>, omniscient-vs-watcher state divergence instead of <code>pH * (1 - m_harm)</code>), attributes <code>CROSSED.audience</code> to the wrong file (<code>story.js</code> instead of <code>crossed.js</code>), hardcodes hand-computed <code>surprise = 2.00</code> and <code>2.49</code> exceeding <code>crossed.js:32</code>&lsquo;s hard <code>1.50</code> ceiling, misreports <code>CROSSED.strands</code> tiers for both Deed <code>IV</code> specimens, and models <code>PIE</code> <code>I</code>-dial sensitivity on a deed (<code>IX Seduction</code>) where <span class="md-math">\partial U/\partial I \equiv 0</span> in <code>agents.js:17-24</code>.
+4. <strong><code>MAJOR</code> (<code>[M-M3]</code>):</strong> <code>ai-use.md:49,51</code> makes <strong>false algorithmic and PRNG provenance claims</strong> in its cryptographic Layer B table—asserting that <code>live/crossed.js</code> implements <code>UCT tree search</code> with a <code>Deterministic mulberry32 PRNG (seed = 1973)</code>, whereas <code>mulberry32</code> and <code>seed = 1973</code> do not exist anywhere in <code>live/</code> (<code>crossed.js:50</code> runs width-14 beam search with Park–Miller <code>MINSTD</code> <code>seed = 1</code>, <code>CROSSED.openings</code> uses no PRNG at all, and UCT MCTS lives in <code>live/story.js:59-70</code>), while <code>ai-use.md:49</code> misattributes <code>PIE</code> and Chandra et al. (2024) Bayesian inverse planning to <code>live/story.js</code>.
+5. <strong><code>MAJOR</code> (<code>[M-M4]</code>):</strong> Offline-kiosk reproducibility break in <code>poster-demo.md:23</code> (<code>"requiring no server or network connection"</code>) vs live HTTPS Google Fonts <code>&lt;link&gt;</code> dependencies in <code>side-panel-guide.html:7</code> and <code>live/*.html</code>, plus raw Markdown link <code>href="../dh2027-abominable-house/reviews/close-reading.md"</code> in <code>side-panel-guide.html:586</code> (broken target in <code>dh2027-abominable-house/</code>).</p>
+<h3 id="official-adho-dh2027-scoring-matrix-0-3-6-8-10-discrete-scale">Official ADHO DH2027 Scoring Matrix (<code>{0, 3, 6, 8, 10}</code> Discrete Scale)<a class="h-anchor" href="#official-adho-dh2027-scoring-matrix-0-3-6-8-10-discrete-scale" aria-label="Link to section">#</a></h3>
+<p>Weights: <strong>C1</strong> Relevance &amp; Theme (<code>20%</code>) · <strong>C2a</strong> Scholarship &amp; Theoretical Grounding (<code>20%</code>) · <strong>C3a</strong> Methodological Rigor &amp; Technical Soundness (<code>20%</code>) · <strong>C4</strong> Data, Code &amp; Artifact Reproducibility (<code>15%</code>) · <strong>C5</strong> Clarity, Structure &amp; Genre Fit (<code>15%</code>) · <strong>C6</strong> Originality &amp; DH Significance (<code>10%</code>).<br />
+Formula: <span class="md-math">Score<sub>100</sub> = 2C1 + 2C2a + 2C3a + 1.5C4 + 1.5C5 + 1.0C6</span>.</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Rank</th>
+<th style="text-align: left;">Portfolio Item</th>
+<th style="text-align: left;">Format &amp; CFP Limit</th>
+<th style="text-align: center;">Words (CFP / Conserv.)</th>
+<th style="text-align: center;">C1 (20%)</th>
+<th style="text-align: center;">C2a (20%)</th>
+<th style="text-align: center;">C3a (20%)</th>
+<th style="text-align: center;">C4 (15%)</th>
+<th style="text-align: center;">C5 (15%)</th>
+<th style="text-align: center;">C6 (10%)</th>
+<th style="text-align: center;">Weighted Total (<code>/100</code>)</th>
+<th style="text-align: left;">Selection Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>#1</strong></td>
+<td style="text-align: left;"><strong>Beam 3:</strong> <code>long-paper.md</code></td>
+<td style="text-align: left;">Long Paper (<code>2,500–3,000w</code>)</td>
+<td style="text-align: center;"><code>2,768</code> / <code>2,828</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><code>6</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><strong><code>91.0</code></strong></td>
+<td style="text-align: left;"><strong><code>select_top_k</code> Pick #1 (Flagship)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>#2</strong></td>
+<td style="text-align: left;"><strong>Beam 2:</strong> <code>paper.md</code> + <code>ai-use.md</code></td>
+<td style="text-align: left;">Short Paper (<code>1,000–1,250w</code>)</td>
+<td style="text-align: center;"><code>1,152</code> / <code>1,194</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><code>6</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><strong><code>83.0</code></strong></td>
+<td style="text-align: left;"><strong><code>select_top_k</code> Pick #2 (Top Short)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>#3</strong></td>
+<td style="text-align: left;"><strong>Beam 1:</strong> <code>proposal.md</code></td>
+<td style="text-align: left;">Short Paper (<code>1,000–1,250w</code>)</td>
+<td style="text-align: center;"><code>1,145</code> / <code>1,162</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><code>6</code></td>
+<td style="text-align: center;"><code>6</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><strong><code>73.0</code></strong></td>
+<td style="text-align: left;"><strong>Drop / Hold</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Comp.</strong></td>
+<td style="text-align: left;"><strong>Demo:</strong> <code>poster-demo.md</code></td>
+<td style="text-align: left;">Poster / Live Demo (<code>500–750w</code>)</td>
+<td style="text-align: center;"><code>628</code> / <code>663</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><code>6</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><strong><code>83.0</code></strong></td>
+<td style="text-align: left;"><strong>Submit as Companion Demo</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Note: Once <code>[B-M1]</code> and <code>[M-M1..M4]</code> are patched—requiring &lt;30 minutes of targeted edits—<code>C4</code> rises from <code>6</code> to <code>10</code> across the board, lifting </em><em>Beam 3</em><em> to </em><em><code>97.0/100</code></em><em> and </em><em>Beam 2</em><em> / </em><em>Poster-Demo</em><em> to </em><em><code>89.0/100</code></em><em>.)</em></p>
+<h3 id="justification-for-select-top-k-2-long-papermd-1-papermd-2-proposalmd-dro">Justification for <code>select_top_k = 2</code> (<code>long-paper.md</code> #1, <code>paper.md</code> #2, <code>proposal.md</code> Dropped)<a class="h-anchor" href="#justification-for-select-top-k-2-long-papermd-1-papermd-2-proposalmd-dro" aria-label="Link to section">#</a></h3>
+<ol>
+<li><strong>Why Beam 3 (<code>long-paper.md</code>, <code>91.0/100</code>) is unambiguously #1:</strong> Only the Long Paper establishes the complete formal architecture—the four-operator non-commutativity theorem <span class="md-math">(\Pi<sub>1</sub>, \Pi<sub>2</sub>, \Pi<sub>3</sub>, \Pi<sub>4</sub>)</span>, the exact 50-year stemma of arithmetic failures (<code>1973</code> carry slip, <code>1981</code> transcription typo, <code>2023</code> prime-lattice <span class="md-math">27:25</span> error), all three cognitive modeling breakdowns (<code>PIE</code> Barthesian <code>BRUTE</code> leak, soft-penalty UCT <code>0.85^1</code> local optimum, and <code>325/352</code> <code>CROSSED.openings</code> Markovian divergence), and the <code>ledger.js:90</code> <code>found</code>-trace epistemic shortcut.</li>
+<li><strong>Why Beam 2 (<code>paper.md</code>, <code>83.0/100</code>) strictly dominates Beam 1 (<code>proposal.md</code>, <code>73.0/100</code>) for #2:</strong>
+   - <em>Tighter causal identification:</em> Beam 2&rsquo;s Deed <code>IV</code> Hamming-1 intervention (<code>#3399208098824 -&gt; #3397918153736</code>, swapping <code>O-&gt;R</code> to <code>B-&gt;R</code> at Knifing) holds physical mortality (<code>alive.R = false</code>) and temporal consistency (<code>0</code> vitality flags, <code>FILM = 1</code>) <strong>invariant</strong> while flipping <code>Widow: life</code> from <code>VOID</code> to <code>PAYS</code>. That single counterfactual directly proves the paper&rsquo;s global actuarial thesis (<code>+2/567</code> Waldemar sign flip and <code>78,022,624,680</code> syntactic false voids).
+   - <em>Structural flaw in Beam 1:</em> Beam 1&rsquo;s Deed <code>IX</code> intervention (<code>#1541585241617 -&gt; #1541585260625</code>) clears a <code>tied</code> flag (<code>1 -&gt; 0</code>) and repairs strands (<code>2/4 -&gt; 4/4</code>), <strong>but leaves <code>Widow: life</code> invariant (<code>VOID -&gt; VOID</code>)</strong>. Consequently, Section <em>&ldquo;What the Sieve Pays&rdquo;</em> (<code>proposal.md:42-50</code>) has no causal link to the specimen edit in the first half of the paper, reading as two compressed mini-papers sutured together. Beam 1 also prints an unimplemented UI conditioning (<code>23.023%</code> untied at <code>proposal.md:24</code>), leaves <code>PIE</code> undefined (<code>proposal.md:31</code>), uses broken <code>film.html#&lt;n&gt;</code> links (<code>proposal.md:16</code>), and overlaps directly with Beam 3 §4&rsquo;s <code>#1541585241617</code> case study.
+   - <em>Submission-strategy caution:</em> Because both Beam 3 (§5) and Beam 2 share the <code>121/144 -&gt; 64/81 -&gt; 50/63</code> and <code>78.02B</code> theorem, confirm ADHO DH2027&rsquo;s policy on overlapping Long + Short submissions before filing both simultaneously; pairing <strong>Beam 3 (<code>long-paper.md</code>) + Companion Live Demo (<code>poster-demo.md</code>)</strong> is zero-overlap and maximally synergistic.</li>
+</ol>
+<hr />
+<h2 id="2-per-manuscript-criterion-breakdown">2. Per-Manuscript Criterion Breakdown<a class="h-anchor" href="#2-per-manuscript-criterion-breakdown" aria-label="Link to section">#</a></h2>
+<h3 id="21-beam-3-long-papermd-910-100">2.1 Beam 3 — <code>long-paper.md</code> (<code>91.0 / 100</code>)<a class="h-anchor" href="#21-beam-3-long-papermd-910-100" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>C1 (<code>10/10</code>):</strong> Directly advances the DH2027 <em>Creativity</em> theme by reframing creative authorship as the non-commuting composition of syntactic, physical-temporal, cognitive, and economic sieves.</li>
+<li><strong>C2a (<code>10/10</code>):</strong> Rigorous synthesis spanning Oulipian genetics (Calvino 1967, 1973, 1988; Berge 1973; Braffort 1997; Pierazzo 2023; Motte 2003), structuralist semiotics (Barthes 1957; Knowles &amp; Tenney 1967; Ryan 1991), and computational cognitive science (Baker, Saxe, &amp; Tenenbaum 2009; Goodman/Gerstenberg PLoT; Park et al. 2023; Chandra et al. 2024).</li>
+<li><strong>C3a (<code>10/10</code>):</strong> Every equation, exact rational fraction, DP state-space cardinality (<code>3^4 = 81</code> vitality states, <code>512</code> DP states with <code>suicided</code> bitmask), and empirical failure rate is exact. Minor conflation of <code>6,030</code> <code>MAP</code> corpus with <code>91/125</code> <code>MAP-Elites</code> archive at <code>long-paper.md:57</code> (<code>[m-M2]</code>).</li>
+<li><strong>C4 (<code>6/10</code>):</strong> Deducted solely for <code>film.html#1541585241617</code> / <code>film.html#&lt;n&gt;</code> hash URLs (<code>long-paper.md:14,18</code>, <code>[M-M1]</code>), non-anonymized metadata (<code>[B-M1]</code>), and <code>side-panel-guide.html</code> formula/specimen errors (<code>long-paper.md:130</code>, <code>[M-M2]</code>).</li>
+<li><strong>C5 (<code>8/10</code>):</strong> Admirably structured across 7 sections and 3 dense analytical tables within <code>2,768</code> CFP words; adding one static visual figure of the canvas + side-panel would strengthen Digital Art(s) readability.</li>
+<li><strong>C6 (<code>10/10</code>):</strong> Field-defining methodological template for auditing hybrid symbolic/cognitive generative art by exact enumeration rather than LLM-judge sampling.</li>
+</ul>
+<h3 id="22-beam-2-papermd-ai-usemd-830-100">2.2 Beam 2 — <code>paper.md</code> + <code>ai-use.md</code> (<code>83.0 / 100</code>)<a class="h-anchor" href="#22-beam-2-papermd-ai-usemd-830-100" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>C1 (<code>10/10</code>):</strong> Sharp creative-constraints argument showing how an investigator&rsquo;s plausibility filter reverses an adversary&rsquo;s actuarial objective.</li>
+<li><strong>C2a (<code>8/10</code>):</strong> Strong engagement with Calvino (1973), Pierazzo (2023), Barthes (1957), and Goodman/Tenenbaum; necessarily lighter on cognitive planning literature than Beam 3.</li>
+<li><strong>C3a (<code>8/10</code>):</strong> Cleanest causal design of the Short Papers (<code>#3399208098824 -&gt; #3397918153736</code>), using valid <code>?n=</code> query URLs (<code>paper.md:18</code>). Penalized for compressed <code>dPay/dq &gt; 0</code> notation (<code>paper.md:40</code>, <code>[m-M4]</code>) and false algorithmic claims in companion <code>ai-use.md:49,51</code> (<code>[M-M3]</code>).</li>
+<li><strong>C4 (<code>6/10</code>):</strong> Deducted for <code>ai-use.md:49,51</code>&lsquo;s nonexistent <code>mulberry32 (seed = 1973)</code> and misattributed MCTS/ToM claims (<code>[M-M3]</code>), non-anonymized identity (<code>[B-M1]</code>), and <code>side-panel-guide.html</code> errors (<code>paper.md:62</code>, <code>[M-M2]</code>).</li>
+<li><strong>C5 (<code>8/10</code>):</strong> Well-paced <code>1,152</code>-word Short Paper with effective visual diptych (<code>Fig. 1</code>), marred slightly by a 108-word sentence at <code>paper.md:40</code>.</li>
+<li><strong>C6 (<code>10/10</code>):</strong> Memorable, self-contained mathematical discovery (<code>+2/567</code> constraint-confounding sign reversal + <code>78.02B</code> false-void theorem).</li>
+</ul>
+<h3 id="23-beam-1-proposalmd-730-100">2.3 Beam 1 — <code>proposal.md</code> (<code>73.0 / 100</code>)<a class="h-anchor" href="#23-beam-1-proposalmd-730-100" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>C1 (<code>8/10</code>):</strong> Strong conceptual tie to Calvino&rsquo;s <em>t zero</em> (1967), though split between UI close reading and unrelated actuarial pricing.</li>
+<li><strong>C2a (<code>8/10</code>):</strong> Good literary-theoretical framing; inverts <code>Hartsoe 2026a</code> and <code>2026b</code> relative to <code>long-paper.md</code>, <code>paper.md</code>, <code>poster-demo.md</code>, and <code>ai-use.md</code> (<code>[m-M1]</code>).</li>
+<li><strong>C3a (<code>6/10</code>):</strong> Three methodological weaknesses: (i) Deed <code>IX</code> specimen flip leaves <code>Widow: life</code> unchanged (<code>VOID -&gt; VOID</code>), disconnecting §1–3 from §4; (ii) <code>23.023%</code> &ldquo;untied&rdquo; probability (<code>proposal.md:24</code>) is not computed anywhere in <code>live/</code> (<code>[m-M3]</code>); (iii) <code>PIE = (0.50, 0.50, 0.40)</code> and <code>p_i ∝ U_i^{1/τ}</code> (<code>proposal.md:31</code>) appear without defining the <code>P</code>, <code>I</code>, <code>E</code> axes or <span class="md-math">\tau(E)</span>.</li>
+<li><strong>C4 (<code>6/10</code>):</strong> Broken <code>live/film.html#&lt;n&gt;</code> hash syntax (<code>proposal.md:16</code>, <code>[M-M1]</code>), inverted self-citation keys (<code>[m-M1]</code>), and exposed author identity (<code>[B-M1]</code>).</li>
+<li><strong>C5 (<code>8/10</code>):</strong> Clean <code>1,145</code>-word prose and two helpful comparative screenshots (<code>Fig. 1–2</code>).</li>
+<li><strong>C6 (<code>8/10</code>):</strong> Solid contribution, but strictly subsumed by Beam 3 §4 + Beam 2.</li>
+</ul>
+<h3 id="24-companion-poster-live-demo-poster-demomd-830-100">2.4 Companion Poster / Live Demo — <code>poster-demo.md</code> (<code>83.0 / 100</code>)<a class="h-anchor" href="#24-companion-poster-live-demo-poster-demomd-830-100" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>C1 (<code>10/10</code>):</strong> Exemplary interactive Digital Art(s) demonstration of <em>Creativity</em> under formal Oulipian and cognitive constraints.</li>
+<li><strong>C2a (<code>8/10</code>):</strong> Accurate, economical scholarly framing within 628 words.</li>
+<li><strong>C3a (<code>8/10</code>):</strong> All numerical claims in <code>poster-demo.md</code> are exact; deducted 2 points because <code>side-panel-guide.html</code>—explicitly billed as the live companion workbench (<code>poster-demo.md:15,23</code>)—contains wrong Card 04 equations and fabricated specimen readouts (<code>[M-M2]</code>).</li>
+<li><strong>C4 (<code>6/10</code>):</strong> Broken <code>live/film.html#&lt;n&gt;</code> syntax (<code>poster-demo.md:12</code>, <code>[M-M1]</code>), <code>side-panel-guide.html</code> formula/specimen discrepancies (<code>[M-M2]</code>), external Google Fonts network dependency contradicting <code>"requiring no server or network connection"</code> (<code>[M-M4]</code>), and non-anonymized metadata (<code>[B-M1]</code>).</li>
+<li><strong>C5 (<code>8/10</code>):</strong> Crisp 5-step kiosk walkthrough (<code>30–90 seconds</code>) comfortably inside <code>500–750w</code> (<code>628w</code>).</li>
+<li><strong>C6 (<code>10/10</code>):</strong> Compelling zero-build browser instrument bridging combinatorial philology, procedural animation, and live cognitive inspection.</li>
+</ul>
+<hr />
+<h2 id="3-independent-computational-verification-ledger">3. Independent Computational Verification Ledger<a class="h-anchor" href="#3-independent-computational-verification-ledger" aria-label="Link to section">#</a></h2>
+<p>All three portfolio scripts (<code>check-pae04.cjs</code>, <code>reproduce-deed-iv.cjs</code>, and <code>reproduce.cjs</code> with <code>fs.writeFileSync</code> stubbed to preserve 100% workspace read-only integrity) exited <code>0</code>. Every quantity below was then <strong>independently recomputed cold</strong> via custom <code>BigInt</code> rational arithmetic (<code>tenths</code>-scaled exact integer products + Euclidean <code>gcd</code>) and direct execution of <code>live/*.js</code>:</p>
+<h3 id="31-combinatorial-stemma-exact-sieves-actuarial-sensitivity-f-1-q-0">3.1 Combinatorial Stemma, Exact Sieves, &amp; Actuarial Sensitivity (<code>f = 1, q = 0</code>)<a class="h-anchor" href="#31-combinatorial-stemma-exact-sieves-actuarial-sensitivity-f-1-q-0" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Claim / Regime</th>
+<th style="text-align: left;">Manuscript Value</th>
+<th style="text-align: left;">Cold Independent Verification</th>
+<th style="text-align: center;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Unconstrained space <span class="md-math">12<sup>12</sup></span></td>
+<td style="text-align: left;"><code>8,916,100,448,256</code></td>
+<td style="text-align: left;"><span class="md-math">12<sup>12</sup> = 8,916,100,448,256</span> (<code>100.0000%</code>)</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Deed-order permutations <span class="md-math">12<sup>12</sup> ×  12!</span></td>
+<td style="text-align: left;"><code>4,270,826,380,475,341,209,600</code></td>
+<td style="text-align: left;"><span class="md-math">8,916,100,448,256  ×  479,001,600 = 4,270,826,380,475,341,209,600</span></td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Calvino 1973 / Parks 1995 / Braffort 1997</td>
+<td style="text-align: left;"><code>8,874,296,672,256</code> (<code>-41,803,776,000</code>)</td>
+<td style="text-align: left;"><span class="md-math">2,985,984  ×  (2,985,984 - 14,000) = 8,874,296,672,256</span></td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Atlas</em> 1981 / Motte 2003; Wikipedia</td>
+<td style="text-align: left;"><code>8,874,296,662,256</code>; <code>874,296,672,256</code></td>
+<td style="text-align: left;"><span class="md-math">-10<sup>10</sup></span> transcription slip; dropped leading <code>8</code> (<code>90.19%</code> loss)</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Pierazzo (2023) prime-lattice count</td>
+<td style="text-align: left;"><code>8,255,648,563,200</code> (<code>27:25</code> ratio)</td>
+<td style="text-align: left;"><span class="md-math">2<sup>24</sup> ·  3<sup>9</sup> ·  5<sup>2</sup> = 8,255,648,563,200</span>; <span class="md-math">12<sup>12</sup>/Pierazzo = 27/25</span></td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ALL</code> (<code>w = [1..1]</code>) <code>Widow: life</code></td>
+<td style="text-align: left;"><code>121/144</code> (<code>84.0278%</code>)</td>
+<td style="text-align: left;"><span class="md-math">7,491,999,619,968 / 8,916,100,448,256 = 121/144</span> (<code>84.027778%</code>)</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ALL</code> <code>Belindo: tour</code> (narrow / broad)</td>
+<td style="text-align: left;"><code>11/12</code> (<code>91.67%</code>) / <code>14,641/20,736</code> (<code>70.61%</code>)</td>
+<td style="text-align: left;">Narrow <code>O-&gt;B</code> at <code>IV</code>: <span class="md-math">11/12</span>; broad <code>X-&gt;B</code> at <code>II,IV,VII,XII</code>: <span class="md-math">(11/12)<sup>4</sup> = 14,641/20,736</span></td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Arson priors (<code>[1,1,1,1,0]</code> vs <code>[1,1,1,1,1]</code>)</td>
+<td style="text-align: left;"><code>3/4 = 75.0%</code> vs <code>4/5 = 80.0%</code></td>
+<td style="text-align: left;"><code>Inigo: fire</code> &amp; <code>Ogiva: wigs</code> pay <span class="md-math">1 - 1/4 = 3/4</span> (4-tenant) vs <span class="md-math">1 - 1/5 = 4/5</span> (5-way w/ Skiller)</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ablation 1: <code>w[7]=0</code> (<code>R!=O</code> sexual)</td>
+<td style="text-align: left;"><code>6,687,075,336,192</code>; Widow <code>22/27</code> (<code>81.48%</code>)</td>
+<td style="text-align: left;"><span class="md-math">Z = \frac{3}{4} ·  12<sup>12</sup></span>; <span class="md-math">1 - \frac{2}{12} - \frac{2}{12} · \frac{9}{9} + \frac{2}{12} · \frac{2}{9} = \frac{22}{27}</span> (<code>81.481481%</code>)</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ablation 2: <code>w[7]=w[0]=0</code> (+ <code>B</code> no violent)</td>
+<td style="text-align: left;"><code>5,015,306,502,144</code>; Widow <code>64/81</code> (<code>79.01%</code>)</td>
+<td style="text-align: left;"><span class="md-math">Z = \frac{9}{16} ·  12<sup>12</sup></span>; Widow <span class="md-math">= 64/81</span> (<code>79.012346%</code>)</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ablation 3: Skiller 4-rule <code>w[0,1,5,7]=0</code></td>
+<td style="text-align: left;"><code>3,424,078,614,528</code> (<code>38.40%</code>); Widow <code>64/81</code></td>
+<td style="text-align: left;"><span class="md-math">Z/12<sup>12</sup> = 1,573/4,096</span> (<code>38.403320%</code>); Widow <span class="md-math">= 64/81</span>; <code>B: tour</code> broad <span class="md-math">= 605/864</span> (<code>70.0231%</code>)</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>w[8]=0</code> alone (Waldemar cap alone)</td>
+<td style="text-align: left;">Widow <code>5/6</code> (<code>83.33%</code>, <code>-1/144</code>)</td>
+<td style="text-align: left;"><span class="md-math">110/132 = 5/6 = 83.333333\%</span> (<span class="md-math">\Delta = 5/6 - 121/144 = -1/144</span>)</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ablation 4: <code>FILM</code> (<code>w=[0,0,1,1,1,0,1,0,0]</code>)</td>
+<td style="text-align: left;"><code>2,663,172,255,744</code> (<code>29.87%</code>); Widow <code>50/63</code> (<code>79.37%</code>)</td>
+<td style="text-align: left;"><span class="md-math">Z = 63 ×  117 ×  1,452 ×  12<sup>5</sup> = 2,663,172,255,744</span> (<code>11,011/36,864</code>); Widow <span class="md-math">= 50/63</span> (<code>+2/567 = +0.3527 pp</code>)</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Single-rule sweep bracket (<code>policies.html</code>)</td>
+<td style="text-align: left;"><code>[79.01%, 81.48%]</code> (<code>2.47 pp</code>)</td>
+<td style="text-align: left;"><code>min = 64/81</code> (<code>w[8]</code> flipped to <code>1</code>), <code>max = 22/27</code> (<code>w[0]</code> flipped to <code>1</code>); span <span class="md-math">= 4/162 = 2.4691 pp</span></td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WIDE</code> soft preset (<code>[0,0,.2,0,.2,0,.1,0,.5]</code>)</td>
+<td style="text-align: left;"><code>2,046,961,400,140.8</code> (<code>22.96%</code>); Widow <code>79.13%</code></td>
+<td style="text-align: left;">Exact <span class="md-math">Z = 10,234,807,000,704/5</span> (<code>36,561,239/159,252,480</code>); Widow <span class="md-math">= 125,399/158,475</span> (<code>79.128569%</code>)</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">All 9 rules hard (<code>w = [0..0]</code>)</td>
+<td style="text-align: left;"><code>1,699,032,360,960</code> (<code>19.06%</code>)</td>
+<td style="text-align: left;"><span class="md-math">Z/12<sup>12</sup> = 126,445/663,552 = 19.055779\%</span></td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Temporal <code>LEDGER_OK</code> (<code>0</code> vitality flags)</td>
+<td style="text-align: left;"><code>3,316,025,558,016</code> (<code>37.19%</code>)</td>
+<td style="text-align: left;">Exact 512-state DP: <code>54,841/147,456 = 37.191406%</code> (<code>0</code> deaths: <code>827,721,483,264</code>; <code>1</code>: <code>2,484,877,658,112</code>; <code>2</code>: <code>3,426,416,640</code>; <span class="md-math"> ≥  3</span>: <code>0</code>)</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>III Incitement</code> despair &amp; <code>324:1</code> continuation</td>
+<td style="text-align: left;"><code>27</code> <code>O</code> suicides (<code>O: 1.522 &gt; 1.5</code>); <code>324:1</code></td>
+<td style="text-align: left;">Max despair at <code>k=2</code>: <code>O = 1.522</code>, <code>R = 1.466</code>, <code>B = 1.086</code>, <code>I = 0.758</code>; Belindo <code>0</code> deaths globally; <code>V–XII</code> ratio <span class="md-math">(12<sup>6</sup> ·  9<sup>2</sup>)/(6<sup>6</sup> ·  4<sup>2</sup>) = 241,864,704 / 746,496 = 324</span></td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEDGER_OK</code> Widow payout (syntactic vs actual)</td>
+<td style="text-align: left;"><code>85.34%</code> vs <code>91.65%</code></td>
+<td style="text-align: left;">Syntactic: <code>46,799/54,841 = 85.335789%</code>; actual fatal <code>O-&gt;R</code>: <code>50,264/54,841 = 91.654054%</code></td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Intersection <code>\|FILM ∩ LEDGER_OK\|</code></td>
+<td style="text-align: left;"><code>1,105,927,357,284</code> (<code>12.40%</code>)</td>
+<td style="text-align: left;">Exact joint DP over 3 independent cliques: <code>1,105,927,357,284</code> (<code>12.403711%</code>)</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Syntactic false voids on <code>FILM ∩ LEDGER_OK</code></td>
+<td style="text-align: left;"><code>78,022,624,680</code> (<code>38.75%</code> of voids)</td>
+<td style="text-align: left;"><code>201,336,443,748</code> syntactic voids (<code>81.7948%</code> pay) <span class="md-math">-</span> <code>123,313,819,068</code> actual deaths (<code>88.8497%</code> pay) <span class="md-math">= 78,022,624,680</span> (<code>38.752356%</code>)</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-address-involution-pi-specimens-cognitive-equations-wordsha-audits">3.2 Address Involution <span class="md-math">\pi</span>, Specimens, Cognitive Equations, &amp; Word/SHA Audits<a class="h-anchor" href="#32-address-involution-pi-specimens-cognitive-equations-wordsha-audits" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Target / Equation</th>
+<th style="text-align: left;">Manuscript / Suite Claim</th>
+<th style="text-align: left;">Cold Verification Against <code>live/</code></th>
+<th style="text-align: center;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Involution <span class="md-math">\pi</span> (<code>story.js</code> <span class="md-math"> ≤ ftrightarrow</span> <code>policies.html</code>)</td>
+<td style="text-align: left;"><code>[2,1,0,9,11,10,6,8,7,3,5,4]</code>, <span class="md-math">\pi<sup>2</sup> = \mathrm{id}</span></td>
+<td style="text-align: left;">Verified (<code>[R,B,I,O] &lt;-&gt; [R,O,I,B]</code>); <code>#1541585241617 &lt;-&gt; #150933512062</code>, <code>#3399208098824 &lt;-&gt; #8572068656491</code>, <code>#3397918153736 &lt;-&gt; #8573358601579</code></td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>#1541585241617</code> (<code>20A929940A95₁₂</code>) &amp; 132-sphere</td>
+<td style="text-align: left;"><code>believ = 0.5964</code>, <code>2/4</code> strands, <code>15/132</code> clean</td>
+<td style="text-align: left;"><code>believ = 0.596350</code>, <code>1</code> <code>tied</code> flag at <code>IX</code>, <code>15/132</code> clean (<code>6</code> at <code>VII</code>, <code>9</code> at <code>IX</code>, all <code>FILM = 1</code>; <code>0/132</code> clear <code>tied</code> + flip Widow)</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>#1541584246289</code> vs <code>#1541585260625</code></td>
+<td style="text-align: left;"><code>VII: B-&gt;O</code> (<code>0.7914</code>, <code>3/4</code>) vs <code>IX: O-&gt;I</code> (<code>0.7885</code>, <code>4/4</code>, <code>#1 PIE = 0.1608</code>)</td>
+<td style="text-align: left;"><code>#1541584246289</code>: <code>believ = 0.791395</code> (<code>#1</code>), <code>I = 0.2528</code> (<code>3/4</code>); <code>#1541585260625</code>: <code>believ = 0.788463</code> (<code>#2</code>), <code>PIE = 0.160804</code> (<code>#1</code>), <code>4/4</code> strands</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>T ZERO</code> at <code>IX</code> (<code>PIE = (0.5, 0.5, 0.4)</code>)</td>
+<td style="text-align: left;"><code>O-&gt;I = 22.992%</code> (<code>23.023%</code> untied); <code>R-&gt;B = 0.057%</code>; 3 tied <code>0.133%</code></td>
+<td style="text-align: left;"><span class="md-math">\tau = 0.08 + 1.6 ×  0.40 = 0.72</span>, <span class="md-math">p<sub>i</sub> \propto \max(10<sup>-4</sup>, U<sub>i</sub>)<sup>1/\tau</sup></span>: <code>O-&gt;I = 0.229922</code>, <code>R-&gt;B = 0.000572</code>, 3 tied sum <span class="md-math">= 0.001334</span>; <code>WATCH</code> <code>222.3s -&gt; 224.8s</code> (<code>FAST</code> <code>174.3s -&gt; 176.8s</code>, <code>CUT</code> <code>203.4s</code>)</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Bedroom darkness ablation (<code>#1541585241617</code>)</td>
+<td style="text-align: left;"><code>I</code> stream <code>7-&gt;3</code>; <code>O</code> loses <code>7</code> at <code>XI</code> (<code>7/12 -&gt; 6/12</code>)</td>
+<td style="text-align: left;"><code>lightAt('bedroom',8)=0</code> suppresses <code>R</code> <code>curtain</code> trace (<code>k=7</code>); proves <code>ledger.js:90</code> <code>found</code> pushes <code>tr.k</code> to <code>st.know</code> while bypassing <code>ledger.js:95</code> PLoT &amp; <code>agents.js:40</code> Park stream</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Deed <code>IV</code> pair (<code>#3399208098824 -&gt; #3397918153736</code>)</td>
+<td style="text-align: left;"><code>alive.R = false</code>, <code>0</code> flags, <code>FILM = 1</code>, <code>VOID -&gt; PAYS</code>, <code>224.8s -&gt; 222.3s</code></td>
+<td style="text-align: left;">Confirmed: <code>believ</code> <code>0.313095 -&gt; 0.299436</code>, Inigo lie break <code>k=11 -&gt; k=3</code>, <code>04-knifing.js:28-45</code> doorway witness = <code>Belindo</code> (<code>score = 1.0</code>), <code>filmT = 48.26s</code> (<code>lt = 2.76s</code>)</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CROSSED.openings({P:.5,I:.5,E:.4})</code></td>
+<td style="text-align: left;"><code>1,728</code> openings <span class="md-math"> → </span> <code>589</code> classes (<code>237</code> single, <code>352</code> multi), <code>325/352</code> (<code>92.33%</code>) diverge</td>
+<td style="text-align: left;">Executed cold: <code>1,728</code> valid (<code>0</code> rejected), <code>589</code> <code>signature()</code> classes (<code>237</code> size-1, <code>352</code> size <code>2..14</code>), <code>325/352 = 92.329545%</code> diverge across <code>IV–XII</code> via <code>st.belief</code> &amp; <code>st.marks</code></td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>numbers.html</code> <code>1,000,000</code> <code>PIE</code> rollouts</td>
+<td style="text-align: left;"><code>B</code> knifing <code>0.073 -&gt; 0.386</code>, drugging <code>0.068 -&gt; 0.427</code>, tying <code>0.701 -&gt; 0.359</code>, strangling <code>0.647 -&gt; 0.322</code></td>
+<td style="text-align: left;">Verified in <code>live/numbers.html</code> (<code>const D</code>, <code>333,334</code> Practical + <code>333,333</code> Hybrid + <code>333,333</code> Symbolic; Barthesian <code>BRUTE</code> bonus <code>+0.18 * (E?1:1)</code> in <code>agents.js:26</code> overrides rule weight under Symbolic <code>P=0</code>)</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Cryptographic SHA-256 digests (<code>evidence.md</code>, <code>ai-use.md</code>)</td>
+<td style="text-align: left;">50 <code>.js</code> files + <code>policies.html</code> (<code>9f0cbd39...</code>) + <code>//CORE</code> (<code>2684d528...</code>)</td>
+<td style="text-align: left;">Recomputed SHA-256 &amp; byte counts across all 50 <code>.js</code> files, <code>policies.html</code> (<code>22,502 B</code>), <code>policies.html:177-238</code> (<code>3,418 B</code>), <code>reproduce.cjs</code> (<code>72,889 B</code>), <code>check-pae04.cjs</code> (<code>9,067 B</code>)</td>
+<td style="text-align: center;"><strong>EXACT</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Word counts (CFP official vs conservative)</td>
+<td style="text-align: left;">Long <code>2,500–3,000w</code>; Short <code>1,000–1,250w</code>; Demo <code>500–750w</code></td>
+<td style="text-align: left;"><code>long-paper.md</code>: <code>2,768w</code> CFP (<code>2,828w</code> conserv., <code>2,941w</code> +tables); <code>paper.md</code>: <code>1,152w</code> (<code>1,194w</code> conserv., <code>1,247w</code> +table); <code>proposal.md</code>: <code>1,145w</code> (<code>1,162w</code> conserv., <code>1,238w</code> +table); <code>poster-demo.md</code>: <code>628w</code> (<code>663w</code> conserv.)</td>
+<td style="text-align: center;"><strong>PASS</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>film.html#&lt;n&gt;</code> deep links (<code>long-paper.md</code>, <code>proposal.md</code>, <code>poster-demo.md</code>, <code>evidence.jsonl</code>)</td>
+<td style="text-align: left;">Claims <code>film.html#&lt;n&gt;</code> deterministically loads film <code>n</code></td>
+<td style="text-align: left;"><strong><code>FALSIFIED</code>:</strong> <code>live/film.html:682-685</code> reads <code>new URLSearchParams(location.search).get('n')</code> only; <code>#&lt;n&gt;</code> leaves <code>n === null</code> and rolls a random film!</td>
+<td style="text-align: center;"><strong>DEFECT <code>[M-M1]</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>side-panel-guide.html</code> Card 04, Card 02, &amp; <code>SPECIMENS</code></td>
+<td style="text-align: left;">Claims <code>-ln P</code>, <code>JS</code>, survival hazard, <code>surprise = 2.00 / 2.49</code>, <code>B: PLAU</code></td>
+<td style="text-align: left;"><strong><code>FALSIFIED</code>:</strong> <code>live/crossed.js:30-35</code> caps <code>surprise &lt;= 1.50</code> (<code>0.80 / 1.01</code>), uses summed <code>KL</code> &amp; Shannon <span class="md-math">H<sub>b</sub>(p<sub>d</sub>)</span> (<code>0.81</code>), and <code>CROSSED.strands</code> gives <code>B: POSS</code> (<code>0.2506 / 0.2486</code>)</td>
+<td style="text-align: center;"><strong>DEFECT <code>[M-M2]</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ai-use.md:49,51</code> Layer B algorithmic provenance</td>
+<td style="text-align: left;">Claims <code>crossed.js</code> = UCT + <code>mulberry32 (seed=1973)</code>; <code>story.js</code> = <code>PIE</code> + Chandra</td>
+<td style="text-align: left;"><strong><code>FALSIFIED</code>:</strong> <code>0</code> occurrences of <code>mulberry32</code> in <code>live/</code>; <code>crossed.js:50</code> = beam search + <code>MINSTD (seed=1)</code>; UCT is in <code>story.js:59-70</code>; <code>PIE</code> is in <code>agents.js:6</code></td>
+<td style="text-align: center;"><strong>DEFECT <code>[M-M3]</code></strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-defect-register-blocker-major-minor-with-exact-locators-fixes">4. Defect Register (<code>BLOCKER</code>, <code>MAJOR</code>, <code>MINOR</code>) with Exact Locators &amp; Fixes<a class="h-anchor" href="#4-defect-register-blocker-major-minor-with-exact-locators-fixes" aria-label="Link to section">#</a></h2>
+<h3 id="blocker-defects"><code>BLOCKER</code> Defects<a class="h-anchor" href="#blocker-defects" aria-label="Link to section">#</a></h3>
+<h4 id="b-m1-non-anonymized-author-metadata-self-citations-and-github-urls-acros"><code>[B-M1]</code> Non-Anonymized Author Metadata, Self-Citations, and GitHub URLs Across Double-Blind Submission Files<a class="h-anchor" href="#b-m1-non-anonymized-author-metadata-self-citations-and-github-urls-acros" aria-label="Link to section">#</a></h4>
+<ul>
+<li><strong>Locators:</strong> <code>long-paper.md:3,14,139-141</code>; <code>paper.md:3,18,74-76</code>; <code>proposal.md:3,16,18,36,70-72</code>; <code>poster-demo.md:3,12,47-49</code>; <code>ai-use.md:5,16,81</code>.</li>
+<li><strong>Issue:</strong> Every submission markdown file carries the explicit byline <code>**Watson Hartsoe** — Georgia Institute of Technology</code>, unblinded self-citations (<code>Hartsoe, W. (2026a/2026b)</code>), and <code>https://hartswf0.github.io/bolas/...</code> / <code>github.com/hartswf0/burning-house</code> URLs. Under ADHO ConfTool double-blind peer review, unredacted author identity in the uploaded manuscript body/PDF risks administrative desk-rejection.</li>
+<li><strong>Concrete Fix:</strong> Keep metadata in ConfTool form fields, replace the byline in submission <code>.md</code> uploads with <code>[Anonymous Author(s)]</code>, redact <code>Hartsoe (2026a/2026b)</code> to <code>[Anonymous] (2026a/2026b) — link anonymized for peer review</code>, and either point live demo URLs to an anonymous mirror/archive or supply redacted review copies while preserving unredacted camera-ready sources separately.</li>
+</ul>
+<hr />
+<h3 id="major-defects"><code>MAJOR</code> Defects<a class="h-anchor" href="#major-defects" aria-label="Link to section">#</a></h3>
+<h4 id="m-m1-broken-filmhtmln-fragment-syntax-rolls-a-random-film-instead-of-loa"><code>[M-M1]</code> Broken <code>film.html#&lt;n&gt;</code> Fragment Syntax Rolls a Random Film Instead of Loading Specimen <code>n</code><a class="h-anchor" href="#m-m1-broken-filmhtmln-fragment-syntax-rolls-a-random-film-instead-of-loa" aria-label="Link to section">#</a></h4>
+<ul>
+<li><strong>Locators:</strong> <code>long-paper.md:14,18</code>; <code>proposal.md:16</code>; <code>poster-demo.md:12</code>; <code>evidence.jsonl:3,4,6</code> (cf. <code>paeleo/abominable-house/live/film.html:682-685</code> and <code>paeleo/abominable-house/index.html:133,135</code>).</li>
+<li><strong>Proof:</strong> In <code>live/film.html:682-685</code>:</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>js</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>  const q=new URLSearchParams(location.search);
+  const n=q.get(&#x27;n&#x27;);
+  const valid=n!==null&amp;&amp;/^\d+$/.test(n)&amp;&amp;Number(n)&lt;N12;
+  setFilm(valid?dec(Number(n)):Array.from({length:12},()=&gt;Math.floor(Math.random()*12)));</code></pre></div>
+<p><code>film.html</code> never reads <code>location.hash</code>. Navigating to <code>.../live/film.html#1541585241617</code> (<code>long-paper.md:14</code>) yields <code>n === null</code>, <code>valid === false</code>, and silently generates a <strong>random</strong> 12-deed film! (<code>paper.md:18</code> and <code>evidence.jsonl:7,8</code> correctly use <code>film.html?n=...</code>.)
+- <strong>Concrete Fix:</strong> Replace every occurrence of <code>film.html#1541585241617</code>, <code>film.html#1541584246289</code>, <code>film.html#1541585260625</code>, and <code>film.html#&lt;n&gt;</code> in <code>long-paper.md:14,18</code>, <code>proposal.md:16</code>, <code>poster-demo.md:12</code>, and <code>evidence.jsonl:3,4,6</code> with <code>film.html?n=1541585241617</code> / <code>film.html?n=&lt;n&gt;</code> (matching <code>paper.md:18</code> and <code>index.html:135</code>).</p>
+<h4 id="m-m2-companion-side-panel-guidehtml-ships-wrong-card-04-equations-wrong"><code>[M-M2]</code> Companion <code>side-panel-guide.html</code> Ships Wrong Card 04 Equations, Wrong Module Attribution, Fabricated <code>AUD</code> / <code>strands</code> / <code>levers</code> Specimen Readouts, Wrong Tier Cutoffs, Nonexistent Archetypes, and an Invariant <code>PIE</code> Mock Calculator<a class="h-anchor" href="#m-m2-companion-side-panel-guidehtml-ships-wrong-card-04-equations-wrong" aria-label="Link to section">#</a></h4>
+<ul>
+<li><strong>Locators:</strong> <code>side-panel-guide.html:749,755,812,824,832,838,844,850,864,878,931,1211,1219,1243,1254-1260,1275,1286-1292,1307,1491-1501</code> (cited as the reviewer/visitor workbench in <code>long-paper.md:130</code>, <code>paper.md:62</code>, and <code>poster-demo.md:15,23</code>).</li>
+<li><strong>Proof Against <code>live/</code>:</strong>
+  1. <em>Wrong file attribution (<code>L812, L824, L864</code>):</em> Credits <code>THE AUDIENCE</code> (<code>STORY.audience</code>) to <code>story.js</code>; it is <code>CROSSED.audience</code> in <code>live/crossed.js:38-41</code> (<code>story.js</code> exports no <code>audience</code> function).
+  2. <em>All four Card 04 equations contradict <code>live/crossed.js:17,30-35</code>:</em><ul>
+<li><code>surprise</code> (<code>L832</code>): Guide states <code>−ln P_watcher(d_k | d_0..k−1)</code>. Engine (<code>crossed.js:32</code>) computes <code>Math.min(1.5, -log2(max(pred[i], 1e-9)) / log2(12))</code> (base-12 normalized surprisal capped at <code>1.5</code>; for <span class="md-math">p=0.27</span>, <span class="md-math">-\ln(0.27)=1.31 \ne 0.52</span>, whereas <span class="md-math">-\log<sub>12</sub>(0.27)=0.526</span>).</li>
+<li><code>twist</code> (<code>L838</code>): Guide states <code>Jensen–Shannon shift</code>. Engine (<code>crossed.js:33</code>) computes summed Kullback–Leibler divergence <span class="md-math">\sum<sub>s\in\{R,B,I,O\</sub>} D<sub>\mathrm{KL</sub>}(P<sub>after</sub><sup>(s)</sup> \parallel P<sub>before</sub><sup>(s)</sup>)</span> in bits (<code>log2</code>), which is asymmetric and exceeds <code>1</code>.</li>
+<li><code>suspense</code> (<code>L844</code>): Guide states <code>Forward survival hazard P(future fatal deed kills)</code>. Engine (<code>crossed.js:35</code>) computes binary Shannon entropy <span class="md-math">H<sub>b</sub>(p<sub>d</sub>) = -p<sub>d</sub>\log<sub>2</sub> p<sub>d</sub> - (1-p<sub>d</sub>)\log<sub>2</sub>(1-p<sub>d</sub>)</span> (<code>Hb(0.9727) = 0.1806</code>, not <code>0.9727</code>).</li>
+<li><code>irony</code> (<code>L850</code>): Guide states <code>Divergence between omniscient house state and watcher belief</code>. Engine (<code>crossed.js:30-31</code>) computes <code>pH * (1 - clamp01(st.belief[V][A].harm.m))</code> (watcher posterior that doer <code>A</code> intends hostile harm toward <code>V</code> times <span class="md-math">1</span> minus victim <code>V</code>&lsquo;s private PLoT harm belief).
+  3. <em>Fabricated <code>SPECIMENS</code> <code>aud</code> &amp; <code>strands</code> readouts (<code>L1254-1260, L1286-1292</code>):</em> Because the guide&rsquo;s author hand-evaluated <span class="md-math">-\ln p</span> instead of calling <code>CROSSED.audience(film)[3]</code>:</li>
+<li><code>#3399208098824</code> (<code>L1260</code>) prints <code>surprise: "2.00", twist: "0.31", suspense: "0.64", irony: "0.14"</code> — violating <code>crossed.js:32</code>&lsquo;s hard <code>1.50</code> cap! True engine readout at <code>k=3</code>: <strong><code>surprise: "0.80", twist: "0.29", suspense: "0.81", irony: "0.06"</code></strong>. At <code>L1255</code>, Belindo is tagged <code>PLAU</code> (implying <code>4/4</code> strands), whereas <code>CROSSED.strands</code> gives <strong><code>B: POSS</code> (<code>0.2506</code>)</strong>, <code>3/4</code> strands holding.</li>
+<li><code>#3397918153736</code> (<code>L1292</code>) prints <code>surprise: "2.49", twist: "0.28", suspense: "0.59", irony: "0.26"</code>. True engine readout at <code>k=3</code>: <strong><code>surprise: "1.01", twist: "0.26", suspense: "0.81", irony: "0.13"</code></strong>. At <code>L1287-1289</code>, strands are tagged <code>B: PLAU, I: POSS, O: PLAU</code>, whereas <code>CROSSED.strands</code> gives <strong><code>B: POSS</code> (<code>0.2486</code>), <code>I: PLAU</code> (<code>0.3887</code>), <code>O: POSS</code> (<code>0.2506</code>)</strong> (<code>2/4</code> strands holding).</li>
+<li><code>L1219</code> prints <code>log P −22.13</code> for <code>#1541585241617</code> (actual <code>STORY.filmScore.logP = -22.0958</code> <span class="md-math"> → </span> <code>−22.10</code>), and <code>L1211, 1243, 1275, 1307</code> use synthetic non-zero <code>grey</code> and <code>halo</code> lever percentages where <code>st.levers</code> is <code>0.00</code>.
+  4. <em>Wrong modal tier cutoffs (<code>L878</code>) &amp; nonexistent Barthesian archetypes (<code>L931</code>):</em> <code>L878</code> lists <code>0.05–0.35</code>, <code>0.35–0.65</code>, <code>0.65–0.95</code> instead of <code>story.js:51</code>&lsquo;s exact <code>&lt;=0.05, &lt;=0.30, &lt;=0.70, &lt;=0.95</code> (contradicting its own <code>#3399208098824</code> <code>0.3131 PLAUSIBLE</code> badge!). <code>L931</code> lists <code>PENITENT</code> and <code>TYRANT</code>, which do not exist in <code>live/</code>; <code>ledger.js:31</code> defines <code>MONSTER, JUDAS, BRUTE, VICTIM, SUPPLICANT, INVULNERABLE, GHOST</code>.
+  5. <em>Mock <code>PIE</code> calculator (<code>L749, L755, L1491-1501</code>):</em> Defaults <code>E = 0.50</code> (<code>τ = 0.880</code> vs <code>film.html:96</code>&lsquo;s <code>E = 0.40, τ = 0.720</code>), sums over 3 hardcoded toy pairs instead of 12, and claims <code>P_prac(I) = lerp(pHouse, pOwn, I)</code> shifts <code>O-&gt;I</code> at Deed <code>IX</code> (<code>seduction</code>), whereas in <code>agents.js:17-24</code> <code>seduction</code> never reads <code>bs</code> or <code>bv</code> (<span class="md-math">\partial U/\partial I \equiv 0</span> at Deed <code>IX</code>).</li>
+</ul>
+</li>
+<li><strong>Concrete Fix:</strong> Regenerate <code>SPECIMENS</code> in <code>side-panel-guide.html:1199-1320</code> directly from a 20-line Node dump of <code>STORY.filmScore</code>, <code>CROSSED.audience</code>, <code>CROSSED.strands</code>, and <code>LEDGER.run</code>; replace Card 04&rsquo;s four formulas and <code>story.js</code> attribution (<code>L812-864</code>) with <code>crossed.js:30-35</code>; fix <code>L878</code> cutoffs to <code>0.05 / 0.30 / 0.70 / 0.95</code> and <code>L931</code> archetypes to <code>INVULNERABLE</code> and <code>GHOST</code>; and embed the true 12-pair <code>AGENTS.policy</code> table at <code>k=8</code> (<code>E=0.40</code> default) in <code>recalcPIE()</code>.</li>
+</ul>
+<h4 id="m-m3-false-algorithmic-prng-provenance-in-ai-usemd-cryptographic-layer-b"><code>[M-M3]</code> False Algorithmic &amp; PRNG Provenance in <code>ai-use.md</code> Cryptographic Layer B Table<a class="h-anchor" href="#m-m3-false-algorithmic-prng-provenance-in-ai-usemd-cryptographic-layer-b" aria-label="Link to section">#</a></h4>
+<ul>
+<li><strong>Locators:</strong> <code>ai-use.md:49,51</code> (companion file to Beam 2 <code>paper.md</code>).</li>
+<li><strong>Proof:</strong></li>
+<li><code>ai-use.md:51</code> states that <code>live/crossed.js</code> (<code>5,356 B</code>) implements: <em>&ldquo;1,728 three-deed opening enumeration -&gt; 589 signature classes; UCT tree search; Deterministic mulberry32 PRNG (seed = 1973)&rdquo;</em>. Cold grep across all 50 <code>.js</code> and <code>.html</code> files in <code>live/</code> confirms <strong>zero occurrences</strong> of <code>mulberry32</code> and <strong>zero occurrences</strong> of <code>1973</code> in <code>crossed.js</code>. In actual code: (i) <code>CROSSED.openings</code> (<code>crossed.js:61-82</code>) is 100% deterministic exhaustive enumeration with <strong>no PRNG</strong>; (ii) <code>CROSSED.author</code> (<code>crossed.js:49-58</code>) is a <strong>width-14 beam search</strong> using a Park–Miller <code>MINSTD</code> Lehmer generator (<code>rs = (rs * 16807) % 2147483647</code>, default <code>seed = 1</code>); and (iii) <strong>UCT Monte Carlo tree search</strong> (<code>STORY.mcts</code>, <span class="md-math">c = 0.6</span>) actually resides in <code>live/story.js:59-70</code> (using <code>Math.random()</code>).</li>
+<li><code>ai-use.md:49</code> states that <code>live/story.js</code> (<code>4,904 B</code>) implements <em>&ldquo;Chandra et al. (2024) PIE, 12-pair Bayesian watcher normalization&rdquo;</em>. In actual code, <code>PIE</code> is Hartsoe&rsquo;s (<em>Growing Entanglements</em>) utility blend in <code>live/agents.js:6,15-34</code>, Chandra et al.&rsquo;s Bayesian watcher is <code>CROSSED.audience</code> in <code>live/crossed.js:2-41</code>, and <code>story.js:53</code> (<code>STORY.dist</code>) is linear rule/motive/target heuristic normalization <code>(raw + 1e-4)/Z</code>.</li>
+<li><strong>Concrete Fix:</strong> Update <code>ai-use.md:49-51</code> to match the verified module boundaries (<code>story.js</code> = <code>MOTIVE</code>/<code>TARGET</code>/9-rule <code>filmScore</code> + UCT <code>STORY.mcts</code>; <code>agents.js</code> = <code>PIE</code> utility + Park memory/reflection stream; <code>crossed.js</code> = Chandra et al. / Baker–Saxe–Tenenbaum Bayesian watcher <code>CROSSED.audience</code>, width-14 beam search <code>CROSSED.author</code> with <code>MINSTD</code> <code>seed = 1</code>, <code>CROSSED.strands</code>, and deterministic <code>1,728 -&gt; 589</code> <code>CROSSED.openings</code>).</li>
+</ul>
+<h4 id="m-m4-offline-kiosk-claim-vs-live-google-fonts-https-dependency-broken-na"><code>[M-M4]</code> Offline Kiosk Claim vs Live Google Fonts HTTPS Dependency &amp; Broken Nav Target<a class="h-anchor" href="#m-m4-offline-kiosk-claim-vs-live-google-fonts-https-dependency-broken-na" aria-label="Link to section">#</a></h4>
+<ul>
+<li><strong>Locators:</strong> <code>poster-demo.md:23</code>; <code>side-panel-guide.html:7,586</code>; <code>paeleo/abominable-house/index.html:7-8</code>.</li>
+<li><strong>Issue:</strong> <code>poster-demo.md:23</code> asserts that the Galway kiosk runs <em>&ldquo;from any local static folder (<code>python3 -m http.server</code>), requiring no server or network connection.&rdquo;</em> On an air-gapped conference kiosk without internet access, <code>&lt;link href="https://fonts.googleapis.com/..."&gt;</code> in <code>side-panel-guide.html:7</code> and <code>live/*.html</code> stalls font rendering or triggers fallback reflow. Additionally, <code>side-panel-guide.html:586</code> links <code>&lt;a href="../dh2027-abominable-house/reviews/close-reading.md"&gt;</code>, which 404s inside <code>dh2027-abominable-house/</code>.</li>
+<li><strong>Concrete Fix:</strong> Vendor <code>Big Shoulders Display</code>, <code>Literata</code>, and <code>JetBrains Mono</code> <code>.woff2</code> files locally (or rely purely on system font stacks offline), and remove or replace the dead <code>close-reading.md</code> anchor in <code>side-panel-guide.html:586</code>.</li>
+</ul>
+<hr />
+<h3 id="minor-defects"><code>MINOR</code> Defects<a class="h-anchor" href="#minor-defects" aria-label="Link to section">#</a></h3>
+<h4 id="m-m1-inverted-hartsoe-2026a-vs-hartsoe-2026b-citation-keys-across-manusc"><code>[m-M1]</code> Inverted <code>Hartsoe (2026a)</code> vs <code>Hartsoe (2026b)</code> Citation Keys Across Manuscripts<a class="h-anchor" href="#m-m1-inverted-hartsoe-2026a-vs-hartsoe-2026b-citation-keys-across-manusc" aria-label="Link to section">#</a></h4>
+<ul>
+<li><strong>Locators:</strong> <code>proposal.md:16,18,36,70-72</code> and <code>evidence.md:17-18</code> vs <code>long-paper.md:139-141</code>, <code>paper.md:74-76</code>, <code>poster-demo.md:47-49</code>, and <code>ai-use.md:81</code>.</li>
+<li><strong>Issue:</strong> <code>long-paper.md</code>, <code>paper.md</code>, <code>poster-demo.md</code>, and <code>ai-use.md</code> define <code>2026a = burning-house</code> (archival repository) and <code>2026b = bolas</code> (live digital artwork), whereas <code>proposal.md</code> and <code>evidence.md</code> swap them (<code>2026a = bolas</code>, <code>2026b = burning-house</code>).</li>
+<li><strong>Concrete Fix:</strong> Standardize <code>2026a = burning-house</code> and <code>2026b = bolas</code> across <code>proposal.md</code> and <code>evidence.md</code> (alongside <code>[B-M1]</code> anonymization for initial review).</li>
+</ul>
+<h4 id="m-m2-archive-cardinality-conflation-6030-map-corpus-vs-91125-six-memos-m"><code>[m-M2]</code> Archive Cardinality Conflation (<code>6,030</code> <code>MAP</code> Corpus vs <code>91/125</code> <code>Six Memos</code> <code>MAP-Elites</code> Grid) &amp; Rollout Split Precision<a class="h-anchor" href="#m-m2-archive-cardinality-conflation-6030-map-corpus-vs-91125-six-memos-m" aria-label="Link to section">#</a></h4>
+<ul>
+<li><strong>Locator:</strong> <code>long-paper.md:57</code> (cf. <code>live/atlas.js:84-90</code>, <code>live/atlasdata.js</code>, <code>evidence.md:99</code>).</li>
+<li><strong>Issue:</strong> <code>long-paper.md:57</code> refers to <em>&ldquo;even the highest-scoring trajectory in <code>atlas.js</code>&lsquo;s 6,030-film Six Memos quality-diversity archive (<code>0.924</code>)&rdquo;</em> and <em>&ldquo;333,333 simulated stories per PIE dial regime.&rdquo;</em> In <code>atlasdata.js</code>, <code>ATLASDATA.films</code> is the <code>6,030</code>-film <code>MAP</code> scatter corpus (max <code>believ = 0.9021</code>), whereas <code>0.924</code> (<code>0.9236</code>, film <code>#1975006913643</code>) is the global champion of <code>ATLASDATA.elites</code>, the <code>91/125</code>-cell <em>Six Memos</em> <code>MAP-Elites</code> grid distilled from <code>43,000</code> evaluations (<code>atlas.js:86-90</code>). The 1,000,000 <code>PIE</code> rollouts split <code>333,334</code> Practical + <code>333,333</code> Hybrid + <code>333,333</code> Symbolic (<code>evidence.md:99</code>).</li>
+<li><strong>Concrete Fix:</strong> Clarify <code>long-paper.md:57</code> to <em>&ldquo;even the <code>0.924</code> global champion of <code>atlas.js</code>&lsquo;s 91-cell Six Memos MAP-Elites archive (43,000 evaluations alongside the 6,030-film MAP corpus)&rdquo;</em> and <em>&ldquo;~333,333 simulated stories per PIE dial regime (1,000,000 total).&rdquo;</em></li>
+</ul>
+<h4 id="m-m3-unimplemented-untied-t-zero-conditioning-undefined-pie-axes-in-prop"><code>[m-M3]</code> Unimplemented <code>"untied"</code> <code>T ZERO</code> Conditioning &amp; Undefined <code>PIE</code> Axes in <code>proposal.md</code><a class="h-anchor" href="#m-m3-unimplemented-untied-t-zero-conditioning-undefined-pie-axes-in-prop" aria-label="Link to section">#</a></h4>
+<ul>
+<li><strong>Locators:</strong> <code>proposal.md:24,31</code> (cf. <code>live/film.html:568-576</code>, <code>check-pae04.cjs:60-66</code>).</li>
+<li><strong>Issue:</strong> <code>proposal.md:24</code> reports <code>Deed IX (T ZERO raw; untied)</code> as <code>R→B (0.057%; 0%)</code> and <code>O→I (22.992%; 23.023%)</code>. <code>live/film.html:568-576</code> (<code>drawFan</code>) never renormalizes over untied actors—it displays 2-decimal raw <code>AGENTS.policy</code> probabilities (<code>p 0.00</code>, <code>p 0.23</code>) alongside a <code>"cannot act"</code> label; <code>23.023%</code> exists only in <code>check-pae04.cjs:60-66</code>. At <code>proposal.md:31</code>, <code>PIE = (0.50, 0.50, 0.40)</code> and <code>p_i ∝ U_i^{1/τ}</code> are introduced without defining <code>P</code>, <code>I</code>, <code>E</code> or <span class="md-math">\tau = 0.08 + 1.6E</span>.</li>
+<li><strong>Concrete Fix:</strong> Define <code>Practical/Symbolic (P)</code>, <code>Individual/Collective (I)</code>, and <code>Entropy (E, τ = 0.08 + 1.6E = 0.72)</code> at <code>proposal.md:31</code>, and note at <code>proposal.md:24</code> that <code>23.023%</code> is the analytical renormalization conditioning out the <code>0.133%</code> mass assigned to tied actors.</li>
+</ul>
+<h4 id="m-m4-telegraphic-dpaydq-0-notation-in-papermd"><code>[m-M4]</code> Telegraphic <code>dPay/dq &gt; 0</code> Notation in <code>paper.md</code><a class="h-anchor" href="#m-m4-telegraphic-dpaydq-0-notation-in-papermd" aria-label="Link to section">#</a></h4>
+<ul>
+<li><strong>Locator:</strong> <code>paper.md:40</code> (cf. <code>live/policies.html:201</code>).</li>
+<li><strong>Issue:</strong> <code>paper.md:40</code> ends a 108-word sentence with <em>&ldquo;and strictly increases under Skiller&rsquo;s noise prior <span class="md-math">q</span> (<span class="md-math">\mathrm{dPay}/\mathrm{d}q &gt; 0</span>)&rdquo;</em> without writing out the mixture <span class="md-math">\mathrm{Pay}<sub>q</sub> = q + (1 - q)(1 - v) = 1 - (1 - q)v</span> (<code>policies.html:201</code>), leaving a cold Short Paper reader unsure why a planted copybook (<code>q &gt; 0</code>, where none of the twelve deeds occurred so no exclusion clause triggers) forces payout (<span class="md-math">\partial\mathrm{Pay}<sub>q</sub>/\partial q = v &gt; 0</span> whenever void fraction <span class="md-math">v &gt; 0</span>).</li>
+<li><strong>Concrete Fix:</strong> Split <code>paper.md:40</code> into two crisp sentences and state <span class="md-math">\mathrm{Pay}<sub>q</sub> = q + (1-q)(1-v)</span> explicitly (<code>+8</code> words, still well below <code>1,250w</code>).</li>
+</ul>
+<h4 id="m-m5-unconditional-workspace-write-side-effect-in-reproducecjs"><code>[m-M5]</code> Unconditional Workspace Write Side-Effect in <code>reproduce.cjs</code><a class="h-anchor" href="#m-m5-unconditional-workspace-write-side-effect-in-reproducecjs" aria-label="Link to section">#</a></h4>
+<ul>
+<li><strong>Locator:</strong> <code>reproduce.cjs:1548-1550</code>.</li>
+<li><strong>Issue:</strong> Running <code>node reproduce.cjs</code> unconditionally creates <code>working/</code> and overwrites <code>working/replay-metrics.json</code> (<code>fs.writeFileSync</code>), mutating repository state during read-only peer verification.</li>
+<li><strong>Concrete Fix:</strong> Gate file output behind a <code>--write-json &lt;path&gt;</code> CLI flag and keep bare <code>node reproduce.cjs</code> 100% read-only (matching <code>check-pae04.cjs</code> and <code>reproduce-deed-iv.cjs</code>).</li>
+</ul>
+<hr />
+<h2 id="5-wave-4-cold-re-verification-final-adho-sign-off">5. Wave 4 Cold Re-Verification &amp; Final ADHO Sign-Off<a class="h-anchor" href="#5-wave-4-cold-re-verification-final-adho-sign-off" aria-label="Link to section">#</a></h2>
+<p>All Wave 4 surgical repairs across <code>long-paper.md</code> (<code>.pdf</code>), <code>paper.md</code> (<code>.pdf</code>), <code>proposal.md</code> (<code>.pdf</code>), <code>poster-demo.md</code> (<code>.pdf</code>), <code>ai-use.md</code>, <code>evidence.md</code>, <code>evidence.jsonl</code>, <code>reproduce.cjs</code>, and <code>side-panel-guide.html</code> were re-audited cold against unmodified <code>/Users/gaia/burning house/paeleo/abominable-house/live/</code>.</p>
+<h3 id="51-defect-closure-matrix-10-10-resolved-0-open-defects-0-regressions">5.1 Defect Closure Matrix (<code>10 / 10</code> Resolved · <code>0</code> Open Defects · <code>0</code> Regressions)<a class="h-anchor" href="#51-defect-closure-matrix-10-10-resolved-0-open-defects-0-regressions" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Defect ID</th>
+<th style="text-align: center;">Severity</th>
+<th style="text-align: left;">Wave 4 Resolution Verified Against Source &amp; Live Engine</th>
+<th style="text-align: center;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>[B-M1]</code></strong></td>
+<td style="text-align: center;"><code>BLOCKER</code></td>
+<td style="text-align: left;">Resolved per official ADHO DH2027 FAQ (<code>dh2027.adho.org/dh-2027-faq/</code>): DH2027 conducts <strong>Open Peer Review</strong>; <code>ai-use.md:6,72–75</code> documents Open Review compliance plus a 3-step double-blind redaction protocol for secondary venues.</td>
+<td style="text-align: center;"><strong>CLOSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>[M-M1]</code></strong></td>
+<td style="text-align: center;"><code>MAJOR</code></td>
+<td style="text-align: left;"><code>0</code> instances of <code>film.html#&lt;n&gt;</code> remain anywhere in <code>long-paper.md</code>, <code>paper.md</code>, <code>proposal.md</code>, <code>poster-demo.md</code>, <code>evidence.md</code>, <code>evidence.jsonl</code>, or <code>side-panel-guide.html</code>; all deep links use <code>film.html?n=&lt;addr&gt;</code> (<code>film.html:682–685</code>).</td>
+<td style="text-align: center;"><strong>CLOSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>[M-M2]</code></strong></td>
+<td style="text-align: center;"><code>MAJOR</code></td>
+<td style="text-align: left;"><code>side-panel-guide.html</code> rebuilt (<code>597</code> lines) and verified programmatically against <code>live/*.js</code>: Card 04 (<code>L295–312</code>) credits <code>CROSSED.audience</code> in <code>crossed.js:2–41</code> with all four exact formulas (<code>min(1.5, -log2 P / log2 12)</code>, summed <code>KL</code> bits, <code>Hb(pd)</code>, <code>pH*(1 - clamp01(harm))</code>); <code>SPEC</code> (<code>L474</code>) matches <code>STORY.score</code>, <code>CROSSED.audience</code>, and <code>CROSSED.strands</code> across all 4 specimens (<code>believOk: true, logpOk: true, audOk: true, holdOk: true</code>, including <code>#1541585241617</code> <code>logp = -25.42</code> vs <code>#1541585260625</code> <code>-22.10</code> and <code>#3397918153736</code> strands <code>B .25 POSS, I .34 PLAU, O .27 POSS</code>); <code>L323</code> tier cutoffs (<code>0.05/0.30/0.70/0.95</code>) and <code>L350</code> 15 <code>ARCH</code> masks (<code>INVULNERABLE, GHOST</code>) match <code>story.js:51</code> and <code>ledger.js:30–31</code>; <code>PIE_PRESETS</code> (<code>L475</code>) embeds exact 12-pair engine vectors (<code>E=0.40, τ=0.720</code>, <code>max |Δ| = 4.9e-7</code>) across Deeds <code>IX</code>, <code>VII</code> (<code>I</code>-sensitive), and <code>IV</code>.</td>
+<td style="text-align: center;"><strong>CLOSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>[M-M3]</code></strong></td>
+<td style="text-align: center;"><code>MAJOR</code></td>
+<td style="text-align: left;"><code>ai-use.md:49–51</code> accurately assigns <code>STORY.mcts</code> (<span class="md-math">c = 0.35</span>, Park–Miller <code>MINSTD</code> <code>seed = 1</code>—correcting my Wave 3 <code>c = 0.6 / Math.random</code> slip) to <code>live/story.js:59–70</code>, Hartsoe&rsquo;s (2024) <code>PIE</code> + Park stream to <code>live/agents.js</code>, and <code>CROSSED.audience</code> + width-14 beam search (<code>MINSTD seed = 1</code>) + PRNG-free <code>1,728 -&gt; 589</code> <code>CROSSED.openings</code> to <code>live/crossed.js</code> (<code>0</code> occurrences of <code>mulberry32</code> or <code>seed = 1973</code>).</td>
+<td style="text-align: center;"><strong>CLOSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>[M-M4]</code></strong></td>
+<td style="text-align: center;"><code>MAJOR</code></td>
+<td style="text-align: left;"><code>side-panel-guide.html</code> makes <code>0</code> external network/Google Fonts requests and removes <code>href="../dh2027-abominable-house/reviews/close-reading.md"</code>; <code>poster-demo.md:23</code> specifies a self-contained local static bundle with cached fonts + <code>2×</code> wired headphones on a <code>3.5mm</code> splitter.</td>
+<td style="text-align: center;"><strong>CLOSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>[m-M1]</code></strong></td>
+<td style="text-align: center;"><code>MINOR</code></td>
+<td style="text-align: left;"><code>Hartsoe 2026a</code> (<code>burning-house</code>), <code>2026b</code> (<code>bolas</code>), and <code>2026c</code> (<em>By What Light</em>) standardized <code>1:1</code> across all 4 manuscripts, <code>evidence.md</code>, and <code>ai-use.md</code>.</td>
+<td style="text-align: center;"><strong>CLOSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>[m-M2]</code></strong></td>
+<td style="text-align: center;"><code>MINOR</code></td>
+<td style="text-align: left;"><code>long-paper.md:57</code> distinguishes <code>atlas.js</code>&lsquo;s <code>91</code>-cell <em>Six Memos</em> <code>MAP-Elites</code> archive (<code>0.924</code> champion, <code>43,000</code> evaluations) from the <code>6,030</code>-film <code>MAP</code> scatter corpus, and specifies <code>~333,333</code> runs/regime (<code>1,000,000</code> total).</td>
+<td style="text-align: center;"><strong>CLOSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>[m-M3]</code></strong></td>
+<td style="text-align: center;"><code>MINOR</code></td>
+<td style="text-align: left;"><code>proposal.md:31</code> defines <code>PIE</code> (<code>Practical/Symbolic</code>, <code>Individual/Collective</code>, <code>Entropy</code>, <span class="md-math">\tau = 0.08 + 1.6E = 0.72</span>) and clarifies <code>23.023%</code> as analytical renormalization conditioning out the <code>0.133%</code> tied <code>Roessler -&gt; *</code> mass.</td>
+<td style="text-align: center;"><strong>CLOSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>[m-M4]</code></strong></td>
+<td style="text-align: center;"><code>MINOR</code></td>
+<td style="text-align: left;"><code>paper.md:40</code> writes out <span class="md-math">\mathrm{Pay}<sub>q</sub> = q + (1-q)(1-v)</span> and <span class="md-math">\partial\mathrm{Pay}<sub>q</sub>/\partial q = v &gt; 0</span> explicitly across two clear sentences.</td>
+<td style="text-align: center;"><strong>CLOSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>[m-M5]</code></strong></td>
+<td style="text-align: center;"><code>MINOR</code></td>
+<td style="text-align: left;"><code>reproduce.cjs</code> (<code>73,627 B</code>, SHA-256 <code>2a04da30...</code>) runs 100% read-only by default (gating JSON output behind <code>--write-json</code>); all 3 scripts (<code>reproduce.cjs</code>, <code>check-pae04.cjs</code>, <code>reproduce-deed-iv.cjs</code>) exit <code>0</code> with <code>paeleo/</code> and <code>lab7/</code> untouched.</td>
+<td style="text-align: center;"><strong>CLOSED</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Bonus (<code>#55</code>)</strong></td>
+<td style="text-align: center;"><code>VERIFY</code></td>
+<td style="text-align: left;">Confirmed across <code>long-paper.md:47</code>, <code>paper.md:40</code>, <code>proposal.md:42</code>, and <code>side-panel-guide.html:393</code>: <code>#1541585260625</code> and <code>#1541584246289</code> instantiate the <code>78,022,624,680</code> <code>FILM ∩ LEDGER_OK</code> false-void class, whereas <code>#1541585241617</code> is an identical syntactic false void excluded from <code>LEDGER_OK</code> by its <code>tied</code> flag.</td>
+<td style="text-align: center;"><strong>VERIFIED</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="52-final-post-repair-adho-discrete-scores-0-3-6-8-10-select-top-k-2-sign">5.2 Final Post-Repair ADHO Discrete Scores (<code>{0, 3, 6, 8, 10}</code>) &amp; <code>select_top_k = 2</code> Sign-Off<a class="h-anchor" href="#52-final-post-repair-adho-discrete-scores-0-3-6-8-10-select-top-k-2-sign" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Final Rank</th>
+<th style="text-align: left;">Portfolio Item &amp; Final PDF (<code>SHA-256</code>)</th>
+<th style="text-align: center;">Words (CFP / Conserv.)</th>
+<th style="text-align: center;">C1 (20%)</th>
+<th style="text-align: center;">C2a (20%)</th>
+<th style="text-align: center;">C3a (20%)</th>
+<th style="text-align: center;">C4 (15%)</th>
+<th style="text-align: center;">C5 (15%)</th>
+<th style="text-align: center;">C6 (10%)</th>
+<th style="text-align: center;">Final Score (<code>/100</code>)</th>
+<th style="text-align: center;">Wave 3 <span class="md-math"> → </span> 4</th>
+<th style="text-align: left;">Final Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>#1</strong></td>
+<td style="text-align: left;"><strong>Beam 3:</strong> <code>long-paper.md</code> / <code>.pdf</code> (<code>8 pp</code>, <code>dd99ae4c...</code>)</td>
+<td style="text-align: center;"><code>2,796</code> / <code>2,821</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><strong><code>97.0</code></strong></td>
+<td style="text-align: center;"><code>+6.0</code></td>
+<td style="text-align: left;"><strong>SELECT #1 (Flagship Long Paper)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>#2</strong></td>
+<td style="text-align: left;"><strong>Beam 2:</strong> <code>paper.md</code> / <code>.pdf</code> (<code>4 pp</code>, <code>631a01df...</code>) + <code>ai-use.md</code></td>
+<td style="text-align: center;"><code>1,136</code> / <code>1,154</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><strong><code>93.0</code></strong></td>
+<td style="text-align: center;"><code>+10.0</code></td>
+<td style="text-align: left;"><strong>SELECT #2 (Top Short Paper)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>#3</strong></td>
+<td style="text-align: left;"><strong>Beam 1:</strong> <code>proposal.md</code> / <code>.pdf</code> (<code>3 pp</code>, <code>04e2d0c1...</code>)</td>
+<td style="text-align: center;"><code>1,141</code> / <code>1,159</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><strong><code>83.0</code></strong></td>
+<td style="text-align: center;"><code>+10.0</code></td>
+<td style="text-align: left;"><strong>HOLD / DROP (#3)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Comp.</strong></td>
+<td style="text-align: left;"><strong>Demo:</strong> <code>poster-demo.md</code> / <code>.pdf</code> (<code>3 pp</code>, <code>d3bed02c...</code>) + <code>side-panel-guide.html</code></td>
+<td style="text-align: center;"><code>626</code> / <code>644</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: center;"><strong><code>96.0</code></strong></td>
+<td style="text-align: center;"><code>+13.0</code></td>
+<td style="text-align: left;"><strong>SUBMIT as Companion Live Demo</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Final Sign-Off:</strong> Unconditionally cleared (<code>0</code> remaining defects). Submit <strong>Beam 3 (<code>long-paper.pdf</code>, <code>97.0/100</code>)</strong> + <strong>Companion Live Demo (<code>poster-demo.pdf</code> + <code>side-panel-guide.html</code>, <code>96.0/100</code>)</strong> as the zero-overlap flagship pair (holding <strong>Beam 2 <code>paper.pdf</code>, <code>93.0/100</code></strong> as the #2 paper beam / standalone Short Paper option so the shared Deed <code>IV</code> and <code>78.02B</code> core is not double-submitted across tracks).</p>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-critic-literary.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">Cold Peer Review — Literary &amp; Oulipian Philology Referee</div></a><a class="pager-card" href="./dh2027-work-cinema.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Wave 1 Browser Cinema, Visual/Audio Staging &amp; Side-Panel Technical Audit (cinema-eye)</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

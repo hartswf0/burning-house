@@ -1,0 +1,847 @@
+{
+  "metadata": {
+    "title": "François Le Lionnais, the Oulipopo, and Calvino’s Burned House: Structured Archival & Analytical Dossier",
+    "version": "1.0.0",
+    "scion_lineage": [
+      "recits-dellis-island (#4: traces, records, and witnesses kept strictly distinct)",
+      "la-belle-hortense (#24: mystery arranged by formal permutation and motif returns)"
+    ],
+    "companion_monograph": "./essay.md",
+    "evidence_policy": "Strictly distinguishes VERIFIED primary/archival facts from OPEN / UNVERIFIED questions requiring physical collation."
+  },
+  "le_lionnais_matrix": {
+    "title": "Les structures du roman policier : Qui est le coupable ? (avant-projet de classification)",
+    "author": "François Le Lionnais",
+    "precursor_minutes": {
+      "date": "1962-09-11",
+      "meeting": "28th Oulipo meeting",
+      "source": "Jacques Bens, Oulipo 1960–1963 (Paris: Christian Bourgois, 1980)",
+      "summary": "Responding to Jacques Bens's presentation of S. S. Van Dine's twenty prohibitive rules (1928), François Le Lionnais reverses negative taboo into generative combinatorics: enumerating untouched locked-room topologies, recalling a childhood adventure story in which water rises through a flooded-cellar trapdoor, and proposing a detective novel in which the reader turns out to be the murderer.",
+      "status": "VERIFIED"
+    },
+    "publications": [
+      {
+        "year": 1972,
+        "date": "1972-02",
+        "venue": "Subsidia Pataphysica, no. 15",
+        "pages": "16–18",
+        "note": "First periodical publication under the aegis of the Collège de ’Pataphysique.",
+        "status": "VERIFIED"
+      },
+      {
+        "year": 1973,
+        "venue": "Oulipo, La Littérature potentielle (Créations Re-créations Récréations), Paris: Gallimard (coll. Idées)",
+        "pages": "66–69",
+        "note": "Canonical Oulipo anthology text.",
+        "status": "VERIFIED"
+      },
+      {
+        "year": 1998,
+        "venue": "Oulipo Compendium, ed. Harry Mathews and Alastair Brotchie, trans. Iain White, London: Atlas Press",
+        "pages": "269–270 (rev. ed. 2005, pp. 271–272)",
+        "note": "Standard English translation ('Structures of the Detective Novel: Who Is Guilty?').",
+        "status": "VERIFIED"
+      }
+    ],
+    "composition_date_discrepancy": {
+      "reported_date_a": "1969-01-12",
+      "reported_date_b": "early 1970",
+      "chart_status": "OPEN / UNVERIFIED — Paolo Albani's Oulipopo chronology reports 12 January 1969 (outside Albani's 'Calvino Oulipiano' pp. 49–56), whereas Dennis Duncan (The Oulipo and Modern Thought, Oxford UP, 2019—distinct from Duncan 2012) dates composition to early 1970; Le Lionnais's complete original tabular chart awaits physical sight-collation across Fonds Oulipo (BnF Arsenal) and Queneau's Oulipo dossier (Aguttes lot 187, box 9/1)."
+    },
+    "cases": [
+      {
+        "id": "A",
+        "code": "Case A",
+        "label": "Early Knowledge (Connaissance précoce)",
+        "epistemic_rule": "The culprit's identity is known near the beginning rather than withheld until the denouement.",
+        "subcases": [
+          "A1 · Known to the reader while unknown to the police/detective (the inverted mystery of R. Austin Freeman, Roy Vickers, Boileau-Narcejac, or Columbo, shifting interest from 'whodunnit' to 'howcatchem').",
+          "A2 · Known early to the police while concealed from the reader until late in the narrative."
+        ],
+        "calvino_link": "Waldemar knows from page one that all four suspects perished in the pension fire; police inquiry closes immediately, shifting the mystery to formal reconstruction for the insurer."
+      },
+      {
+        "id": "B",
+        "code": "Case B",
+        "label": "Late Disclosure (Révélation tardive)",
+        "epistemic_rule": "Classical detective enigma in which culprit identity is disclosed at the end, extended by Le Lionnais to paratextual and editorial anomalies.",
+        "subcases": [
+          "B1 · Standard final-chapter revelation across the culprit ontology.",
+          "B2 · Cover vs. text split (reported by Oulipo scholar Eleni Kosma reconstructing Le Lionnais's chart: distinguishing between a culprit's name already given on the cover and one mentioned in the text).",
+          "B3 · Author or editor as culprit (recorded by Dennis Duncan, The Oulipo and Modern Thought, Oxford UP, 2019: Le Lionnais's Case B examples in which the author or, in a P. G. Wodehouse example, the editor is the culprit)."
+        ],
+        "calvino_link": "Roessler's copybook survives ONLY as front/back plastic-protected covers ('An Account of the Abominable Deeds...' + alphabetical index) while its interior pages are burned black."
+      },
+      {
+        "id": "C",
+        "code": "Case C",
+        "label": "Unsettled Identification (Indétermination)",
+        "epistemic_rule": "Neither the detective nor the reader (and in radical cases not even the author) ever arrives at a single settled culprit.",
+        "subcases": [
+          "C1 · Irreducible plurality of valid solutions or aborted inquiry.",
+          "C2 · Literary benchmark: Riccardo Stracuzzi ('Retorica e struttura del giallo nel Pasticciaccio', Edinburgh Journal of Gadda Studies, no. 1) places Carlo Emilio Gadda's Quer pasticciaccio brutto de via Merulana (1957) in Case C, where causal proliferation defeats singular closure."
+        ],
+        "calvino_link": "Direct structural home of L'incendio della casa abominevole and L'ordre dans le crime: 12^12 raw assignments, multiple surviving scenarios even after anticombinatorial sieving, and circuit overload into 'noise'."
+      },
+      {
+        "id": "D",
+        "code": "Case D",
+        "label": "The Reader Is the Culprit (Le lecteur est le coupable)",
+        "epistemic_rule": "The reader personally bears guilt for the crime—marked by Le Lionnais in 1972/1973 as having 'no known example' and subject to strict anti-cheat conditions (no supernatural trick, no dream hoax; Le Lionnais hints at a valid mechanism but withholds it).",
+        "subcases": [
+          "D1 · Direct second-person / metaleptic entrapment (Lovesey 1989, Bailly 1990, Montanari 1997).",
+          "D2 · Procedural / cybernetic complicity (Calvino's 'Subjective on the Part of the Programmer', Online Caroline 2000–01, and PAE-04's Case D clue-salting & chronology workbench)."
+        ],
+        "calvino_link": "Waldemar projects himself into the threshold of the house, and any reader/operator who chooses aesthetic symmetry, suppresses a salted slot, or reorders deeds actively determines guilt and insurance forfeiture."
+      }
+    ],
+    "causes_of_death": [
+      {
+        "id": "known_person",
+        "label": "Known Person (Suspect Circle)",
+        "example": "Classic closed-circle suspect; Widow Roessler (R), Belindo Kid (B), Inigo (I), or Ogiva (O).",
+        "house_mapping": "Deeds IV (Knifing), VI (Gun), XII (Strangling) among the four tenants."
+      },
+      {
+        "id": "peripheral_figure",
+        "label": "Peripheral / Episodic Figure",
+        "example": "Walk-on servant, passerby, or external agent.",
+        "house_mapping": "External arsonist, Skiller, or rival programmer ringing Waldemar's doorbell."
+      },
+      {
+        "id": "animal",
+        "label": "Animal",
+        "example": "Edgar Allan Poe's orangutan in 'The Murders in the Rue Morgue' (1841).",
+        "house_mapping": "Non-moral physical force; echoed ironically in Belindo's 'inarticulate brute' caricature in Order in Crime."
+      },
+      {
+        "id": "natural_phenomenon",
+        "label": "Natural Phenomenon",
+        "example": "Lightning, flood (cf. Le Lionnais's 1962 flooded cellar), rockslide, spontaneous fire.",
+        "house_mapping": "Accidental/environmental fire hypothesis freeing all four tenants of arson fraud."
+      },
+      {
+        "id": "extraterrestrial",
+        "label": "Extraterrestrial",
+        "example": "Alien intervention crossing SF and detective fiction.",
+        "house_mapping": "Pataphysical limit-case testing genre boundaries."
+      },
+      {
+        "id": "devil",
+        "label": "Devil / Infernal Agency",
+        "example": "Demonic pact or supernatural malice (excluded from strict fair-play unless naturalized).",
+        "house_mapping": "Echoed figuratively in Calvino's 'maison maudite' and 'repressed violences that grope in the darkness'."
+      },
+      {
+        "id": "zombie",
+        "label": "Zombie / Revenant",
+        "example": "Living dead acting after clinical death.",
+        "house_mapping": "Inadvertently realized by Braffort's 1977 SELEC2 bug (Arno blackmailed after being poisoned; Dani bought after throat cut) and PAE-04's GHOST myth lever!"
+      },
+      {
+        "id": "intelligent_virus",
+        "label": "Intelligent Virus",
+        "example": "Sentient contagion or biological automaton.",
+        "house_mapping": "Cybernetic contagion: Skiller's salted notebook spreading combinatorial 'noise' from the burned house to Waldemar's studio."
+      },
+      {
+        "id": "suicide",
+        "label": "Suicide",
+        "example": "Victim takes own life (spontaneously, under moral coercion, or staged as murder/suicide).",
+        "house_mapping": "Deed III (Incitement to Suicide, voiding Belindo's promoter policy) and Waldemar's post-mortem knifing staging."
+      },
+      {
+        "id": "accident",
+        "label": "Accident",
+        "example": "Unintended fatal mishap.",
+        "house_mapping": "VTX-0.1 benchmark (accidental lamp-steadying vs. deliberate lamp-tipping) and Belindo's accident/illness rider."
+      }
+    ],
+    "dubois_1987_role_transfers": {
+      "citation": "Jacques Dubois (1987; developed further in Le Roman policier ou la modernité, Paris: Nathan, 1992)",
+      "thesis": "Distinguishes Le Lionnais's ontological list of culprit identities from structural role transfers within the hermeneutic square of the inquiry.",
+      "roles": [
+        {
+          "role_id": "victim",
+          "role_name": "Victim (La victime)",
+          "mechanism": "Culprit and victim coincide via disguised suicide, self-inflicted trap, or mutual destruction.",
+          "calvino_exemplar": "Inigo (if both arsonist and fire victim, voiding fire insurance) or Belindo Kid driven to suicide."
+        },
+        {
+          "role_id": "detective",
+          "role_name": "Detective (L'enquêteur)",
+          "mechanism": "The investigator reconstructing the crime turns out to inhabit the guilty slot (Oedipus, Leroux).",
+          "calvino_exemplar": "Waldemar imaginatively entering every room and doorway in his 'mental film' until fire reaches his own threshold."
+        },
+        {
+          "role_id": "narrator",
+          "role_name": "Narrator (Le narrateur)",
+          "mechanism": "Homodiegetic narrator controls and distorts the evidentiary record (Christie's Roger Ackroyd).",
+          "calvino_exemplar": "Waldemar's first-person narration encoding his own aesthetic preferences ('Esthetic Constraints') as objective truth."
+        },
+        {
+          "role_id": "commissioner",
+          "role_name": "Commissioner of the Inquiry (Le commanditaire de l'enquête)",
+          "mechanism": "The party who hires the detective, defines the terms of reference, and supplies the clues is the true manipulator of the affair.",
+          "calvino_exemplar": "Skiller, the insurance agent: commissions both Waldemar and a rival programmer, stands to save four payouts through proved guilt, and may have fabricated ('salted') the charred copybook index."
+        }
+      ]
+    },
+    "tree_vs_sieve": {
+      "le_lionnais_tree_1967": {
+        "title": "Une nouvelle policière en arbre",
+        "meeting": "79th Oulipo meeting (1967)",
+        "publication": "La Littérature potentielle (1973), p. 276 in official Oulipo bibliography vs. p. 272 in several secondary citations (both flagged)",
+        "architecture": "5 branching levels, 2–4 branches per fork (~200–300 pages estimated for full realization)",
+        "root_branches": [
+          "Opening -> Detective puzzle (Locked room / Perfect alibi / Another enigma)",
+          "Opening -> Suspense",
+          "Opening -> Erotic violence"
+        ],
+        "operator_direction": "Work -> Reader Choice -> Branching Trajectory"
+      },
+      "lebrun_project": {
+        "author": "Michel Lebrun (Michel Cade, 1930–1996)",
+        "minutes": ["1971-11-25", "1973-06-06"],
+        "archive": "BILIPO (Paris), Fonds Michel Lebrun, boxes LEB31 (1969–75 notes & letters from Le Lionnais, Paul Gayot, Jacques Baudou) and LEB15",
+        "status": "OPEN — Manuscript fate unverified"
+      },
+      "debyser_realization_1984": {
+        "authors": "Francis Debyser and Jean de Porla",
+        "title": "Jus d'Oronge ou la mort d'un innocent",
+        "publisher": "Paris: BELC (1984; later commercial ed. Hachette); companion volume La Pyramide truquée dedicated to Michel Lebrun",
+        "architecture": "476 numbered narrative units, 2 distinct solutions, investigative choices (whom to question, what to inspect, what to verify) adapting Debyser's 1982 Cartes Noires system for telematic/microcomputer use",
+        "status": "VERIFIED"
+      },
+      "calvino_braffort_sieve_1977": {
+        "authors": "Italo Calvino and Paul Braffort (classified by Paul Fournel, 1977/1981)",
+        "fournel_type": "Aided Creation Type 1: Author -> Computer -> Work",
+        "architecture": "Starts from 12^12 = 8,916,100,448,256 raw pair assignments (12! × 12^12 = 4,270,826,380,475,341,209,600 ≈ 4.27 × 10^21 with all 479,001,600 chronologies) and prunes downward via balanced degree (5,112,676,800), full 4-class aesthetic symmetry (746,496), state-order compatibility, and authorial clinamen.",
+        "status": "VERIFIED"
+      }
+    }
+  },
+  "timeline": [
+    {
+      "id": "T-1962-09-11",
+      "date": "11 September 1962",
+      "year": 1962,
+      "sort_date": "1962-09-11",
+      "category": "oulipo-detective",
+      "title": "28th Oulipo Meeting: Van Dine Reversed & Reader-as-Murderer Proposed",
+      "summary": "Jacques Bens presents S. S. Van Dine's twenty prohibitive rules for detective stories (1928). François Le Lionnais proposes inverting prohibitions into generative constraints: systematic locked-room permutations, a childhood adventure-story memory of water rising through a flooded-cellar trapdoor, and a mystery in which the reader is the murderer.",
+      "archive_or_source": "Jacques Bens, Oulipo 1960–1963 (1980), minutes of 11 Sept 1962",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "T-1965-09-25",
+      "date": "25 September 1965",
+      "year": 1965,
+      "sort_date": "1965-09-25",
+      "category": "cinema-visibility",
+      "title": "Calvino's 'Blow-Up' / Cortázar Letter on Enlarging Visual Traces",
+      "summary": "Calvino writes on Julio Cortázar's 'Las babas del diablo' and Michelangelo Antonioni's developing film Blow-Up (1966), fascinated by how enlarging an evidentiary trace multiplies interpretive hypotheses until photographic grain dissolves into noise.",
+      "archive_or_source": "Italo Calvino, Lettere 1940–1985, ed. Luca Baranelli (2000)",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "T-1967-79TH",
+      "date": "1967 (79th Meeting)",
+      "year": 1967,
+      "sort_date": "1967-05-01",
+      "category": "oulipo-detective",
+      "title": "Le Lionnais & Braffort Propose 'Une nouvelle policière en arbre'",
+      "summary": "At the 79th Oulipo meeting (inspiring Queneau's 'Un conte à votre façon' at the 83rd meeting), Le Lionnais outlines a 5-level branching detective story (2–4 options per fork, ~200–300 pages) splitting from Opening into Detective puzzle (Locked room / Perfect alibi / Another enigma), Suspense, or Erotic violence.",
+      "archive_or_source": "La Littérature potentielle (1973), p. 276 in Oulipo bibliography vs. p. 272 in secondary citations (both noted); Berge in NMR p. 180",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "T-1967-08",
+      "date": "August 1967",
+      "year": 1967,
+      "sort_date": "1967-08-25",
+      "category": "cybernetics",
+      "title": "Braffort's Amsterdam Paper on Rex Stout's Red Threads",
+      "summary": "At the 3rd International Congress for Logic, Methodology and Philosophy of Science in Amsterdam, Paul Braffort analyzes implicit logical inferences in narrative comprehension using Rex Stout's detective novel Red Threads (1939).",
+      "archive_or_source": "Paul Braffort (1997), Europe no. 815; paulbraffort.net bibliography",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "T-1967-11",
+      "date": "November 1967",
+      "year": 1967,
+      "sort_date": "1967-11-20",
+      "category": "calvino-combinatorics",
+      "title": "Calvino Delivers 'Cybernetics and Ghosts' After Moving to Paris",
+      "summary": "Having settled in Square de Châtillon (Paris, June 1967) and translated Queneau's Les Fleurs bleues (I fiori blu), Calvino lectures on narrative as discrete combinatorics and imagines a literature machine replacing the author until a permutation strikes the reader's unconscious.",
+      "archive_or_source": "Calvino, 'Cibernetica e fantasmi' (1967; Una pietra sopra 1980; The Uses of Literature 1986, pp. 3–27)",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "T-1969-01-12",
+      "date": "12 January 1969 / early 1970",
+      "year": 1969,
+      "sort_date": "1969-01-12",
+      "category": "oulipo-detective",
+      "title": "Composition of Le Lionnais's 'Qui est le coupable?'",
+      "summary": "Le Lionnais drafts his Combinatorial Classification of Detective Fiction crossing epistemic regimes (Cases A–D) with causes of death. Albani's Oulipopo chronology reports 12 January 1969, whereas Dennis Duncan (The Oulipo and Modern Thought, Oxford UP, 2019) dates composition to early 1970; the complete original chart awaits physical sight-collation.",
+      "archive_or_source": "Albani Oulipopo chronology (12 Jan 1969) vs. Dennis Duncan (2019: early 1970); Subsidia Pataphysica no. 15 (Feb 1972)",
+      "verification_status": "OPEN",
+      "open_note": "Composition date discrepancy (12 Jan 1969 vs. early 1970) and full original chart collation."
+    },
+    {
+      "id": "T-1971-11-25",
+      "date": "25 November 1971",
+      "year": 1971,
+      "sort_date": "1971-11-25",
+      "category": "oulipopo",
+      "title": "Oulipo Minutes & BILIPO Dossiers on Michel Lebrun's Branching Mystery",
+      "summary": "Oulipo meeting minutes record discussion of crime critic and novelist Michel Lebrun's attempt to write a full-scale arborescent detective novel; preparatory notes and 1969–1975 correspondence with Le Lionnais, Paul Gayot, and Jacques Baudou survive at BILIPO.",
+      "archive_or_source": "Oulipo minutes (25 Nov 1971); BILIPO Fonds Michel Lebrun LEB31 & LEB15",
+      "verification_status": "OPEN",
+      "open_note": "Archival boxes LEB31 and LEB15 verified; ultimate fate of Lebrun's novel manuscript remains open."
+    },
+    {
+      "id": "T-1972-02",
+      "date": "February 1972",
+      "year": 1972,
+      "sort_date": "1972-02-01",
+      "category": "oulipo-detective",
+      "title": "'Qui est le coupable?' Printed in Subsidia Pataphysica No. 15; Second Manifesto",
+      "summary": "Le Lionnais publishes 'Les structures du roman policier. Qui est le coupable? (avant-projet de classification)' in Subsidia Pataphysica no. 15 (pp. 16–18), and signs the Second Manifeste of the Oulipo calling for 'Oulipo sémantique' to domesticate concepts, ideas, images, feelings, and emotions.",
+      "archive_or_source": "Subsidia Pataphysica no. 15 (Feb 1972, pp. 16–18); La Littérature potentielle (1973, pp. 23–24, 66–69)",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "T-1972-10-30",
+      "date": "27 & 30 October 1972",
+      "year": 1972,
+      "sort_date": "1972-10-30",
+      "category": "calvino-combinatorics",
+      "title": "Fournel's Convocation & Le Lionnais's 'Three Billion Solutions' Invitation",
+      "summary": "Following Paul Fournel's 27 Oct convocation, Le Lionnais writes to Calvino on 30 Oct 1972 (after a phone call from Queneau), welcoming him to the 8 November Oulipo lunch and expressing eagerness to hear Calvino's 'jeu policier' with 'trois milliards de solutions'.",
+      "archive_or_source": "BnF Arsenal Oulipo dossier 'novembre 1972'; Romanzi e racconti III p. 1240; Costagliola d'Abele (2024, pp. 75–76)",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "T-1972-11-08",
+      "date": "8 November 1972",
+      "year": 1972,
+      "sort_date": "1972-11-08",
+      "category": "calvino-combinatorics",
+      "title": "Historic Oulipo Lunch: Calvino's Maison abominable & Perec's Cutaway Building",
+      "summary": "Introduced by Queneau at Le Lionnais's home, Calvino presents Les mystères de la maison abominable (4 perverse characters committing 12 crimes); Le Lionnais approves and suggests using 'machines électroniques'. At the very same meeting, Georges Perec presents his 10×10 cutaway apartment-building project (La Vie mode d'emploi).",
+      "archive_or_source": "BnF Arsenal Oulipo minutes 'novembre 1972'; Bénabou (1990); Costagliola d'Abele (2014 p. 201; 2024 pp. 76–78)",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "T-1973-02-14",
+      "date": "14 February 1973",
+      "year": 1973,
+      "sort_date": "1973-02-14",
+      "category": "calvino-combinatorics",
+      "title": "Calvino Unanimously Elected Foreign Member of the Oulipo",
+      "summary": "After the 13 December 1972 meeting was cancelled due to Le Lionnais's poor health, Calvino (alongside Harry Mathews) is unanimously co-opted as 'membre étranger' on Valentine's Day 1973.",
+      "archive_or_source": "Oulipo minutes (14 Feb 1973); Costagliola d'Abele (2014, p. 88); Albani (p. 49)",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "T-1973-02-PLAYBOY",
+      "date": "February–March 1973",
+      "year": 1973,
+      "sort_date": "1973-02-20",
+      "category": "calvino-combinatorics",
+      "title": "'L'incendio della casa abominevole' in Playboy Italia (IBM Prompt)",
+      "summary": "Written manually in response to an IBM inquiry (recalled by Esther Calvino, 1995), Calvino's story appears in Playboy Italia, year II, no. 2–3 (Feb–Mar 1973). Scholarship diverges on exact page numbers (Costagliola d'Abele & D'Agostino: pp. 47–48, 58–60; Cronin: pp. 46–49), and no companion theoretical essay in that issue is verified.",
+      "archive_or_source": "Playboy Italia II.2–3 (Feb–Mar 1973); Barenghi (1994, p. 1242); Esther Calvino (1995); Costagliola d'Abele (2024, p. 79 n. 18); Cronin (2017)",
+      "verification_status": "OPEN",
+      "open_note": "Original Playboy Italia issue requires physical sight-collation to settle pagination (pp. 47–48, 58–60 vs. pp. 46–49) and 12^12 digit print."
+    },
+    {
+      "id": "T-1973-06-06",
+      "date": "6 June 1973",
+      "year": 1973,
+      "sort_date": "1973-06-06",
+      "category": "oulipopo",
+      "title": "Oulipo Minutes Revisit Michel Lebrun's Arborescent Mystery",
+      "summary": "Follow-up Oulipo discussion on Lebrun's branching detective novel shortly before Le Lionnais establishes a dedicated crime-fiction sub-commission.",
+      "archive_or_source": "Oulipo minutes (6 June 1973)",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "T-1973-08-23",
+      "date": "23 August 1973",
+      "year": 1973,
+      "sort_date": "1973-08-23",
+      "category": "oulipopo",
+      "title": "Founding of the Oulipopo",
+      "summary": "François Le Lionnais founds the Ouvroir de Littérature Policière Potentielle (Oulipopo) as a Pataphysical Co-commission with Michel Lebrun, Jacques Baudou, Paul Gayot, François Rivière, Jean-Claude Dinguirard, and Francis Debyser.",
+      "archive_or_source": "Subsidia Pataphysica nos. 24–25 (1974)",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "T-1974-10",
+      "date": "October 1974",
+      "year": 1974,
+      "sort_date": "1974-10-01",
+      "category": "oulipopo",
+      "title": "Croisade pour l'énigme et le roman d'énigme (Subsidia Pataphysica 24–25)",
+      "summary": "Oulipopo's inaugural dossier maps analytic inventory (situations, mechanisms, plans) and synthetic creation aligned with the Second Manifesto's semantic constraints, showcasing Little Red Riding Hood rewritten as detective puzzles after Conan Doyle, Chesterton, Ellery Queen, and Borges.",
+      "archive_or_source": "Subsidia Pataphysica nos. 24–25 (1974)",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "T-1975-06-26",
+      "date": "26 June 1975 & 1975–1976",
+      "year": 1975,
+      "sort_date": "1975-06-26",
+      "category": "cybernetics",
+      "title": "Calvino Dedicates Ti con zero to Braffort; Orsay Lab Tests & Early Énigmatika",
+      "summary": "Calvino inscribes Ti con zero to Paul Braffort (26 June 1975); at Université Paris XI Orsay (alongside Jacques Roubaud), Braffort tests early selection programs (SELEC1, SELEC2). Meanwhile Le Lionnais prefaces Thomas Narcejac's Une machine à lire (1975), publishes 'La redondance chez Verstrain' in Énigmatika no. 1 (1976), 'artisanat/formalisation' in no. 4, and 'La structure et le cri' (1976), while Jacques Baudou ('Annie Matiquat') launches Énigmatika no. 3's 'topography of phantom places' and Atlas des plans de romans policiers.",
+      "archive_or_source": "Braffort (1997); Énigmatika nos. 1, 3, 4 (1976); Narcejac (1975)",
+      "verification_status": "OPEN",
+      "open_note": "Dedication and Énigmatika texts verified; exact 1975–77 Orsay computer hardware and programming language for SELEC1/SELEC2 remain unverified."
+    },
+    {
+      "id": "T-1977-01",
+      "date": "January 1977",
+      "year": 1977,
+      "sort_date": "1977-01-15",
+      "category": "cybernetics",
+      "title": "William Skyvington Correspondence on Machine Limits",
+      "summary": "Former IBM programmer and writer William Skyvington exchanges letters with Calvino expressing sharp technical skepticism toward purely syntactic computer-generated fiction—feeding directly into Calvino's shift toward anticombinatorics and the clinamen.",
+      "archive_or_source": "Susie Cronin, The Italianist 37.1 (2017, pp. 69–85); donated to BnF Arsenal",
+      "verification_status": "OPEN",
+      "open_note": "Correspondence analyzed in Cronin (2017); exact BnF Arsenal shelfmark awaits verification."
+    },
+    {
+      "id": "T-1977-06-15",
+      "date": "15 June 1977",
+      "year": 1977,
+      "sort_date": "1977-06-15",
+      "category": "cybernetics",
+      "title": "Centre Pompidou (Beaubourg) Presentation: 'Écrivains, ordinateurs, algorithmes'",
+      "summary": "Organized with Christian Cavadia of A.R.T.A. and Blaise Gautier of La Revue parlée at the Centre Pompidou (with Jean-Luc Gautier and Paul Fournel), Calvino and Braffort present 'L'ordre dans le crime' (A–D = Arno, Clem, Dani, Baby [French: Beba]; 4 objective × 4 subjective × 5 aesthetic constraints; SELEC1 & SELEC2), first circulated in G.A.I. / A.R.T.A. proceedings before becoming 'Prose et anticombinatoire'.",
+      "archive_or_source": "Fournel & Calvino in Atlas de littérature potentielle (1981, pp. 298–302, 319–331); Braffort (1997); Arsenal Don Paul Braffort 1 ff. 62–82",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "T-1977-07-11",
+      "date": "11–13 July 1977",
+      "year": 1977,
+      "sort_date": "1977-07-11",
+      "category": "calvino-combinatorics",
+      "title": "Novel-Expansion Notes in Calvino's Red Folder",
+      "summary": "Immediately after Beaubourg, Calvino drafts three days of intensive expansion notes (11–13 July 1977) attempting to scale the four-character anticombinatorial model into a full novel, preserved in his 'red folder' (cartella rossa).",
+      "archive_or_source": "Mario Barenghi, Romanzi e racconti III (1994, p. 1242)",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "T-1978-01-31",
+      "date": "31 January 1978 & 1978–1979",
+      "year": 1978,
+      "sort_date": "1978-01-31",
+      "category": "calvino-combinatorics",
+      "title": "Guido Neri Hyper-Novel Letter, Milanini's Book List & Dendrologie",
+      "summary": "Calvino writes to Guido Neri (31 Jan 1978) on modular narrative and the print iper-romanzo; an autograph 1978 project list cited by Claudio Milanini pairs Incipit (Se una notte...) with L'ordine nel delitto; Calvino delivers 'Al di là dell'autore' (1978, pub. 1980). Meanwhile Le Lionnais publishes 'Précis de dendrologie' in Énigmatika no. 9 (1978) and records his 2 Nov 1979 tape comparing chess trees and detective plots.",
+      "archive_or_source": "Calvino, Lettere (2000); Milanini in RR II/III; Énigmatika no. 9 (1978)",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "T-1981-10-26",
+      "date": "1981 & 26 October 1981",
+      "year": 1981,
+      "sort_date": "1981-10-26",
+      "category": "calvino-combinatorics",
+      "title": "Atlas de littérature potentielle & Autograph Letter to Braffort",
+      "summary": "Gallimard publishes Atlas de littérature potentielle (title chosen by Calvino), printing 'Prose et anticombinatoire' (pp. 319–331). On 26 October 1981 Calvino sends an autograph letter to Paul Braffort preserved in the Arsenal donation.",
+      "archive_or_source": "Oulipo, Atlas (1981); BnF Arsenal Don Paul Braffort, 1 (26 Oct 1981 letter)",
+      "verification_status": "OPEN",
+      "open_note": "Atlas publication verified; verbatim text of the 26 October 1981 autograph letter to Braffort awaits transcription."
+    },
+    {
+      "id": "T-1983-1984",
+      "date": "1983–1984",
+      "year": 1984,
+      "sort_date": "1984-01-15",
+      "category": "oulipopo",
+      "title": "'Locande insanguinate', BO 20, La machine littérature & Jus d'Oronge",
+      "summary": "Calvino publishes 'Visita alle locande insanguinate' (la Repubblica, 28 Jan 1983 -> Collezione di sabbia), 'Comment j'ai écrit un de mes livres' (Bibliothèque Oulipienne no. 20, 1983), and inscribes La machine littérature (Seuil, Jan 1984) to Braffort. In 1984, Oulipopo's Francis Debyser & Jean de Porla publish the 476-unit branching mystery Jus d'Oronge ou la mort d'un innocent (BELC).",
+      "archive_or_source": "Calvino (1983, 1984); Braffort (1997); Debyser & de Porla (1984)",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "T-1985-VISIBILITY",
+      "date": "1985",
+      "year": 1985,
+      "sort_date": "1985-08-01",
+      "category": "cinema-visibility",
+      "title": "Norton Lectures ('Visibility' & 'Multiplicity') and Final Return to the Red Folder",
+      "summary": "Preparing his Harvard Norton Lectures, Calvino theorizes 'mental cinema' in 'Visibility' (word->image vs. image->word) and the hyper-novel in 'Multiplicity'; Mario Barenghi records that in 1985 Calvino still contemplated resuming L'incendio / L'ordre dans le crime.",
+      "archive_or_source": "Calvino, Lezioni americane / Six Memos (1988); Barenghi (1994, p. 1242); Costagliola d'Abele (2024, p. 79)",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "T-1993-1997",
+      "date": "1993–1997",
+      "year": 1994,
+      "sort_date": "1994-07-01",
+      "category": "cinema-visibility",
+      "title": "Posthumous Editions, Crepax's Valentina legge (Linus 352), Roubaud & Braffort",
+      "summary": "L'incendio is collected in Prima che tu dica «Pronto» (1993, pp. 144–57) and Romanzi e racconti III (1994, pp. 319–32; trans. Bernárdez 1993, Parks 1995, Manganaro 1995, Barreiros/d'Aguiar 2001). In July 1994 Guido Crepax adapts it in Valentina legge (Linus no. 352, analyzed by Virginia Benedetti). Jacques Roubaud comments on death order & insurance in Mathématique et poésie (1996), and Paul Braffort publishes his retrospective in Europe no. 815 (March 1997, from his Oct 1995 lecture).",
+      "archive_or_source": "Linus no. 352 (July 1994); Benedetti; Roubaud (1996); Braffort (1997)",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "id": "T-2012-2026",
+      "date": "2012–2026",
+      "year": 2024,
+      "sort_date": "2024-10-01",
+      "category": "cybernetics",
+      "title": "Archival Rediscovery & Computational Realization (Duncan, Cronin, Costagliola d'Abele, PAE-04)",
+      "summary": "Dennis Duncan (2012) theorizes the Llull-to-Lucretius clinamen shift; Susie Cronin (2017) reconstructs the Skyvington letters; Marcel Bénabou (2022) recalls the unfulfilled wish to finish Calvino's novel; Paul Fournel (2024) and Michele Costagliola d'Abele (2024) uncover the unpublished French continuation ff. 53–61 in Arsenal Don Paul Braffort 1; PAE-04 and Reorder in Crime (2026) operationalize casting × chronology × point of view.",
+      "archive_or_source": "Duncan (2012); Cronin (2017); Costagliola d'Abele (2024); PAE-04 / Reorder in Crime (2026)",
+      "verification_status": "VERIFIED"
+    }
+  ],
+  "arsenal_folios": [
+    {
+      "id": "ARS-53-61",
+      "repository": "BnF, Bibliothèque de l'Arsenal (Paris)",
+      "collection": "Fonds Oulipo · Dons d'oulipiens · Don Paul Braffort, 1 · Chemise Italo Calvino",
+      "ark": "https://archivesetmanuscrits.bnf.fr/ark:/12148/cc98168h/ca19869274",
+      "folios": "ff. 53–61 (9 folios)",
+      "document_type": "Unpublished continuation of Calvino's literal French self-translation ('L'incendie de la maison maudite')",
+      "description": "Nine suppressed sheets translating the remainder of the 1973 Italian story immediately after paragraph 7 ('[...] la compagnia potrà facilmente tacitarli', RR III p. 322)—covering Waldemar's flow-chart exclusions, 'mental film packed with fades and metamorphoses', post-mortem knifing hypothesis, and final studio fire—removed when Calvino replaced narrative speculation with the formal constraint schema for Atlas (1981).",
+      "scholarly_witness": "Identified by Michele Costagliola d'Abele, Chroniques italiennes web 47 (2/2024), p. 83 & nn. 28, 30.",
+      "verification_status": "VERIFIED",
+      "collation_note": "Existence and exact narrative boundary verified; full diplomatic transcription remains unpublished (OPEN)."
+    },
+    {
+      "id": "ARS-62-63",
+      "repository": "BnF, Bibliothèque de l'Arsenal (Paris)",
+      "collection": "Fonds Oulipo · Don Paul Braffort, 1 · Chemise Italo Calvino",
+      "ark": "https://archivesetmanuscrits.bnf.fr/ark:/12148/cc98168h/ca19869274",
+      "folios": "ff. 62–63 (2 folios)",
+      "document_type": "Combinatorial notes and Calvino's 26 October 1981 autograph letter to Paul Braffort",
+      "description": "Two dossier leaves preceding the 14-folio 'Prose et anticombinatoire' composite draft in Chemise Italo Calvino, preserving combinatorial notes together with Calvino's 26 October 1981 autograph letter to Paul Braffort.",
+      "scholarly_witness": "BnF Arsenal finding aid ark:/12148/cc98168h/ca19869274; Braffort (1997).",
+      "verification_status": "OPEN",
+      "collation_note": "Cataloged in Don Paul Braffort, 1; verbatim transcription and sight-collation remain OPEN / UNVERIFIED."
+    },
+    {
+      "id": "ARS-64-77",
+      "repository": "BnF, Bibliothèque de l'Arsenal (Paris)",
+      "collection": "Fonds Oulipo · Don Paul Braffort, 1 · Chemise Italo Calvino",
+      "ark": "https://archivesetmanuscrits.bnf.fr/ark:/12148/cc98168h/ca19869274",
+      "folios": "ff. 64–77 (14 folios: 4 autograph [ff. 64, 68, 76, 77] + 10 corrected typescript [ff. 65–67, 69–75])",
+      "document_type": "Composite autograph-and-typescript draft of 'Prose et anticombinatoire' / 'L'ordre dans le crime'",
+      "description": "Calvino's 4 handwritten sheets (ff. 64, 68, 76, 77) supply the methodological introduction and formal constraint system, interleaved with 10 hand-corrected typescript pages adapting the opening 7 paragraphs of the French translation. Breaks off on f. 77 at 'On obtient alors des scénarios tels que les suivants : [...]' (Atlas p. 329), omitting the SELEC1/SELEC2 listings and closing paragraph on pp. 329–331.",
+      "scholarly_witness": "Michele Costagliola d'Abele, Chroniques italiennes web 47 (2/2024), p. 83 & n. 29.",
+      "verification_status": "VERIFIED",
+      "collation_note": "Verified identically against published Atlas text up to p. 329."
+    },
+    {
+      "id": "ARS-78-82",
+      "repository": "BnF, Bibliothèque de l'Arsenal (Paris)",
+      "collection": "Fonds Oulipo · Don Paul Braffort, 1 · Chemise Italo Calvino",
+      "ark": "https://archivesetmanuscrits.bnf.fr/ark:/12148/cc98168h/ca19869274",
+      "folios": "ff. 78–82 (5 folios)",
+      "document_type": "Copies of the letter and notes, grouped with photographs and a 1982 event programme",
+      "description": "Five leaves in Don Paul Braffort, 1 containing copies of the letter and notes, grouped with photographs and a 1982 event programme (archives-oulipo.fr/serie/a19894686). Note: exact SELEC1/SELEC2 source-code listings and 1975–1977 programming language/hardware remain unverified (APL belongs to 1980s ALAMO work).",
+      "scholarly_witness": "BnF Arsenal finding aid ark:/12148/cc98168h/ca19869274; archives-oulipo.fr/serie/a19894686.",
+      "verification_status": "OPEN",
+      "collation_note": "Cataloged in Don Paul Braffort, 1; verbatim transcription and sight-collation remain OPEN / UNVERIFIED."
+    },
+    {
+      "id": "ARS-83-84",
+      "repository": "BnF, Bibliothèque de l'Arsenal (Paris)",
+      "collection": "Fonds Oulipo · Don Paul Braffort, 1 · Chemise Italo Calvino",
+      "ark": "https://archivesetmanuscrits.bnf.fr/ark:/12148/cc98168h/ca19869274",
+      "folios": "ff. 83–84 (2 folios)",
+      "document_type": "Two typescripts recording the Beaubourg machine results (SELEC1 and SELEC2)",
+      "description": "Final two leaves of Chemise Italo Calvino in Don Paul Braffort, 1, preserving the two typescripts recording the Beaubourg machine results (SELEC1 and SELEC2 scenarios matching Atlas pp. 329–330 omitted after f. 77).",
+      "scholarly_witness": "BnF Arsenal finding aid ark:/12148/cc98168h/ca19869274; archives-oulipo.fr/serie/a19894686; Costagliola d'Abele (2024, p. 83 n. 29).",
+      "verification_status": "OPEN",
+      "collation_note": "Cataloged in Don Paul Braffort, 1; verbatim transcription and sight-collation remain OPEN / UNVERIFIED."
+    },
+    {
+      "id": "QUE-AGUTTES-187",
+      "repository": "BnF / Former Raymond Queneau Archive (Aguttes auction, lot 187, box 9/1)",
+      "collection": "Papiers Raymond Queneau · Dossiers Oulipo",
+      "ark": null,
+      "folios": "Lot 187, box 9/1",
+      "document_type": "Queneau's Oulipo dossier containing corrected material under Le Lionnais's 'Les structures du roman policier'",
+      "description": "Catalogues Raymond Queneau's Oulipo dossier containing the corrected material under François Le Lionnais's 'Les structures du roman policier' ('Qui est le coupable ?').",
+      "scholarly_witness": "Aguttes catalog lot 187, box 9/1; BnF Queneau Oulipo inventory.",
+      "verification_status": "OPEN",
+      "collation_note": "Cataloged; physical sight-collation against Le Lionnais's full chart remains OPEN / UNVERIFIED."
+    },
+    {
+      "id": "ARS-SKYVINGTON",
+      "repository": "BnF, Bibliothèque de l'Arsenal (Paris)",
+      "collection": "William Skyvington Donation (January 1977 Calvino–Skyvington correspondence)",
+      "ark": null,
+      "folios": "Shelfmark unverified",
+      "document_type": "Unpublished letters between William Skyvington and Italo Calvino (January 1977)",
+      "description": "Documents former IBM programmer William Skyvington's technical critique of combinatorial text generation five months before the June 1977 Centre Pompidou presentation.",
+      "scholarly_witness": "Susie Cronin, The Italianist 37.1 (2017), pp. 69–85.",
+      "verification_status": "OPEN",
+      "collation_note": "Content verified via Cronin (2017); exact Arsenal shelfmark remains unverified."
+    },
+    {
+      "id": "BILIPO-LEB31-15",
+      "repository": "BILIPO — Bibliothèque des Littératures Policières (Paris)",
+      "collection": "Fonds Michel Lebrun",
+      "ark": null,
+      "folios": "Cotes LEB31 and LEB15",
+      "document_type": "Oulipopo correspondence, notes, and arborescent detective novel files (1969–1975)",
+      "description": "LEB31 preserves Michel Lebrun's crime-fiction criticism, Oulipopo notes, and 1969–1975 letters from François Le Lionnais, Paul Gayot, and Jacques Baudou; LEB15 holds companion working files.",
+      "scholarly_witness": "BILIPO Fonds Michel Lebrun inventory; Oulipo minutes (25 Nov 1971, 6 June 1973).",
+      "verification_status": "VERIFIED",
+      "collation_note": "Boxes LEB31 & LEB15 verified; whether a completed Lebrun branching manuscript survives remains OPEN."
+    }
+  ],
+  "reader_culprit_lineage": [
+    {
+      "year": 1962,
+      "work": "28th Oulipo Meeting Proposal (11 Sept 1962)",
+      "author": "François Le Lionnais",
+      "medium": "Oral Oulipo minutes",
+      "mechanism": "Proposes inverting Van Dine's prohibitions to construct a detective novel in which the reader turns out to be the murderer.",
+      "status": "VERIFIED"
+    },
+    {
+      "year": 1972,
+      "work": "'Qui est le coupable?' — Case D (Subsidia Pataphysica no. 15; La Littérature potentielle, 1973)",
+      "author": "François Le Lionnais",
+      "medium": "Combinatorial classification table",
+      "mechanism": "Defines Case D ('The culprit is the reader — no known example'), barring dreams, supernatural tricks, or cheap hoaxes while withholding a valid formal solution.",
+      "status": "VERIFIED"
+    },
+    {
+      "year": 1973,
+      "work": "'L'incendio della casa abominevole' / 'L'ordre dans le crime' (1973 / 1977)",
+      "author": "Italo Calvino (with Paul Braffort)",
+      "medium": "Short story & computer-aided anticombinatorial report",
+      "mechanism": "Turns detective reconstruction back upon the programmer-reader: 'Esthetic Constraints (Subjective on the Part of the Programmer)' reveal that choosing order/symmetry or trusting a salted index implicates the interpreter in constructing guilt.",
+      "status": "VERIFIED"
+    },
+    {
+      "year": 1989,
+      "work": "'Youdunnit'",
+      "author": "Peter Lovesey",
+      "medium": "Short story",
+      "mechanism": "Written explicitly in response to Umberto Eco's citation of the Oulipo/Oulipopo Case D challenge; uses second-person focalization and narrative voyeurism to trap the reader in the murder.",
+      "status": "VERIFIED"
+    },
+    {
+      "year": 1990,
+      "work": "La Dispersion des cendres (Paris: Robert Laffont)",
+      "author": "Jean-Louis Bailly",
+      "medium": "Pataphysical detective novel",
+      "mechanism": "Constructs a metaleptic causal chain in which the physical/interpretive act of reading triggers the fatal dispersion at the center of the plot.",
+      "status": "VERIFIED"
+    },
+    {
+      "year": 1997,
+      "work": "Sei tu l'assassino (Milan: Marcos y Marcos)",
+      "author": "Raul Montanari",
+      "medium": "Second-person Italian giallo novella",
+      "mechanism": "Opens with Umberto Eco's Oulipo challenge as its explicit epigraph and casts the reader ('tu') from page one as the perpetrator reconstructing his own crime.",
+      "status": "VERIFIED"
+    },
+    {
+      "year": 2000,
+      "work": "Online Caroline (2000–2001)",
+      "author": "Rob Bevan and Tim Wright (XPT)",
+      "medium": "24-episode web & personalized email drama (BAFTA Interactive Award)",
+      "mechanism": "Operationalizes Case D in networked media: by filling out personal questionnaires, opening webcam feeds, and clicking onward across 24 days, the user becomes the manipulative accomplice isolating Caroline.",
+      "status": "VERIFIED"
+    },
+    {
+      "year": 2026,
+      "work": "PAE-04 & Reorder in Crime (Case D Complicity Workbench)",
+      "author": "PAELEO / SCION Oulipo Swarm",
+      "medium": "Browser-native combinatorial cinema & actuarial ledger",
+      "mechanism": "Lets the viewer salt an index slot, toggle Waldemar's post-mortem knife rule, or reorder chronology—watching their own formal choice flip Widow Roessler's life-insurance payout.",
+      "status": "VERIFIED"
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "OQ-01",
+      "title": "Original 'Qui est le coupable?' Full Chart & Exact Composition Date",
+      "category": "Oulipopo Philology",
+      "verified_baseline": "Published in Subsidia Pataphysica no. 15 (Feb 1972, pp. 16–18) and La Littérature potentielle (1973, pp. 66–69).",
+      "what_remains_open": "Albani's Oulipopo chronology reports 12 January 1969 (outside Albani's 'Calvino Oulipiano' pp. 49–56), whereas Dennis Duncan (The Oulipo and Modern Thought, Oxford UP, 2019) dates composition to early 1970; Le Lionnais's complete original chart beyond the published avant-projet awaits physical collation.",
+      "how_to_settle": "Collate Le Lionnais's papers in Fonds Oulipo (BnF Arsenal) and Queneau's Oulipo dossier (BnF, Aguttes lot 187, box 9/1, 'Les structures du roman policier') against Subsidia Pataphysica no. 15."
+    },
+    {
+      "id": "OQ-02",
+      "title": "Fate of Michel Lebrun's Branching Detective Novel Manuscript",
+      "category": "Oulipopo Archives",
+      "verified_baseline": "Discussed in Oulipo minutes of 25 Nov 1971 and 6 June 1973; notes and letters (1969–75) preserved in BILIPO LEB31 and LEB15.",
+      "what_remains_open": "Whether Lebrun drafted substantial narrative branches beyond structural diagrams before Debyser & de Porla's 1984 Jus d'Oronge.",
+      "how_to_settle": "Inspect BILIPO boxes LEB31 and LEB15 in Paris."
+    },
+    {
+      "id": "OQ-03",
+      "title": "Exact Playboy Italia (Feb–Mar 1973) Pagination & Unverified Companion Essay Claim",
+      "category": "Calvino Textual Bibliography",
+      "verified_baseline": "Published in Playboy Italia, year II, no. 2–3 (Feb–Mar 1973).",
+      "what_remains_open": "Costagliola d'Abele (2024:79 n.18) and D'Agostino cite pp. 47–48, 58–60; Susie Cronin (2017) cites pp. 46–49; legacy notes cite pp. 58–63. Furthermore, no companion theoretical essay by Calvino in Playboy Italia is verified.",
+      "how_to_settle": "Physical sight-check of Playboy Italia II.2–3 (Feb–Mar 1973)."
+    },
+    {
+      "id": "OQ-04",
+      "title": "Print Typography of Calvino's Two 12^12 Arithmetic Slips",
+      "category": "Combinatorial Philology",
+      "verified_baseline": "Exact 12^12 = 8,916,100,448,256; Italian RR III / Parks Cape p. 157 print 8,874,296,672,256; French Atlas p. 321 / Motte NMR p. 184 print 8,874,296,662,256.",
+      "what_remains_open": "Direct sight-check of Feb–Mar 1973 Playboy Italia and 1995 US Pantheon p. 181 (vs. legacy note p. 161) to trace every stage of the manual carry slip.",
+      "how_to_settle": "Compare Feb–Mar 1973 Playboy Italia and Arsenal ff. 53–77 typescripts."
+    },
+    {
+      "id": "OQ-05",
+      "title": "Exact BnF Arsenal Shelfmark for the January 1977 Skyvington Correspondence",
+      "category": "Arsenal Provenance",
+      "verified_baseline": "Analyzed in detail by Susie Cronin (The Italianist 37.1, 2017, pp. 69–85) following Skyvington's donation to the Bibliothèque de l'Arsenal.",
+      "what_remains_open": "Exact archival shelfmark (cote) in the BnF Arsenal catalog.",
+      "how_to_settle": "Query BnF Arsenal Département des manuscrits accession register for the Skyvington gift."
+    },
+    {
+      "id": "OQ-06",
+      "title": "1975–1977 SELEC1 / SELEC2 Programming Language, Hardware & Source Code",
+      "category": "Media Archaeology",
+      "verified_baseline": "Braffort ran SELEC1 and SELEC2 during his Orsay (Paris XI) / Centre Pompidou A.R.T.A. collaboration with Calvino (1975–1977); APL was used later by ALAMO in the 1980s.",
+      "what_remains_open": "No source listings for SELEC1/SELEC2 have surfaced, and secondary attributions to FORTRAN, APL, or PL/I for the 1977 runs remain unverified.",
+      "how_to_settle": "Inspect Braffort's Orsay computing papers alongside Arsenal Don Paul Braffort 1 (ff. 83–84, the two typescripts recording the Beaubourg machine results, and ff. 78–82, copies of the letter and notes with photographs and a 1982 event programme)."
+    },
+    {
+      "id": "OQ-07",
+      "title": "Full Transcription of Arsenal ff. 53–61 & ff. 62–63 (26 October 1981 Letter to Braffort)",
+      "category": "Genetic Criticism",
+      "verified_baseline": "Costagliola d'Abele (2024, p. 83) identified ff. 53–61 as the unpublished continuation of Calvino's French translation; ff. 62–63 hold combinatorial notes and the 26 Oct 1981 autograph letter to Braffort.",
+      "what_remains_open": "Complete diplomatic edition of ff. 53–61 (to check variants in the French 'mental film' passage), verbatim text of ff. 62–63 (incl. the 26 Oct 1981 letter), and sight-collation of ff. 78–82 (copies of letter/notes, photographs, 1982 event programme) and ff. 83–84 (Beaubourg machine-result typescripts).",
+      "how_to_settle": "Consult Don Paul Braffort, 1 at BnF Arsenal with Oulipo secretary authorization."
+    },
+    {
+      "id": "OQ-08",
+      "title": "Unbriefed Human Perceptual Ballots on VTX-0.1 Lamp Staging (Claim C13)",
+      "category": "Experimental Media Reception",
+      "verified_baseline": "vtx01_build/viewer/index.html?mode=blind_test implements caption-free randomized blind balloting.",
+      "what_remains_open": "Empirical human accuracy separating accidental lamp-steadying from deliberate arson without verbal relay.",
+      "how_to_settle": "Collect and archive 5–10 unbriefed human blind-test JSON traces."
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "SRC-LL-1972",
+      "author": "François Le Lionnais",
+      "year": "1972 [1973]",
+      "title": "Les structures du roman policier. Qui est le coupable ? (avant-projet de classification)",
+      "venue": "Subsidia Pataphysica no. 15 (Feb 1972), pp. 16–18; repr. in Oulipo, La Littérature potentielle (Gallimard, 1973), pp. 66–69; trans. Iain White in Oulipo Compendium (1998 pp. 269–70; 2005 pp. 271–72)",
+      "role": "Foundational 4-case × 10-cause combinatorial matrix of detective fiction (including Case D: reader as culprit).",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "SRC-LL-1967",
+      "author": "François Le Lionnais",
+      "year": "1967 [1973]",
+      "title": "Une nouvelle policière en arbre",
+      "venue": "79th Oulipo meeting (1967); La Littérature potentielle (Gallimard, 1973), p. 276 [also cited as p. 272]",
+      "role": "Five-level arborescent detective narrative blueprint.",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "SRC-IC-1973",
+      "author": "Italo Calvino",
+      "year": "1973",
+      "title": "L'incendio della casa abominevole",
+      "venue": "Playboy Italia II.2–3 (Feb–Mar 1973) [pages cited as 47–48, 58–60 or 46–49 — OPEN]; Prima che tu dica «Pronto» (Mondadori, 1993, pp. 144–57); Romanzi e racconti III (Mondadori, 1994, pp. 319–32, notes pp. 1242–43); trans. Bernárdez (1993), Parks (Cape 1995 pp. 156–69 / Pantheon 1995 pp. 176–89), Manganaro (1995), Barreiros/d'Aguiar (2001)",
+      "role": "Authorial Form 1: Complete Italian short story staging Waldemar's mental film, staged-suicide reversal, and fatal studio fire.",
+      "status": "VERIFIED (Playboy pages OPEN)"
+    },
+    {
+      "id": "SRC-IC-FR-MSS",
+      "author": "Italo Calvino",
+      "year": "ca. 1975–1977",
+      "title": "L'incendie de la maison maudite (French self-translation & suppressed continuation)",
+      "venue": "BnF Bibliothèque de l'Arsenal, Fonds Oulipo, Don Paul Braffort, 1, Chemise Italo Calvino, ff. 65–75 (opening) & ff. 53–61 (unpublished continuation)",
+      "role": "Authorial Form 2: Literal French translation whose second half (ff. 53–61) was suppressed in favor of formal constraints.",
+      "status": "VERIFIED (via Costagliola d'Abele 2024)"
+    },
+    {
+      "id": "SRC-IC-1981",
+      "author": "Italo Calvino (algorithms with Paul Braffort)",
+      "year": "1977 [1981]",
+      "title": "Prose et anticombinatoire / L'ordre dans le crime",
+      "venue": "Presented 15 June 1977 at Centre Pompidou (G.A.I. / A.R.T.A.); printed in Oulipo, Atlas de littérature potentielle (Gallimard, 1981), pp. 319–331; trans. Warren F. Motte Jr. (1986 pp. 143–52; NMR 2003 pp. 183–87) and Diego Luis Sanromán (2016)",
+      "role": "Authorial Form 3: Formal specification of 4 objective, 4 subjective, and 5 aesthetic constraints plus SELEC1 and SELEC2 outputs.",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "SRC-PB-1997",
+      "author": "Paul Braffort",
+      "year": "1995 [1997]",
+      "title": "L'ordre dans le crime : une expérience cybernétique avec Italo Calvino",
+      "venue": "Europe no. 815 (March 1997), pp. 128–139 (from 17 Oct 1995 Tour de Babel lecture)",
+      "role": "Programmer's first-hand account of the Orsay/Pompidou experiments, 8-actant expansion, and semantic bottleneck.",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "SRC-CD-2024",
+      "author": "Michele Costagliola d'Abele",
+      "year": "2024",
+      "title": "La contribution de Calvino à l'esthétique oulipienne : la primauté de l'ordre sur le chaos du hasard",
+      "venue": "Chroniques italiennes web 47 (2/2024), pp. 73–86 (building on L'Oulipo e Calvino, Peter Lang, 2014)",
+      "role": "Primary archival study collating the Nov 1972 Oulipo minutes and Arsenal Don Paul Braffort 1 (ff. 53–61 & ff. 64–77).",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "SRC-DD-2012",
+      "author": "Dennis Duncan",
+      "year": "2012",
+      "title": "Calvino, Llull, Lucretius: Two Models of Literary Combinatorics",
+      "venue": "Comparative Literature 64.1 (2012), pp. 93–109",
+      "role": "Establishes Calvino's shift from Llullian/Queneaunian exhaustive combinatorics (1967) to Perecquian/Lucretian anticombinatorics and clinamen (1973–1981).",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "SRC-SC-2017",
+      "author": "Susie Cronin",
+      "year": "2017",
+      "title": "Cybernetic Collaborations, Literature Machines and Italo Calvino's 'L'incendio della casa abominevole'",
+      "venue": "The Italianist 37.1 (2017), pp. 69–85",
+      "role": "Analyzes the January 1977 William Skyvington–Calvino correspondence alongside the Braffort collaboration.",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "SRC-FD-1984",
+      "author": "Francis Debyser and Jean de Porla",
+      "year": "1984",
+      "title": "Jus d'Oronge ou la mort d'un innocent",
+      "venue": "Paris: BELC (1984; 476 units, 2 solutions)",
+      "role": "Principal surviving Oulipopo realization of Le Lionnais's arborescent detective fiction.",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "SRC-GC-1994",
+      "author": "Guido Crepax",
+      "year": "1994",
+      "title": "Valentina legge: Prima che tu dica «Pronto» (L'incendio della casa abominevole)",
+      "venue": "Linus, year XXX, no. 7 [352] (July 1994); analyzed by Virginia Benedetti",
+      "role": "Comic-strip visual adaptation staging simultaneous panels, keyhole gaze, and relay between verbal index and drawn bodies.",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "SRC-PA-ALBANI",
+      "author": "Paolo Albani",
+      "year": "ca. 2024/2025 (trans. Claire Kolb)",
+      "title": "Calvino Oulipiano: Rules and Inventions",
+      "venue": "Conference proceedings chapter, pp. 49–56",
+      "role": "Classifies Calvino's Oulipian production into Syntactic Oulipo (OuSin) vs. Semantic Oulipo (OuSem, citing Roubaud 2023), Parisian short exercises (L'incendio della casa abominevole, Feb–Mar 1973 Playboy Italia), unimplemented novel plans (Les mystères de la maison abominable -> L'ordre dans le crime), Calvino's choice of the title Atlas de littérature potentielle (p. 52 n. 14), and hyper-novels (Comment j'ai écrit un de mes livres).",
+      "status": "VERIFIED"
+    }
+  ]
+}

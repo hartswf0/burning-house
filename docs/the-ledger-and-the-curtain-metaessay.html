@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unified Meta-Essay — The Ledger and the Curtain: Worldtext, Non-Commuting Machines &amp; the Accountable Clinamen — burning-house</title>
+  <meta name="description" content="Synthesizes Against the Rearview Mirror, Reading Over the Machine&#x27;s Shoulder, PAE-00, PAE-02, PAE-03, VTX-0.1, PAE-04, Lab 7, and the Ouxpo × SCION Atlas." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">Papers &amp; Specifications</div>
+        <div class="rail-stats">
+          <span>4,111 words</span>
+          <span>· ~18 min read</span>
+          <span>· 8 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#abstract">Abstract</a></li>
+<li class="toc-item lvl-2"><a href="#1-against-the-smooth-machine">1. Against the Smooth Machine</a></li>
+<li class="toc-item lvl-2"><a href="#2-two-houses-in-paris-and-three-problems-for-a-literature-machine">2. Two Houses in Paris and Three Problems for a Literature Machine</a></li>
+<li class="toc-item lvl-2"><a href="#3-worldtext-on-the-sill-from-a-state-name-to-a-visible-gesture">3. Worldtext on the Sill: From a State Name to a Visible Gesture</a></li>
+<li class="toc-item lvl-2"><a href="#4-reading-over-four-non-commuting-shoulders">4. Reading Over Four Non-Commuting Shoulders</a></li>
+<li class="toc-item lvl-2"><a href="#5-two-kinds-of-absence-the-skipped-room-and-the-drawn-curtain">5. Two Kinds of Absence: The Skipped Room and the Drawn Curtain</a></li>
+<li class="toc-item lvl-2"><a href="#6-check-the-angle-and-write-back-the-accountable-clinamen">6. Check the Angle and Write Back: The Accountable Clinamen</a></li>
+<li class="toc-item lvl-2"><a href="#references">References</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">Papers &amp; Specifications · The_Ledger_and_the_Curtain_Metaessay.md</div>
+        <h1 class="doc-title">Unified Meta-Essay — The Ledger and the Curtain: Worldtext, Non-Commuting Machines &amp; the Accountable Clinamen</h1>
+        <p class="doc-subtitle">Synthesizes Against the Rearview Mirror, Reading Over the Machine&#x27;s Shoulder, PAE-00, PAE-02, PAE-03, VTX-0.1, PAE-04, Lab 7, and the Ouxpo × SCION Atlas.</p>
+        <div class="doc-byline">
+          <span>4,111 words · ~18 min read · 8 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../The_Ledger_and_the_Curtain_Metaessay.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      
+
+      <div class="md-prose">
+        <h1 id="the-ledger-and-the-curtain">The Ledger and the Curtain</h1>
+<p><strong>Worldtext, Non-Commuting Machines, and the Accountable <em>Clinamen<em> from </em>The Threshold<em> to </em>The Abominable House</em></strong></p>
+<p><strong>Watson Hartsoe</strong><br />
+Georgia Institute of Technology · Machine in the Garden / PAELEO Studio, CRASH LAB<br />
+<em>Unified Meta-Essay Synthesizing PAE-00, PAE-02, PAE-03, VTX-0.1, PAE-04, Lab 7, the Ouxpo × SCION Atlas, Against the Rearview Mirror, and Reading Over the Machine&rsquo;s Shoulder</em></p>
+<hr />
+<h2 id="abstract">Abstract<a class="h-anchor" href="#abstract" aria-label="Link to section">#</a></h2>
+<p>Across six studio works, two archival dossiers, thirteen formal workshop specifications, and four conference papers, one argument recurs at every scale. Contemporary generative media treats friction as a defect: given a prompt, a statistical model smooths over contradictions, invents plausible surfaces, and hides the joints where choices were made. Our studio works run the opposite experiment. Drawing on the Oulipo, its sibling potential workshops, and early literary computing from Centre Pompidou to ALAMO, they build <em>worldtexts</em>—explicit, place-bound descriptions coupled to state ledgers, procedural bodies, and independent critic gates—where chance, memory, and consequence stay separately inspectable. A schoolboy stops turning a crank to judge the lesson he powers. A paper dog turns its ears toward a speaker so stillness becomes refusal rather than deafness. One faceless flour sack braces a collapsing tower across six formal animation languages; two sacks test a single changed intention beside a kerosene lamp; four sacks enact twelve burned-house crimes across 8,916,100,448,256 addressable films while stage physics, house memory, cognitive Theory-of-Mind models, and insurance clauses openly disagree. Putting formal machines side by side is valuable not because they converge on one truth, but because their disagreements expose what each theory cannot see—leaving room for a maker to answer for an exception and for a reader to check the angle and write back.</p>
+<hr />
+<h2 id="1-against-the-smooth-machine">1. Against the Smooth Machine<a class="h-anchor" href="#1-against-the-smooth-machine" aria-label="Link to section">#</a></h2>
+<p>A smooth machine erases the joint where a decision happened. Ask a contemporary language model to rewrite a poem and it silently trades an awkward noun for an agreeable synonym. Ask a video generator to restage a scene with a different culprit and the furniture, the lamp, the witnesses&rsquo; coats, and the geometry of the room drift together into a plausible blur. Commercial entertainment and generative software arrive at a similar habit from opposite directions. As Denis Villeneuve observed in November 2026, studios hunt for a reliable formula so they can repeat yesterday&rsquo;s success in the rearview mirror, while automated pipelines average across massive training corpora so nothing jars the eye (Baron 2026). Both treat friction as an error to be smoothed away. Yet in art, law, and scholarship alike, the joint where a rule meets resistance is the exact place where meaning becomes legible.</p>
+<p>Raymond Queneau demonstrated as much in 1967 with three peas in velvet gloves. In <em>Un conte à votre façon</em>, passage seven tucks the peas into bed wearing black gloves; readers who prefer another color are sent to passage eight, where the gloves are blue, and readers dissatisfied again are sent straight back to passage seven (Queneau 1973, 273–76). A generative system adapting that loop today would be tempted to vary the camera angle or make the peas yawn so the viewer never feels trapped. Showing the exact same shot a third time is far sharper. While every pixel holds still, the meaning of the frame flips from whimsical detail to comic proof that the audience has got itself stuck. The joke depends on keeping the rule rigid enough for the chooser to bump into it.</p>
+<p>In an early PAELEO Studio classroom prototype, <em>At School</em>, a boy turns a hand crank to feed a textbook lesson along wires to seated pupils while a meter tallies the units of knowledge delivered (Hartsoe 2026d). So long as he cranks continuously, he is part of the transmission belt. The work begins the moment he stops cranking to read the line in front of him. In a companion promptbook exercise, <em>The Book Grinder</em>, a classroom machine stamps out the lesson that a lamp moved; viewed from the side, the lamp has not budged and a mechanical peg has slipped, inviting the pupil to cross out the stamped answer and write a correction on the page. Across every project in this archive, our goal has been to build media instruments with that side view intact—machines whose rules, memories, and omissions stay visible enough for a spectator, an editor, or a referee to contest them.</p>
+<hr />
+<h2 id="2-two-houses-in-paris-and-three-problems-for-a-literature-machine">2. Two Houses in Paris and Three Problems for a Literature Machine<a class="h-anchor" href="#2-two-houses-in-paris-and-three-problems-for-a-literature-machine" aria-label="Link to section">#</a></h2>
+<p>To build forward without staring into the rearview mirror, media archaeology goes back to unfinished machines and puts their abandoned constraints back to work (Huhtamo and Parikka 2011; Jang and Bolter 2026). When Queneau and François Le Lionnais founded the Oulipo in 1960, they jokingly called earlier writers who had stumbled onto formal devices &ldquo;plagiarists by anticipation,&rdquo; obliging the modern inventor to read past experiments closely before claiming a new form (Le Lionnais 1986, 26–28). Twelve years later, on 8 November 1972, a single Oulipo luncheon in Paris brought together two architectural fictions that define opposite poles of potential literature (Costagliola d&rsquo;Abele 2024, 76–77; Bénabou 1990, 41–44). At one end of the table, Georges Perec presented the standing ten-by-ten cutaway apartment block that became <em>Life A User&rsquo;s Manual</em>, furnished by Graeco-Latin bi-squares and traversed by a knight&rsquo;s tour (Perec 1978). At the other end, Italo Calvino—carrying a detective premise Queneau had already described by telephone to Le Lionnais as a game with billions of solutions—presented a boarding house that had burned to the ground, killing all four tenants and leaving behind only twelve alphabetical crime headings on the charred cover of a landlady&rsquo;s copybook. Le Lionnais approved Calvino&rsquo;s mystery on the spot and proposed bringing in electronic computers.</p>
+<p>Why did Perec&rsquo;s standing house become a masterpiece of twentieth-century prose within six years, whereas Calvino&rsquo;s burned house remained unfinished across thirteen years of notes, letters to IBM programmer William Skyvington in January 1977, public computer runs with Paul Braffort at the Centre Pompidou on 15 June 1977, and renewed correspondence in October 1981 (Cronin 2017, 69–85; Braffort 1997, 128–39; Costagliola d&rsquo;Abele 2024, 79–83)? A 1994 retrospective by Paul Braffort and Jacques Jouet on ALAMO—the computing workshop Braffort co-founded with Jacques Roubaud in July 1981—supplies the exact technical answer by separating literary software into three levels of difficulty (Braffort and Jouet 1994).</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">ALAMO Tier (Braffort &amp; Jouet 1994)</th>
+<th style="text-align: left;">Formal Operation</th>
+<th style="text-align: left;">Historical Benchmark</th>
+<th style="text-align: left;">Studio Realization</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Level 1 · Recombination</strong></td>
+<td style="text-align: left;">Independent slot selection without cross-slot blocking</td>
+<td style="text-align: left;">Queneau&rsquo;s <span class="md-math">10<sup>14</sup></span> sonnets (1961); Bourguet&rsquo;s signed terminal</td>
+<td style="text-align: left;"><code>player.html</code> (144 deed cells) &amp; Ouxpo shuffle suites</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Level 2 · Mold Filling</strong></td>
+<td style="text-align: left;">Local grammatical, prosodic, or geometric tests</td>
+<td style="text-align: left;">ALAMO&rsquo;s <em>Rimbaudelaires</em> (1985); Lescure&rsquo;s S+7</td>
+<td style="text-align: left;">Live <em>Rimbaudelaire</em> lab &amp; factored cliques (<code>policies.html</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Level 3 · Plot Implication</strong></td>
+<td style="text-align: left;">Action in Scene <span class="md-math">k</span> mutates bodies, rooms &amp; knowledge in <span class="md-math">k+m</span></td>
+<td style="text-align: left;">Stalled in 1977 (<code>SELEC1</code> self-crimes; <code>SELEC2</code> dead actors)</td>
+<td style="text-align: left;"><code>PAE-00</code> trust, <code>VTX-0.1</code> trace, <code>PAE-04</code> <code>ledger.js</code> (3.32T) &amp; <em>By What Light</em></td>
+</tr>
+</tbody>
+</table></div>
+<p>At Level 1, a machine permutes interchangeable strips. At Level 2, exemplified by ALAMO&rsquo;s 1985 <em>Rimbaudelaires</em>, the machine strips Arthur Rimbaud&rsquo;s sonnet <em>&ldquo;Le Dormeur du val&rdquo;</em> down to its closed-class grammatical skeleton and refills the open slots from Charles Baudelaire&rsquo;s <em>Les Fleurs du mal</em> under strict French alexandrine meter, elision, and rhyme rules. Because replacing a noun in the first quatrain never kills or ties up a verb in the final tercet, Level 2 constraints factor locally; early microcomputers handled them effortlessly.</p>
+<p>Calvino&rsquo;s burned house demanded Level 3, where an event in one scene restricts who is alive, free, or informed in every scene thereafter. Working with static compatibility matrices at the Centre Pompidou in 1977, Calvino and Braffort explicitly deferred dynamic character change for a later day (Calvino 2003, 186). Even when they balanced roles—reducing <span class="md-math">12<sup>12</sup></span> raw castings to 5,112,676,800 degree-balanced lists or 746,496 four-class aesthetic configurations—their second printout (<code>SELEC2</code>) still allowed Clem to blackmail Arno four lines after Dani had poisoned him, and allowed Clem to buy Dani two lines after Baby had slit her throat (Calvino 2003, 187).</p>
+<p>Even more telling is what Michele Costagliola d&rsquo;Abele&rsquo;s (2024, 83) folio audit uncovered in Braffort&rsquo;s archive at the Bibliothèque de l&rsquo;Arsenal (<code>Don Paul Braffort, 1, ff. 53–84</code>). Calvino had translated the <em>entire</em> 1973 Italian story <em>&ldquo;The Burning of the Abominable House&rdquo;</em> into French, yet when he assembled <em>&ldquo;Prose and Anticombinatorics&rdquo;</em> for the 1981 <em>Atlas de littérature potentielle</em>, he severed nine manuscript leaves (<code>ff. 53–61</code>) right after paragraph seven. Those nine suppressed leaves contain programmer Waldemar&rsquo;s confession that his mind splits in two—half building anonymous algebraic models, half <em>&ldquo;identifying with the characters, evoking the scenes in a mental film packed with fades and metamorphoses&rdquo;</em> (Calvino 1995, 161; Duncan 2012, 103)—along with the moment his mental cinema pictures a strangled corpse stabbed afterward to fake suicide, overturning his own logical rule, and the moment insurer Skiller turns out to be an accomplice inside the burned house (Le Lionnais&rsquo;s Case D role transfer). Everything Calvino cut to make his 1981 computer report look clean was the exact friction where cinema, deceit, and temporal consequence broke his static tables.</p>
+<hr />
+<h2 id="3-worldtext-on-the-sill-from-a-state-name-to-a-visible-gesture">3. Worldtext on the Sill: From a State Name to a Visible Gesture<a class="h-anchor" href="#3-worldtext-on-the-sill-from-a-state-name-to-a-visible-gesture" aria-label="Link to section">#</a></h2>
+<p>How do you build a Level 3 machine without burying its joints inside an inscrutable neural network? Adapting W. J. T. Mitchell&rsquo;s (1994) <em>imagetext</em> and Hannes Bajohr&rsquo;s (2024, 77–90) <em>operative ekphrasis</em>, our studio method—PAELEO (<em>Promptable Augmented Environments Language for Ekphrastic Operations</em>)—treats a <strong>worldtext</strong> as an explicit description pinned to a place that governs behavior across three strictly separated registers: <strong>chance</strong> (declared exogenous draws or authored alternatives), <strong>memory</strong> (world traces, selective character knowledge, and production provenance), and <strong>consequence</strong> (irreversible state transitions that narrow later action).</p>
+<p>The studio tested this architecture along a deliberate ladder of complexity before returning to Calvino&rsquo;s boarding house:</p>
+<div class="md-flow"><div class="md-flow-kicker">Architecture Flow Diagram</div><div class="md-flow-track"><div class="md-flow-node"><strong>PAE-00 &amp; PAE-02: The Threshold</strong>1 dog at a doorway · memory of refusals<br>2,009,205 checks &amp; 287 hashed frames</div><div class="md-flow-arrow"><span>→</span></div><div class="md-flow-node"><strong>PAE-03: The Flour Tower</strong>1 faceless sack · 6 formal lineages<br>32s score &amp; 17 blind critic rounds</div><div class="md-flow-arrow"><span>→</span></div><div class="md-flow-node"><strong>VTX-0.1: Minimum Viable Video-Text</strong>2 sacks &amp; 1 lamp · 1-line goal patch<br>46 causal paths &amp; blind ballot gate</div><div class="md-flow-arrow"><span>→</span></div><div class="md-flow-node"><strong>PAE-04 &amp; Lab 7: Abominable House</strong>4 sacks · 12 deeds · 12^12 addressable films<br>Stage + Ledger + Minds + Insurance Sieve</div></div></div>
+<ol>
+<li><strong>One Dog at a Doorway (<code>PAE-00</code> &amp; <code>PAE-02</code>, <em>The Threshold</em>):</strong> An operator chooses where to stand, whether the door is open, and how to call a paper dog across a sill. Two dogs starting at identical <code>0.5</code> trust hear the same invitation, yet a dog carrying three stored refusals takes <code>4.1</code> seconds to approach instead of <code>1.5</code> (<code>2,009,205</code> automated frame-and-state checks). More importantly, an early cut exposed the gulf between a variable and a performance: when the dog stayed put, its stillness could equally mean it had not heard. Only when the animator turned the dog&rsquo;s head and ears toward the voice, looked in, turned away, and rested its chin on its paws did <code>lying down</code> become <strong>visible refusal</strong>. In <code>PAE-02</code> (<em>SCION 54</em>), rebuilding that threshold from home-movie footage logged <code>287</code> hash-verified intermediate images, allowing an independent critic round to catch where a lowered head vanished behind the forelegs while still proving its documentary source.</li>
+<li><strong>One Flour Sack Across Six Formal Languages (<code>PAE-03</code>, <em>The Flour Tower</em>):</strong> Taking up the spirit of Oucipo (<code>1974</code>) and animated <em>Exercises in Style</em>, six isolated SCION builder swarms received one shared <code>32</code>-second (<code>768</code>-frame) chronicle: a half-empty Disney flour sack (Thomas and Johnston 1981, 24–27) flinches from a slicing knife, props up a leaning flour tower, catches a falling penny, and gathers the scattered flour into itself. Each swarm had to construct both sack and motion natively in its own historical formalism—Lotte Reiniger silhouette pins, John Whitney differential harmonics, Péter Foldès contour metamorphosis, Ivan Sutherland <em>Sketchpad</em> constraint relaxation, pose-to-pose pencil, or soft-body continuum—while exporting live area-conservation measurements (<code>window.PAE_TRACE</code>) to an independent critic (<code>17</code> logged rounds in which builders could never pass their own work).</li>
+<li><strong>Two Sacks and One Changed Line (<code>VTX-0.1</code>):</strong> Before scaling to twelve crimes, <code>VTX-0.1</code> isolated a minimal counterfactual laboratory: two faceless sacks in one lamp-lit room, frame-locked identically through frame <code>77</code>, diverging solely on a <strong>one-line root goal change</strong>—reaching to steady a neighbor versus tipping the kerosene lamp—propagating across <code>46</code> causal traces to flip both a scorched doorway mark and an insurance verdict.</li>
+</ol>
+<hr />
+<h2 id="4-reading-over-four-non-commuting-shoulders">4. Reading Over Four Non-Commuting Shoulders<a class="h-anchor" href="#4-reading-over-four-non-commuting-shoulders" aria-label="Link to section">#</a></h2>
+<p><code>PAE-04</code> (<em>The Burning of the Abominable House</em>) brings every rung of that ladder—and Paul Fournel&rsquo;s (2003, 182–83) dream of moving literary computing from upstream authorial filtering into reader-operated play—to bear on Calvino&rsquo;s burned index. Freezing Tim Parks&rsquo;s (1995, 156) twelve-deed copybook order turns each of the <span class="md-math">12<sup>12</sup></span> = 8,916,100,448,256 possible castings (whose print transmission from Calvino&rsquo;s 1973 manual multiplication slip 8,874,296,672,256 through the 1981 <em>Atlas</em> typo 8,874,296,662,256 to Wikipedia&rsquo;s dropped digit 874,296,672,256 forms a miniature stemma of its own) into a deterministic, URL-addressable browser film.</p>
+<p>Crucially, <code>PAE-04</code> puts <strong>both halves of Waldemar&rsquo;s suppressed split mind</strong> on screen at once—and refuses to force its four formal models to agree:</p>
+<ol>
+<li><strong>Procedural Stagecraft (Π₁):</strong> Four faceless flour sacks (<code>96</code> role rigs composited into <code>144</code> pair cells, with zero runtime generative AI) stage weight, dread, and aftermath through volume-conserving deformation, Foldès stilettos vs. curved ear blades, Sutherland rope reticles, and Whitney&rsquo;s eight-lobed <code>4:3</code> polar rose coupled to WebAudio octave shifts (<code>440 Hz → 880 Hz</code>). Pausing in <code>T ZERO</code> halts story time to fan out all twelve counterfactual castings for the current deed—turning Waldemar&rsquo;s cinematic dissolve into an interactive operator for <em>&ldquo;perhaps.&rdquo;</em></li>
+<li><strong>Sequential House Ledger (Π₂, <code>3,316,025,558,016</code> legal histories):</strong> Operationalizes the Level 3 state transitions Calvino deferred in 1977—tracking mortality, two-deed rope restraint, room illumination, props, and snooped secrets. Testing our public baseline film (<code>#1,541,585,241,617</code>) proves that casting (<span class="md-math">12<sup>12</sup></span>) and chronology (<span class="md-math">12!</span>) are independent axes: under Parks&rsquo;s inverted English index, Widow Roessler tries to seduce Belindo while still bound (<code>180</code> green scanlines); swapping <code>Seduction</code> ahead of <code>Tying</code> clears the contradiction with zero actor edits, whereas restoring strict English alphabetical order kills Ogiva before she can tie anyone.</li>
+<li><strong>Actuarial Sieve (Π₄, <code>2,663,172,255,744</code> five-rule stories):</strong> Solves Skiller&rsquo;s four insurance policies via exact <code>BigInt</code> clique factorization, proving two non-local surprises that no summary centroid (Pierazzo 2025, 1014–15) could preserve:
+   - <em>Constraint confounding (Šeļa, Haider, and Plecháč 2025, 116–19):</em> Barring wrestler Belindo from using a knife (<code>6,687,075,336,192</code> stories alone) and from being strangled mentions neither Ogiva nor Widow Roessler, yet concentrates murder onto <code>Ogiva → Roessler</code>, driving the widow&rsquo;s rational life-policy payout down from <code>121/144</code> (<code>84.03%</code>) to <code>64/81</code> (<code>79.01%</code>).
+   - <em>Waldemar&rsquo;s staged-suicide sign reversal &amp; false voids:</em> Enforcing Waldemar&rsquo;s ban on knifing and strangling the same victim <em>lowers</em> the widow&rsquo;s payout alone (<code>-1/144</code>), yet <em>raises</em> it inside the five-rule sieve (<code>64/81 → 50/63 = 79.37%</code>)—meaning that when Waldemar&rsquo;s <code>"mental film"</code> talks him into relaxing that rule for staged suicide, <strong>he inadvertently saves Skiller&rsquo;s insurance company money!</strong> Intersecting the static sieve with the vitality ledger (<code>1,105,927,357,284</code> stories) further uncovers <strong><code>78,022,624,680</code> syntactic false voids</strong> where static rules void a policy for a stabbing the unweakened widow actually survived, while a single Deed <code>IV</code> recast (<code>#3,399,208,098,824 → #3,397,918,153,736</code>) flips payout from <code>$0</code> to <code>100%</code> without changing who dies.</li>
+<li><strong>Cognitive Watchers Breaking on Oulipian Exteriority (Π₃):</strong> Stacking Bayesian inverse-inverse planning (Chandra et al. 2024, 54–70), <code>PLoT</code> tug-of-war inference (Goodman, Tenenbaum, and Gerstenberg 2015, 623–54), generative-agent memory streams (Park et al. 2023), Barthesian wrestling masks (Barthes 1972, 15–25), and Kurosawa&rsquo;s protective lies (Kurosawa 1982, 183) enforces story-world focalization deterministically where frontier LLMs fail (Pichler and Pagel 2025, 1011–13)—yet breaks in three instructive ways: symbolic <code>BRUTE</code> myth-casting drives Belindo&rsquo;s knifing share from <code>0.073</code> to <code>0.386</code> against the narrator&rsquo;s explicit ban; soft-penalized rollout gets trapped in a bound seduction; and <code>325</code> of <code>352</code> three-deed equivalence houses (<code>92.3%</code>) diverge downstream because hidden room knowledge outruns summary state. Cognitive storytelling assumes psychological interiority; Calvino built an <em>exterior contractual trap</em>.</li>
+</ol>
+<p>Adapting Clifford Geertz&rsquo;s (1973, 452) phrase, reading Calvino <em>over the machine&rsquo;s shoulder</em> illuminates the story sharpest precisely where stage, ledger, cognitive mind, and actuarial table refuse to commute (McCarty 2004, 254–70; Naur 1985, 253–61).</p>
+<hr />
+<h2 id="5-two-kinds-of-absence-the-skipped-room-and-the-drawn-curtain">5. Two Kinds of Absence: The Skipped Room and the Drawn Curtain<a class="h-anchor" href="#5-two-kinds-of-absence-the-skipped-room-and-the-drawn-curtain" aria-label="Link to section">#</a></h2>
+<p>A recurring temptation in digital humanities and generative art is to treat every gap as missing data waiting to be imputed. Comparing Perec&rsquo;s two Parisian projects in <em>Against the Rearview Mirror</em> teaches a subtler distinction (Charlesworth and Warwick 2025, 198–99). Between 1969 and 1975, Perec wrote <code>133</code> of <code>288</code> planned observational and memory texts for <em>Lieux</em> before abandoning the project (Perec 2022). Photographs can reconstruct a 1970s Paris street corner for a modern visitor, yet nobody can supply Perec&rsquo;s unwritten afternoon; that gap is an <strong>empirical absence</strong>. Conversely, <em>Life A User&rsquo;s Manual</em> announces a ten-by-ten grid of <code>100</code> rooms and ends at chapter <code>99</code> because a child bites the corner off a biscuit: a simulation that dutifully sent its camera into the hundredth square would destroy the book&rsquo;s decisive gesture. That gap is an <strong>authored structural refusal</strong>.</p>
+<p>Our archive enforces both kinds of honesty at once:</p>
+<ul>
+<li><strong>Authored Refusal (The Flour Sack and the Curtain):</strong> Where Guido Crepax&rsquo;s July 1994 comic adaptation restored human faces and eroticized bodies to Waldemar&rsquo;s four phantoms inside static panels, <code>PAE-04</code> enforces an Oupeinpian anatomical lipogram—four faceless canvas sacks—and at Deed <code>VIII</code> (<em>Rape</em> / <code>assault</code>) draws a slate-blue pleated holdout curtain (<code>destination-out</code>) across the alcove for <code>1.80</code> seconds while a wall candle burns down in vocal silence, refusing to turn sexual violence into figurative spectacle (Risam 2025). Companion work <em>By What Light</em> (Hartsoe 2026c) turns shut doors and extinguished candles into the very bitmask governing witness testimony.</li>
+<li><strong>Empirical Honesty (The Open Ledger):</strong> Wherever an engineering seam or empirical gap exists in our own tools—<code>2,009,205</code> passing checks versus <code>2,009,021</code> printed on <code>PAE-00</code>&lsquo;s case page; five of seven Barthesian levers active inside <code>leverComposite()</code>; a parlour lamp on <code>&lt;canvas&gt;</code> beside <code>"in the kitchen"</code> in the DOM stanza; or <strong><code>0</code> human viewer ballots</strong> collected so far in <code>VTX-0.1</code>&lsquo;s blind-test harness—we publish the discrepancy in <a href="./claims.html">CLAIMS.md</a> rather than papering over it. Jacques Roubaud (1981) slyly inserted the word <em>parfois</em> (&ldquo;sometimes&rdquo;) into his rule that Oulipian work discloses its constraints; in computational criticism, keeping an honest ledger is what distinguishes an instrument from an illusion.</li>
+</ul>
+<hr />
+<h2 id="6-check-the-angle-and-write-back-the-accountable-clinamen">6. Check the Angle and Write Back: The Accountable <em>Clinamen</em><a class="h-anchor" href="#6-check-the-angle-and-write-back-the-accountable-clinamen" aria-label="Link to section">#</a></h2>
+<p>Across thirteen potential workshops spanning <code>1960</code> to the present—from Oulipo, Oulipopo, Oucipo, Oupeinpo, and ALAMO through Outrapo, Oubapo, Ouhispo, Ouphopo, Oumupo, Ou&rsquo;inpo, and Ouarchpo, now compiled into thirteen executable SCION specifications in <a href="../dh2027-abominable-house/ouxpo-scion-atlas.html">ouxpo-scion-atlas.html</a>—constraints never replace the artist. As Dennis Duncan (2012, 94, 103–8) shows, Calvino&rsquo;s encounter with Oulipo and Centre Pompidou computing marked a shift from rigid structuralist exhaustion (<em>&ldquo;à la Queneau&rdquo;</em>) toward the rule-bending exception (<em>&ldquo;à la Perec&rdquo;</em>). Delegating combinatory drudgery to a machine frees the human maker for Lucretius&rsquo;s <strong><em>clinamen</em></strong>.</p>
+<p>Yet across these works, <em>clinamen</em> means something stricter than random noise or model temperature. Noise requires no courage and leaves nobody responsible. A true <em>clinamen</em> is <strong>an exception a maker chooses to admit or preserve—and stands ready to answer for</strong>: Perec skipping room one hundred, Waldemar overturning his double-weapon rule once he imagines a staged suicide, Calvino burning the studio down with unindexed Deed <code>XIII</code> (<em>Arson</em>), or a director keeping the shot that moved them while showing the critic every rule it bent.</p>
+<p>That is the single proposition uniting <em>Against the Rearview Mirror</em>, <em>Reading Over the Machine&rsquo;s Shoulder</em>, <em>The Widow&rsquo;s Policy and the Wrestler&rsquo;s Knife</em>, and every live browser instrument in <code>burning-house</code>: <strong>do not ask a machine to smooth away the seam between word, rule, image, and consequence. Build a world explicit enough to give a consequential answer—and leave the reader inside it enough room to pause the frame, test the rule, check the angle, and write back.</strong></p>
+<hr />
+<h2 id="references">References<a class="h-anchor" href="#references" aria-label="Link to section">#</a></h2>
+<p>Albani, Paolo. ca. 2024. &ldquo;Calvino Oulipiano: Rules and Inventions.&rdquo; Translated by Claire Kolb, 49–56. Author conference offprint.</p>
+<p>Bajohr, Hannes. 2024. &ldquo;Operative Ekphrasis: The Collapse of the Text/Image Distinction in Multimodal AI.&rdquo; <em>Word &amp; Image</em> 40 (2): 77–90.</p>
+<p>Baron, Zach. 2026. &ldquo;Denis Villeneuve on Finishing <em>Dune</em>, Casting James Bond, and Why &lsquo;Reality Is Unbeatable.&rsquo;&rdquo; <em>GQ</em>, November 17, 2026.</p>
+<p>Barthes, Roland. 1972 [1957]. &ldquo;The World of Wrestling.&rdquo; In <em>Mythologies</em>, translated by Annette Lavers, 15–25. Hill and Wang.</p>
+<p>Bénabou, Marcel. 1990. &ldquo;Si par une nuit d&rsquo;hiver un oulipien.&rdquo; <em>Magazine littéraire</em> 274: 41–44.</p>
+<p>Braffort, Paul. 1997. &ldquo;L&rsquo;ordre dans le crime : une expérience cybernétique avec Italo Calvino.&rdquo; <em>Europe</em> 815: 128–39.</p>
+<p>Braffort, Paul, and Jacques Jouet. 1994. &ldquo;ALAMO, une expérience de douze ans.&rdquo; ALAMO / Centre Pompidou working paper, May 1994.</p>
+<p>Calvino, Italo. 1986 [1967]. &ldquo;Cybernetics and Ghosts.&rdquo; In <em>The Uses of Literature</em>, translated by Patrick Creagh, 3–27. Harcourt Brace Jovanovich.</p>
+<p>Calvino, Italo. 1995 [1973]. &ldquo;The Burning of the Abominable House.&rdquo; In <em>Numbers in the Dark and Other Stories</em>, translated by Tim Parks, 156–69. Jonathan Cape. (US ed.: Pantheon Books, 1995, 176–89.)</p>
+<p>Calvino, Italo. 2003 [1981]. &ldquo;Prose and Anticombinatorics.&rdquo; Translated by Warren F. Motte Jr. In <em>The New Media Reader</em>, edited by Noah Wardrip-Fruin and Nick Montfort, 183–87. MIT Press.</p>
+<p>Chandra, Kartik, Tzu-Mao Li, Joshua Tenenbaum, and Jonathan Ragan-Kelley. 2024. &ldquo;Storytelling as Inverse Inverse Planning.&rdquo; <em>Topics in Cognitive Science</em> 16 (1): 54–70. https://doi.org/10.1111/tops.12710.</p>
+<p>Charlesworth, Ellen, and Claire Warwick. 2025. &ldquo;Embracing absence in the digital humanities.&rdquo; In <em>Digital Humanities 2025: Book of Abstracts</em>, 198–99. ADHO. https://doi.org/10.5281/zenodo.19494802.</p>
+<p>Costagliola d&rsquo;Abele, Michele. 2024. &ldquo;La contribution de Calvino à l&rsquo;esthétique oulipienne : la primauté de l&rsquo;ordre sur le chaos du hasard.&rdquo; <em>Chroniques italiennes web</em> 47 (2): 73–86.</p>
+<p>Cronin, Susie. 2017. &ldquo;Cybernetic Collaborations, Literature Machines and Italo Calvino&rsquo;s &lsquo;L&rsquo;incendio della casa abominevole.&rsquo;&rdquo; <em>The Italianist</em> 37 (1): 69–85. https://doi.org/10.1080/02614340.2016.1258866.</p>
+<p>Duncan, Dennis. 2012. &ldquo;Calvino, Llull, Lucretius: Two Models of Literary Combinatorics.&rdquo; <em>Comparative Literature</em> 64 (1): 93–109. https://doi.org/10.1215/00104124-1539226.</p>
+<p>Fournel, Paul. 2003 [1981]. &ldquo;Computer and Writer: The Center Pompidou Experiment.&rdquo; Translated by Warren F. Motte Jr. In <em>The New Media Reader</em>, edited by Noah Wardrip-Fruin and Nick Montfort, 182–83. MIT Press.</p>
+<p>Geertz, Clifford. 1973. &ldquo;Deep Play: Notes on the Balinese Cockfight.&rdquo; In <em>The Interpretation of Cultures</em>, 412–53. Basic Books.</p>
+<p>Goodman, Noah D., Joshua B. Tenenbaum, and Tobias Gerstenberg. 2015. &ldquo;Concepts in a Probabilistic Language of Thought.&rdquo; In <em>The Conceptual Mind</em>, edited by Eric Margolis and Stephen Laurence, 623–54. MIT Press.</p>
+<p>Hartsoe, Watson. 2026a. <em>The Burning of the Abominable House (PAE-04): Live Mirror and DH2027 Verification Archive</em> (<code>burning-house</code>). https://github.com/hartswf0/burning-house.</p>
+<p>Hartsoe, Watson. 2026b. <em>PAE-04: The Burning of the Abominable House</em> (<code>bolas</code>, commit <code>2f3a56e20b4ecfdaa5f7522d7741729cec9ac5ee</code>). https://hartswf0.github.io/bolas/paeleo/abominable-house/.</p>
+<p>Hartsoe, Watson. 2026c. <em>By What Light</em> (<code>Lab 7 · Film 29/32</code>). https://hartswf0.github.io/2700-fa26/LAB%207%20-%20CLASSES/by-what-light/.</p>
+<p>Hartsoe, Watson. 2026d. <em>Against the Rearview Mirror: Worldtext, Formal Friction, and the Paleofuture of the Literature Machine</em> (citing <em>PAE-00: The Threshold</em>, <em>PAE-02: SCION 54</em>, <em>Oulipo SCION</em>, <em>PÆLEO — The Future Is Old</em>, and <em>Past Futures of the Book</em>). PAELEO Studio, CRASH LAB.</p>
+<p>Huhtamo, Erkki, and Jussi Parikka, eds. 2011. <em>Media Archaeology: Approaches, Applications, and Implications</em>. University of California Press.</p>
+<p>Jang, Soyoun, and Jay David Bolter. 2026. &ldquo;Historicising Speculative Design with McLuhan&rsquo;s Tetrad.&rdquo; In <em>Proceedings of DRS2026</em>.</p>
+<p>Kurosawa, Akira. 1982. <em>Something Like an Autobiography</em>. Translated by Audie E. Bock. Alfred A. Knopf.</p>
+<p>Le Lionnais, François. 1986 [1962]. &ldquo;Lipo: First Manifesto.&rdquo; In <em>Oulipo: A Primer of Potential Literature</em>, edited and translated by Warren F. Motte Jr., 26–28. University of Nebraska Press.</p>
+<p>McCarty, Willard. 2004. &ldquo;Modeling: A Study in Words and Meanings.&rdquo; In <em>A Companion to Digital Humanities</em>, edited by Susan Schreibman, Ray Siemens, and John Unsworth, 254–70. Blackwell.</p>
+<p>Mitchell, W. J. T. 1994. <em>Picture Theory: Essays on Verbal and Visual Representation</em>. University of Chicago Press.</p>
+<p>Naur, Peter. 1985. &ldquo;Programming as Theory Building.&rdquo; <em>Microprocessing and Microprogramming</em> 15 (5): 253–61.</p>
+<p>Park, Joon Sung, Joseph O&rsquo;Brien, Carrie Jun Cai, Meredith Ringel Morris, Percy Liang, and Michael S. Bernstein. 2023. &ldquo;Generative Agents: Interactive Simulacra of Human Behavior.&rdquo; In <em>Proceedings of UIST &lsquo;23</em>, Article 2, 1–22. ACM.</p>
+<p>Perec, Georges. 1978. <em>La Vie mode d&rsquo;emploi</em>. Hachette.</p>
+<p>Perec, Georges. 2022. <em>Lieux</em>. Edited by Jean-Luc Joly. Seuil.</p>
+<p>Pichler, Axel, and Janis Pagel. 2025. &ldquo;Investigating Conceptual Plasticity: On Detecting a Re-Conceptualization of Focalization with Large Language Models.&rdquo; In <em>Digital Humanities 2025: Book of Abstracts</em>, 1011–13. ADHO.</p>
+<p>Pierazzo, Elena. 2025. &ldquo;What do you do with 8 thousand billion variants? Toward structural and quantitative philology.&rdquo; In <em>Digital Humanities 2025: Book of Abstracts</em>, 1014–15. ADHO.</p>
+<p>Queneau, Raymond. 1973 [1967]. <em>Un conte à votre façon</em>. In Oulipo, <em>La Littérature potentielle</em>, 273–76. Gallimard.</p>
+<p>Risam, Roopika. 2025. Closing Keynote in <em>Digital Humanities 2025: Book of Abstracts</em>, 7. ADHO.</p>
+<p>Roubaud, Jacques. 1981. &ldquo;Deux principes parfois respectés par les travaux oulipiens.&rdquo; In Oulipo, <em>Atlas de littérature potentielle</em>, 81–89. Gallimard.</p>
+<p>Šeļa, Artjoms, Thomas Haider, and Petr Plecháč. 2025. &ldquo;The Unnatural Language of Poetic Meters, Or Why You Should Be Afraid of Counting Words.&rdquo; In <em>Digital Humanities 2025: Book of Abstracts</em>, 116–19. ADHO.</p>
+<p>Thomas, Frank, and Ollie Johnston. 1981. <em>The Illusion of Life: Disney Animation</em>. Abbeville Press.</p>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./claims.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">Claims Checked: Status, Evidence &amp; Verification Conditions</div></a><a class="pager-card" href="./vtx01-mvvt-memo-and-spec.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Component Spec (Source) — VTX-0.1 Working Memo &amp; Formal Specification</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

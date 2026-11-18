@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wave 4 Repair-Verification Audit (PAE-04 DH2027) — burning-house</title>
+  <meta name="description" content="Primary Wave 1–4 specialist audit note (dh2027-abominable-house/working/wave4-audit.md)." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Specialist Audits &amp; Wave Logs</div>
+        <div class="rail-stats">
+          <span>610 words</span>
+          <span>· ~3 min read</span>
+          <span>· 4 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#1-final-manuscripts-and-pdfs">1. Final manuscripts and PDFs</a></li>
+<li class="toc-item lvl-2"><a href="#2-defects-caught-in-wave-4-all-fixed-and-re-verified">2. Defects caught in Wave 4 (all fixed and re-verified)</a></li>
+<li class="toc-item lvl-2"><a href="#3-engine-verified-claims-including-corrections-to-the-critics">3. Engine-verified claims, including corrections to the critics</a></li>
+<li class="toc-item lvl-2"><a href="#4-ready-for-re-review">4. Ready for re-review</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Specialist Audits &amp; Wave Logs · dh2027-abominable-house/working/wave4-audit.md</div>
+        <h1 class="doc-title">Wave 4 Repair-Verification Audit (PAE-04 DH2027)</h1>
+        <p class="doc-subtitle">Primary Wave 1–4 specialist audit note (dh2027-abominable-house/working/wave4-audit.md).</p>
+        <div class="doc-byline">
+          <span>610 words · ~3 min read · 4 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/working/wave4-audit.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/working/wave4-audit.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="wave-4-repair-verification-audit-pae-04-dh2027">Wave 4 Repair-Verification Audit (<code>PAE-04</code> DH2027)</h1>
+<ul>
+<li><strong>Auditor:</strong> <code>verifier</code> · 2026-11-13</li>
+<li><strong>Scope:</strong> Every Wave 4 patch (<code>#48</code>–<code>#61</code>) responding to the cold reviews in <code>reviews/critic-{arts,literary,method}.md</code> (<code>#44</code>–<code>#46</code>) and the coordinator&rsquo;s dispatch (<code>#47</code>).</li>
+<li><strong>Verdict:</strong> <strong><code>[PASS]</code> — <code>0</code> unresolved defects.</strong> <code>working/check-all-manuscripts.cjs</code> exits <code>0</code> across all 4 manuscripts, <code>ai-use.md</code>, <code>evidence.md</code>, <code>evidence.jsonl</code>, <code>side-panel-guide.html</code> and <code>exhibit/</code>. <code>paeleo/</code> and <code>lab7/</code> have <code>0</code> modified files.</li>
+</ul>
+<h2 id="1-final-manuscripts-and-pdfs">1. Final manuscripts and PDFs<a class="h-anchor" href="#1-final-manuscripts-and-pdfs" aria-label="Link to section">#</a></h2>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Official / inline words (target)</th>
+<th style="text-align: center;">Ref parity</th>
+<th style="text-align: center;">PDF pages</th>
+<th style="text-align: left;">PDF SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>long-paper.md</code></td>
+<td style="text-align: left;"><code>2,799</code> / <code>2,934</code> (<code>2,680–2,830</code> / <code>≤2,940</code>)</td>
+<td style="text-align: center;">62/62</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;"><code>dd99ae4c10ffd4e7…</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>paper.md</code></td>
+<td style="text-align: left;"><code>1,136</code> / <code>1,209</code> (<code>1,115–1,155</code> / <code>≤1,210</code>)</td>
+<td style="text-align: center;">29/29</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><code>631a01dfbc663d09…</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>proposal.md</code></td>
+<td style="text-align: left;"><code>1,142</code> / <code>1,208</code> (<code>1,115–1,155</code> / <code>≤1,210</code>)</td>
+<td style="text-align: center;">21/21</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><code>04e2d0c1d3b718aa…</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>poster-demo.md</code></td>
+<td style="text-align: left;"><code>627</code> / <code>659</code> (<code>580–680</code> / <code>≤729</code>)</td>
+<td style="text-align: center;">20/20</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><code>d3bed02cb1e90e3c…</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>All 18 PDF pages were rasterized (<code>pdftoppm</code>) and inspected. All 4 PDFs were rendered after the last source edit (02:56 vs. 02:51). Every figure is placed correctly, there are no raw TeX tokens (the only <code>$</code> is the intended &ldquo;<code>$0</code>&rdquo;), and the <code>#55</code> fixes appear in the PDF text.</p>
+<h2 id="2-defects-caught-in-wave-4-all-fixed-and-re-verified">2. Defects caught in Wave 4 (all fixed and re-verified)<a class="h-anchor" href="#2-defects-caught-in-wave-4-all-fixed-and-re-verified" aria-label="Link to section">#</a></h2>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Bounce</th>
+<th style="text-align: left;">Owner</th>
+<th style="text-align: left;">Defect</th>
+<th style="text-align: left;">Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>#53 → #54</code></td>
+<td style="text-align: left;">historian</td>
+<td style="text-align: left;"><code>ai-use.md:52</code> listed six <em>Six Memos</em> axes for a 3-D grid. The real axes are <code>ex/mu/vi</code> = Exactitude × Multiplicity × Visibility (<code>atlasdata.js</code>, <code>evals = 43000</code>, <code>91</code> cells). The §5.3 and §5.4 headings had wrong manuscript titles.</td>
+<td style="text-align: left;">Fixed</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>#55 → #56/57/58/59</code></td>
+<td style="text-align: left;">policy-sieve, historian, dh-comparator, cinema-eye</td>
+<td style="text-align: left;"><strong><code>#1541585241617</code> was claimed to be in the <code>78,022,624,680</code> false-void class.</strong> That class lives inside <code>FILM ∩ LEDGER_OK</code>, and <code>LEDGER_OK</code> requires <code>impossible = []</code> (<code>reproduce.cjs:333</code>). The screened cut has <code>impossible = [{k:8,R,tied}]</code>, so it is excluded. The correct in-class specimens are <code>1541585260625</code> and <code>1541584246289</code>. The error appeared in <code>long-paper.md:47</code>, <code>paper.md:40</code>, <code>proposal.md:42</code>, <code>side-panel-guide.html</code> Card 10, and <code>fig-four-projections.svg/png</code>; Wave 2 had missed it.</td>
+<td style="text-align: left;">Fixed in all 5 places plus <code>evidence.md:78–80</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-engine-verified-claims-including-corrections-to-the-critics">3. Engine-verified claims, including corrections to the critics<a class="h-anchor" href="#3-engine-verified-claims-including-corrections-to-the-critics" aria-label="Link to section">#</a></h2>
+<ul>
+<li><code>reproduce.cjs</code> (<code>73,627</code> B, <code>2a04da30…</code>) is read-only by default. <code>--write-json</code> produces output byte-identical to <code>working/replay-metrics.json</code>.</li>
+<li><code>STORY.mcts</code> uses <code>c = 0.35</code> with Park–Miller MINSTD <code>seed=1</code> (<code>story.js:59</code>), as <code>ai-use.md</code> says. critic-method&rsquo;s claim of &ldquo;c=0.6, Math.random&rdquo; is wrong.</li>
+<li><code>logP</code>: <code>−25.42</code> for <code>#1541585241617</code>, <code>−22.10</code> for <code>#1541585260625</code> (critic-method had them swapped).</li>
+<li><code>CROSSED.strands #3397918153736</code>: B <code>.249</code> POSS, I <code>.343</code> PLAU, O <code>.268</code> POSS. critic-method&rsquo;s I <code>.3887</code> is wrong.</li>
+<li>Deed <code>IV</code> audience at k=3: <code>0.80/0.29/0.81/0.06</code> vs. <code>1.01/0.26/0.81/0.13</code>. Screened Deed <code>IX</code> audience: <code>1.50/0.22/0.18/0.03</code>.</li>
+<li>The <code>+2.5s memory O</code> beat before <code>VIII</code> on <code>#3399208098824</code> is Ogiva&rsquo;s <strong>witness memory of <code>II</code> (I→R, the cup)</strong>, weight <code>0.35</code>. It is not the &ldquo;guilt memory 0.357&rdquo; critic-arts described.</li>
+<li><code>T ZERO</code> (<code>tzero-ix</code> plate): all 12 <code>fanDist(8)</code> p values and <code>STORY.rate</code> raw values match the engine (O→I <code>.2299</code>/<code>.90</code> … R→B <code>.00057</code>/<code>.03</code>).</li>
+<li><code>fig-policies-sieve</code> marginals: KNF OR <code>6/63</code>, STR OR <code>7/63</code>, derived from the 63-cell <code>{KNF,STR}</code> clique.</li>
+<li>PIE: Deed VII O→R moves <code>36.79% → 38.01%</code> as I goes 0→1. Deed IV I→R is I-invariant (<code>7.880%</code>). The guide widget&rsquo;s max error is <code>|Δ| = 4.9e-7</code>.</li>
+<li><code>Hartsoe 2026c</code> commit <code>58d3c58…</code> resolves on the GitHub API (200). The <code>Hartsoe 2024</code> and <em>By What Light</em> URLs return 200.</li>
+<li><code>side-panel-guide.html</code>: no external links, fonts or scripts. A headless Chrome render is clean, and every replica readout matches the engine.</li>
+</ul>
+<h2 id="4-ready-for-re-review">4. Ready for re-review<a class="h-anchor" href="#4-ready-for-re-review" aria-label="Link to section">#</a></h2>
+<p>All repaired files and the 4 PDFs are frozen for critic re-scoring and the final <code>select_top_k = 2</code> decision.</p>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-work-wave2-audit.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">Wave 2 Adversarial Gate Audit &amp; Pre-Critique Portfolio Clearance (PAE-04 DH2027)</div></a><a class="pager-card" href="./dh2025-concrete-papers.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Concrete Papers &amp; Works Cited from DH2025: Book of Abstracts</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Galway Live Demo &amp; Poster Proposal (94.33/100) — Three Interactive Stations — burning-house</title>
+  <meta name="description" content="627-word live kiosk proposal across Film Bank (T ZERO), Skiller&#x27;s Policies, and the 30-second Side-Panel Field Guide." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Galway Portfolio &amp; Evidence</div>
+        <div class="rail-stats">
+          <span>1,286 words</span>
+          <span>· ~6 min read</span>
+          <span>· 4 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#three-interactive-station-experiments">Three Interactive Station Experiments</a></li>
+<li class="toc-item lvl-2"><a href="#poster-layout-and-zero-install-technical-setup">Poster Layout and Zero-Install Technical Setup</a></li>
+<li class="toc-item lvl-2"><a href="#generative-ai-disclosure">Generative AI Disclosure</a></li>
+<li class="toc-item lvl-2"><a href="#references">References</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Galway Portfolio &amp; Evidence · dh2027-abominable-house/poster-demo.md</div>
+        <h1 class="doc-title">Galway Live Demo &amp; Poster Proposal (94.33/100) — Three Interactive Stations</h1>
+        <p class="doc-subtitle">627-word live kiosk proposal across Film Bank (T ZERO), Skiller&#x27;s Policies, and the 30-second Side-Panel Field Guide.</p>
+        <div class="doc-byline">
+          <span>1,286 words · ~6 min read · 4 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/poster-demo.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/poster-demo.md</span></div><div class="doc-actions"><a class="doc-act-btn" style="background:var(--btn-bg);color:var(--btn-fg);" href="../dh2027-abominable-house/poster-demo.pdf">Open Typeset PDF ↗</a><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="playing-the-charred-copybook-live-flour-sack-editing-and-anticombinatori">Playing the Charred Copybook: Live Flour-Sack Editing and Anticombinatorial Policy Pricing in Calvino&rsquo;s &ldquo;Abominable House&rdquo;</h1>
+<p><strong>Watson Hartsoe</strong> · Georgia Institute of Technology<br />
+DH2027 · Poster / Live Demo · Digital Art(s) Track</p>
+<p>In Italo Calvino&rsquo;s 1973 &ldquo;The Burning of the Abominable House&rdquo; (pitched to Oulipo in November 1972, Albani ca. 2024, 49–50, 52; Calvino 1995, 156–69 [US ed.: Pantheon, 176–89]; programmed with Paul Braffort in 1977, Calvino 2003, 183–87; Braffort 1997, 128–39), insurer Skiller hires Waldemar to reconstruct twelve crimes among Widow Roessler, Belindo Kid, Inigo, and Ogiva across <span class="md-math">12<sup>12</sup> = 8{,}916{,}100{,}448{,}256</span> castings (<span class="md-math">8{,}874{,}296{,}672{,}256</span> in 1973/1995 paratexts). Split between anonymous &ldquo;algebraic models&rdquo; dismissing &ldquo;those four phantoms&rdquo; and &ldquo;a mental film packed with fades and metamorphoses&rdquo; (Calvino 1995, 161), Waldemar embodies Calvino&rsquo;s shift from rigid structuralism (&ldquo;à la Queneau&rdquo;) toward &ldquo;the exception to the rule&rdquo; (&ldquo;à la Perec&rdquo;) and Lucretius&rsquo;s <em>clinamen</em> (Duncan 2012, 94, 103–8). Answering Elena Pierazzo&rsquo;s (2025, 1014–15) question—<em>&ldquo;What do you do with 8 thousand billion variants?&rdquo;</em>—where centroids erase guilt and liability, this Live Demo presents <em>The Burning of the Abominable House (PAE-04)</em> (Hartsoe 2026a, 2026b; distinct from <em>By What Light</em> [Hartsoe 2026c]). As an <strong>algorithmic edition</strong> (Enns, Michel, and Kuczera 2025, 231–34), <em>PAE-04</em> stages both halves of Waldemar&rsquo;s mind, coupling HTML5 Canvas/WebAudio flour-sack cinema (<code>96</code> role configurations over <code>48</code> rigs and <code>144</code> shots, audited across <code>17</code> SCION critic rounds; Thomas and Johnston 1981, 24–27; Onal et al. 2025, 120–25) with exact <code>BigInt</code> state and policy counters.</p>
+<h2 id="three-interactive-station-experiments">Three Interactive Station Experiments<a class="h-anchor" href="#three-interactive-station-experiments" aria-label="Link to section">#</a></h2>
+<p>Visitors step into Waldemar&rsquo;s and Skiller&rsquo;s seats across three linked surfaces (Casavola, Colombo, and Dörk 2025, 194–97; Krämer 2023) plus a sidebar field guide:</p>
+<ol>
+<li><strong>Counterfactual <code>T ZERO</code> Recasting (<code>live/film.html?n=&lt;n&gt;</code>):</strong> From screened cut <code>film.html?n=1541585241617</code> (<code>0.596 PLAUSIBLE</code>, after Deed <code>VIII</code>&lsquo;s <code>1.80s</code> <code>destination-out</code> curtain occludes the victim through refusal; Charlesworth and Warwick 2025, 198–99), visitors pause Deed <code>IX</code> (<em>Seduction</em>, <code>180</code> green scanlines from <code>VII</code>&lsquo;s rope lock) to inspect <code>132</code> neighbors (<code>15/132</code> clear <code>tied</code>, splitting <code>#1</code> <code>believ = 0.791</code> at <code>?n=1541584246289</code> vs. <code>#1</code> <code>PIE = 0.161</code> at <code>?n=1541585260625</code>). Clicking <code>Ogiva → Inigo</code> (<code>?n=1541585260625</code>, <code>0.788 PROBABLE</code>, <code>4/4</code> strands) preserves John Whitney&rsquo;s (1980) eight-lobed <code>4:3</code> rose while sliding victim pitch onto the doer&rsquo;s root one octave higher (<code>330 → 440 Hz</code> vs. <code>660 → 880 Hz</code>). Comparing <code>?n=3399208098824 → ?n=3397918153736</code> (dual <code>#8572068656491 → #8573358601579</code> via <span class="md-math">\pi</span>) at Deed <code>IV</code> (<em>Knifing</em>) keeps Roessler&rsquo;s death invariant (<code>0</code> flags) while swapping Ogiva&rsquo;s Foldès <code>stiletto</code> for Inigo&rsquo;s curved <code>ear</code> blade, dropping <code>A</code>&lsquo;s witness <code>Inigo</code> and <code>cup</code> in the <code>460px</code> sidebar, and flipping <code>Widow: life</code> from <code>VOID</code> to <code>PAYS</code>.</li>
+<li><strong>Anticombinatorial Policy Sieve (<code>live/policies.html</code>):</strong> Nine exclusion sliders (Richardson and Butterworth 2025, 1034–36) reveal <strong>constraint confounding</strong> (Šeļa, Haider, and Plecháč 2025, 116–19): <code>FILM</code> prunes <span class="md-math">12<sup>12</sup></span> to <span class="md-math">63  ×  117  ×  1{,}452  ×  12<sup>5</sup> = 2{,}663{,}172{,}255{,}744</span> (<code>29.87%</code>), where wrestler rules push <code>Widow: life</code> from <code>121/144</code> (<code>84.03%</code>) to <code>64/81</code> (<code>79.01%</code>), Waldemar&rsquo;s <code>w[8]=0</code> flips sign (<code>-1/144</code> alone vs. <code>+2/567</code> to <code>50/63 = 79.37%</code>), and <code>ledger.js</code> (<code>3,316,025,558,016</code> legal; intersection <code>1,105,927,357,284</code>) exposes <code>78,022,624,680</code> false voids.</li>
+<li><strong>Cognitive Breakdowns &amp; Field Guide (<code>live/numbers.html</code>, <code>side-panel-guide.html</code>):</strong> Toggling <code>PIE</code> (<code>Practical/Symbolic</code> motive, <code>Individual/Collective</code> belief, <code>Entropy</code> <span class="md-math">\tau = 0.08 + 1.6E</span>; Hartsoe 2024, <code>agents.js</code>; <code>~333,333</code> runs/regime, <code>1,000,000</code> total) to <code>Symbolic</code> <code>BRUTE</code> mythos jumps Belindo&rsquo;s knifings <code>0.073 → 0.386</code> against the narrator&rsquo;s law—while the guide unpacks Bayesian inverse-inverse planning (<code>THE AUDIENCE</code>, Chandra et al. 2024), <code>PLOT</code>, <code>BARTHES</code> (<code>5</code>/<code>7</code> deed levers), <code>THE MINDS</code>, and Kurosawa <code>LIES</code> (McCarty 2004, 254–70).</li>
+</ol>
+<p><img alt="Figure 1A" src="../dh2027-abominable-house/exhibit/tzero-ix-1541585241617.png" />
+<img alt="Figure 1B" src="../dh2027-abominable-house/exhibit/fig-policies-sieve.png" /></p>
+<p><strong>Figure 1.</strong> Live surfaces (<code>commit 2f3a56e20b4e</code>): <code>T ZERO</code>&lsquo;s twelve-branch grid at Deed <code>IX</code> (<code>A</code>, re-typeset from <code>film.html</code>&lsquo;s <code>fanDist(8)</code> probabilities and <code>still()</code> thumbnails on <code>?n=1541585241617</code>, <code>PIE (.50,.50,.40), τ = 0.72</code>, ranking <code>Ogiva → Inigo</code> [<code>p 0.23, believ. 0.90</code>] over filmed <code>Roessler → Belindo</code> [<code>cannot act (tied, VII)</code>]) beside <code>policies.html</code>&lsquo;s scenario graph, policy bars, and <span class="md-math">12  ×  12</span> grid (<code>B</code>, <code>2,663,172,255,744</code> survivors; <code>Widow: life</code> = <code>79.4%</code>; crimson <code>KNF OR</code>/<code>STR OR</code> void <code>Widow: life</code>, <code>INC RB</code> voids <code>Belindo: tour</code>).</p>
+<h2 id="poster-layout-and-zero-install-technical-setup">Poster Layout and Zero-Install Technical Setup<a class="h-anchor" href="#poster-layout-and-zero-install-technical-setup" aria-label="Link to section">#</a></h2>
+<p>The printed <code>A0</code> poster pairs the four-projection architecture diagram with QR deep links to specimen addresses at https://hartswf0.github.io/bolas/paeleo/abominable-house/ (<code>SHA-256: 2684d528...</code> actuarial parity across deployments; verification suite at https://github.com/hartswf0/burning-house). At the kiosk, the demo runs from a self-contained local static bundle with cached fonts in Chrome/Firefox/Safari (<code>0</code> server or runtime LLM/API calls; <code>0</code> human viewer ballots claimed), equipped with <strong>2× closed-back wired headphones on a 3.5mm splitter</strong> and an attract-mode click-to-unmute prompt for WebAudio playback.</p>
+<h2 id="generative-ai-disclosure">Generative AI Disclosure<a class="h-anchor" href="#generative-ai-disclosure" aria-label="Link to section">#</a></h2>
+<p><em>PAE-04</em>&lsquo;s procedural Canvas 2D/WebAudio modules were built from compiled SCION studio specifications audited across <code>17</code> independent critic rounds (<code>flour-tower/critic/</code>), while the live Galway browser demonstration (<code>film.html</code>, <code>player.html</code>, <code>policies.html</code>) runs strictly deterministic offline JavaScript with zero runtime LLM or API calls. AI research and verification agents assisted in executing <code>Node.js</code> reproduction checks (<code>reproduce.cjs</code>) and drafting this abstract; all numbers, code states, and citations were verified against pinned primary sources by the author, who assumes full responsibility for the submission.</p>
+<h2 id="references">References<a class="h-anchor" href="#references" aria-label="Link to section">#</a></h2>
+<p>Albani, Paolo. ca. 2024. &ldquo;Calvino Oulipiano: Rules and Inventions.&rdquo; Translated by Claire Kolb, 49–56. Author conference offprint.</p>
+<p>Braffort, Paul. 1997. &ldquo;L&rsquo;ordre dans le crime : une expérience cybernétique avec Italo Calvino.&rdquo; <em>Europe</em> 815: 128–39.</p>
+<p>Calvino, Italo. 1995 [1973]. &ldquo;The Burning of the Abominable House.&rdquo; In <em>Numbers in the Dark and Other Stories</em>, translated by Tim Parks, 156–69. Jonathan Cape. (US ed.: Pantheon Books, 1995, 176–89.)</p>
+<p>Calvino, Italo. 2003 [1981]. &ldquo;Prose and Anticombinatorics.&rdquo; Translated by Warren F. Motte Jr. In <em>The New Media Reader</em>, edited by Noah Wardrip-Fruin and Nick Montfort, 183–87. MIT Press.</p>
+<p>Casavola, Silvia, Gabriele Colombo, and Marian Dörk. 2025. &ldquo;Stereoscopic Journals: An archive interface entangling diary segments with photo series.&rdquo; In <em>Digital Humanities 2025: Book of Abstracts</em>, 194–97. ADHO. https://doi.org/10.5281/zenodo.19494802.</p>
+<p>Chandra, Kartik, Tzu-Mao Li, Joshua Tenenbaum, and Jonathan Ragan-Kelley. 2024. &ldquo;Storytelling as Inverse Inverse Planning.&rdquo; <em>Topics in Cognitive Science</em> 16 (1): 54–70. https://doi.org/10.1111/tops.12710.</p>
+<p>Charlesworth, Ellen, and Claire Warwick. 2025. &ldquo;Embracing absence in the digital humanities.&rdquo; In <em>Digital Humanities 2025: Book of Abstracts</em>, 198–99. ADHO. https://doi.org/10.5281/zenodo.19494802.</p>
+<p>Duncan, Dennis. 2012. &ldquo;Calvino, Llull, Lucretius: Two Models of Literary Combinatorics.&rdquo; <em>Comparative Literature</em> 64 (1): 93–109. https://doi.org/10.1215/00104124-1539226.</p>
+<p>Enns, Sebastian, Maximilian Michel, and Andreas Kuczera. 2025. &ldquo;Algorithmic Edition.&rdquo; In <em>Digital Humanities 2025: Book of Abstracts</em>, 231–34. ADHO. https://doi.org/10.5281/zenodo.19494802.</p>
+<p>Hartsoe, Watson. 2024. <em>Growing Entanglements: Captain Cook, Cultural Rationality, and Seven Small Worlds</em> (<em>Probabilistic Cultural Systems Ontology</em>, Fall 2024). https://hartswf0.github.io/elsewhere/watson-hartsoe-site/aphoristic-social-models/index.html.</p>
+<p>Hartsoe, Watson. 2026a. <em>The Burning of the Abominable House (PAE-04): Live Mirror and DH2027 Verification Archive</em> (<code>burning-house</code>, commit <code>7d180ad6fb0d6e1924bdc232cab19d49a64ae159</code>). https://github.com/hartswf0/burning-house.</p>
+<p>Hartsoe, Watson. 2026b. <em>PAE-04: The Burning of the Abominable House</em> (<code>bolas</code>, pinned commit <code>2f3a56e20b4ecfdaa5f7522d7741729cec9ac5ee</code>; live deployment https://hartswf0.github.io/bolas/paeleo/abominable-house/). https://github.com/hartswf0/bolas/tree/2f3a56e20b4ecfdaa5f7522d7741729cec9ac5ee/paeleo/abominable-house.</p>
+<p>Hartsoe, Watson. 2026c. <em>By What Light</em> (<code>Lab 7 · Film 29/32</code>, <code>2700-fa26</code>, commit <code>58d3c5808f1bcdd193a55ad776e55b05ce93f82d</code>). https://hartswf0.github.io/2700-fa26/LAB%207%20-%20CLASSES/by-what-light/.</p>
+<p>Krämer, Sybille. 2023. &ldquo;Should we really &lsquo;hermeneutise&rsquo; the Digital Humanities? A plea for the epistemic productivity of a &lsquo;cultural technique of flattening&rsquo; in the Humanities.&rdquo; <em>Journal of Cultural Analytics</em> 7 (4). https://doi.org/10.22148/001c.55592.</p>
+<p>McCarty, Willard. 2004. &ldquo;Modeling: A Study in Words and Meanings.&rdquo; In <em>A Companion to Digital Humanities</em>, edited by Susan Schreibman, Ray Siemens, and John Unsworth, 254–70. Blackwell. https://doi.org/10.1002/9780470999875.ch19.</p>
+<p>Onal, Ugur, Sanem Sariel, Metin Sezgin, and Ergun Akleman. 2025. &ldquo;Comparing Human and AI Performance in Visual Storytelling through Creation of Comic Strips: A Case Study.&rdquo; In <em>Digital Humanities 2025: Book of Abstracts</em>, 120–25. ADHO. https://doi.org/10.5281/zenodo.19494802.</p>
+<p>Pierazzo, Elena. 2025. &ldquo;What do you do with 8 thousand billion variants? Toward structural and quantitative philology.&rdquo; In <em>Digital Humanities 2025: Book of Abstracts</em>, 1014–15. ADHO. https://doi.org/10.5281/zenodo.19494802.</p>
+<p>Richardson, Andrew, and Alex Butterworth. 2025. &ldquo;&lsquo;Flow Filter&rsquo;: Introducing an upstream exploratory visualisation and filtering of large and detailed datasets.&rdquo; In <em>Digital Humanities 2025: Book of Abstracts</em>, 1034–36. ADHO. https://doi.org/10.5281/zenodo.19494802.</p>
+<p>Šeļa, Artjoms, Thomas Haider, and Petr Plecháč. 2025. &ldquo;The Unnatural Language of Poetic Meters, Or Why You Should Be Afraid of Counting Words.&rdquo; In <em>Digital Humanities 2025: Book of Abstracts</em>, 116–19. ADHO. https://doi.org/10.5281/zenodo.19494802.</p>
+<p>Thomas, Frank, and Ollie Johnston. 1981. <em>The Illusion of Life: Disney Animation</em>. Abbeville Press.</p>
+<p>Whitney, John. 1980. <em>Digital Harmony: On the Complementarity of Music and Visual Art</em>. Byte Books.</p>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-short-paper.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">Short Paper (Beam 2 · 94.33/100) — The Widow&#x27;s Policy and the Wrestler&#x27;s Knife</div></a><a class="pager-card" href="./dh2027-proposal-beam1.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Archived Short Paper (Beam 1 · 82.67/100) — The Flour Sack and the Sieve</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

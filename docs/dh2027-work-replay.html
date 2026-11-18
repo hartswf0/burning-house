@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wave 1 Computational Replay &amp; State-Space Audit (replay-lab) — burning-house</title>
+  <meta name="description" content="Primary Wave 1–4 specialist audit note (dh2027-abominable-house/working/replay.md)." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Specialist Audits &amp; Wave Logs</div>
+        <div class="rail-stats">
+          <span>5,294 words</span>
+          <span>· ~23 min read</span>
+          <span>· 17 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#1-runtime-provenance-sha-256-manifest-encoding-bijection">1. Runtime Provenance, SHA-256 Manifest &amp; Encoding Bijection</a></li>
+<li class="toc-item lvl-3"><a href="#11-sha-256-file-manifest">1.1 SHA-256 File Manifest</a></li>
+<li class="toc-item lvl-3"><a href="#12-cast-order-encoding-bijection-rbio-vs-roib">1.2 Cast-Order Encoding Bijection (R,B,I,O vs R,O,I,B)</a></li>
+<li class="toc-item lvl-2"><a href="#2-population-denominator-audit">2. Population &amp; Denominator Audit</a></li>
+<li class="toc-item lvl-3"><a href="#21-how-film-2663172255744-factors-sieves">2.1 How FILM (2,663,172,255,744) Factors &amp; Sieves</a></li>
+<li class="toc-item lvl-3"><a href="#22-forensic-discoveries-inside-the-exact-ledger-count-3316025558016">2.2 Forensic Discoveries Inside the Exact LEDGER Count (3,316,025,558,016)</a></li>
+<li class="toc-item lvl-3"><a href="#23-sampled-archives-numbershtml-1m-vs-atlasdatajs-6030-vs-map-elites-911">2.3 Sampled Archives (numbers.html 1M vs atlasdata.js 6,030 vs MAP-Elites 91/125) &amp; By What Light</a></li>
+<li class="toc-item lvl-3"><a href="#24-crossedopeningsp5i5e4-signature-state-aliasing-discovery">2.4 CROSSED.openings({P:.5,I:.5,E:.4}) &amp; signature() State-Aliasing Discovery</a></li>
+<li class="toc-item lvl-2"><a href="#3-beam-a-mirror-axis-screened-cut-1541585241617-deed-ix-fan-full-132-nei">3. Beam A (mirror_axis): Screened Cut 1541585241617, Deed IX Fan, &amp; Full 132-Neighbor Hamming Sphere</a></li>
+<li class="toc-item lvl-3"><a href="#31-baseline-replay-of-screened-cut-1541585241617-20a929940a95-12">3.1 Baseline Replay of Screened Cut 1541585241617 (20A929940A95_12)</a></li>
+<li class="toc-item lvl-3"><a href="#32-complete-132-neighbor-hamming-sphere-classification-around-1541585241">3.2 Complete 132-Neighbor Hamming Sphere Classification Around 1541585241617</a></li>
+<li class="toc-item lvl-4"><a href="#headline-discovery-from-the-132-neighbor-sweep-slot-vii-b-o-beats-slot-i">Headline Discovery from the 132-Neighbor Sweep: Slot VII (B-&gt;O) Beats Slot IX (O-&gt;I) on STORY.score, While Slot IX (O-&gt;I) Wins on PIE &amp; CROSSED.strands!</a></li>
+<li class="toc-item lvl-2"><a href="#4-beam-b-deed-iv-and-the-widow-controlled-recast-3399208098824-vs-339791">4. Beam B (deed-iv-and-the-widow): Controlled Recast 3399208098824 vs 3397918153736</a></li>
+<li class="toc-item lvl-2"><a href="#5-beam-c-optical-darkness-bedroom-darkness-intervention-line-90-epistemi">5. Beam C (optical-darkness): Bedroom Darkness Intervention &amp; Line-90 Epistemic Shortcut Audit</a></li>
+<li class="toc-item lvl-3"><a href="#51-verified-immediate-transitive-epistemic-effects-states9-states12">5.1 Verified Immediate &amp; Transitive Epistemic Effects (states[9]  →  states[12])</a></li>
+<li class="toc-item lvl-3"><a href="#52-line-by-line-audit-of-the-found-epistemic-shortcut-ledgerjs-lines-849">5.2 Line-by-Line Audit of the found Epistemic Shortcut (ledger.js lines 84–95, 103–105 &amp; agents.js line 40)</a></li>
+<li class="toc-item lvl-2"><a href="#6-competing-explanations-boundary-conditions-audited">6. Competing Explanations &amp; Boundary Conditions Audited</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Specialist Audits &amp; Wave Logs · dh2027-abominable-house/working/replay.md</div>
+        <h1 class="doc-title">Wave 1 Computational Replay &amp; State-Space Audit (replay-lab)</h1>
+        <p class="doc-subtitle">Primary Wave 1–4 specialist audit note (dh2027-abominable-house/working/replay.md).</p>
+        <div class="doc-byline">
+          <span>5,294 words · ~23 min read · 17 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/working/replay.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/working/replay.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="wave-1-computational-replay-state-space-audit-replay-lab">Wave 1 Computational Replay &amp; State-Space Audit (<code>replay-lab</code>)</h1>
+<ul>
+<li><strong>Target Artifact:</strong> Watson Hartsoe, PAE-04 (<em>The Burning of the Abominable House</em>, after Italo Calvino 1973) + companion lab engine <em>By What Light</em> (<code>lab7/by-what-light/film-src/engine.js</code>)</li>
+<li><strong>Executable Verification Suite:</strong> <code>dh2027-abominable-house/reproduce.cjs</code></li>
+<li><strong>Structured Metrics Output:</strong> <code>dh2027-abominable-house/working/replay-metrics.json</code></li>
+<li><strong>Reproduction Command:</strong> <code>node dh2027-abominable-house/reproduce.cjs paeleo/abominable-house/live</code> (verified exit <code>0</code> under Node <code>v23.6.0</code>, <code>darwin-arm64</code>)</li>
+<li><strong>Workspace Git Pin:</strong> <code>HEAD = 7d180ad6fb0d6e1924bdc232cab19d49a64ae159</code> (<em>burning house</em> workspace); core simulation files (<code>ledger.js</code>, <code>story.js</code>, <code>agents.js</code>, <code>crossed.js</code>) match <code>hartswf0/bolas</code> pin <code>2f3a56e20b4ecfdaa5f7522d7741729cec9ac5ee</code> byte-for-byte.</li>
+</ul>
+<hr />
+<h2 id="1-runtime-provenance-sha-256-manifest-encoding-bijection">1. Runtime Provenance, SHA-256 Manifest &amp; Encoding Bijection<a class="h-anchor" href="#1-runtime-provenance-sha-256-manifest-encoding-bijection" aria-label="Link to section">#</a></h2>
+<h3 id="11-sha-256-file-manifest">1.1 SHA-256 File Manifest<a class="h-anchor" href="#11-sha-256-file-manifest" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>SHA-256</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>paeleo/abominable-house/live/kit.js</code></td>
+<td><code>32485768b649cccea9d441d16762a50405f9120456762b46480ead04930dd4b5</code></td>
+<td>Canvas geometry + granular WebAudio (<code>K</code>, <code>DEED</code>)</td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/live/ledger.js</code></td>
+<td><code>af09d91bf71d124468d0f732f267854232a0341244f793d3f3bcdf66d07ade31</code></td>
+<td>Causal state machine, PLoT beliefs, Barthes myths/levers, House of Dust frames</td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/live/story.js</code></td>
+<td><code>e340c0bbc83579baa632503fa0fb746122b920546ff59cbf8a9a94b9a4edc842</code></td>
+<td>LEGOS motives/targets, Calvino soft penalties, MCTS, Kurosawa <code>lies</code></td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/live/agents.js</code></td>
+<td><code>8f476b139dc06b0d1e82659e6f9ea4bff60e0e6b0d56e1fb508a34307d285807</code></td>
+<td>PIE utility, BDI intentions, Park et al. memory/retrieval/reflection</td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/live/crossed.js</code></td>
+<td><code>31d01cadb96f15d2b4e3edd775fdfa751c7e7cc7ba46e4af67c9351211795456</code></td>
+<td>Tenenbaum/Chandra I²P <code>audience</code> &amp; <code>author</code>, Castle <code>strands</code>, 1,728 <code>openings</code></td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/live/policies.html</code></td>
+<td><code>9f0cbd3960c7fcd544884c256e0c81cadc2d8332d240ea9351b081dc59910ee9</code></td>
+<td>Factored 3-group insurance sieve (<code>//CORE..//UI</code> slice SHA-256: <code>2684d528ff3ee1ee2984788c782ca4411dbc4f43664577808f15ab9e91d59c0f</code>)</td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/live/player.html</code></td>
+<td><code>6c53bf235062d22f1661eb0251c762f9ff54dbd4d23853c2aa699eb709b24140</code></td>
+<td>Minimalist player; defines <code>enc(d)</code> and <code>dec(n)</code> at lines 89–90</td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/live/film.html</code></td>
+<td><code>ff81b2571008ac0d98d39b599904dae1c0e56868509225d5321560e5ea18c8d1</code></td>
+<td>Full workbench (<code>T ZERO</code> fan, <code>LEDGER</code>, <code>MIND</code>, <code>STRANDS</code>, <code>OPENINGS</code>)</td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/live/numbers.html</code></td>
+<td><code>61c93c6b77322fb989c6d17767bcad7d7cf37b983c3c6253aecef5238ecb762e</code></td>
+<td>Tufte essay &amp; embedded <code>const D</code> summary tables (line 165)</td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/live/array.html</code></td>
+<td><code>b0c3b0a1325d4c7747e57d781513e9f33407697ef7afb0baeb10c59fac2a0ab2</code></td>
+<td>Factored <code>12^12</code> counter + 132 single-deed Hamming-1 neighbor explorer</td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/live/atlas.js</code></td>
+<td><code>f06f388f47a70963fb35a8459838ca62930a9e0cda6a84773d88ccebb03ab528</code></td>
+<td>Six Memos (<code>mu</code>, <code>vi</code>, <code>wk</code>), PCA map, tree, compare</td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/live/atlasdata.js</code></td>
+<td><code>126fdf51af242f997ba190da542c13d1e347e5695de1d8dd99ea3072f580fc37</code></td>
+<td>6,030 pre-evaluated stories + 91/125 MAP-Elites cells</td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/whole-house.html</code></td>
+<td><code>cfdcf0fc0a0e9afe0cb7d24fcb2ae27c0fb58f1716669032c394902ce0d44ae7</code></td>
+<td>Curatorial room guide linking <code>?film=1541585241617</code> (&ldquo;The most likely story&rdquo;)</td>
+</tr>
+<tr>
+<td><code>lab7/by-what-light/film-src/engine.js</code></td>
+<td><code>599cc3b2542e20eee6bf5ac1898d8f2c23376c11d10ec6c2182b02c20b2aa8f6</code></td>
+<td>Frame-expanded 25-digit DP engine (<code>1152^12</code> raw -&gt; <code>3.79e24</code> valid)</td>
+</tr>
+<tr>
+<td><code>lab7/by-what-light/film-src/data.json</code></td>
+<td><code>94347769eaf6a8072b79acad1e9dc1215824c8829b1a81b1e6b71c5fd6f2a99a</code></td>
+<td>Cached DP counts &amp; 1,000,000 uniform-legal rollouts (seed <code>20261106</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Provenance Note on <code>policies.html</code>:</strong> Earlier swarm preflight notes (<code>SCION_PAE04_DH2027_Paper_Swarm.poml</code> line 168) recorded <code>policies.html</code> SHA-256 <code>bbabf6d0...</code> prior to HTML <code>&lt;head&gt;</code> favicon/navigation wrapper updates; the executable <code>//CORE..//UI</code> script block (<code>lines 177–239</code>, SHA-256 <code>2684d528ff...</code>) is untouched and produces identical exact counts and payout shares (<code>121/144</code>, <code>50/63</code>).</p>
+</blockquote>
+<h3 id="12-cast-order-encoding-bijection-rbio-vs-roib">1.2 Cast-Order Encoding Bijection (<code>R,B,I,O</code> vs <code>R,O,I,B</code>)<a class="h-anchor" href="#12-cast-order-encoding-bijection-rbio-vs-roib" aria-label="Link to section">#</a></h3>
+<p>A critical architectural seam across PAE-04 is that <strong>two different cast orderings</strong> induce <strong>two distinct base-12 addressings</strong> of the same <span class="md-math">12<sup>12</sup></span> deed-assignment universe:</p>
+<ol>
+<li><strong>Film Bank / Ledger Ordering (<code>IDS = ['R','B','I','O']</code>):</strong> Used in <code>ledger.js</code> (line 4), <code>story.js</code>, <code>agents.js</code>, <code>crossed.js</code>, <code>player.html</code> (lines 89–90), <code>film.html</code> (line 479), <code>array.html</code> (line 108), and <code>atlas.js</code>.</li>
+<li><strong>Insurance Sieve &amp; <em>By What Light</em> Ordering (<code>TS = ['R','O','I','B']</code>):</strong> Used in <code>policies.html</code> (lines 178–181, 335) and <code>lab7/by-what-light/film-src/engine.js</code> (line 4).</li>
+</ol>
+<p>Because swapping <code>B</code> (index 1 <span class="md-math"> ≤ ftrightarrow</span> 3) and <code>O</code> (index 3 <span class="md-math"> ≤ ftrightarrow</span> 1) is an involution on the cast, the induced digit permutation <span class="md-math">\pi: \{0,\dots,11\}  →  \{0,\dots,11\}</span> is self-inverse (<span class="md-math">\pi = \pi<sup>-1</sup> = [2, 1, 0, 9, 11, 10, 6, 8, 7, 3, 5, 4]</span>):</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Digit <span class="md-math">d</span></th>
+<th style="text-align: right;">Base-12</th>
+<th><code>LEDGER.PAIRS[d]</code> (<code>R,B,I,O</code>)</th>
+<th><code>policy.PAIRS[d]</code> (<code>R,O,I,B</code>)</th>
+<th style="text-align: right;"><span class="md-math">\pi(d)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><code>0</code></td>
+<td style="text-align: right;"><code>0</code></td>
+<td><code>R-&gt;B</code></td>
+<td><code>R-&gt;O</code></td>
+<td style="text-align: right;"><code>2</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>1</code></td>
+<td style="text-align: right;"><code>1</code></td>
+<td><code>R-&gt;I</code></td>
+<td><code>R-&gt;I</code> <em>(fixed)</em></td>
+<td style="text-align: right;"><code>1</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>2</code></td>
+<td style="text-align: right;"><code>2</code></td>
+<td><code>R-&gt;O</code></td>
+<td><code>R-&gt;B</code> (<code>WB</code>)</td>
+<td style="text-align: right;"><code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>3</code></td>
+<td style="text-align: right;"><code>3</code></td>
+<td><code>B-&gt;R</code></td>
+<td><code>O-&gt;R</code> (<code>OW</code>)</td>
+<td style="text-align: right;"><code>9</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>4</code></td>
+<td style="text-align: right;"><code>4</code></td>
+<td><code>B-&gt;I</code></td>
+<td><code>O-&gt;I</code></td>
+<td style="text-align: right;"><code>11</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>5</code></td>
+<td style="text-align: right;"><code>5</code></td>
+<td><code>B-&gt;O</code></td>
+<td><code>O-&gt;B</code></td>
+<td style="text-align: right;"><code>10</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>6</code></td>
+<td style="text-align: right;"><code>6</code></td>
+<td><code>I-&gt;R</code></td>
+<td><code>I-&gt;R</code> <em>(fixed)</em></td>
+<td style="text-align: right;"><code>6</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>7</code></td>
+<td style="text-align: right;"><code>7</code></td>
+<td><code>I-&gt;B</code></td>
+<td><code>I-&gt;O</code></td>
+<td style="text-align: right;"><code>8</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>8</code></td>
+<td style="text-align: right;"><code>8</code></td>
+<td><code>I-&gt;O</code></td>
+<td><code>I-&gt;B</code></td>
+<td style="text-align: right;"><code>7</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>9</code></td>
+<td style="text-align: right;"><code>9</code></td>
+<td><code>O-&gt;R</code></td>
+<td><code>B-&gt;R</code></td>
+<td style="text-align: right;"><code>3</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>10</code></td>
+<td style="text-align: right;"><code>A</code></td>
+<td><code>O-&gt;B</code></td>
+<td><code>B-&gt;O</code></td>
+<td style="text-align: right;"><code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>11</code></td>
+<td style="text-align: right;"><code>B</code></td>
+<td><code>O-&gt;I</code></td>
+<td><code>B-&gt;I</code></td>
+<td style="text-align: right;"><code>4</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Consequently, every story has two valid integer addresses that must never be conflated:
+- <strong>Screened Cut:</strong> <code>?film=1541585241617</code> (<code>20A929940A95</code> in <code>LEDGER</code>) <span class="md-math">\longleftrightarrow</span> Scenario <code>150,933,512,062</code> (<code>0253 033B 253A</code> in <code>policies.html</code>).
+- <strong>Widow Proof Case A:</strong> <code>?film=3399208098824</code> (<code>46A957AB8548</code> in <code>LEDGER</code>) <span class="md-math">\longleftrightarrow</span> Scenario <code>8,572,068,656,491</code> (<code>B653 A854 7AB7</code> in <code>policies.html</code>).
+- <strong>Widow Proof Case B:</strong> <code>?film=3397918153736</code> (<code>46A657AB8548</code> in <code>LEDGER</code>) <span class="md-math">\longleftrightarrow</span> Scenario <code>8,573,358,601,579</code> (<code>B656 A854 7AB7</code> in <code>policies.html</code>).</p>
+<p>All <code>12^12 = 8,916,100,448,256</code> addresses fit strictly inside IEEE-754 <code>Number.MAX_SAFE_INTEGER</code> (<span class="md-math">2<sup>53</sup>-1 = 9,007,199,254,740,991</span>), so <code>player.html</code>&lsquo;s floating-point <code>enc</code>/<code>dec</code> is exact across the entire <span class="md-math">12<sup>12</sup></span> bank (<code>policies.html</code> line 335 uses <code>BigInt</code>).</p>
+<hr />
+<h2 id="2-population-denominator-audit">2. Population &amp; Denominator Audit<a class="h-anchor" href="#2-population-denominator-audit" aria-label="Link to section">#</a></h2>
+<p>PAE-04 and its companion <em>By What Light</em> mobilize <strong>seven distinct population denominators</strong> across their interfaces. <code>reproduce.cjs</code> independently recomputes and verifies every exact count and audits every sampled archive:</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Regime / Denominator</th>
+<th style="text-align: right;">Exact / Sampled Count</th>
+<th style="text-align: right;">Share of <span class="md-math">12<sup>12</sup></span></th>
+<th>Source &amp; Verification Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Raw Pair Castings (<code>all</code>)</strong></td>
+<td style="text-align: right;"><code>8,916,100,448,256</code> (<span class="md-math">12<sup>12</sup></span>)</td>
+<td style="text-align: right;"><code>100.000%</code></td>
+<td>12 ordered <code>(doer, victim)</code> pairs across 12 fixed deeds</td>
+</tr>
+<tr>
+<td><strong>2. Ledger-Consistent (<code>objective</code>)</strong></td>
+<td style="text-align: right;"><code>3,316,025,558,016</code></td>
+<td style="text-align: right;"><code>37.191%</code></td>
+<td>Exact 4-deed prefix (<code>20,574 / 20,736</code>) + forward DP (<code>[4,4,13,13,13,13,13,28]</code> states)</td>
+</tr>
+<tr>
+<td><strong>3. <code>FILM</code> 5-Rule Sieve (<code>subjective</code>)</strong></td>
+<td style="text-align: right;"><code>2,663,172,255,744</code></td>
+<td style="text-align: right;"><code>29.869%</code></td>
+<td>Exact factored enumeration <span class="md-math">63  ×  117  ×  1452  ×  12<sup>5</sup></span> (<code>policies.html</code> <code>FILM=[0,0,1,1,1,0,1,0,0]</code>)</td>
+</tr>
+<tr>
+<td><strong>4. <code>FILM</code> <span class="md-math">\cap</span> Ledger-Consistent <em>(New Exact Audit)</em></strong></td>
+<td style="text-align: right;"><code>1,105,927,357,284</code></td>
+<td style="text-align: right;"><code>12.404%</code></td>
+<td>Exact joint state DP (<code>41.527%</code> of <code>FILM</code>; <code>33.351%</code> of <code>LEDGER</code>-consistent)</td>
+</tr>
+<tr>
+<td><strong>5. Balanced Castings (<code>aesthetic</code>)</strong></td>
+<td style="text-align: right;"><code>5,112,676,800</code></td>
+<td style="text-align: right;"><code>0.0573%</code></td>
+<td>Exact sum of <span class="md-math">12! / \prod m<sub>ij</sub>!</span> over all <code>138</code> zero-diagonal <span class="md-math">4 ×  4</span> matrices with row/col sums <span class="md-math">=3</span></td>
+</tr>
+<tr>
+<td><strong>6. Three-Deed Openings (<code>openings</code>)</strong></td>
+<td style="text-align: right;"><code>1,728</code> (<span class="md-math">12<sup>3</sup></span>) <span class="md-math"> → </span> <code>589</code> houses</td>
+<td style="text-align: right;">prefix (<span class="md-math">12<sup>3</sup></span>)</td>
+<td><code>CROSSED.openings({P:.5,I:.5,E:.4})</code>: <code>0</code> rejections, <code>237</code> singletons, max <code>14</code></td>
+</tr>
+<tr>
+<td><strong>7. <em>By What Light</em> Frame-Expanded Space</strong></td>
+<td style="text-align: right;"><code>3,790,040,669,283,834,371,506,176</code> valid / <code>5,462,981,741,978,763,773,743,437,712,768,106,496</code> raw</td>
+<td style="text-align: right;"><span class="md-math">6.938  ×  10<sup>-11</sup>\%</span> of <span class="md-math">1152<sup>12</sup></span></td>
+<td><code>lab7/by-what-light/film-src/engine.js</code> exact packed-state DP (<code>completions(0, START)</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="21-how-film-2663172255744-factors-sieves">2.1 How <code>FILM</code> (<code>2,663,172,255,744</code>) Factors &amp; Sieves<a class="h-anchor" href="#21-how-film-2663172255744-factors-sieves" aria-label="Link to section">#</a></h3>
+<p>In <code>policies.html</code> (<code>lines 186–215, 240–250</code>), <code>FILM = [0,0,1,1,1,0,1,0,0]</code> enforces five hard binary exclusions (<code>w[7]=0, w[0]=0, w[1]=0, w[5]=0, w[8]=0</code>) while leaving four soft narrative preferences at <code>1</code> (<code>w[2]=w[3]=w[4]=w[6]=1</code>). Because the 5 active rules partition cleanly across independent subsets of deeds, the partition function factors without sampling:
+- <strong>Group A (<code>INC, KNF, GUN, TIE, STR</code>):</strong>
+  - <code>INC</code> (III): <code>12</code> free choices (<code>w[6]=1</code>).
+  - <code>(KNF, STR)</code> (IV, XII): <code>KNF</code> perpetrator <span class="md-math">\neq B</span> (<code>9</code> pairs: <code>3</code> with victim <span class="md-math">B</span>, <code>6</code> with victim <span class="md-math">\in \{R,O,I\}</span>); <code>STR</code> victim <span class="md-math">\neq B</span> and <span class="md-math">\neq victim(KNF)</span> <span class="md-math">\implies 3 ×  9 + 6 ×  6 = 27 + 36 = \mathbf{63}</span> pairs.
+  - <code>(GUN, TIE)</code> (VI, VII): if <code>GUN</code> victim <span class="md-math">= B</span> (<code>3</code> pairs), <code>TIE</code> has <code>12</code> choices; if <code>GUN</code> victim <span class="md-math">\neq B</span> (<code>9</code> pairs), <code>TIE</code> victim <span class="md-math">\neq B</span> (<code>9</code> choices) <span class="md-math">\implies 3 ×  12 + 9 ×  9 = 36 + 81 = \mathbf{117}</span> pairs.
+  - Total <span class="md-math">Z<sub>A</sub> = 12  ×  63  ×  117 = \mathbf{88,452}</span>.
+- <strong>Group B (<code>PRO, ASL, SED</code> — V, VIII, IX):</strong> <span class="md-math">12<sup>3</sup> = \mathbf{1,728}</span> (<code>w[3]=w[4]=1</code>).
+- <strong>Group C (<code>BLK, SLA, SNO</code> — I, X, XI):</strong> for each of <code>12</code> <code>SLA</code> pairs, <code>BLK</code> <span class="md-math">\neq</span> <code>SLA</code> (<code>11</code>) and <code>SNO</code> <span class="md-math">\neq</span> <code>SLA</code> (<code>11</code>) <span class="md-math">\implies 12  ×  11  ×  11 = \mathbf{1,452}</span>.
+- <strong>Unconstrained (<code>DRG</code> — II):</strong> <span class="md-math">\mathbf{12}</span>.
+- <strong>Product:</strong> <span class="md-math">88,452  ×  1,728  ×  1,452  ×  12 = 63  ×  117  ×  1452  ×  12<sup>5</sup> = \mathbf{2,663,172,255,744}</span>.</p>
+<p>Sequential application in <code>numbers.html</code> (<code>lines 165, 190–199</code>) matches <code>policy.compute</code> at every step:
+<code>8,916,100,448,256</code> <span class="md-math">\xrightarrow{r<sub>7</sub>}</span> <code>6,687,075,336,192</code> <span class="md-math">\xrightarrow{r<sub>0</sub>}</span> <code>5,015,306,502,144</code> <span class="md-math">\xrightarrow{r<sub>1</sub>}</span> <code>4,074,936,532,992</code> <span class="md-math">\xrightarrow{r<sub>5</sub>}</span> <code>3,424,078,614,528</code> <span class="md-math">\xrightarrow{r<sub>8</sub>}</span> <code>2,663,172,255,744</code>.</p>
+<h3 id="22-forensic-discoveries-inside-the-exact-ledger-count-3316025558016">2.2 Forensic Discoveries Inside the Exact <code>LEDGER</code> Count (<code>3,316,025,558,016</code>)<a class="h-anchor" href="#22-forensic-discoveries-inside-the-exact-ledger-count-3316025558016" aria-label="Link to section">#</a></h3>
+<p>Rebuilding <code>numbers.html</code>&lsquo;s exact ledger counter from scratch exposed <strong>three non-obvious structural laws</strong> of <code>ledger.js</code> (<code>lines 75–92</code>) that directly affect insurance and narrative claims:</p>
+<ol>
+<li><strong>Why Exactly <code>162</code> of <code>20,736</code> Four-Deed Prefixes Contradict — Only Ogiva Can Ever Commit Suicide at Deed III:</strong>
+   - At Deed III (<code>incitement</code>, <code>ledger.js</code> line 78), a victim dies iff <span class="md-math">load = \sum<sub>o \neq V</sub> (fear<sub>V,o</sub> + 0.6\,grudge<sub>V,o</sub> + 0.4\,debt<sub>V,o</sub>) &gt; 1.5</span>, scaled by <code>TEMPER[V]</code> (<code>lines 6, 81</code>).
+   - Even if the same victim <span class="md-math">V</span> suffers <strong>both</strong> Deed I (<code>blackmail</code>: base <code>fear:.7, debt:.8, grudge:.6</code>) and Deed II (<code>drugging</code>: base <code>fear:.4, grudge:.3</code>), the maximum attainable despair load entering Deed III is:<ul>
+<li><strong>Ogiva (<code>O</code>):</strong> <span class="md-math">(0.49 + 0.288 + 0.32) + (0.28 + 0.144) = \mathbf{1.522 &gt; 1.5}</span> <em>(dies!)</em></li>
+<li><strong>Widow Roessler (<code>R</code>):</strong> <span class="md-math">(0.42 + 0.324 + 0.32) + (0.24 + 0.162) = \mathbf{1.466  ≤  1.5}</span> <em>(misses threshold by <span class="md-math">0.034</span> — never dies at III!)</em></li>
+<li><strong>Belindo Kid (<code>B</code>):</strong> <span class="md-math">0.814 + 0.272 = \mathbf{1.086  ≤  1.5}</span> <em>(never dies at III!)</em></li>
+<li><strong>Inigo (<code>I</code>):</strong> <span class="md-math">0.602 + 0.156 = \mathbf{0.758  ≤  1.5}</span> <em>(never dies at III!)</em></li>
+<li>Therefore, across the entire <span class="md-math">12<sup>12</sup></span> universe, <strong>only Ogiva can ever die at Deed III</strong>, and only in the exact <span class="md-math">3  ×  3  ×  3 = \mathbf{27}</span> three-deed openings where Ogiva is victim of I, II, and III (<code>*-&gt;O, *-&gt;O, *-&gt;O</code>). At Deed IV, <code>6</code> of the <code>12</code> pairs involve <code>O</code> (<code>6 * 27 = 162</code> rejected prefixes with <code>IV:dead</code>) and <code>6</code> avoid <code>O</code> (<code>162</code> surviving prefixes where <code>O</code> is already dead).</li>
+</ul>
+</li>
+<li><strong>Belindo Is Mathematically Immortal Across All <code>8,916,100,448,256</code> Stories — Deepening the Policy-vs-Ledger Seam:</strong>
+   - Belindo cannot die at III (<code>max load = 1.086 &lt;= 1.5</code>), cannot die at IV (<code>knifing</code> checks <code>e.V !== 'B'</code>, line 77), and refuses XII (<code>strangling</code> has <code>refusedBy: 'B'</code>, line 20). Thus <code>alive.B === true</code> in <strong>all <code>8,916,100,448,256</code> stories</strong> (<code>0</code> Belindo deaths anywhere in <span class="md-math">12<sup>12</sup></span>).
+   - Yet Policy 4 in <code>policies.html</code> (<em>&ldquo;Belindo: tour — Void if the widow drove Belindo to suicide&rdquo;</em>) voids <code>1/12</code> (<code>8.33%</code>) of scenarios under the narrow reading (<code>III = R-&gt;B</code>) and <code>25.95%</code> under <code>FILM</code> + broad reading (<code>I, II, III, or X = R-&gt;B</code>), treating the <em>act</em> of incitement as fatal suicide regardless of whether Belindo dies in <code>ledger.js</code>!</li>
+<li><strong>Exact <code>FILM</code> <span class="md-math">\cap</span> <code>LEDGER</code> Intersection (<code>1,105,927,357,284</code> Stories) &amp; Exact False-Void Overcount:</strong>
+   - Neither <code>policies.html</code> nor <code>numbers.html</code> computes the joint intersection of the 5 subjective <code>FILM</code> rules with objective <code>LEDGER</code> consistency (<code>impossible.length === 0</code>). Our exact joint DP proves there are <strong><code>1,105,927,357,284</code></strong> stories (<code>12.404%</code> of <span class="md-math">12<sup>12</sup></span>; <code>41.527%</code> of <code>FILM</code>; <code>33.351%</code> of <code>LEDGER</code>-consistent) satisfying both.
+   - Within these <code>1,105,927,357,284</code> jointly admissible stories:<ul>
+<li><code>policies.html</code> (<code>f = 1</code>) voids Widow Roessler&rsquo;s life policy (<code>IV = O-&gt;R</code> or <code>XII = O-&gt;R</code>) on <strong><code>201,336,443,748</code></strong> stories (<code>18.205%</code> void <span class="md-math">\implies</span> <strong><code>81.795%</code> payout share</strong>).</li>
+<li>In <code>ledger.js</code>, Ogiva <em>actually kills</em> Widow Roessler on only <strong><code>123,313,819,068</code></strong> of those stories (<code>11.150%</code> true lethal Ogiva-on-Widow rate <span class="md-math">\implies</span> <strong><code>88.850%</code> payout share</strong> if actual ledger mortality were checked).</li>
+<li>The remaining <strong><code>78,022,624,680</code></strong> jointly admissible stories (<code>38.75%</code> of all <code>FILM ∩ LEDGER</code> Widow-Life voids, including the screened cut&rsquo;s consistent neighbors <code>1541585260625</code> and <code>1541584246289</code>!) are <strong>false voids</strong>: Ogiva knifes an undrugged Widow at Deed IV (<code>O-&gt;R</code>), the Widow <strong>survives</strong> (<code>alive.R = true</code>), and <code>policies.html</code> still voids her life insurance at <code>f = 1</code>!</li>
+</ul>
+</li>
+</ol>
+<h3 id="23-sampled-archives-numbershtml-1m-vs-atlasdatajs-6030-vs-map-elites-911">2.3 Sampled Archives (<code>numbers.html</code> 1M vs <code>atlasdata.js</code> 6,030 vs MAP-Elites 91/125) &amp; <em>By What Light</em><a class="h-anchor" href="#23-sampled-archives-numbershtml-1m-vs-atlasdatajs-6030-vs-map-elites-911" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Two Generations of Sampled Agent Runs in <code>numbers.html</code> (<code>line 165</code>):</strong>
+  1. <code>D.million</code> (<code>1,000,000</code> stories: <code>333,334</code> practical, <code>333,333</code> hybrid, <code>333,333</code> symbolic) was generated <em>&ldquo;under the first ledger&rdquo;</em> (before room/light trace propagation; contradiction rates <code>3.78%</code>, <code>3.47%</code>, <code>4.12%</code>; mean believability <code>0.522</code>, <code>0.455</code>, <code>0.347</code>).
+  2. <code>D.atlas</code> / <code>atlasdata.js</code> (<code>6,030</code> stories: <code>1,500</code> practical, <code>1,500</code> hybrid, <code>1,500</code> symbolic, <code>1,500</code> random, plus <code>10</code> each of I²P beam-search <code>author-irony</code>, <code>author-suspense</code>, <code>author-twist</code>) runs under the current room-and-light ledger (<code>63.8%–64.7%</code> third-party deed visibility <code>vi</code> in agent modes; <code>0%</code> contradictions and <code>0.685–0.796</code> mean believability in <code>author-*</code> modes vs <code>63.1%</code> contradictions and <code>0.226</code> mean believability in <code>random</code>).
+  3. <code>D.elites</code> (<code>MAP-Elites</code> over Calvino&rsquo;s <em>Six Memos</em> axes: Exactitude <span class="md-math"> × </span> Multiplicity <span class="md-math"> × </span> Visibility, <span class="md-math">5 ×  5 ×  5 = 125</span> cells) filled <strong><code>91 / 125</code></strong> cells across <code>43,000</code> evaluations, requiring all <code>4</code> strands to hold (<code>contra === 0</code> and strand <code>believ &gt; 0.30</code>). Its global archive champion <code>D.best</code> is <strong><code>1975006913643</code></strong> (<code>27A92999B923_12</code>, <code>believ = 0.9236</code>, <code>0</code> contradictions, <code>B-&gt;R</code> strangling kills <code>R</code> at XII), whereas <code>whole-house.html</code> links <strong><code>1541585241617</code></strong> (<code>20A929940A95_12</code>, <code>believ = 0.5963</code>, <code>1</code> contradiction <code>tied</code> at IX) as <em>&ldquo;The most likely story&rdquo;</em> from an unfiltered MCTS/agent search.</li>
+<li><strong><em>By What Light</em> (<code>lab7/by-what-light/film-src/engine.js</code>):</strong></li>
+<li>Expands each of the 12 beats from <code>12</code> pairs to <span class="md-math">12  pairs  ×  6  rooms  ×  4  lights  ×  4  witness-subsets = 1,152</span> raw choices, yielding <span class="md-math">1152<sup>12</sup> = \mathbf{5,462,981,741,978,763,773,743,437,712,768,106,496}</span> raw sequences (<code>~5.46e36</code>).</li>
+<li>Forward packed-state DP over <code>(alive[4], tied[4], fire[1], acted[4], grudge[16])</code> (peaking at <code>85,008</code> states at beats VIII–IX) yields exactly <strong><code>3,790,040,669,283,834,371,506,176</code></strong> valid frame-histories (<code>~3.79e24</code>). Unlike <code>live/ledger.js</code>, <code>engine.js</code> uses <code>[R,O,I,B]</code> cast order, makes IV Knifing and XII Strangling unconditionally lethal (even on Belindo) while III Incitement is non-lethal, makes VII Tying permanent, and enforces an epistemic retaliation gate (<code>line 28</code>: after a sack&rsquo;s first deed, it can only act against someone it knows is guilty).</li>
+</ul>
+<h3 id="24-crossedopeningsp5i5e4-signature-state-aliasing-discovery">2.4 <code>CROSSED.openings({P:.5,I:.5,E:.4})</code> &amp; <code>signature()</code> State-Aliasing Discovery<a class="h-anchor" href="#24-crossedopeningsp5i5e4-signature-state-aliasing-discovery" aria-label="Link to section">#</a></h3>
+<p>Running <code>CROSSED.openings({P:.5,I:.5,E:.4})</code> (<code>crossed.js</code> lines 71–85) reproduces the exact <code>numbers.html</code> inventory:
+- <strong><code>1,728</code></strong> three-deed openings evaluated, <strong><code>0</code> rejected</strong> (because the <code>27</code> Ogiva-suicide openings at III only trigger <code>impossible</code> if <code>O</code> is selected at IV+), partitioned into <strong><code>589</code> equivalence classes (&ldquo;houses&rdquo;)</strong>, with <strong><code>237</code> singletons</strong> and <strong>largest group size <code>14</code></strong>.
+- Stopping-point (<code>cut</code>) distribution (maximizing runner-up uncertainty <span class="md-math">H<sub>k</sub> = (p<sub>(1)</sub> + p<sub>(2)</sub>)\,p<sub>(2)</sub> / p<sub>(1)</sub></span> over <span class="md-math">k \in \{3,\dots,11\}</span>): <code>{3: 6, 4: 614, 5: 41, 6: 174, 7: 80, 8: 550, 9: 108, 10: 56, 11: 99}</code> (bimodal concentration before Deed V Prostitution <code>614</code> and Deed IX Seduction <code>550</code>).
+- <strong>Kept vs. Omitted Fields in <code>signature(st, mind)</code> (<code>line 71</code>):</strong>
+  - <em>Kept (4 discrete projections per sack):</em> <code>alive[s]</code> (<code>""</code> vs <code>"dead"</code>), sorted <code>body[s]</code> tags, <code>LEDGER.dominant(st.myth[s])</code> (top Barthes archetype only), and <code>mind.intent[s]</code> (<code>"kind&gt;target"</code>).
+  - <em>Omitted (8 causal subsystems):</em> <code>st.know</code> (who witnessed/found deeds 0..2), <code>st.loc</code> (current rooms), <code>st.traces</code> (uncollected room evidence), continuous <code>st.mind</code> (<code>fear/guilt/grudge/desire/debt/pride</code>), continuous <code>st.belief</code> (PLoT <code>str</code>/<code>harm</code>), sub-dominant <code>st.myth</code> weights, <code>st.evidence</code> history, and <code>mind.stream</code> / <code>mind.acc</code> (Park importance below reflection threshold <code>14</code>).
+- <strong>New Discovery — &ldquo;Same House, Divergent Destiny&rdquo;:</strong> Out of the <code>352</code> non-singleton <code>signature()</code> groups (<code>589 - 237</code>), <strong><code>325</code> groups (<code>92.3%</code> of non-singleton houses!) diverge into multiple distinct deterministic greedy continuations</strong> (<code>film[3..11]</code>) despite having the exact same <code>signature()</code> at <span class="md-math">k=3</span>! For example, signature <code>"/coins/MISER/|/drowsy+greyed/VICTIM/|/coins/FALLEN LORD/|//IDOL/"</code> (<code>12</code> openings) splits into <strong><code>10</code> distinct continuations</strong>: <code>[R-&gt;I, I-&gt;B, O-&gt;B]</code> (<code>know.O=[2], loc.R='parlour'</code>, continues <code>O-&gt;B</code> at IV, <code>cut=6</code>, film <code>1232343590237</code>) vs <code>[R-&gt;I, I-&gt;B, R-&gt;B]</code> (<code>know.O=[], know.R=[0,2], loc.R='attic'</code>, continues <code>R-&gt;B</code> at IV, <code>cut=8</code>, film <code>1176469771756</code>). Thus <code>signature()</code> is a <em>phenomenological surface quotient</em>, not a Markov sufficient statistic of <code>AGENTS.utility</code>.</p>
+<hr />
+<h2 id="3-beam-a-mirror-axis-screened-cut-1541585241617-deed-ix-fan-full-132-nei">3. Beam A (<code>mirror_axis</code>): Screened Cut <code>1541585241617</code>, Deed IX Fan, &amp; Full 132-Neighbor Hamming Sphere<a class="h-anchor" href="#3-beam-a-mirror-axis-screened-cut-1541585241617-deed-ix-fan-full-132-nei" aria-label="Link to section">#</a></h2>
+<h3 id="31-baseline-replay-of-screened-cut-1541585241617-20a929940a95-12">3.1 Baseline Replay of Screened Cut <code>1541585241617</code> (<code>20A929940A95_12</code>)<a class="h-anchor" href="#31-baseline-replay-of-screened-cut-1541585241617-20a929940a95-12" aria-label="Link to section">#</a></h3>
+<p>Linked on <code>whole-house.html</code> (<code>line 42</code>) as <em>&ldquo;The most likely story&rdquo;</em>, <code>1541585241617</code> decodes in <code>LEDGER</code> (<code>R,B,I,O</code>) to:
+- <code>I Blackmail: R-&gt;O</code> (<code>2</code>) · <code>II Drugging: R-&gt;B</code> (<code>0</code>) · <code>III Incitement: O-&gt;B</code> (<code>A</code>) · <code>IV Knifing: O-&gt;R</code> (<code>9</code>) · <code>V Prostitution: R-&gt;O</code> (<code>2</code>) · <code>VI Gun: O-&gt;R</code> (<code>9</code>) · <code>VII Tying: O-&gt;R</code> (<code>9</code>) · <code>VIII Assault: B-&gt;I</code> (<code>4</code>) · <code>IX Seduction: R-&gt;B</code> (<code>0</code>) · <code>X Slander: O-&gt;B</code> (<code>A</code>) · <code>XI Snooping: O-&gt;R</code> (<code>9</code>) · <code>XII Strangling: B-&gt;O</code> (<code>5</code>).
+- <strong>Core Tensions on the Screened Cut:</strong>
+  1. <strong>Ledger Contradiction at IX (<code>tied</code>):</strong> At VII (<code>k=6</code>), <code>O-&gt;R</code> ties Roessler (<code>tiedUntil.R = 9</code>, blocking <code>R</code> from acting at <code>k=7</code> and <code>k=8</code>). Yet at IX (<code>k=8</code>), <code>R-&gt;B</code> has Roessler seduce Belindo while tied (<code>impossible = [{k:8, who:'R', why:'tied'}]</code>), slapping a <span class="md-math"> ×  0.05</span> penalty on <code>STORY.rate</code> (<code>deedIxRaw = 0.0306</code>) and a <span class="md-math"> ×  0.02</span> penalty on <code>AGENTS.utility</code> (<code>pieProb = 0.000571</code>), dragging whole-film <code>believ</code> down to <strong><code>0.596350</code></strong> (<code>PLAUSIBLE</code>), <code>audience.surprise[8]</code> to its ceiling <strong><code>1.5000</code></strong>, and breaking Roessler&rsquo;s Castle strand (<code>strandsHolding = 2</code>, only <code>B</code> and <code>O</code> hold; <code>I</code>&lsquo;s single-card strand has <code>believ = 0.2739 &lt;= 0.30</code>).
+  2. <strong>Widow Life Policy-vs-Ledger Contradiction at IV (<code>O-&gt;R</code>):</strong> Because II (<code>R-&gt;B</code>) and III (<code>O-&gt;B</code>) drugged/incited <em>Belindo</em> rather than <em>Roessler</em>, <code>prior</code> on <code>R</code> at IV (<code>O-&gt;R</code>) is <code>['coins']</code> (no <code>'drowsy'</code>). Thus <strong>Roessler survives Ogiva&rsquo;s knifing</strong> (<code>survived = [2, 3]</code>, <code>alive = {R:true, B:true, I:true, O:false}</code>, only Ogiva dies at XII <code>B-&gt;O</code>), yet <code>policies.html</code> (<code>FILM weight = 1</code>) flags <strong><code>Widow Life = VOID</code></strong> (<code>widowDiscrepancyWithLedger = true</code>) and <strong><code>Belindo Tour (broad) = VOID</code></strong> (<code>II: R-&gt;B</code>).</p>
+<h3 id="32-complete-132-neighbor-hamming-sphere-classification-around-1541585241">3.2 Complete 132-Neighbor Hamming Sphere Classification Around <code>1541585241617</code><a class="h-anchor" href="#32-complete-132-neighbor-hamming-sphere-classification-around-1541585241" aria-label="Link to section">#</a></h3>
+<p>Sweeping all <span class="md-math">12  ×  11 = \mathbf{132}</span> single-deed edits (<code>array.html</code>&lsquo;s Hamming-1 neighborhood) around <code>1541585241617</code> yields a clean structural partition across all four investigation axes:</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Metric / Classification Axis</th>
+<th style="text-align: right;">Count (out of 132)</th>
+<th>Exact Slot Breakdown &amp; Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>(a) Clears <code>impossible</code> (<code>1 -&gt; 0</code> flags)</strong></td>
+<td style="text-align: right;"><strong><code>15 / 132</code></strong> (<code>11.4%</code>)</td>
+<td><strong>Only 2 slots can clear <code>tied</code>:</strong> <code>6</code> edits at <strong>VII (<code>tying</code>)</strong> (<code>R-&gt;I, R-&gt;O, B-&gt;I, B-&gt;O, I-&gt;O, O-&gt;I</code>) + <code>9</code> edits at <strong>IX (<code>seduction</code>)</strong> (all pairs with <code>A !== 'R'</code>). Every other slot (<code>10 * 11 = 110</code> edits) leaves <code>impossible &gt;= 1</code>.</td>
+</tr>
+<tr>
+<td><strong>(a&rsquo;) Worsens <code>impossible</code> (<code>1 -&gt; 2..5</code> flags)</strong></td>
+<td style="text-align: right;"><strong><code>9 / 132</code></strong> (<code>6.8%</code>)</td>
+<td><code>3</code> at <strong>II</strong> (<code>B-&gt;R, I-&gt;R, O-&gt;R</code> drug <code>R</code> <span class="md-math"> → </span> <code>R</code> dies at IV <span class="md-math"> → </span> <code>5</code> <code>dead</code> flags) + <code>3</code> at <strong>III</strong> (<code>B-&gt;R, I-&gt;R, O-&gt;R</code> incite <code>R</code> <span class="md-math"> → </span> <code>R</code> gets <code>'drowsy'</code>, dies at IV <span class="md-math"> → </span> <code>5</code> <code>dead</code> flags) + <code>3</code> at <strong>VIII</strong> (<code>R-&gt;B, R-&gt;I, R-&gt;O</code> assign tied <code>R</code> as actor at <code>k=7</code>, producing a second <code>tied</code> flag across <code>k=7</code> and <code>k=8</code>, <code>impossible=2</code>).</td>
+</tr>
+<tr>
+<td><strong>(b) Breaks <code>FILM</code> admissibility (<code>weight 1 -&gt; 0</code>)</strong></td>
+<td style="text-align: right;"><strong><code>18 / 132</code></strong> (<code>13.6%</code>)</td>
+<td><strong>I:</strong> <code>1</code> (<code>O-&gt;B</code> matches X <code>SLA</code>); <strong>IV:</strong> <code>5</code> (<code>B-&gt;R, B-&gt;I, B-&gt;O</code> break <code>r7</code>; <code>R-&gt;O, B-&gt;O, I-&gt;O</code> break <code>r8</code> with XII <code>B-&gt;O</code>); <strong>VII:</strong> <code>3</code> (<code>R-&gt;B, I-&gt;B, O-&gt;B</code> tie <code>B</code> without VI gun on <code>B</code>, <code>r1</code>); <strong>X:</strong> <code>2</code> (<code>R-&gt;O</code> matches I <code>BLK</code>, <code>O-&gt;R</code> matches XI <code>SNO</code>, <code>r5</code>); <strong>XI:</strong> <code>1</code> (<code>O-&gt;B</code> matches X <code>SLA</code>, <code>r5</code>); <strong>XII:</strong> <code>6</code> (<code>*-&gt;B</code> breaks <code>r0</code>, <code>*-&gt;R</code> breaks <code>r8</code> with IV <code>O-&gt;R</code>).</td>
+</tr>
+<tr>
+<td><strong>(a <span class="md-math">\cap</span> b) Valid in BOTH <code>LEDGER</code> (<code>0</code> flags) &amp; <code>FILM</code> (<code>weight = 1</code>)</strong></td>
+<td style="text-align: right;"><strong><code>15 / 132</code></strong> (<code>11.4%</code>)</td>
+<td><strong>100% overlap with <code>clearsImpossible</code>!</strong> All <code>6</code> clearing edits at VII and all <code>9</code> clearing edits at IX preserve <code>FILM weight = 1</code>.</td>
+</tr>
+<tr>
+<td><strong>(c1) Flips Widow Life (<code>VOID -&gt; PAY</code>, <code>f = 1</code>)</strong></td>
+<td style="text-align: right;"><strong><code>11 / 132</code></strong> (<code>8.3%</code>)</td>
+<td><strong>Exclusively at Slot IV (<code>knifing</code>):</strong> All <code>11</code> edits away from <code>O-&gt;R</code> flip Widow Life from <code>VOID</code> to <code>PAY</code> (since XII is <code>B-&gt;O</code>, not <code>O-&gt;R</code>); <code>6</code> of the <code>11</code> keep <code>FILM weight = 1</code> (<code>R-&gt;B, R-&gt;I, I-&gt;R, I-&gt;B, O-&gt;B, O-&gt;I</code>). <strong>Editing XII (<code>O-&gt;R</code>) keeps <code>VOID</code> (redundant second trigger).</strong></td>
+</tr>
+<tr>
+<td><strong>(c2) Flips Belindo Tour Narrow (<code>PAY -&gt; VOID</code>)</strong></td>
+<td style="text-align: right;"><strong><code>1 / 132</code></strong> (<code>0.8%</code>)</td>
+<td><strong>Slot III (<code>incitement</code>) <code>-&gt; R-&gt;B</code></strong> (<code>1489987438097</code>).</td>
+</tr>
+<tr>
+<td><strong>(c3) Flips Belindo Tour Broad (<code>VOID -&gt; PAY</code>)</strong></td>
+<td style="text-align: right;"><strong><code>11 / 132</code></strong> (<code>8.3%</code>)</td>
+<td><strong>Exclusively at Slot II (<code>drugging</code>):</strong> All <code>11</code> edits away from <code>R-&gt;B</code> clear the sole <code>R-&gt;B</code> broad-clause trigger (since I=<code>R-&gt;O</code>, III=<code>O-&gt;B</code>, X=<code>O-&gt;B</code>).</td>
+</tr>
+<tr>
+<td><strong>(c4) Causes Actual Widow Death in <code>LEDGER</code> (<code>alive.R -&gt; false</code>)</strong></td>
+<td style="text-align: right;"><strong><code>9 / 132</code></strong> (<code>6.8%</code>)</td>
+<td><code>3</code> at <strong>II</strong> (<code>*-&gt;R</code>), <code>3</code> at <strong>III</strong> (<code>*-&gt;R</code>) [both make IV <code>O-&gt;R</code> lethal, <code>deadAt.R = 3</code>, <code>impossible = 5</code>], and <code>3</code> at <strong>XII</strong> (<code>*-&gt;R</code> strangling, <code>deadAt.R = 11</code>, <code>impossible = 1</code>, <code>FILM weight = 0</code> via <code>r8</code>). <strong>0/11 edits at IV kill <code>R</code>!</strong></td>
+</tr>
+<tr>
+<td><strong>(d) Cognitive / Narrative Sub-Model Shifts</strong></td>
+<td style="text-align: right;">pervasive</td>
+<td><code>28/132</code> raise <code>STORY.score</code> (<code>believ &gt; 0.59635</code>); <code>6/132</code> raise <code>CROSSED.strands</code> to <strong>all <code>4/4</code> strands holding</strong> (<code>4</code> at IX: <code>I-&gt;R, I-&gt;B, I-&gt;O, O-&gt;I</code>; <code>2</code> at VII: <code>R-&gt;I, B-&gt;I</code>); <code>90/132</code> change final Barthes dominant archetype; <code>101/132</code> change final BDI <code>intent</code>; <code>46/132</code> change Kurosawa <code>lies</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Exact contradiction partition across all 132 neighbors: <code>15</code> clear <code>impossible</code> to <code>0</code>, <code>108</code> keep <code>impossible</code> at <code>1</code>, and <code>9</code> worsen <code>impossible</code> (<code>6</code> to <code>5</code> via <code>dead</code> at II/III <code>*-&gt;R</code>, plus <code>3</code> to <code>2</code> via double <code>tied</code> at VIII <code>R-&gt;*</code>), summing strictly to <code>15 + 108 + 9 = 132</code>. Note that tying <code>B</code> at VII (<code>R-&gt;B, I-&gt;B, O-&gt;B</code>) transfers the single <code>tied</code> flag from <code>R</code> at IX to <code>B</code> at VIII, keeping <code>impossibleCount = 1</code> while breaking <code>FILM</code> rule <code>r1</code>.)</em></p>
+<h4 id="headline-discovery-from-the-132-neighbor-sweep-slot-vii-b-o-beats-slot-i">Headline Discovery from the 132-Neighbor Sweep: <strong>Slot VII (<code>B-&gt;O</code>) Beats Slot IX (<code>O-&gt;I</code>) on <code>STORY.score</code>, While Slot IX (<code>O-&gt;I</code>) Wins on <code>PIE</code> &amp; <code>CROSSED.strands</code>!</strong><a class="h-anchor" href="#headline-discovery-from-the-132-neighbor-sweep-slot-vii-b-o-beats-slot-i" aria-label="Link to section">#</a></h4>
+<p>Prior inspection focused only on branching at Deed IX (<code>1541585260625</code>, <code>IX: O-&gt;I</code>, <code>believ = 0.788463</code>). Sweeping the full 132-neighbor sphere reveals <strong>a higher-scoring single-deed neighbor at Slot VII</strong>:</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Rank</th>
+<th>Neighbor ID (<code>base12</code>)</th>
+<th>Single Edit</th>
+<th style="text-align: right;"><code>impossible</code></th>
+<th style="text-align: right;"><code>FILM</code></th>
+<th style="text-align: right;"><code>STORY.believ</code></th>
+<th style="text-align: right;"><code>PIE</code> geom. mean</th>
+<th><code>Audience</code> surprise / maxTwist</th>
+<th style="text-align: right;"><code>Strands</code> holding (<code>min</code>)</th>
+<th>Barthes Shift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><em>Base</em></td>
+<td><code>1541585241617</code> (<code>20A929940A95</code>)</td>
+<td><em>(Screened Cut)</em></td>
+<td style="text-align: right;"><code>1</code> (<code>IX:R tied</code>)</td>
+<td style="text-align: right;"><code>1</code></td>
+<td style="text-align: right;"><code>0.596350</code></td>
+<td style="text-align: right;"><code>0.087909</code></td>
+<td><code>10.0341</code> / <code>0.4245</code></td>
+<td style="text-align: right;"><code>2/4</code> (<code>I:0.2739</code>)</td>
+<td><code>R:VICTIM, I:FALLEN LORD</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>#1</strong></td>
+<td><strong><code>1541584246289</code></strong> (<code>20A929540A95</code>)</td>
+<td><strong>VII Tying: <code>O-&gt;R</code> <span class="md-math"> → </span> <code>B-&gt;O</code></strong></td>
+<td style="text-align: right;"><strong><code>0</code></strong></td>
+<td style="text-align: right;"><strong><code>1</code></strong></td>
+<td style="text-align: right;"><strong><code>0.791395</code></strong></td>
+<td style="text-align: right;"><code>0.140180</code></td>
+<td><strong><code>8.9899</code></strong> / <strong><code>0.3280</code></strong></td>
+<td style="text-align: right;"><code>3/4</code> (<code>I:0.2911</code>)</td>
+<td><strong><code>R:VICTIM -&gt; SEDUCER</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>#2</strong></td>
+<td><strong><code>1541585260625</code></strong> (<code>20A92994BA95</code>)</td>
+<td><strong>IX Seduction: <code>R-&gt;B</code> <span class="md-math"> → </span> <code>O-&gt;I</code></strong></td>
+<td style="text-align: right;"><strong><code>0</code></strong></td>
+<td style="text-align: right;"><strong><code>1</code></strong></td>
+<td style="text-align: right;"><strong><code>0.788463</code></strong></td>
+<td style="text-align: right;"><strong><code>0.160804</code></strong></td>
+<td><code>9.0957</code> / <code>0.4245</code></td>
+<td style="text-align: right;"><strong><code>4/4</code> (<code>I:0.4973</code>)</strong></td>
+<td><strong><code>I:FALLEN LORD -&gt; DREAMER</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>#3</strong></td>
+<td><code>1541585258897</code> (<code>20A92994AA95</code>)</td>
+<td>IX Seduction: <code>R-&gt;B</code> <span class="md-math"> → </span> <code>O-&gt;B</code></td>
+<td style="text-align: right;"><code>0</code></td>
+<td style="text-align: right;"><code>1</code></td>
+<td style="text-align: right;"><code>0.777060</code></td>
+<td style="text-align: right;"><code>0.135968</code></td>
+<td><code>9.2043</code> / <code>0.4245</code></td>
+<td style="text-align: right;"><code>3/4</code> (<code>I:0.2739</code>)</td>
+<td><em>(unchanged)</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>#4</strong></td>
+<td><code>1541585255441</code> (<code>20A929948A95</code>)</td>
+<td>IX Seduction: <code>R-&gt;B</code> <span class="md-math"> → </span> <code>I-&gt;O</code></td>
+<td style="text-align: right;"><code>0</code></td>
+<td style="text-align: right;"><code>1</code></td>
+<td style="text-align: right;"><code>0.766102</code></td>
+<td style="text-align: right;"><code>0.144183</code></td>
+<td><code>9.6168</code> / <code>0.4245</code></td>
+<td style="text-align: right;"><strong><code>4/4</code></strong> (<code>B:0.3717</code>)</td>
+<td><code>I:DREAMER</code></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>#5</strong></td>
+<td><code>1541583997457</code> (<code>20A929440A95</code>)</td>
+<td><strong>VII Tying: <code>O-&gt;R</code> <span class="md-math"> → </span> <code>B-&gt;I</code></strong></td>
+<td style="text-align: right;"><strong><code>0</code></strong></td>
+<td style="text-align: right;"><strong><code>1</code></strong></td>
+<td style="text-align: right;"><strong><code>0.755195</code></strong></td>
+<td style="text-align: right;"><code>0.136515</code></td>
+<td><code>8.8475</code> / <code>0.3280</code></td>
+<td style="text-align: right;"><strong><code>4/4</code></strong> (<code>I:0.5367</code>)</td>
+<td><code>R:SEDUCER, I:VICTIM</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Why <code>VII: B-&gt;O</code> (<code>1541584246289</code>) wins global <code>STORY.score</code> (<code>0.791395</code>):</strong> Having the wrestler Belindo tie Ogiva (<code>MOTIVE.tying.B = 0.80</code>) leaves Roessler <strong>untied</strong> at IX, so Roessler&rsquo;s bedroom seduction <code>R-&gt;B</code> jumps from <code>0.0306</code> (tied) to <code>0.6126</code> (untied), flipping Roessler&rsquo;s Barthes myth from <code>VICTIM</code> to <code>SEDUCER</code>, while Ogiva sits out VIII (<code>B-&gt;I</code>) and IX (<code>R-&gt;B</code>) in rope and is untied right on schedule (<code>tiedUntil.O = 9</code>) for X (<code>O-&gt;B</code>) and XI (<code>O-&gt;R</code>)!</li>
+<li><strong>Why <code>IX: O-&gt;I</code> (<code>1541585260625</code>) wins <code>PIE</code> (<code>0.160804</code>) and <code>Six Memos</code> Archive Eligibility (<code>4/4</code> strands holding):</strong> Under <code>VII: B-&gt;O</code>, Inigo still has only 1 deed (<code>VIII: B-&gt;I</code>, <code>believ = 0.2911 &lt;= 0.30</code>, failing the <code>&gt; 0.30</code> strand threshold). Under <code>IX: O-&gt;I</code>, Ogiva seducing Inigo gives Inigo a second card (<code>0.9029</code>), lifting Inigo&rsquo;s strand geometric mean to <code>0.4973 &gt; 0.30</code> so all four tenants&rsquo; strands hold! <em>(Notably, <code>VII: B-&gt;I</code> <code>1541583997457</code> ALSO achieves <code>4/4</code> strands holding at <code>believ = 0.755195</code> by adding VII Tying <code>B-&gt;I</code> to Inigo&rsquo;s strand!)</em></li>
+<li><strong>Direct Answer on Editing IV vs VII:</strong></li>
+<li>Editing <strong>Deed VII</strong> clears <code>tied</code> (<code>6/11</code> edits, all keeping <code>FILM = 1</code>), and <strong>never</strong> flips Widow Life (<code>0/11</code>).</li>
+<li>Editing <strong>Deed IV</strong> <strong>never</strong> clears <code>tied</code> (<code>0/11</code>) and <strong>never</strong> kills anyone at IV (<code>0/11</code>), <strong>but flips Widow Life (<code>VOID -&gt; PAY</code>) on all <code>11/11</code> edits</strong> (<code>6/11</code> keeping <code>FILM = 1</code>).</li>
+<li><strong>No single-deed edit on <code>1541585241617</code> can simultaneously clear <code>impossible</code> (<code>0</code> flags) AND reconcile Widow Life with <code>LEDGER</code> mortality (<code>alive.R = true</code> &amp; <code>Widow Life = PAY</code>)</strong>: doing both requires at minimum a <strong>Hamming-2 edit</strong> (1 edit in <code>{VII, IX}</code> to clear <code>tied</code> + 1 edit at <code>IV</code> to clear <code>O-&gt;R</code>).</li>
+</ul>
+<hr />
+<h2 id="4-beam-b-deed-iv-and-the-widow-controlled-recast-3399208098824-vs-339791">4. Beam B (<code>deed-iv-and-the-widow</code>): Controlled Recast <code>3399208098824</code> vs <code>3397918153736</code><a class="h-anchor" href="#4-beam-b-deed-iv-and-the-widow-controlled-recast-3399208098824-vs-339791" aria-label="Link to section">#</a></h2>
+<p>Unlike <code>1541585241617</code> (where Roessler survives IV), Beam B (<code>SCION_DH2027_Abominable_House.xml</code> lines 80–150) tests two <strong>100% ledger-consistent (<code>impossible = []</code>) and <code>FILM</code>-admissible (<code>weight = 1</code>)</strong> stories differing <em>only</em> at Slot IV (<code>knifing</code> in the candlelit kitchen, <code>light = 1</code>), after Inigo drugged Roessler in the kitchen at Deed II (<code>I-&gt;R</code>, leaving <code>{k:1, mat:'cup'}</code> in <code>traces.kitchen</code> and <code>'drowsy'</code> on <code>body.R</code>):</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Case A: <code>3399208098824</code> (<code>46A957AB8548_12</code>)</th>
+<th>Case B: <code>3397918153736</code> (<code>46A657AB8548_12</code>)</th>
+<th>Causal / Interpretive Delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>policies.html</code> Scenario (<code>R,O,I,B</code>)</strong></td>
+<td><code>8,572,068,656,491</code> (<code>B653 A854 7AB7</code>)</td>
+<td><code>8,573,358,601,579</code> (<code>B656 A854 7AB7</code>)</td>
+<td>Single digit <code>3</code> (<code>O-&gt;R</code>) vs <code>6</code> (<code>I-&gt;R</code>) at index 3</td>
+</tr>
+<tr>
+<td><strong>Deed IV (<code>knifing</code>, kitchen, candle)</strong></td>
+<td><strong><code>O-&gt;R</code></strong> (Ogiva knifes drugged Widow)</td>
+<td><strong><code>I-&gt;R</code></strong> (Inigo knifes drugged Widow)</td>
+<td>Perpetrator identity only</td>
+</tr>
+<tr>
+<td><strong>Widow Mortality in <code>LEDGER</code></strong></td>
+<td><strong><code>alive.R = false</code></strong> (<code>deadAt.R = 3</code>)</td>
+<td><strong><code>alive.R = false</code></strong> (<code>deadAt.R = 3</code>)</td>
+<td><strong>Identical physical outcome:</strong> <code>'drowsy'</code> makes IV fatal in both</td>
+</tr>
+<tr>
+<td><strong>Widow Life Policy (<code>policies.html</code>)</strong></td>
+<td><strong><code>VOID</code></strong> (<code>voids = true</code>)</td>
+<td><strong><code>PAY</code></strong> (<code>voids = false</code>)</td>
+<td><strong>Flips <code>VOID -&gt; PAY</code></strong> solely on perpetrator clause (<code>OW</code>)</td>
+</tr>
+<tr>
+<td><strong>Kitchen Witnesses (<code>inhabitants</code>)</strong></td>
+<td><strong><code>['I']</code></strong> (Inigo remained in kitchen from II!)</td>
+<td><strong><code>[]</code></strong> (Ogiva was in attic from III <code>O-&gt;B</code>!)</td>
+<td>Spatial memory: <code>I</code> lingered in kitchen after drugging <code>R</code> at II</td>
+</tr>
+<tr>
+<td><strong>Physical Trace Found (<code>found</code> at IV)</strong></td>
+<td><strong><code>[{who:'O', k:1, mat:'cup'}]</code></strong></td>
+<td><strong><code>[]</code></strong> (<code>I</code> &amp; <code>R</code> already knew <code>1</code>!)</td>
+<td>Ogiva enters kitchen at IV and discovers Inigo&rsquo;s drugging cup!</td>
+</tr>
+<tr>
+<td><strong>Knowledge of IV (<code>states[4].know</code>)</strong></td>
+<td><strong><code>['R', 'I', 'O']</code></strong> (3 tenants)</td>
+<td><strong><code>['R', 'I']</code></strong> (2 tenants)</td>
+<td><code>O</code> knows nothing of <code>I</code>&lsquo;s murder in Case B (<code>knowFinal.O</code> loses <code>1</code> and <code>3</code>!)</td>
+</tr>
+<tr>
+<td><strong><code>STORY.believ</code> / <code>PIE</code> geom. mean</strong></td>
+<td><code>0.313095</code> (<code>PLAUSIBLE</code>) / <code>0.095912</code></td>
+<td><code>0.299436</code> (<code>POSSIBLE</code>) / <code>0.081760</code></td>
+<td>Crosses <code>0.30</code> tier boundary (<code>PLAUSIBLE -&gt; POSSIBLE</code>)</td>
+</tr>
+<tr>
+<td><strong><code>CROSSED.audience</code> (<code>irony</code> / <code>maxTwist</code>)</strong></td>
+<td><code>0.5579</code> / <code>0.6223</code></td>
+<td><strong><code>0.6407</code></strong> / <code>0.5542</code></td>
+<td>Higher dramatic irony in B because <code>I</code>&lsquo;s murder of <code>R</code> at IV steepens the audience&rsquo;s hostile-intent posterior on <code>I</code> across subsequent deeds (<code>+0.0828</code> total irony)</td>
+</tr>
+<tr>
+<td><strong><code>CROSSED.strands</code> holding</strong></td>
+<td><strong><code>3 / 4</code></strong> (<code>R, I, O</code> hold; <code>B</code> fails)</td>
+<td><strong><code>2 / 4</code></strong> (<code>R, I</code> hold; <code>B, O</code> fail)</td>
+<td>Removing <code>O</code>&lsquo;s <code>0.55</code>-motive knifing drops <code>O</code>&lsquo;s strand below <code>0.30</code> (<code>0.2676</code>)</td>
+</tr>
+<tr>
+<td><strong>Barthes Final Archetypes (<code>R, B, I, O</code>)</strong></td>
+<td><code>CORPSE, SPY, PREDATOR, CORPSE</code> (<code>I</code> <code>PREDATOR</code> = <code>0.3755</code>)</td>
+<td><code>CORPSE, SPY, PREDATOR, CORPSE</code> (<code>I</code> <code>PREDATOR</code> = <code>0.4180</code>)</td>
+<td>Same top archetypes at <code>states[12]</code>; both <code>R</code> and <code>O</code> end at <code>grey = 0.80</code> (<code>CORPSE</code>)</td>
+</tr>
+<tr>
+<td><strong>Kurosawa <code>STORY.lies</code> (<code>I</code>: <em>&ldquo;Nothing I do counts.&rdquo;</em>)</strong></td>
+<td>Broken at <strong><code>k = 11</code></strong> (<code>XII: I-&gt;O</code>)</td>
+<td>Broken at <strong><code>k = 3</code></strong> (<code>IV: I-&gt;R</code>)</td>
+<td><strong>8-deed shift</strong> in when Inigo&rsquo;s existential lie shatters!</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why Beam B Is Analytically Indispensable:</strong> Beam A exposes <strong>false voids</strong> (policy says <code>VOID</code> when Roessler <em>lives</em>), whereas Beam B holds Roessler&rsquo;s <strong>actual death constant</strong> (<code>alive.R = false</code> at IV in both, <code>0</code> contradictions in both) and proves that swapping one perpetrator digit simultaneously flips insurance payout (<code>VOID -&gt; PAY</code>), co-present witnessing (<code>['I']</code> vs <code>[]</code>), trace discovery (<code>O</code> finding <code>I</code>&lsquo;s <code>cup</code>), <code>PLAUSIBLE -&gt; POSSIBLE</code> story tier, and Kurosawa lie-breaking (<code>k=11 -&gt; k=3</code>).</p>
+<hr />
+<h2 id="5-beam-c-optical-darkness-bedroom-darkness-intervention-line-90-epistemi">5. Beam C (<code>optical-darkness</code>): Bedroom Darkness Intervention &amp; Line-90 Epistemic Shortcut Audit<a class="h-anchor" href="#5-beam-c-optical-darkness-bedroom-darkness-intervention-line-90-epistemi" aria-label="Link to section">#</a></h2>
+<p>Reproducing the exact counterfactual intervention from <code>Reading_Over_the_Machines_Shoulder_DH2027.pdf</code> on <code>1541585241617</code> — overriding <code>lightAt('bedroom', 8)</code> from <code>2</code> (<em>&ldquo;by a lamp&rdquo;</em>: <code>BASE.bedroom = 1</code> + Deed IX fire-clock boost <code>+1</code>) to <code>0</code> (<em>&ldquo;in the dark&rdquo;</em>) during Deed IX (<code>Seduction: R-&gt;B</code> in <code>bedroom</code>) while keeping the deed sequence identical — confirms every claim in the draft paper <strong>and uncovers two deeper architectural findings</strong>:</p>
+<h3 id="51-verified-immediate-transitive-epistemic-effects-states9-states12">5.1 Verified Immediate &amp; Transitive Epistemic Effects (<code>states[9]</code> <span class="md-math"> → </span> <code>states[12]</code>)<a class="h-anchor" href="#51-verified-immediate-transitive-epistemic-effects-states9-states12" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Observable</th>
+<th>Standard <code>ledger.js</code> (<code>light = 2</code> at IX)</th>
+<th>Intervened <code>ledger.js</code> (<code>light = 0</code> at IX)</th>
+<th>Verified Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Deed IX Frame (<code>frames[8]</code>)</strong></td>
+<td><code>site:'bedroom', light:2, dark:false, inhabitants:['I'], found:[{who:'R', k:7, mat:'curtain'}]</code></td>
+<td><code>site:'bedroom', light:0, dark:true, inhabitants:['I'], found:[]</code></td>
+<td>Inigo remains physically co-present (<code>loc.I === 'bedroom'</code> from VIII <code>B-&gt;I</code>), gated solely by <code>if (light &gt;= 1)</code> (<code>lines 89–90</code>).</td>
+</tr>
+<tr>
+<td><strong>Witness Suppression (<code>Inigo</code>)</strong></td>
+<td><code>know.I</code> after IX: <code>[2, 7, 8]</code> (final: <code>[2, 7, 8, 9]</code>)</td>
+<td><code>know.I</code> after IX: <strong><code>[2, 7]</code></strong> (final: <strong><code>[2, 7, 9]</code></strong>)</td>
+<td>Inigo never learns <code>8</code> (<code>IX: R-&gt;B</code>); Inigo&rsquo;s Park memory stream drops from <strong><code>7</code> records to <code>3</code> records</strong> (losing the <code>IX</code> observation plus the reflection &amp; hostile BDI plan against <code>B</code> triggered at X when <code>acc.I &gt;= 14</code>!).</td>
+</tr>
+<tr>
+<td><strong>Trace Suppression (<code>Roessler</code>)</strong></td>
+<td><code>know.R</code> after IX: <code>[0,1,3,4,5,6,8,7]</code> (<code>8</code> memories)</td>
+<td><code>know.R</code> after IX: <strong><code>[0,1,3,4,5,6,8]</code></strong> (<code>7</code> memories)</td>
+<td>Roessler enters bedroom at IX (<code>R-&gt;B</code>) without seeing the <code>curtain</code> left by VIII (<code>B-&gt;I</code>), so <code>7</code> is never pushed to <code>know.R</code>.</td>
+</tr>
+<tr>
+<td><strong>NEW — Transitive Cascade at XI (<code>Snooping O-&gt;R</code>)</strong></td>
+<td><code>know.O</code> at XII: <code>[0,2,3,1,4,5,6,9,10,8,</code> <strong><code>7</code></strong> <code>,11]</code> (<code>vi = 7/12 = 58.33%</code>)</td>
+<td><code>know.O</code> at XII: <code>[0,2,3,1,4,5,6,9,10,8,11]</code> (<strong><code>7</code> lost!</strong> <code>vi = 6/12 = 50.00%</code>)</td>
+<td>Because XI is <code>O-&gt;R</code> (<code>digit 9</code>: Ogiva snoops on Roessler, <code>line 85</code>), Ogiva only learned about VIII (<code>7: B-&gt;I</code>) in the standard run <strong>by stealing Roessler&rsquo;s bedroom curtain knowledge</strong>! Darkening the bedroom at IX blinds <em>both</em> Roessler at IX and Ogiva at XI!</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Sensitivity check: setting <code>lightAt('bedroom', k) = 0</code> for </em><em>all</em><em> <code>k = 0..11</code> produces the exact same final <code>know</code> sets at <code>states[12]</code> on <code>1541585241617</code> as darkening <code>k = 8</code> alone, because VIII <code>B-&gt;I</code> had no third-party inhabitants or prior traces in the bedroom (<code>O</code> had moved to the cellar at VII <code>O-&gt;R</code>), and no deed after IX visits the bedroom!)</em></p>
+<h3 id="52-line-by-line-audit-of-the-found-epistemic-shortcut-ledgerjs-lines-849">5.2 Line-by-Line Audit of the <code>found</code> Epistemic Shortcut (<code>ledger.js</code> lines 84–95, 103–105 &amp; <code>agents.js</code> line 40)<a class="h-anchor" href="#52-line-by-line-audit-of-the-found-epistemic-shortcut-ledgerjs-lines-849" aria-label="Link to section">#</a></h3>
+<p>In <code>ledger.js</code> line 90:</p>
+<div class="md-code-wrap"><div class="md-code-bar"><span>js</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>const found=[];if(light&gt;=1)for(const tr of st.traces[site])for(const s2 of [e.A,e.V])if(st.alive[s2]&amp;&amp;!st.know[s2].includes(tr.k)){st.know[s2].push(tr.k);found.push({who:s2,k:tr.k,mat:tr.mat})}</code></pre></div>
+<p>Because <code>st.know[s2]</code> is a flat array of integer deed indices <code>0..11</code> with <strong>no provenance tag</strong>, pushing <code>tr.k</code> creates an <strong>asymmetric half-shortcut</strong> across the codebase:
+1. <strong>Full Culprit-and-Victim Omniscience Where <code>know</code> Is Queried Retroactively:</strong>
+   - <code>LEDGER.memories(L, who, k)</code> (<code>lines 103–105</code>) loops <code>for (const i of st.know[who]) { const e = L.ev[i]; ... }</code> — so finding a torn <code>curtain</code> (<code>mat:'curtain', k:7</code>) immediately hands Roessler <code>{k:7, deed:'assault', A:'B', V:'I', role:'witness', weight:0.35}</code> (she knows <em>Belindo</em> assaulted <em>Inigo</em>, not merely that a curtain was torn!).
+   - <code>Snooping</code> (<code>line 85</code>) copies <code>st.know[e.V]</code> verbatim, propagating trace-derived omniscience to snoopers (<code>O</code> at XI).
+   - <code>CROSSED.strands</code> (<code>line 62</code>) and <code>ATLAS.measure</code> (<code>line 18</code>) mark any <code>st.know[o].includes(k)</code> as third-party witness <code>'W'</code>.
+2. <strong>Silent Omission in Synchronous Per-Step Observers (<code>PLoT</code> &amp; <code>Park</code> Stream):</strong>
+   - <code>ledger.js</code> line 95 (<code>for (const o of IDS) if (st.know[o].includes(e.k)) observe(st.belief[o], e, refused)</code>) and <code>agents.js</code> line 40 (<code>if (!st.know[s].includes(k)) continue</code>) check <strong>only the current deed index <code>e.k</code> (<code>k</code>)</strong>, never iterating over <code>found</code> (<code>tr.k</code>)!
+   - Consequently, discovering an old trace (<code>tr.k &lt; e.k</code>) <strong>never updates</strong> the finder&rsquo;s PLoT <code>belief</code> (<code>str</code>/<code>harm</code> about <code>L.ev[tr.k].A</code>) and <strong>never writes</strong> an observation into <code>mind.stream[s2]</code>! By contrast, co-present witnessing at line 89 (<code>e.k</code>) triggers <em>both</em> <code>PLoT</code> and <code>Park</code> updates immediately (which is why darkening IX leaves <code>STORY.score</code> unchanged at <code>0.596350</code> — since <code>I</code> never acts in X–XII — while shifting <code>CROSSED.audience</code> surprise from <code>10.034068</code> to <code>10.033446</code> via the 4-tenant house-mean belief in <code>AGENTS.utility</code> line 17!).</p>
+<hr />
+<h2 id="6-competing-explanations-boundary-conditions-audited">6. Competing Explanations &amp; Boundary Conditions Audited<a class="h-anchor" href="#6-competing-explanations-boundary-conditions-audited" aria-label="Link to section">#</a></h2>
+<ol>
+<li><strong>Rival Hypothesis 1 — <em>&ldquo;Is <code>1541585241617</code>&lsquo;s <code>tied</code> flag and <code>VOID</code> discrepancy just an encoding bug between <code>R,B,I,O</code> and <code>R,O,I,B</code>?&rdquo;</em></strong>
+   - <strong>Refuted:</strong> We verified the exact involution <span class="md-math">\pi = [2,1,0,9,11,10,6,8,7,3,5,4]</span>. Under <em>both</em> encodings, Deed IV is physically <code>O-&gt;R</code>, Deed VII is <code>O-&gt;R</code>, and Deed IX is <code>R-&gt;B</code>. Conversely, if <code>20A929940A95</code> were misread directly as a <code>policies.html</code> (<code>R,O,I,B</code>) string without applying <span class="md-math">\pi</span>, digit <code>9</code> at Slot IV would decode to <code>B-&gt;R</code> (<em>Belindo knifes Roessler</em>), violating <code>FILM</code> rule <code>r7</code> (<code>Belindo uses a knife</code>, dropping <code>FILM</code> weight to <code>0</code>). This confirms <code>1541585241617</code> was authored natively in <code>LEDGER</code> (<code>R,B,I,O</code>) coordinates.</li>
+<li><strong>Rival Hypothesis 2 — <em>&ldquo;Does <code>policies.html</code> simply model Calvino&rsquo;s story without <code>ledger.js</code>, rather than containing an unintended bug?&rdquo;</em></strong>
+   - <strong>Sustained as a Genuine Architectural Finding (Layered Modularity, Not a Coding Typo):</strong> <code>policies.html</code> explicitly exposes slider <code>f</code> (<em>&ldquo;Chance a knifing or strangling is fatal&rdquo;</em>, default <code>1.00</code>, line 264) because its factored Group-A/B/C counter is intentionally order-free except for <code>GUN</code> before <code>TIE</code> (<code>line 170</code>). Lowering <code>f</code> in <code>policies.html</code> softens mortality <em>globally</em> across all knifings and stranglings, whereas <code>ledger.js</code> makes knifing mortality <em>state-contingent</em> on prior <code>'drowsy'</code> (<code>II</code>/<code>III</code>) while keeping strangling <code>100%</code> fatal on non-<code>B</code> victims. Thus no scalar setting of <code>f</code> in <code>policies.html</code> can ever match <code>ledger.js</code> (e.g., in <code>1541585241617</code>, IV <code>knifing</code> is <code>0%</code> fatal while XII <code>strangling</code> is <code>100%</code> fatal; across <code>FILM ∩ LEDGER</code>, <code>f=1</code> overcounts Widow-Life voids by <code>78,022,624,680</code> stories!).</li>
+<li><strong>Rival Hypothesis 3 — <em>&ldquo;Is <code>1541585241617</code> globally the highest-scoring story in <code>STORY.score</code>?&rdquo;</em></strong>
+   - <strong>Refuted:</strong> <code>1541585241617</code> (<code>believ = 0.596350</code>) is a local MCTS rollout artifact whose prefix <code>I..VIII</code> had very high local motive scores (<code>0.85, 0.86, 0.80, 1.00, 1.00, 1.00, 0.95</code>) before colliding with the <code>tied</code> penalty at IX (<code>0.0306</code>). Within 1 Hamming step, <code>28</code> neighbors beat its <code>STORY.score</code> (peaking at <code>1541584246289</code>, <code>VII: B-&gt;O</code>, <code>believ = 0.791395</code>), and <code>numbers.html</code>&lsquo;s MAP-Elites archive reaches <code>1975006913643</code> (<code>27A92999B923_12</code>, <code>believ = 0.923606</code>, <code>0</code> contradictions). The DH2027 paper must therefore call <code>1541585241617</code> <strong>the curated default / screened cut</strong> (linked as <em>&ldquo;The most likely story&rdquo;</em> on <code>whole-house.html</code>), never the global maximum of <code>STORY.score</code>.</li>
+</ol>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-work-proposal-v1.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">The Flour Sack and the Sieve: Reading Calvino through an Editable Film</div></a><a class="pager-card" href="./dh2027-work-review-art.html"><div class="pager-dir">Next Document →</div><div class="pager-title">DH2027 Independent Peer Review (reviewer-art: Digital Art(s) &amp; Interdisciplinary DH Specialist)</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

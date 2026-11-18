@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ConfTool Upload Guide, Filing Options &amp; Galway Presentation Blueprint — burning-house</title>
+  <meta name="description" content="Actionable Option A/B/C submission guide, verified word counts, SHA-256 digests, AI disclosures, and 20-min / 10-min / 90-sec kiosk scripts." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Galway Portfolio &amp; Evidence</div>
+        <div class="rail-stats">
+          <span>1,533 words</span>
+          <span>· ~7 min read</span>
+          <span>· 7 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#1-strategic-conftool-filing-options-adho-sole-presenting-author-non-over">1. Strategic ConfTool Filing Options (ADHO Sole-Presenting-Author &amp; Non-Overlap Rule)</a></li>
+<li class="toc-item lvl-2"><a href="#2-final-deliverables-exact-word-counts-pdf-digests-conftool-paste-boxes">2. Final Deliverables, Exact Word Counts, PDF Digests, &amp; ConfTool Paste-Boxes</a></li>
+<li class="toc-item lvl-3"><a href="#conftool-step-by-step-upload-checklist">ConfTool Step-by-Step Upload Checklist</a></li>
+<li class="toc-item lvl-2"><a href="#3-galway-presentation-kiosk-walkthrough-blueprints">3. Galway Presentation &amp; Kiosk Walkthrough Blueprints</a></li>
+<li class="toc-item lvl-3"><a href="#31-twenty-minute-long-paper-blueprint-long-paperpdf-option-a">3.1 Twenty-Minute Long Paper Blueprint (long-paper.pdf — Option A)</a></li>
+<li class="toc-item lvl-3"><a href="#32-ten-minute-short-paper-blueprint-paperpdf-option-c">3.2 Ten-Minute Short Paper Blueprint (paper.pdf — Option C)</a></li>
+<li class="toc-item lvl-3"><a href="#33-galway-live-kiosk-poster-station-setup-poster-demopdf-all-options">3.3 Galway Live Kiosk &amp; Poster Station Setup (poster-demo.pdf — All Options)</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Galway Portfolio &amp; Evidence · dh2027-abominable-house/author-handoff.md</div>
+        <h1 class="doc-title">ConfTool Upload Guide, Filing Options &amp; Galway Presentation Blueprint</h1>
+        <p class="doc-subtitle">Actionable Option A/B/C submission guide, verified word counts, SHA-256 digests, AI disclosures, and 20-min / 10-min / 90-sec kiosk scripts.</p>
+        <div class="doc-byline">
+          <span>1,533 words · ~7 min read · 7 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/author-handoff.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/author-handoff.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="author-handoff-conftool-upload-guide-and-presentation-blueprint-author-h">Author Handoff, ConfTool Upload Guide, and Presentation Blueprint (<code>author-handoff.md</code>)</h1>
+<ul>
+<li><strong>Author:</strong> Watson Hartsoe · Georgia Institute of Technology</li>
+<li><strong>Conference:</strong> ADHO Digital Humanities 2027 (University of Galway · June 28 – July 3, 2027) · Theme: <em>Creativity</em></li>
+<li><strong>Recommended Track:</strong> <strong>Digital Art(s) Track</strong> <em>(unanimously endorsed by <code>critic-literary</code>, <code>critic-method</code>, and <code>critic-arts</code> because procedural flour-sack choreography, John Whitney WebAudio harmonic motion, and stereoscopic Canvas/DOM interface design are co-equal with Oulipian philology and exact combinatorics)</em></li>
+<li><strong>Review Policy (Verified ADHO DH2027 CFP &amp; FAQ):</strong> <strong>Open Peer Review</strong> (<code>https://dh2027.adho.org/dh-2027-faq/</code>) — author bylines, self-citations (<code>Hartsoe 2024, 2026a, 2026b, 2026c</code>), and live GitHub / GitHub Pages URLs are explicitly permitted in uploaded PDFs.</li>
+<li><strong>Portfolio Readiness:</strong> <strong><code>READY</code> — Flagship Beam 3 <code>97.00 / 100</code> (<code>#1</code>), Beam 2 <code>94.33 / 100</code> (<code>#2</code>), Companion Live Demo <code>94.33 / 100</code>, <code>0</code> Unresolved Defects across <code>50 / 50</code> Cold Critic Checks.</strong></li>
+</ul>
+<hr />
+<h2 id="1-strategic-conftool-filing-options-adho-sole-presenting-author-non-over">1. Strategic ConfTool Filing Options (ADHO Sole-Presenting-Author &amp; Non-Overlap Rule)<a class="h-anchor" href="#1-strategic-conftool-filing-options-adho-sole-presenting-author-non-over" aria-label="Link to section">#</a></h2>
+<p>Under ADHO DH2027 submission rules, <strong>an individual may serve as sole/presenting author on at most one Long or Short Paper plus one Poster / Live Demo</strong> (up to two submissions total as presenting author), and concurrent submissions may not duplicate empirical cores. Because Beam 2 (<code>paper.pdf</code>) is a focused Short Paper slice of Beam 3 (<code>long-paper.pdf</code>), <strong>never upload <code>long-paper.pdf</code> and <code>paper.pdf</code> simultaneously</strong>. Choose one of the three verified packages below:</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">When to Choose</th>
+<th style="text-align: left;">ConfTool Upload(s)</th>
+<th style="text-align: center;">Critic Score(s)</th>
+<th style="text-align: left;">Overlap Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Option A (Recommended Flagship Pair)</strong></td>
+<td style="text-align: left;"><em>PAE-04</em> is your primary DH2027 paper submission.</td>
+<td style="text-align: left;"><strong>1.</strong> Long Paper: <a href="../dh2027-abominable-house/long-paper.pdf">long-paper.pdf</a> (<code>8 pp.</code>)<br><strong>2.</strong> Poster / Live Demo: <a href="../dh2027-abominable-house/poster-demo.pdf">poster-demo.pdf</a> (<code>3 pp.</code>)</td>
+<td style="text-align: center;"><strong><code>97.00</code></strong> + <strong><code>94.33</code></strong></td>
+<td style="text-align: left;"><strong>Zero overlap</strong> (20-min theoretical/empirical paper + hands-on 3-station Galway browser kiosk).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Option B (Dual-Project Portfolio with <em>By What Light</em>)</strong></td>
+<td style="text-align: left;">You are already filing the separate <em>By What Light</em> Short Paper (<code>Hartsoe 2026c</code>, <em>Who Can Act Next?</em>) as your sole-authored paper slot.</td>
+<td style="text-align: left;"><strong>1.</strong> Paper slot: <em>By What Light</em> Short Paper<br><strong>2.</strong> Poster / Live Demo slot: <a href="../dh2027-abominable-house/poster-demo.pdf">poster-demo.pdf</a> (<code>3 pp.</code>) <em>(reserve <a href="./dh2027-long-paper.html">long-paper.md</a> for journal submission to </em>DSH<em> or </em>JCA<em>)</em></td>
+<td style="text-align: center;"><strong><code>94.33</code></strong> (Demo) + <strong><code>97.00</code></strong> (Journal-ready Long Paper)</td>
+<td style="text-align: left;"><strong>100% firewall-clean</strong> (<code>poster-demo.md</code> has <code>0</code> <em>By What Light</em> derivations and cites <code>Hartsoe 2026c</code> explicitly).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Option C (Punchy Short-Paper Pair)</strong></td>
+<td style="text-align: left;">You prefer a 10-minute Short Paper slot for <em>PAE-04</em> over a 20-minute Long Paper slot.</td>
+<td style="text-align: left;"><strong>1.</strong> Short Paper: <a href="../dh2027-abominable-house/paper.pdf">paper.pdf</a> (<code>4 pp.</code>)<br><strong>2.</strong> Poster / Live Demo: <a href="../dh2027-abominable-house/poster-demo.pdf">poster-demo.pdf</a> (<code>3 pp.</code>)</td>
+<td style="text-align: center;"><strong><code>94.33</code></strong> + <strong><code>94.33</code></strong></td>
+<td style="text-align: left;"><strong>Zero overlap</strong> between talk and live kiosk demo.</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Archived backup: Beam 1 <a href="./dh2027-proposal-beam1.html">proposal.md</a> / <a href="../dh2027-abominable-house/proposal.pdf">proposal.pdf</a> scored <code>82.67 / 100</code> after full Wave 4 repair and is retained strictly as an archival record.)</em></p>
+<hr />
+<h2 id="2-final-deliverables-exact-word-counts-pdf-digests-conftool-paste-boxes">2. Final Deliverables, Exact Word Counts, PDF Digests, &amp; ConfTool Paste-Boxes<a class="h-anchor" href="#2-final-deliverables-exact-word-counts-pdf-digests-conftool-paste-boxes" aria-label="Link to section">#</a></h2>
+<p>Every manuscript passes ADHO DH2027 official word windows, strict swarm safety buffers, conservative inline counts (even if title, byline, and all markdown table cells are counted), and <code>1:1</code> bidirectional citation parity (<code>node dh2027-abominable-house/working/check-all-manuscripts.cjs</code> → <code>Exit 0</code>, <code>0</code> defects):</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Deliverable</th>
+<th style="text-align: center;">Official Words <em>(ADHO Window)</em></th>
+<th style="text-align: center;">Conservative Inline <em>(+Title/Byline/Tables)</em></th>
+<th style="text-align: center;">Excluded AI Block <em>(Verbatim Sync)</em></th>
+<th style="text-align: center;">Excluded Refs <em>(1:1 Parity)</em></th>
+<th style="text-align: left;">Final PDF Pages, Bytes, &amp; SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>long-paper.md</code> / <code>.pdf</code></strong> <em>(Flagship #1)</em></td>
+<td style="text-align: center;"><strong><code>2,797w</code></strong> <em>(<code>2,500–3,000</code>)</em></td>
+<td style="text-align: center;"><strong><code>2,932w</code></strong> <em>(<code>≤ 2,940</code>)</em></td>
+<td style="text-align: center;"><code>135w</code> (<a href="./dh2027-ai-use.html">ai-use.md §5.2</a>)</td>
+<td style="text-align: center;"><code>64 / 64</code> (<code>1,367w</code>)</td>
+<td style="text-align: left;"><code>8 pp.</code> · <code>3,366,221 B</code> · <code>731f8ea7b5cebdcf0f39012e8519992dad5458872b24562cf0f8296787fcfc1e</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>paper.md</code> / <code>.pdf</code></strong> <em>(Short #2)</em></td>
+<td style="text-align: center;"><strong><code>1,124w</code></strong> <em>(<code>1,000–1,250</code>)</em></td>
+<td style="text-align: center;"><strong><code>1,197w</code></strong> <em>(<code>≤ 1,210</code>)</em></td>
+<td style="text-align: center;"><code>124w</code> (<a href="./dh2027-ai-use.html">ai-use.md §5.1</a>)</td>
+<td style="text-align: center;"><code>30 / 30</code> (<code>666w</code>)</td>
+<td style="text-align: left;"><code>4 pp.</code> · <code>2,236,528 B</code> · <code>1bbe6ee561bb825e50ce7aaf859ff2c991e0e342ca242dea62de47b19549beae</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>poster-demo.md</code> / <code>.pdf</code></strong> <em>(Companion)</em></td>
+<td style="text-align: center;"><strong><code>672w</code></strong> <em>(<code>500–750</code>)</em></td>
+<td style="text-align: center;"><strong><code>704w</code></strong> <em>(<code>≤ 729</code>)</em></td>
+<td style="text-align: center;"><code>81w</code> (<a href="./dh2027-ai-use.html">ai-use.md §5.4</a>)</td>
+<td style="text-align: center;"><code>21 / 21</code> (<code>493w</code>)</td>
+<td style="text-align: left;"><code>3 pp.</code> · <code>1,048,807 B</code> · <code>5bd0bc91393aacbc300282693f3628c529b5c9d636c3191eb2b4fe32f8a78ec4</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>proposal.md</code> / <code>.pdf</code></strong> <em>(Archived #3)</em></td>
+<td style="text-align: center;"><strong><code>1,131w</code></strong> <em>(<code>1,000–1,250</code>)</em></td>
+<td style="text-align: center;"><strong><code>1,197w</code></strong> <em>(<code>≤ 1,210</code>)</em></td>
+<td style="text-align: center;"><code>127w</code> (<a href="./dh2027-ai-use.html">ai-use.md §5.3</a>)</td>
+<td style="text-align: center;"><code>22 / 22</code> (<code>444w</code>)</td>
+<td style="text-align: left;"><code>3 pp.</code> · <code>2,925,914 B</code> · <code>cb506ab05771e3d02027ac6097d782dde684af938d5dcb1208345555749da3b46</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="conftool-step-by-step-upload-checklist">ConfTool Step-by-Step Upload Checklist<a class="h-anchor" href="#conftool-step-by-step-upload-checklist" aria-label="Link to section">#</a></h3>
+<ol>
+<li><strong>Push <code>dh2027-abominable-house/</code> to <code>hartswf0/burning-house</code> (<code>main</code>) before uploading:</strong> Open-review referees clicking <code>Hartsoe 2026a</code> (<code>https://github.com/hartswf0/burning-house</code>) will immediately find <code>dh2027-abominable-house/reproduce.cjs</code> (<code>73,627 B</code>, read-only default), <code>check-pae04.cjs</code>, <code>reproduce-deed-iv.cjs</code>, <code>evidence.md</code>, <code>evidence.jsonl</code>, <code>ai-use.md</code>, and <code>side-panel-guide.html</code>. <em>(Optional: merge <code>hartswf0/bolas</code> PR #14 so <code>policies.html</code> is also live on the <code>bolas</code> Pages root alongside the pinned commit tree <code>2f3a56e20b4e</code>.)</em></li>
+<li><strong>ConfTool Plain-Text Abstract / Summary Field:</strong> If ConfTool requests a short plain-text summary (150–250 words) in addition to the full PDF upload, paste Paragraph 1–2 of your chosen manuscript (<code>long-paper.md</code> or <code>paper.md</code> or <code>poster-demo.md</code>).</li>
+<li><strong>ConfTool Generative AI Disclosure Field:</strong> Copy the exact matching block from <a href="./dh2027-ai-use.html">ai-use.md §5.1–5.4</a>, which is already embedded word-for-word inside each rendered PDF prior to <code>## References</code> (excluded from word limits per CFP).</li>
+<li><strong>Deploying / Opening <code>side-panel-guide.html</code> Alongside <code>live/film.html</code>:</strong>
+   - <a href="../dh2027-abominable-house/side-panel-guide.html">side-panel-guide.html</a> (<code>597</code> lines) is <strong>100% standalone and zero-network</strong> (system serif/monospace font stacks, zero external CSS/JS/font fetches). Open it directly via <code>file://</code>, GitHub Pages (<code>https://hartswf0.github.io/burning-house/dh2027-abominable-house/side-panel-guide.html</code>), or a local static server (<code>python3 -m http.server 8000</code> from the repository root) side-by-side with <code>http://localhost:8000/paeleo/abominable-house/live/film.html?n=1541585241617</code>. Every <code>"Open Live Film Bank (?n=...)"</code> link in the guide launches the exact base-12 specimen in <code>film.html</code>.</li>
+</ol>
+<hr />
+<h2 id="3-galway-presentation-kiosk-walkthrough-blueprints">3. Galway Presentation &amp; Kiosk Walkthrough Blueprints<a class="h-anchor" href="#3-galway-presentation-kiosk-walkthrough-blueprints" aria-label="Link to section">#</a></h2>
+<h3 id="31-twenty-minute-long-paper-blueprint-long-paperpdf-option-a">3.1 Twenty-Minute Long Paper Blueprint (<code>long-paper.pdf</code> — Option A)<a class="h-anchor" href="#31-twenty-minute-long-paper-blueprint-long-paperpdf-option-a" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>0:00–3:30 · Calvino&rsquo;s Copybook Meets Pierazzo&rsquo;s 8-Trillion-Variant Question:</strong> Introduce Widow Roessler&rsquo;s burned copybook (<code>Calvino 1995, 156</code>), the <span class="md-math">27:25</span> prime-lattice twin with Pierazzo (<code>2025</code>, <span class="md-math">12<sup>12</sup> = 8.916  ×  10<sup>12</sup></span> vs. <span class="md-math">8.256  ×  10<sup>12</sup></span>), the 4-witness multiplication-slip stemma (<code>8,874,296,672,256</code>), and why centroids fail detective/insurance liability.</li>
+<li><strong>3:30–7:30 · Faceless Flour-Sack Stagecraft &amp; Ethical Refusal (<span class="md-math">\Pi<sub>1</sub>, \Pi<sub>2</sub></span>):</strong> Play a 20-second clip of <code>film.html?n=1541585241617</code> across Deeds <code>VII–IX</code> (Sutherland reticles, Deed <code>VIII</code>&lsquo;s <code>1.80s</code> <code>destination-out</code> right-alcove holdout curtain with zero vocal grains, and Whitney&rsquo;s <code>4:3</code> polar rose + unidirectional WebAudio pitch slide in Deed <code>IX</code>) alongside the <code>460px</code> stereoscopic sidebar (<code>#panel</code>).</li>
+<li><strong>7:30–12:30 · Two Non-Commuting Experiments (Deed <code>IX</code> Sphere vs. Deed <code>IV</code> Flip + <code>policies.html</code>):</strong>
+  1. Pause <code>T ZERO</code> at Deed <code>IX</code> (<code>132</code>-neighbor sphere: <code>15/132</code> clear <code>tied</code>, splitting <code>#1</code> <code>believ = 0.791</code> at <code>?n=1541584246289</code> vs. <code>#1</code> <code>PIE = 0.161</code> and <code>4/4</code> strands at <code>?n=1541585260625</code>) and show <code>ledger.js:90</code>&lsquo;s <code>curtain</code> trace shortcut.
+  2. Show Figure 1 (<code>?n=3399208098824 → ?n=3397918153736</code> at Deed <code>IV</code> <em>Knifing</em>): Foldès <code>stiletto</code> vs. curved <code>ear</code> blade, <code>MEMORIES.R.flash</code> crimson grudge card, night-parlour/shade-lamp vs. DOM <code>"kitchen / by one candle"</code> seam, and <code>Widow: life</code> flipping <code>VOID → PAYS</code>.
+  3. Open <code>policies.html</code> (Figure 2): demonstrate Belindo&rsquo;s rules concentrating risk onto <code>O→R</code> (<code>121/144 → 64/81</code>), Waldemar&rsquo;s <code>w[8]=0</code> sign reversal (<code>-1/144</code> alone vs. <code>+2/567</code> to <code>50/63 = 79.37%</code>), and the <code>78,022,624,680</code> syntactic false-void stories inside <code>FILM ∩ LEDGER_OK</code> (instantiated by <code>?n=1541585260625</code> and <code>?n=1541584246289</code>).</li>
+<li><strong>12:30–17:00 · Three Productive Cognitive Breakdowns (<span class="md-math">\Pi<sub>3</sub></span>):</strong> Walk through (i) <code>1,000,000</code> <code>PIE</code> rollouts (<code>Symbolic</code> <code>BRUTE</code> myth-casting driving Belindo&rsquo;s knifings <code>0.073 → 0.386</code> against Calvino&rsquo;s rule), (ii) soft-multiplier MCTS trapping at <code>?n=1541585241617</code> (<code>0.596</code> vs. <code>0.924</code> in the <code>91</code>-cell <em>Six Memos</em> <code>MAP-Elites</code> archive), and (iii) <code>325/352</code> (<code>92.3%</code>) <code>CROSSED.openings</code> equivalence-class divergence—showing how Calvino&rsquo;s exterior contractual trap defeats realist psychological interiority until <code>Deed XIII</code> (<em>Arson</em>).</li>
+<li><strong>17:00–20:00 · Executable Criticism &amp; Open Boundaries:</strong> Synthesize Naur (<code>1985</code>) + McCarty (<code>2004</code>) + Cha (<code>2025</code>), note perceptual boundaries (<code>0</code> human ballots in <code>VTX-0.1</code>), and invite attendees to the companion live kiosk.</li>
+</ul>
+<h3 id="32-ten-minute-short-paper-blueprint-paperpdf-option-c">3.2 Ten-Minute Short Paper Blueprint (<code>paper.pdf</code> — Option C)<a class="h-anchor" href="#32-ten-minute-short-paper-blueprint-paperpdf-option-c" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>0:00–2:00 · Calvino&rsquo;s Four Policies &amp; <code>SELEC2</code>&lsquo;s Gap:</strong> Frame Skiller vs. Waldemar across <span class="md-math">12<sup>12</sup></span> castings and why <code>PAE-04</code> pairs procedural flour sacks with exact <code>BigInt</code> state and policy sieves.</li>
+<li><strong>2:00–5:30 · Minimal-Pair Close Reading at Deed <code>IV</code> (<code>?n=3399208098824 → ?n=3397918153736</code>):</strong> Show Figure 1 (<code>lt = 2.76s</code>): Roessler dies in both (<code>0</code> flags), yet swapping <code>O→R</code> (<code>stiletto</code>, <code>halo</code>, <code>1A</code> witness <code>Inigo</code> + <code>cup</code>) for <code>I→R</code> (<code>ear</code> blade, <code>3</code> coins, <code>2</code> Foldès onion-skin ghosts, Kurosawa lie shattered at <code>k=3</code>) flips <code>Widow: life</code> from <code>VOID</code> to <code>PAYS</code>.</li>
+<li><strong>5:30–8:30 · Global Constraint Confounding &amp; the <code>78.02B</code> False-Void Gap (<code>policies.html</code>):</strong> Show live how Belindo&rsquo;s rules drop <code>Widow: life</code> (<code>84.03% → 79.01%</code>), why Waldemar&rsquo;s shared-victim ban <code>w[8]=0</code> flips sign to <code>50/63</code> (<code>79.37%</code>), how planted-copybook prior <span class="md-math">\mathrm{Pay}<sub>q</sub> = q + (1-q)(1-v)</span> acts monotonically, and why <code>78,022,624,680</code> <code>FILM ∩ LEDGER_OK</code> histories syntactically void a living Widow.</li>
+<li><strong>8:30–10:00 · Takeaway for Algorithmic Editions:</strong> Computational models read literature sharpest where visual, temporal, and contractual rules refuse to commute.</li>
+</ul>
+<h3 id="33-galway-live-kiosk-poster-station-setup-poster-demopdf-all-options">3.3 Galway Live Kiosk &amp; Poster Station Setup (<code>poster-demo.pdf</code> — All Options)<a class="h-anchor" href="#33-galway-live-kiosk-poster-station-setup-poster-demopdf-all-options" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Hardware &amp; Offline Bundle:</strong> Laptop + external <code>16:9</code> monitor alongside the printed <code>A0</code> poster, serving a local static bundle with cached fonts (<code>python3 -m http.server 8000</code>; <code>0</code> internet/API dependencies), <strong><code>2×</code> closed-back wired headphones on a <code>3.5mm</code> splitter</strong>, and an attract-mode click-to-unmute banner satisfying browser <code>WebAudio</code> autoplay gates.</li>
+<li><strong>90-Second Visitor Loop Across 3 Browser Tabs:</strong></li>
+<li><em>Tab 1 (<code>live/film.html?n=1541585241617</code>):</em> Click <code>T ZERO</code> at Deed <code>IX</code> → select <code>Ogiva → Inigo</code> (<code>?n=1541585260625</code>) to hear WebAudio pitch entrainment jump an octave while scanlines clear; toggle bookmark to Deed <code>IV</code> (<code>?n=3399208098824 → ?n=3397918153736</code>) to watch <code>Widow: life</code> flip <code>VOID → PAYS</code>.</li>
+<li><em>Tab 2 (<code>live/policies.html</code>):</em> Drag Belindo&rsquo;s and Waldemar&rsquo;s sliders to watch <code>2,663,172,255,744</code> survivors and <code>50/63</code> (<code>79.4%</code>) recompute in <code>&lt;5 ms</code>.</li>
+<li><em>Tab 3 (<code>side-panel-guide.html</code> + <code>live/numbers.html</code>):</em> Use the 4-pill <strong>30-Second Visual Map</strong> and 12-pair <code>PIE</code> sliders (<code>E=0.40, τ=0.720</code>) to see why <code>Symbolic</code> <code>BRUTE</code> mythos makes Belindo pick up a knife (<code>0.073 → 0.386</code>).</li>
+</ul>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-ai-use.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">Two-Layer Generative AI Disclosure &amp; Provenance Ledger</div></a><a class="pager-card" href="./dh2027-claim-and-outline.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Multi-Beam Architecture &amp; Selection Matrix (beam_width=3 → top_k=2)</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

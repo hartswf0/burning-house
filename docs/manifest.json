@@ -1,12 +1,212 @@
 {
+  "dh2027-abominable-house/README.md": {
+    "slug": "dh2027-readme",
+    "html": "docs/dh2027-readme.html",
+    "title": "DH2027 Portfolio Overview & End-to-End Order of Operations",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "Complete dependency map of how PAE-03, PAE-04, VTX-0.1, the 5-wave SCION Paper Swarm (#1\u2013#72), and the 5-ring Array console were built.",
+    "words": 907,
+    "read_mins": 4,
+    "units": "4 sections"
+  },
+  "dh2027-abominable-house/against-the-rearview-mirror-comparison.md": {
+    "slug": "dh2027-against-rearview-mirror",
+    "html": "docs/dh2027-against-rearview-mirror.html",
+    "title": "Comparative Audit \u2014 Against the Rearview Mirror vs. Burning House & DH2027",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "Head-to-head comparison of Against_the_Rearview_Mirror.pdf (worldtext, paleofuture, PAE-00/02/04, Braffort & Jouet 1994) against our DH2027 portfolio.",
+    "words": 1685,
+    "read_mins": 7,
+    "units": "4 sections"
+  },
+  "dh2027-abominable-house/ai-use.md": {
+    "slug": "dh2027-ai-use",
+    "html": "docs/dh2027-ai-use.html",
+    "title": "Two-Layer Generative AI Disclosure & Provenance Ledger",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "Separates Layer A (upstream PAE-03/PAE-04 studio build + 17 critic rounds) from Layer B (Wave 0\u20134 paper swarm + human verification).",
+    "words": 2612,
+    "read_mins": 11,
+    "units": "9 sections"
+  },
+  "dh2027-abominable-house/author-handoff.md": {
+    "slug": "dh2027-author-handoff",
+    "html": "docs/dh2027-author-handoff.html",
+    "title": "ConfTool Upload Guide, Filing Options & Galway Presentation Blueprint",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "Actionable Option A/B/C submission guide, verified word counts, SHA-256 digests, AI disclosures, and 20-min / 10-min / 90-sec kiosk scripts.",
+    "words": 1533,
+    "read_mins": 7,
+    "units": "7 sections"
+  },
+  "dh2027-abominable-house/claim-and-outline.md": {
+    "slug": "dh2027-claim-and-outline",
+    "html": "docs/dh2027-claim-and-outline.html",
+    "title": "Multi-Beam Architecture & Selection Matrix (beam_width=3 \u2192 top_k=2)",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "Non-overlap firewall against By What Light, side-by-side comparison of Beams 1\u20133, and section-by-section word budgets.",
+    "words": 3488,
+    "read_mins": 15,
+    "units": "9 sections"
+  },
+  "dh2027-abominable-house/close-reading.md": {
+    "slug": "dh2027-close-reading",
+    "html": "docs/dh2027-close-reading.html",
+    "title": "Frame-Accurate Close Reading of Canvas Stagecraft & WebAudio",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "Optical and acoustic inspection of Deed IV Fold\u00e8s blades, Deed VIII alcove curtain, Deed IX 4:3 Whitney rose, and #panel seams.",
+    "words": 3513,
+    "read_mins": 15,
+    "units": "8 sections"
+  },
+  "dh2027-abominable-house/evidence.md": {
+    "slug": "dh2027-evidence",
+    "html": "docs/dh2027-evidence.html",
+    "title": "Master Evidence & Reproducibility Ledger (CL-01..CL-14)",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "Human-readable companion to evidence.jsonl documenting every exact BigInt count, closed-form fraction, specimen address, and CLI check.",
+    "words": 2569,
+    "read_mins": 11,
+    "units": "7 sections"
+  },
+  "dh2027-abominable-house/long-paper.md": {
+    "slug": "dh2027-long-paper",
+    "html": "docs/dh2027-long-paper.html",
+    "title": "Flagship Long Paper (Beam 3 \u00b7 97.00/100) \u2014 Reading Over the Machine's Shoulder",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "2,799-word ADHO DH2027 Long Paper uniting flour-sack stagecraft, Deed IX & Deed IV minimal pairs, the 50/63 actuarial sieve, and cognitive storytelling limits.",
+    "words": 4493,
+    "read_mins": 20,
+    "units": "6 sections"
+  },
+  "dh2027-abominable-house/manifest.md": {
+    "slug": "dh2027-manifest",
+    "html": "docs/dh2027-manifest.html",
+    "title": "Repository Parity Audit, SHA-256 Hashes & URL Discipline",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "Byte-level parity check across local workspace, hartswf0/bolas, and hartswf0/burning-house plus verified DH2027 CFP rules.",
+    "words": 2242,
+    "read_mins": 10,
+    "units": "6 sections"
+  },
+  "dh2027-abominable-house/method.md": {
+    "slug": "dh2027-method",
+    "html": "docs/dh2027-method.html",
+    "title": "Formal Methods: State Machine, Factored Sieve & PIE/MCTS Audits",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "Mathematical specification of \u03a01\u2013\u03a04, base-12 address bijections, exact factored group counters, and 1,000,000 PIE rollouts.",
+    "words": 2390,
+    "read_mins": 10,
+    "units": "11 sections"
+  },
+  "dh2027-abominable-house/oulipopo-mental-film-dossier.md": {
+    "slug": "dh2027-oulipopo-mental-film",
+    "html": "docs/dh2027-oulipopo-mental-film.html",
+    "title": "Archival & Media Dossier \u2014 Le Lionnais, Oulipopo, Braffort & Waldemar's Mental Film",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "1962\u20131997 timeline, BnF Arsenal ff. 53\u201384 folio split, 4 fault lines stalling L'Ordre dans le crime (5.11B vs 746,496), and PAE-04's three adaptation axes.",
+    "words": 4437,
+    "read_mins": 19,
+    "units": "12 sections"
+  },
+  "dh2027-abominable-house/ouxpo-scion-atlas.md": {
+    "slug": "dh2027-ouxpo-scion-atlas",
+    "html": "docs/dh2027-ouxpo-scion-atlas.html",
+    "title": "Ouxpo \u00d7 SCION Atlas (1960\u2013Present) \u2014 ALAMO Rimbaudelaires, Visual Constraints & 13 SCION Prompts",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "Technical dissection of ALAMO's Rimbaudelaires, Oubapo/Oupeinpo/Oucipo/Ou'inpo constraints, and 13 executable XML SCION system instructions.",
+    "words": 7157,
+    "read_mins": 31,
+    "units": "16 sections"
+  },
+  "dh2027-abominable-house/paper.md": {
+    "slug": "dh2027-short-paper",
+    "html": "docs/dh2027-short-paper.html",
+    "title": "Short Paper (Beam 2 \u00b7 94.33/100) \u2014 The Widow's Policy and the Wrestler's Knife",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "1,136-word ADHO DH2027 Short Paper proving local VOID\u2192PAYS inversion at Deed IV and global 84.03%\u219279.37% constraint confounding.",
+    "words": 2032,
+    "read_mins": 9,
+    "units": "5 sections"
+  },
+  "dh2027-abominable-house/poster-demo.md": {
+    "slug": "dh2027-poster-demo",
+    "html": "docs/dh2027-poster-demo.html",
+    "title": "Galway Live Demo & Poster Proposal (94.33/100) \u2014 Three Interactive Stations",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "627-word live kiosk proposal across Film Bank (T ZERO), Skiller's Policies, and the 30-second Side-Panel Field Guide.",
+    "words": 1286,
+    "read_mins": 6,
+    "units": "4 sections"
+  },
+  "dh2027-abominable-house/proposal.md": {
+    "slug": "dh2027-proposal-beam1",
+    "html": "docs/dh2027-proposal-beam1.html",
+    "title": "Archived Short Paper (Beam 1 \u00b7 82.67/100) \u2014 The Flour Sack and the Sieve",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "1,142-word cinema-first backup Short Paper tracking the Deed VII\u2013VIII\u2013IX rope-and-curtain relay alongside the 5-rule policy sieve.",
+    "words": 1806,
+    "read_mins": 8,
+    "units": "6 sections"
+  },
+  "dh2027-abominable-house/review.md": {
+    "slug": "dh2027-review-summary",
+    "html": "docs/dh2027-review-summary.html",
+    "title": "Executive Peer-Review Verdict & Final Readiness Sign-Off",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "Concise summary of final ADHO rubric scores (97.00, 94.33, 94.33, 82.67) and zero-defect gatekeeper verification.",
+    "words": 376,
+    "read_mins": 2,
+    "units": "2 sections"
+  },
+  "dh2027-abominable-house/reviews.md": {
+    "slug": "dh2027-reviews",
+    "html": "docs/dh2027-reviews.html",
+    "title": "Wave 3\u21924 Cold Peer-Review Tournament & 50/50 Repair Ledger",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "Consolidated scorecard across Literary, Computational Method, and Digital Arts reviewers showing 50/50 findings resolved.",
+    "words": 1894,
+    "read_mins": 8,
+    "units": "5 sections"
+  },
+  "dh2027-abominable-house/sources.md": {
+    "slug": "dh2027-sources",
+    "html": "docs/dh2027-sources.html",
+    "title": "Verified Bibliography, 1973 Stemma & Citation Guardrails",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "Four-witness stemma of Calvino's 8,874,296,672,256 slip, Oulipo/A.R.T.A. primary sources, and verbatim DH2025 comparator bibliography.",
+    "words": 5503,
+    "read_mins": 24,
+    "units": "6 sections"
+  },
+  "dh2027-abominable-house/theory.md": {
+    "slug": "dh2027-theory",
+    "html": "docs/dh2027-theory.html",
+    "title": "Theoretical Synthesis: Executable Philology & Non-Commuting Projections",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "Connects Calvino, Geertz, Naur, McCarty, Kr\u00e4mer, Wardrip-Fruin, and 19 DH2025 comparators to PAE-04's four projections.",
+    "words": 3144,
+    "read_mins": 14,
+    "units": "10 sections"
+  },
+  "dh2027-abominable-house/witness-collation.md": {
+    "slug": "dh2027-witness-collation",
+    "html": "docs/dh2027-witness-collation.html",
+    "title": "Six-Witness Textual & Archival Collation (1972\u20132003) & Arsenal ff. 53\u201384 Sight-Check Protocol",
+    "category": "DH2027 Galway Portfolio & Evidence",
+    "desc": "Collates Playboy Italia (1973), BnF Arsenal Don Paul Braffort 1 ff. 53\u201384, Atlas (1981), Meridiani (1994), Parks Cape/Pantheon (1995), and Motte (2003).",
+    "words": 1425,
+    "read_mins": 6,
+    "units": "3 sections"
+  },
   "Abominable_House_Framing_Notes.md": {
     "slug": "abominable-house-framing-notes",
     "html": "docs/abominable-house-framing-notes.html",
     "title": "Working Source Notes \u2014 PAE-04 (The Burning of the Abominable House)",
     "category": "Papers & Specifications",
     "desc": "Working framing source feeding the canonical submission draft (flour-sack abstraction, Scion analogy, policies, and Lem's semascope).",
-    "words": 3890,
-    "read_mins": 17,
+    "words": 4095,
+    "read_mins": 18,
     "units": "19 sections"
   },
   "Abominable_House_Submission_Draft.md": {
@@ -15,8 +215,8 @@
     "title": "Canonical Paper \u2014 Minimum Viable Video-Text: Flour Sacks, Swarms & Actuarial Anticombinatorics",
     "category": "Papers & Specifications",
     "desc": "The canonical scholarly text for burning-house (plain edition at read.html; claims ledger at CLAIMS.md).",
-    "words": 5137,
-    "read_mins": 22,
+    "words": 5330,
+    "read_mins": 23,
     "units": "8 sections"
   },
   "CLAIMS.md": {
@@ -25,9 +225,19 @@
     "title": "Claims Checked: Status, Evidence & Verification Conditions",
     "category": "Papers & Specifications",
     "desc": "Fourteen core historical, mathematical, and empirical claims audited across the repository with status (supported, measured, open, conflicting, unsupported) and settlement criteria.",
-    "words": 1023,
+    "words": 1033,
     "read_mins": 4,
     "units": "1 sections"
+  },
+  "The_Ledger_and_the_Curtain_Metaessay.md": {
+    "slug": "the-ledger-and-the-curtain-metaessay",
+    "html": "docs/the-ledger-and-the-curtain-metaessay.html",
+    "title": "Unified Meta-Essay \u2014 The Ledger and the Curtain: Worldtext, Non-Commuting Machines & the Accountable Clinamen",
+    "category": "Papers & Specifications",
+    "desc": "Synthesizes Against the Rearview Mirror, Reading Over the Machine's Shoulder, PAE-00, PAE-02, PAE-03, VTX-0.1, PAE-04, Lab 7, and the Ouxpo \u00d7 SCION Atlas.",
+    "words": 4111,
+    "read_mins": 18,
+    "units": "8 sections"
   },
   "VTX01_MVVT_Research_Memo_and_Spec.md": {
     "slug": "vtx01-mvvt-memo-and-spec",
@@ -48,6 +258,46 @@
     "words": 2712,
     "read_mins": 12,
     "units": "13 sections"
+  },
+  "oulipopo-burned-house/SCION_Oulipopo_Burned_House.md": {
+    "slug": "oulipopo-burned-housescion-oulipopo-burned-house",
+    "html": "docs/oulipopo-burned-housescion-oulipopo-burned-house.html",
+    "title": "SCION System Instruction: Fran\u00e7ois Le Lionnais, the Oulipopo, and Calvino\u2019s Burned House (Casting \u00d7 Chronology \u00d7 Point of View)",
+    "category": "Papers & Specifications",
+    "desc": "Web reading edition of oulipopo-burned-house/SCION_Oulipopo_Burned_House.md.",
+    "words": 8496,
+    "read_mins": 37,
+    "units": "36 sections"
+  },
+  "oulipopo-burned-house/essay.md": {
+    "slug": "oulipopo-burned-houseessay",
+    "html": "docs/oulipopo-burned-houseessay.html",
+    "title": "Fran\u00e7ois Le Lionnais, the Oulipopo, and Calvino\u2019s Burned House: Mental Film, Anticombinatorics, and the Unfinished L\u2019ordre dans le crime",
+    "category": "Papers & Specifications",
+    "desc": "Web reading edition of oulipopo-burned-house/essay.md.",
+    "words": 10511,
+    "read_mins": 46,
+    "units": "31 sections"
+  },
+  "oulipopo-burned-house/repo-bibliographic-audit.md": {
+    "slug": "oulipopo-burned-houserepo-bibliographic-audit",
+    "html": "docs/oulipopo-burned-houserepo-bibliographic-audit.html",
+    "title": "Repository Bibliographic, Archival, and Quantitative Audit (PAE-04 \u00b7 The Burning of the Abominable House)",
+    "category": "Papers & Specifications",
+    "desc": "Web reading edition of oulipopo-burned-house/repo-bibliographic-audit.md.",
+    "words": 3976,
+    "read_mins": 17,
+    "units": "18 sections"
+  },
+  "oulipopo-burned-house/verification-report.md": {
+    "slug": "oulipopo-burned-houseverification-report",
+    "html": "docs/oulipopo-burned-houseverification-report.html",
+    "title": "Independent Cold Verification Report \u2014 Fran\u00e7ois Le Lionnais, the Oulipopo, and Calvino\u2019s Burned House",
+    "category": "Papers & Specifications",
+    "desc": "Web reading edition of oulipopo-burned-house/verification-report.md.",
+    "words": 2930,
+    "read_mins": 13,
+    "units": "9 sections"
   },
   "pae04_abominable_house_scion_run.md": {
     "slug": "pae04-scion-run",
@@ -75,7 +325,7 @@
     "title": "Repository Overview & Architecture (README)",
     "category": "Journals & Inventories",
     "desc": "Top-level guide to burning-house, uniting PAE-03, PAE-04, Lab 7, VTX-0.1, Zettelkasten decks, and the complete archive.",
-    "words": 885,
+    "words": 980,
     "read_mins": 4,
     "units": "7 sections"
   },
@@ -118,6 +368,156 @@
     "words": 30131,
     "read_mins": 131,
     "units": "26 Zettel cards"
+  },
+  "dh2027-abominable-house/reviews/critic-arts.md": {
+    "slug": "dh2027-critic-arts",
+    "html": "docs/dh2027-critic-arts.html",
+    "title": "Cold Peer Review \u2014 Digital Arts, Animation & Interface Referee",
+    "category": "DH2027 Specialist Audits & Wave Logs",
+    "desc": "Independent ADHO rubric evaluation of flour-sack kinematics, WebAudio harmonic synthesis, figure legibility, and live kiosk design.",
+    "words": 2926,
+    "read_mins": 13,
+    "units": "13 sections"
+  },
+  "dh2027-abominable-house/reviews/critic-literary.md": {
+    "slug": "dh2027-critic-literary",
+    "html": "docs/dh2027-critic-literary.html",
+    "title": "Cold Peer Review \u2014 Literary & Oulipian Philology Referee",
+    "category": "DH2027 Specialist Audits & Wave Logs",
+    "desc": "Independent ADHO rubric evaluation of Calvino stemmatics, Oulipo/A.R.T.A. scholarship, and comparative humanities framing.",
+    "words": 6313,
+    "read_mins": 27,
+    "units": "20 sections"
+  },
+  "dh2027-abominable-house/reviews/critic-method.md": {
+    "slug": "dh2027-critic-method",
+    "html": "docs/dh2027-critic-method.html",
+    "title": "Cold Peer Review \u2014 Computational Method & Combinatorics Referee",
+    "category": "DH2027 Specialist Audits & Wave Logs",
+    "desc": "Independent ADHO rubric verification of exact BigInt counts, closed-form policy fractions, base-12 codecs, and MCTS/PIE claims.",
+    "words": 5407,
+    "read_mins": 24,
+    "units": "28 sections"
+  },
+  "dh2027-abominable-house/working/cinema.md": {
+    "slug": "dh2027-work-cinema",
+    "html": "docs/dh2027-work-cinema.html",
+    "title": "Wave 1 Browser Cinema, Visual/Audio Staging & Side-Panel Technical Audit (cinema-eye)",
+    "category": "DH2027 Specialist Audits & Wave Logs",
+    "desc": "Primary Wave 1\u20134 specialist audit note (dh2027-abominable-house/working/cinema.md).",
+    "words": 5670,
+    "read_mins": 25,
+    "units": "13 sections"
+  },
+  "dh2027-abominable-house/working/dh.md": {
+    "slug": "dh2027-work-dh",
+    "html": "docs/dh2027-work-dh.html",
+    "title": "Deep DH2025 & Digital Arts Comparator Audit (working/dh.md)",
+    "category": "DH2027 Specialist Audits & Wave Logs",
+    "desc": "Primary Wave 1\u20134 specialist audit note (dh2027-abominable-house/working/dh.md).",
+    "words": 3629,
+    "read_mins": 16,
+    "units": "7 sections"
+  },
+  "dh2027-abominable-house/working/literary.md": {
+    "slug": "dh2027-work-literary",
+    "html": "docs/dh2027-work-literary.html",
+    "title": "Literary & Oulipo Philology Dossier: PAE-04 (The Burning of the Abominable House)",
+    "category": "DH2027 Specialist Audits & Wave Logs",
+    "desc": "Primary Wave 1\u20134 specialist audit note (dh2027-abominable-house/working/literary.md).",
+    "words": 6163,
+    "read_mins": 27,
+    "units": "13 sections"
+  },
+  "dh2027-abominable-house/working/policy.md": {
+    "slug": "dh2027-work-policy",
+    "html": "docs/dh2027-work-policy.html",
+    "title": "Actuarial & Combinatorial Sieve Analysis (PAE-04: The Burning of the Abominable House)",
+    "category": "DH2027 Specialist Audits & Wave Logs",
+    "desc": "Primary Wave 1\u20134 specialist audit note (dh2027-abominable-house/working/policy.md).",
+    "words": 6551,
+    "read_mins": 28,
+    "units": "24 sections"
+  },
+  "dh2027-abominable-house/working/proposal-v1.md": {
+    "slug": "dh2027-work-proposal-v1",
+    "html": "docs/dh2027-work-proposal-v1.html",
+    "title": "The Flour Sack and the Sieve: Reading Calvino through an Editable Film",
+    "category": "DH2027 Specialist Audits & Wave Logs",
+    "desc": "Primary Wave 1\u20134 specialist audit note (dh2027-abominable-house/working/proposal-v1.md).",
+    "words": 1670,
+    "read_mins": 7,
+    "units": "6 sections"
+  },
+  "dh2027-abominable-house/working/replay.md": {
+    "slug": "dh2027-work-replay",
+    "html": "docs/dh2027-work-replay.html",
+    "title": "Wave 1 Computational Replay & State-Space Audit (replay-lab)",
+    "category": "DH2027 Specialist Audits & Wave Logs",
+    "desc": "Primary Wave 1\u20134 specialist audit note (dh2027-abominable-house/working/replay.md).",
+    "words": 5294,
+    "read_mins": 23,
+    "units": "17 sections"
+  },
+  "dh2027-abominable-house/working/review-art.md": {
+    "slug": "dh2027-work-review-art",
+    "html": "docs/dh2027-work-review-art.html",
+    "title": "DH2027 Independent Peer Review (reviewer-art: Digital Art(s) & Interdisciplinary DH Specialist)",
+    "category": "DH2027 Specialist Audits & Wave Logs",
+    "desc": "Primary Wave 1\u20134 specialist audit note (dh2027-abominable-house/working/review-art.md).",
+    "words": 370,
+    "read_mins": 2,
+    "units": "2 sections"
+  },
+  "dh2027-abominable-house/working/review-literature.md": {
+    "slug": "dh2027-work-review-literature",
+    "html": "docs/dh2027-work-review-literature.html",
+    "title": "Independent ADHO DH2027 Peer Review (reviewer-literature: Literary & Oulipo Philology Specialist)",
+    "category": "DH2027 Specialist Audits & Wave Logs",
+    "desc": "Primary Wave 1\u20134 specialist audit note (dh2027-abominable-house/working/review-literature.md).",
+    "words": 1225,
+    "read_mins": 5,
+    "units": "3 sections"
+  },
+  "dh2027-abominable-house/working/review-method.md": {
+    "slug": "dh2027-work-review-method",
+    "html": "docs/dh2027-work-review-method.html",
+    "title": "ADHO DH2027 Independent Peer Review (reviewer-method: Computational & Reproducibility Specialist)",
+    "category": "DH2027 Specialist Audits & Wave Logs",
+    "desc": "Primary Wave 1\u20134 specialist audit note (dh2027-abominable-house/working/review-method.md).",
+    "words": 340,
+    "read_mins": 1,
+    "units": "2 sections"
+  },
+  "dh2027-abominable-house/working/wave1-audit.md": {
+    "slug": "dh2027-work-wave1-audit",
+    "html": "docs/dh2027-work-wave1-audit.html",
+    "title": "Wave 1 Adversarial Evidence, Code, Visual, & Citation Audit (verifier)",
+    "category": "DH2027 Specialist Audits & Wave Logs",
+    "desc": "Primary Wave 1\u20134 specialist audit note (dh2027-abominable-house/working/wave1-audit.md).",
+    "words": 2713,
+    "read_mins": 12,
+    "units": "8 sections"
+  },
+  "dh2027-abominable-house/working/wave2-audit.md": {
+    "slug": "dh2027-work-wave2-audit",
+    "html": "docs/dh2027-work-wave2-audit.html",
+    "title": "Wave 2 Adversarial Gate Audit & Pre-Critique Portfolio Clearance (PAE-04 DH2027)",
+    "category": "DH2027 Specialist Audits & Wave Logs",
+    "desc": "Primary Wave 1\u20134 specialist audit note (dh2027-abominable-house/working/wave2-audit.md).",
+    "words": 1492,
+    "read_mins": 6,
+    "units": "6 sections"
+  },
+  "dh2027-abominable-house/working/wave4-audit.md": {
+    "slug": "dh2027-work-wave4-audit",
+    "html": "docs/dh2027-work-wave4-audit.html",
+    "title": "Wave 4 Repair-Verification Audit (PAE-04 DH2027)",
+    "category": "DH2027 Specialist Audits & Wave Logs",
+    "desc": "Primary Wave 1\u20134 specialist audit note (dh2027-abominable-house/working/wave4-audit.md).",
+    "words": 610,
+    "read_mins": 3,
+    "units": "4 sections"
   },
   "DH2025_Concrete_Papers_and_Works_Cited.md": {
     "slug": "dh2025-concrete-papers",

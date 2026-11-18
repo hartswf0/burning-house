@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Repository Bibliographic, Archival, and Quantitative Audit (PAE-04 · The Burning of the Abominable House) — burning-house</title>
+  <meta name="description" content="Web reading edition of oulipopo-burned-house/repo-bibliographic-audit.md." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">Papers &amp; Specifications</div>
+        <div class="rail-stats">
+          <span>3,976 words</span>
+          <span>· ~17 min read</span>
+          <span>· 18 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#executive-audit-matrix">Executive Audit Matrix</a></li>
+<li class="toc-item lvl-2"><a href="#1-bibliographic-split-calvino-atlas-1981-vs-braffort-europe-1997">1. Bibliographic Split: Calvino (Atlas, 1981) vs. Braffort (Europe, 1997)</a></li>
+<li class="toc-item lvl-3"><a href="#philological-rationale">Philological Rationale</a></li>
+<li class="toc-item lvl-3"><a href="#exact-loci-drop-in-replacements">Exact Loci &amp; Drop-In Replacements</a></li>
+<li class="toc-item lvl-4"><a href="#11-abominable-house-submission-draftmd-l14-l22-l74-l137">1.1 Abominable_House_Submission_Draft.md (L14, L22, L74, L137)</a></li>
+<li class="toc-item lvl-4"><a href="#12-abominable-house-framing-notesmd-l68-l69-l132-l145">1.2 Abominable_House_Framing_Notes.md (L68, L69, L132, L145)</a></li>
+<li class="toc-item lvl-4"><a href="#13-secondary-metadata-cross-checks-livefilmhtml-zettlemd-pae04-abominabl">1.3 Secondary Metadata Cross-Checks (live/film.html, zettle.md, pae04_abominable_house_scion_run.md)</a></li>
+<li class="toc-item lvl-2"><a href="#2-unverified-claims-flagged-for-removal-or-qualification">2. Unverified Claims Flagged for Removal or Qualification</a></li>
+<li class="toc-item lvl-3"><a href="#21-spurious-playboy-italia-companion-essay-claim-unverified-fortran-apl">2.1 Spurious Playboy Italia Companion-Essay Claim &amp; Unverified FORTRAN / APL / PL1 Implementation Claim</a></li>
+<li class="toc-item lvl-3"><a href="#22-secondary-workspace-notes-to-qualify">2.2 Secondary Workspace Notes to Qualify</a></li>
+<li class="toc-item lvl-2"><a href="#3-pagination-discrepancies-archival-manuscript-provenance-bnf-arsenal">3. Pagination Discrepancies &amp; Archival Manuscript Provenance (BnF Arsenal)</a></li>
+<li class="toc-item lvl-3"><a href="#exact-loci-drop-in-replacements-2">Exact Loci &amp; Drop-In Replacements</a></li>
+<li class="toc-item lvl-4"><a href="#31-abominable-house-submission-draftmd-l144-abominable-house-framing-not">3.1 Abominable_House_Submission_Draft.md L144 &amp; Abominable_House_Framing_Notes.md L149 (and read.html L120)</a></li>
+<li class="toc-item lvl-4"><a href="#32-claimsmd-l9-l10-toolsclaimsjson-l2-l15">3.2 CLAIMS.md (L9, L10) &amp; tools/claims.json (L2, L15)</a></li>
+<li class="toc-item lvl-2"><a href="#4-quantitative-architectural-clarifications">4. Quantitative &amp; Architectural Clarifications</a></li>
+<li class="toc-item lvl-3"><a href="#41-fixed-alphabetical-chronology-pae-04-address-space-vs-arrayhtml-root">4.1 Fixed Alphabetical Chronology (PAE-04 Address Space) vs. array.html ROOT Rotation</a></li>
+<li class="toc-item lvl-3"><a href="#42-screened-cut-1541585241617-0596-bound-widow-contradiction-dual-resolu">4.2 Screened Cut #1541585241617 (0.596) Bound-Widow Contradiction &amp; Dual Resolution</a></li>
+<li class="toc-item lvl-3"><a href="#43-numbershtmls-5112676800-degree-balance-vs-calvinos-full-aesthetic-sym">4.3 numbers.html‘s 5,112,676,800 Degree-Balance vs. Calvino’s Full Aesthetic Symmetry (746,496)</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">Papers &amp; Specifications · oulipopo-burned-house/repo-bibliographic-audit.md</div>
+        <h1 class="doc-title">Repository Bibliographic, Archival, and Quantitative Audit (PAE-04 · The Burning of the Abominable House)</h1>
+        <p class="doc-subtitle">Web reading edition of oulipopo-burned-house/repo-bibliographic-audit.md.</p>
+        <div class="doc-byline">
+          <span>3,976 words · ~17 min read · 18 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../oulipopo-burned-house/repo-bibliographic-audit.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      
+
+      <div class="md-prose">
+        <h1 id="repository-bibliographic-archival-and-quantitative-audit-pae-04-the-burn">Repository Bibliographic, Archival, and Quantitative Audit (<code>PAE-04</code> · <em>The Burning of the Abominable House</em>)</h1>
+<p><strong>Audit Scope:</strong> Read-only forensic collation of <a href="./abominable-house-submission-draft.html"><code>Abominable_House_Submission_Draft.md</code></a>, <a href="./abominable-house-framing-notes.html"><code>Abominable_House_Framing_Notes.md</code></a>, <a href="./claims.html"><code>CLAIMS.md</code></a> (with its JSON generator <a href="../tools/claims.json"><code>tools/claims.json</code></a>), and <a href="../paeleo/abominable-house/live/numbers.html"><code>paeleo/abominable-house/live/numbers.html</code></a>, cross-checked against coupled downstream views (<a href="../read.html"><code>read.html</code></a>, <a href="../paeleo/abominable-house/live/ledger.js"><code>ledger.js</code></a>, <a href="../paeleo/abominable-house/live/array.html"><code>array.html</code></a>, <a href="../paeleo/abominable-house/live/film.html"><code>film.html</code></a>, <a href="../paeleo/abominable-house/live/guide.html"><code>guide.html</code></a>, <a href="../paeleo/abominable-house/paper.html"><code>paper.html</code></a>, <a href="../paeleo/abominable-house/index.html"><code>index.html</code></a>, <a href="../paeleo/abominable-house/whole-house.html"><code>whole-house.html</code></a>, <a href="./zettle.html"><code>zettle.md</code></a>, and <a href="./pae04-scion-run.html"><code>pae04_abominable_house_scion_run.md</code></a>) and primary archival/print witnesses in <code>ESSAY-TRACES/</code>.<br />
+<strong>Write Policy:</strong> Read-only audit; zero existing workspace files modified. Every finding below supplies exact file-and-line locators, verbatim current text, and drop-in replacement blocks.</p>
+<hr />
+<h2 id="executive-audit-matrix">Executive Audit Matrix<a class="h-anchor" href="#executive-audit-matrix" aria-label="Link to section">#</a></h2>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Audit ID</th>
+<th style="text-align: left;">Audit Category</th>
+<th style="text-align: left;">Primary Affected Files &amp; Exact Lines</th>
+<th style="text-align: left;">Defect / Ambiguity Identified</th>
+<th style="text-align: left;">Verified Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>A1</strong></td>
+<td style="text-align: left;"><strong>Bibliographic Split (<code>Calvino 1981</code> vs. <code>Braffort 1997</code>)</strong></td>
+<td style="text-align: left;"><code>Abominable_House_Submission_Draft.md</code> (<code>L14, L22, L74, L137</code>); <code>Abominable_House_Framing_Notes.md</code> (<code>L67–69, L132, L145</code>); <code>CLAIMS.md</code> (<code>L10</code>); <code>tools/claims.json</code> (<code>L2</code>); <code>read.html</code> (<code>L36, L42, L71, L113</code>); <code>live/film.html</code> (<code>L128, L202</code>)</td>
+<td style="text-align: left;">Conflates authorship and date under <code>Braffort, P. (1977 [1998]). Prose and anticombinatorics...</code> (or misdates Calvino&rsquo;s essay to <code>1967</code> in <code>film.html</code>).</td>
+<td style="text-align: left;">Cite <strong>Calvino (1981, pp. 319–331)</strong> (<em>Atlas</em>; trans. Motte 1986: 143–152 / <em>NMR</em> 2003: 183–187) for the 15 June 1977 Pompidou report &amp; constraint rules, and <strong>Braffort (1997, <em>Europe</em> no. 815, pp. 128–139)</strong> for the programmer&rsquo;s retrospective.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A2a</strong></td>
+<td style="text-align: left;"><strong>Unverified Claim: <em>Playboy Italia</em> Companion Essay</strong></td>
+<td style="text-align: left;"><code>Abominable_House_Framing_Notes.md</code> (<code>L67</code>)</td>
+<td style="text-align: left;">Claims Feb. 1973 <em>Playboy Italia</em> printed the story <em>&ldquo;alongside his essay on narrative combinatorics&rdquo;</em>.</td>
+<td style="text-align: left;"><strong>Remove.</strong> <em>Playboy Italia</em> (Feb.–Mar. 1973) printed <strong>only</strong> the short story; <em>&ldquo;Prose et anticombinatoire&rdquo;</em> originated at the 15 June 1977 Pompidou session and first appeared in <em>Atlas</em> (1981).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A2b</strong></td>
+<td style="text-align: left;"><strong>Unverified Claim: <code>FORTRAN / APL / PL/I</code> for 1977 <code>SELEC1</code>/<code>SELEC2</code></strong></td>
+<td style="text-align: left;"><code>Abominable_House_Framing_Notes.md</code> (<code>L67</code>); secondary: <code>zettle.md</code> (<code>L1055</code>), <code>pae04_abominable_house_scion_run.md</code> (<code>L115</code>)</td>
+<td style="text-align: left;">Attributes <code>FORTRAN/APL/PL1</code> to the 1977 Centre Pompidou <code>SELEC1</code>/<code>SELEC2</code> programs.</td>
+<td style="text-align: left;"><strong>Remove/qualify.</strong> Neither Fournel (1981), Calvino (1981), Braffort (1997), nor BnF Arsenal <code>ff. 83–84</code> records the language or hardware of <code>SELEC1</code>/<code>SELEC2</code> (<code>UNKNOWN</code>); <strong>APL</strong> belongs to post-1981 <strong>ALAMO</strong> experiments, and <code>FORTRAN IV</code> in this corpus belongs solely to Knowles &amp; Tenney&rsquo;s 1967 <em>House of Dust</em> (<code>numbers.html:145, 260</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A3</strong></td>
+<td style="text-align: left;"><strong>Pagination &amp; Manuscript Provenance</strong></td>
+<td style="text-align: left;"><code>Abominable_House_Submission_Draft.md</code> (<code>L14, L144</code>); <code>Abominable_House_Framing_Notes.md</code> (<code>L67, L149</code>); <code>CLAIMS.md</code> (<code>L9, L10</code>); <code>tools/claims.json</code> (<code>L2, L15</code>); <code>read.html</code> (<code>L36, L120</code>)</td>
+<td style="text-align: left;">Cites <code>"February 1973, pp. 58–63"</code> (<code>"p. 61"</code>), mixes US <code>Pantheon</code> imprint with UK <code>Cape</code> pages (<code>pp. 156–169</code>), and omits the BnF Arsenal manuscript shelfmark.</td>
+<td style="text-align: left;">Cite <em>Playboy</em> [Italian ed.] <strong>year II, no. 2–3 (Feb.–Mar. 1973)</strong> noting scholarly page discrepancy (<strong>pp. 47–48, 58–60</strong> per Costagliola d&rsquo;Abele / D&rsquo;Agostino vs. <strong>pp. 46–49</strong> per Cronin), pair <strong>Cape (<code>pp. 156–169</code>)</strong> vs. <strong>Pantheon (<code>pp. 176–189</code>)</strong>, and cite <strong>BnF Arsenal <code>Don Paul Braffort, 1</code> (<code>ff. 53–84</code>)</strong>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A4a</strong></td>
+<td style="text-align: left;"><strong>Fixed Index Chronology vs. <code>array.html</code> <code>ROOT</code></strong></td>
+<td style="text-align: left;"><code>Abominable_House_Submission_Draft.md</code> (<code>L14, L108</code>); <code>live/numbers.html</code> (<code>L89</code>); <code>live/ledger.js</code> (<code>L3, L99–101</code>); <code>live/array.html</code> (<code>L69, L179, L258–260, L786</code>)</td>
+<td style="text-align: left;">Readers can mistake <code>array.html</code> <em>&ldquo;deed re-rooting&rdquo;</em> (<code>ROOT</code>) for chronological permutation, masking that <code>PAE-04</code> fixes causal execution to alphabetical index order <code>0..11</code>.</td>
+<td style="text-align: left;">Clarify explicitly that <code>PAE-04</code>&lsquo;s 12-digit address fixes chronology to Parks&rsquo;s alphabetical index order (leaving <span class="md-math">12! = 479,001,600</span> unvaried), while <code>array.html</code> <code>ROOT</code> rotates <strong>tree-inspection order only</strong>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A4b</strong></td>
+<td style="text-align: left;"><strong>Screened Cut <code>#1541585241617</code> (<code>0.596</code>) Bound-Widow Contradiction</strong></td>
+<td style="text-align: left;"><code>Abominable_House_Submission_Draft.md</code> (<code>L98</code>); <code>paeleo/abominable-house/index.html</code> (<code>L135</code>); <code>live/film.html</code> (<code>L664, L695</code>); <code>live/guide.html</code> (<code>L147–160, L664</code>); <code>live/array.html</code> (<code>L121</code>); <code>live/ledger.js</code> (<code>L71–72, L92</code>)</td>
+<td style="text-align: left;">Presents <code>#1541585241617</code> (<em>The Most Likely Story</em>, <code>0.596</code>) without disclosing that Widow Roessler acts while bound at Deed IX (<code>R→B</code> after <code>VII O→R</code>).</td>
+<td style="text-align: left;">Document the IX bound-Widow flag (<code>{k:8, who:'R', why:'tied'}</code>) and both verified resolutions: <strong>1-deed casting edit <code>#1541584246289</code> (<code>0.791</code>, <code>0</code> contradictions)</strong> or <strong>chronological reorder (<code>IX</code> before <code>VII</code>, <code>0</code> contradictions)</strong>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A4c</strong></td>
+<td style="text-align: left;"><strong><code>numbers.html</code> <code>5,112,676,800</code> vs. Calvino&rsquo;s <code>746,496</code> Symmetry</strong></td>
+<td style="text-align: left;"><code>live/numbers.html</code> (<code>L91, L99, L101, L165, L176, L205</code>); mirrors: <code>paper.html</code> (<code>L219</code>), <code>index.html</code> (<code>L180</code>), <code>whole-house.html</code> (<code>L184</code>)</td>
+<td style="text-align: left;">Labels <code>5,112,676,800</code> simply <em>&ldquo;Calvino&rsquo;s symmetry&rdquo;</em>, conflating unrestricted 3-done / 3-suffered degree balance with Calvino&rsquo;s stricter 4-class bijective symmetry (<code>746,496</code>).</td>
+<td style="text-align: left;">Distinguish <strong><code>5,112,676,800</code></strong> (3 done / 3 suffered allowing repeated pairs across 138 <span class="md-math">4 ×  4</span> tables, matching <code>SELEC2</code>) from <strong><code>746,496</code></strong> (<code>576 × (3!)^4</code>: all 12 pairs used once, 3 distinct objective classes done/suffered, no intra-class <code>X↔Y</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1-bibliographic-split-calvino-atlas-1981-vs-braffort-europe-1997">1. Bibliographic Split: Calvino (<em>Atlas</em>, 1981) vs. Braffort (<em>Europe</em>, 1997)<a class="h-anchor" href="#1-bibliographic-split-calvino-atlas-1981-vs-braffort-europe-1997" aria-label="Link to section">#</a></h2>
+<h3 id="philological-rationale">Philological Rationale<a class="h-anchor" href="#philological-rationale" aria-label="Link to section">#</a></h3>
+<p><em>&ldquo;Prose et anticombinatoire&rdquo;</em> (<em>Atlas de littérature potentielle</em>, Paris: Gallimard, 1981, pp. 319–331; English trans. Warren F. Motte Jr., <em>&ldquo;Prose and Anticombinatorics,&rdquo;</em> in <em>Oulipo: A Primer of Potential Literature</em>, 1986, pp. 143–152, repr. <em>The New Media Reader</em>, 2003, pp. 183–187; excerpted in <em>Oulipo Compendium</em>, 1998, pp. 115–116) is authored by <strong>Italo Calvino</strong>, reporting the 15 June 1977 Centre Pompidou A.R.T.A. collaboration in which <strong>Paul Braffort</strong> coined the term <em>anticombinatoire</em> and wrote <code>SELEC1</code>/<code>SELEC2</code>. Conversely, Paul Braffort&rsquo;s own retrospective essay—recording the 1973–1977 cybernetic history, an unpublished fragment of Calvino&rsquo;s <em>L&rsquo;ordre dans le crime</em> synopsis, and the eight-actant / fifth-policy (<code>P5</code>) analysis—is <strong>Braffort, Paul (1997)</strong>, <em>&ldquo;L&rsquo;ordre dans le crime : une expérience cybernétique avec Italo Calvino,&rdquo;</em> <em>Europe</em> no. 815 (March 1997), pp. 128–139.</p>
+<h3 id="exact-loci-drop-in-replacements">Exact Loci &amp; Drop-In Replacements<a class="h-anchor" href="#exact-loci-drop-in-replacements" aria-label="Link to section">#</a></h3>
+<h4 id="11-abominable-house-submission-draftmd-l14-l22-l74-l137">1.1 <a href="./abominable-house-submission-draft.html"><code>Abominable_House_Submission_Draft.md</code></a> (<code>L14</code>, <code>L22</code>, <code>L74</code>, <code>L137</code>)<a class="h-anchor" href="#11-abominable-house-submission-draftmd-l14-l22-l74-l137" aria-label="Link to section">#</a></h4>
+<ul>
+<li><strong>Line 14 (Current):</strong><blockquote>
+<p><code>In February 1973, responding to an **IBM** inquiry asking how far a work of fiction could be written with a computer (**Esther Calvino 1995**; **Braffort 1977 [1998]**), Italo Calvino published *"L'incendio della casa abominevole"* (*"The Burning of the Abominable House"*) in the Italian edition of *Playboy* (**Calvino 1973a**).</code></p>
+</blockquote>
+</li>
+<li><strong>Line 14 (Drop-in Replacement):</strong></li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>markdown</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>  In early 1973, responding to an **IBM** inquiry asking how far a work of fiction could be written with a computer (**Esther Calvino 1995**; **Braffort 1997**), Italo Calvino published *&quot;L&#x27;incendio della casa abominevole&quot;* (*&quot;The Burning of the Abominable House&quot;*) in the February–March 1973 Italian edition of *Playboy* (**Calvino 1973a**).</code></pre></div>
+<ul>
+<li><strong>Line 22 (Current):</strong><blockquote>
+<p><code>3. **Actuarial Anticombinatorics &amp; Reading Over the Machine's Shoulder:** Reconnecting Oulipian anticombinatorics (**Braffort 1977 [1998]**) to Waldemar's **insurance contracts**...</code></p>
+</blockquote>
+</li>
+<li><strong>Line 22 (Drop-in Replacement):</strong></li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>markdown</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>  3. **Actuarial Anticombinatorics &amp; Reading Over the Machine&#x27;s Shoulder:** Reconnecting Oulipian anticombinatorics (**Calvino 1981 [2003]**; **Braffort 1997**) to Waldemar&#x27;s **insurance contracts**...</code></pre></div>
+<ul>
+<li><strong>Line 74 (Current):</strong><blockquote>
+<p><code>In his 1967 lecture *"Cybernetics and Ghosts"* (**Calvino 1967 [1986]**) and his subsequent 1977 Centre Pompidou collaboration with Oulipo computer scientist **Paul Braffort (1977 [1998])**, Calvino explored the generative premise that *"anything in text could be otherwise."* ... Braffort therefore defined **anticombinatorics**: formal relational constraints that prune impossible histories from the burned archive...</code></p>
+</blockquote>
+</li>
+<li><strong>Line 74 (Drop-in Replacement):</strong></li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>markdown</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>  In his 1967 lecture *&quot;Cybernetics and Ghosts&quot;* (**Calvino 1967 [1986]**) and his subsequent 15 June 1977 Centre Pompidou (A.R.T.A.) collaboration with Oulipo computer scientist Paul Braffort (**Calvino 1981 [2003]**; **Braffort 1997**), Calvino explored the generative premise that *&quot;anything in text could be otherwise.&quot;* Yet pure combinatorics quickly drowns narrative interest in exponential equivalence—a dilemma echoed at DH2025 by **Pierazzo (2025: 1014–1015)**, whose genetic edition of Manzoni&#x27;s *I promessi sposi* generates `8,255,648,563,200` potential texts (virtually matching Calvino&#x27;s `8,916,100,448,256`). Braffort therefore coined **anticombinatorics** (**Calvino 1981 [2003]: 185**; **Braffort 1997: 128–139**): formal relational constraints that prune impossible histories from the burned archive (**Charlesworth and Warwick 2025: 198–199**; **Cugliana et al. 2025: 209–211**).</code></pre></div>
+<ul>
+<li><strong>Line 137 (+ insert after Line 145) (Current):</strong><blockquote>
+<p><code>- **Braffort, P.** (1977 [1998]). Prose and anticombinatorics: Computing *The Burning of the Abominable House*. In Mathews, H. and Brotchie, A. (eds), *Oulipo Compendium*. London: Atlas Press (orig. *Atlas de littérature potentielle*, Paris: Gallimard, 1981).</code></p>
+</blockquote>
+</li>
+<li><strong>Line 137 &amp; Works Cited Split (Drop-in Replacement):</strong></li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>markdown</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>  - **Braffort, P.** (1997). L&#x27;ordre dans le crime : une expérience cybernétique avec Italo Calvino. *Europe*, 815 (March): 128–139.</code></pre></div>
+<p><em>(And insert under <code>Calvino, I.</code> after <code>L145</code>)</em>:</p>
+<div class="md-code-wrap"><div class="md-code-bar"><span>markdown</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>  - **Calvino, I.** (1981 [2003]). Prose et anticombinatoire. In Oulipo, *Atlas de littérature potentielle*. Paris: Gallimard, pp. 319–331. English trans. W. F. Motte Jr., &quot;Prose and Anticombinatorics,&quot; in *Oulipo: A Primer of Potential Literature* (Lincoln: University of Nebraska Press, 1986, pp. 143–152), repr. in Wardrip-Fruin, N. and Montfort, N. (eds), *The New Media Reader* (Cambridge, MA: MIT Press, 2003, pp. 183–187); excerpted in Mathews, H. and Brotchie, A. (eds), *Oulipo Compendium* (London: Atlas Press, 1998, pp. 115–116).</code></pre></div>
+<p><em>(Note: Apply the identical HTML citation updates to <a href="../read.html#L36"><code>read.html</code></a> at <code>L36</code>, <code>L42</code>, <code>L71</code>, and <code>L113</code>.)</em></p>
+<h4 id="12-abominable-house-framing-notesmd-l68-l69-l132-l145">1.2 <a href="./abominable-house-framing-notes.html"><code>Abominable_House_Framing_Notes.md</code></a> (<code>L68</code>, <code>L69</code>, <code>L132</code>, <code>L145</code>)<a class="h-anchor" href="#12-abominable-house-framing-notesmd-l68-l69-l132-l145" aria-label="Link to section">#</a></h4>
+<ul>
+<li><strong>Lines 68, 69, 132:</strong> Replace <code>**Braffort 1977**</code> / <code>Braffort's (1977)</code> with <code>**Calvino 1981 [2003]**; **Braffort 1997**</code>.</li>
+<li><strong>Line 145 (Current):</strong><blockquote>
+<p><code>- **Braffort, P.** (1977 [1998]). Prose and anticombinatorics: Computing *The Burning of the Abominable House*. In Mathews, H. and Brotchie, A. (eds), *Oulipo Compendium*. London: Atlas Press (orig. *Atlas de littérature potentielle*, Paris: Gallimard, 1981).</code></p>
+</blockquote>
+</li>
+<li><strong>Line 145 (Drop-in Replacement):</strong> Replace with the split <strong>Braffort (1997)</strong> (<em>Europe</em> no. 815, pp. 128–139) and <strong>Calvino (1981 [2003])</strong> (<em>Atlas</em>, pp. 319–331 / <em>NMR</em>, pp. 183–187) entries above.</li>
+</ul>
+<h4 id="13-secondary-metadata-cross-checks-livefilmhtml-zettlemd-pae04-abominabl">1.3 Secondary Metadata Cross-Checks (<code>live/film.html</code>, <code>zettle.md</code>, <code>pae04_abominable_house_scion_run.md</code>)<a class="h-anchor" href="#13-secondary-metadata-cross-checks-livefilmhtml-zettlemd-pae04-abominabl" aria-label="Link to section">#</a></h4>
+<ul>
+<li><a href="../paeleo/abominable-house/live/film.html#L128"><code>paeleo/abominable-house/live/film.html</code></a> <code>L128</code> &amp; <code>L202</code>: Currently misdates <code>"Italo Calvino (1967), Prose and Anticombinatorics"</code> (conflating its date with the November 1967 Turin lecture <em>&ldquo;Cybernetics and Ghosts&rdquo;</em>). Replace <code>(1967)</code> with <code>(1981 [1977])</code>.</li>
+<li><a href="./zettle.html"><code>zettle.md</code></a> <code>L1065</code> &amp; <a href="./pae04-scion-run.html"><code>pae04_abominable_house_scion_run.md</code></a> <code>L76, L114, L148, L180</code>: Update <code>"Paul Braffort — Prose and Anticombinatorics"</code> to <code>"Italo Calvino — Prose et anticombinatoire (1977 Pompidou A.R.T.A. / 1981 Atlas, pp. 319–331, on algorithms designed with Paul Braffort; cf. Braffort 1997, Europe 815)"</code>.</li>
+</ul>
+<hr />
+<h2 id="2-unverified-claims-flagged-for-removal-or-qualification">2. Unverified Claims Flagged for Removal or Qualification<a class="h-anchor" href="#2-unverified-claims-flagged-for-removal-or-qualification" aria-label="Link to section">#</a></h2>
+<h3 id="21-spurious-playboy-italia-companion-essay-claim-unverified-fortran-apl">2.1 Spurious <em>Playboy Italia</em> Companion-Essay Claim &amp; Unverified <code>FORTRAN / APL / PL1</code> Implementation Claim<a class="h-anchor" href="#21-spurious-playboy-italia-companion-essay-claim-unverified-fortran-apl" aria-label="Link to section">#</a></h3>
+<ul>
+<li>
+<p><strong>Exact Locus — <a href="./abominable-house-framing-notes.html"><code>Abominable_House_Framing_Notes.md</code></a> <code>L67</code> (Current):</strong></p>
+<blockquote>
+<p><code>- **IBM &amp; Italian *Playboy* (Feb. 1973):** Solicited in response to an **IBM** prompt asking whether a fiction story could be written with a computer, Calvino drafted *"L'incendio della casa abominevole"* manually on paper in Paris—publishing it in the February 1973 issue of Italian *Playboy* (pp. 58–63) alongside his essay on narrative combinatorics—before collaborating with computer scientist **Paul Braffort (1977)** at the Centre Pompidou (\</code>Atelier de Recherches Avancées`) on FORTRAN/APL/PL1 implementations.`</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Audit Ruling:</strong>
+  1. <strong>No companion essay in <em>Playboy Italia</em> (Feb.–Mar. 1973):</strong> <em>Playboy</em> [Italian edition], year II, no. 2–3 printed <strong>only</strong> the short story <em>&ldquo;L&rsquo;incendio della casa abominevole&rdquo;</em> (Costagliola d&rsquo;Abele 2024: 79). Calvino&rsquo;s theoretical account <em>&ldquo;Prose et anticombinatoire&rdquo;</em> was composed four years later for the 15 June 1977 Centre Pompidou A.R.T.A. session and first printed in <em>Atlas de littérature potentielle</em> (1981, pp. 319–331).
+  2. <strong>No verified <code>FORTRAN</code>, <code>APL</code>, or <code>PL/I</code> record for 1977 <code>SELEC1</code>/<code>SELEC2</code>:</strong> Neither Fournel (<em>Atlas</em> 1981: 298–302; <em>NMR</em> 2003: 182–183), Calvino (<em>Atlas</em> 1981: 319–331; <em>NMR</em> 2003: 183–187), Braffort (<em>Europe</em> 815, March 1997: 128–139), nor the surviving machine-output typescripts in BnF Arsenal (<code>Don Paul Braffort, 1, ff. 83–84</code>) identifies the programming language, compiler, or mainframe/minicomputer used at Orsay / Centre Pompidou A.R.T.A. for <code>SELEC1</code> and <code>SELEC2</code> (no source listing survives). <strong>APL</strong> is documented for later <strong>ALAMO</strong> (<em>Atelier de Littérature Assistée par la Mathématique et les Ordinateurs</em>, co-founded in 1981–1982 by Braffort and Jacques Roubaud) workshops, and <code>FORTRAN IV</code> in <code>PAE-04</code>&lsquo;s reading list (<a href="../paeleo/abominable-house/live/numbers.html#L145"><code>live/numbers.html:145, 260</code></a>) belongs solely to Alison Knowles and James Tenney&rsquo;s 1967 <em>The House of Dust</em>.</p>
+</li>
+<li>
+<p><strong>Line 67 (Drop-in Replacement for <code>Abominable_House_Framing_Notes.md</code>):</strong></p>
+</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>markdown</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>  - **IBM, Italian *Playboy* (Feb.–Mar. 1973), &amp; the 1977 Pompidou Experiment:** First pitched at the 8 November 1972 Oulipo luncheon (where François Le Lionnais suggested using electronic computers) and written in Paris in response to an **IBM** inquiry (**Esther Calvino 1995**; **Braffort 1997**; **Costagliola d&#x27;Abele 2024: 75–79**), Calvino&#x27;s short story *&quot;L&#x27;incendio della casa abominevole&quot;* appeared alone—without a companion theoretical essay—in the Italian edition of *Playboy*, year II, no. 2–3 (February–March 1973; cited as pp. 47–48, 58–60 by Costagliola d&#x27;Abele / D&#x27;Agostino and pp. 46–49 by Cronin 2017). Between 1975 and 15 June 1977, Calvino collaborated with Oulipo computer scientist **Paul Braffort** at Université Paris-Sud (Orsay) and the Centre Pompidou (`A.R.T.A.`) on the constraint-filtering programs `SELEC1` and `SELEC2` for *L&#x27;ordre dans le crime*, reported by **Calvino (1981: 319–331)** and **Braffort (1997: 128–139)** (preserved in **BnF Arsenal, `Don Paul Braffort, 1`, `ff. 53–84`**; the exact programming language and hardware of `SELEC1`/`SELEC2` remain unrecorded in surviving sources, whereas `APL` belongs to Braffort and Roubaud&#x27;s post-1981 `ALAMO` experiments).</code></pre></div>
+<h3 id="22-secondary-workspace-notes-to-qualify">2.2 Secondary Workspace Notes to Qualify<a class="h-anchor" href="#22-secondary-workspace-notes-to-qualify" aria-label="Link to section">#</a></h3>
+<ul>
+<li><a href="./zettle.html"><code>zettle.md</code></a> <code>L1055</code> (Current):<blockquote>
+<p><code>...and Paul Braffort's 1977 APL/Fortran implementation notes for *L'incendie de l'atelier de Paul Klee* (*La Bibliothèque Oulipienne*)...</code></p>
+</blockquote>
+</li>
+<li><strong>Drop-in Qualification:</strong> Replace with <code>...and the surviving dossier for Calvino and Braffort's 1977 *L'ordre dans le crime* / *L'incendie de la maison maudite* at BnF Arsenal (</code>Don Paul Braffort, 1, ff. 53–84<code>; note that</code>SELEC1<code>/</code>SELEC2<code>implementation language and source code do not survive, and APL belongs to later post-1981 ALAMO work)...</code></li>
+<li><a href="./pae04-scion-run.html"><code>pae04_abominable_house_scion_run.md</code></a> <code>L115</code> (Current):<blockquote>
+<p><code>methods: ["FORTRAN permutation", "80-column punch cards", "anticombinatorial constraint sieving"]</code></p>
+</blockquote>
+</li>
+<li><strong>Drop-in Qualification:</strong> <code>methods: ["FORTRAN IV stanza permutation (Knowles &amp; Tenney 1967 only)", "compatibility-matrix anticombinatorial sieving (SELEC1/SELEC2, language unrecorded)"]</code></li>
+</ul>
+<hr />
+<h2 id="3-pagination-discrepancies-archival-manuscript-provenance-bnf-arsenal">3. Pagination Discrepancies &amp; Archival Manuscript Provenance (<code>BnF Arsenal</code>)<a class="h-anchor" href="#3-pagination-discrepancies-archival-manuscript-provenance-bnf-arsenal" aria-label="Link to section">#</a></h2>
+<h3 id="exact-loci-drop-in-replacements-2">Exact Loci &amp; Drop-In Replacements<a class="h-anchor" href="#exact-loci-drop-in-replacements-2" aria-label="Link to section">#</a></h3>
+<h4 id="31-abominable-house-submission-draftmd-l144-abominable-house-framing-not">3.1 <a href="./abominable-house-submission-draft.html"><code>Abominable_House_Submission_Draft.md</code></a> <code>L144</code> &amp; <a href="./abominable-house-framing-notes.html"><code>Abominable_House_Framing_Notes.md</code></a> <code>L149</code> (and <a href="../read.html#L120"><code>read.html</code></a> <code>L120</code>)<a class="h-anchor" href="#31-abominable-house-submission-draftmd-l144-abominable-house-framing-not" aria-label="Link to section">#</a></h4>
+<ul>
+<li>
+<p><strong>Current Text (<code>Submission_Draft.md:144</code> / <code>Framing_Notes.md:149</code>):</strong></p>
+<blockquote>
+<p><code>- **Calvino, I.** (1973a). L'incendio della casa abominevole. *Playboy* [Italian edition], February 1973, pp. 58–63. English trans. T. Parks, "The Burning of the Abominable House," in *Numbers in the Dark and Other Stories* (1995), New York: Pantheon, pp. 156–169.</code></p>
+</blockquote>
+</li>
+<li>
+<p><strong>Audit Findings:</strong>
+  1. The Italian <em>Playboy</em> double issue is <strong>year II, no. 2–3 (February–March 1973)</strong>; published scholarship diverges between <strong>pp. 47–48, 58–60</strong> (Costagliola d&rsquo;Abele 2024: 79 n. 18 / D&rsquo;Agostino) and <strong>pp. 46–49</strong> (Cronin 2017: 69), whereas <code>"pp. 58–63"</code> is unverified.
+  2. Pages <strong><code>156–169</code></strong> belong to the <strong>UK edition</strong> (<strong>London: Jonathan Cape, 1995</strong>); the <strong>US edition</strong> (<strong>New York: Pantheon Books, 1995</strong>) is paginated <strong><code>pp. 176–189</code></strong>.
+  3. The French archival dossier at <strong>BnF, Bibliothèque de l&rsquo;Arsenal, Fonds Oulipo, <code>Don Paul Braffort, 1</code> (<code>ff. 53–84</code>)</strong> should be cited for the 1977/1981 French witnesses (including <code>ff. 53–61</code>, the 9 excised French continuation folios, and <code>ff. 64–77</code>, the hybrid autograph/typescript draft).</p>
+</li>
+<li>
+<p><strong>Drop-in Replacement (<code>Submission_Draft.md:144</code> &amp; <code>Framing_Notes.md:149</code>):</strong></p>
+</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>markdown</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>  - **Calvino, I.** (1973a). L&#x27;incendio della casa abominevole. *Playboy* [Italian edition], year II, no. 2–3 (February–March 1973) [cited as pp. 47–48, 58–60 in Costagliola d&#x27;Abele 2024: 79 n. 18 / D&#x27;Agostino; pp. 46–49 in Cronin 2017: 69; collected in *Prima che tu dica «Pronto»*, Milan: Mondadori, 1993, pp. 144–157, and *Romanzi e racconti*, vol. III, Milan: Mondadori, 1994, pp. 319–332, notes pp. 1242–1243]. English trans. T. Parks, &quot;The Burning of the Abominable House,&quot; in *Numbers in the Dark and Other Stories*, London: Jonathan Cape, 1995, pp. 156–169 (US ed., New York: Pantheon Books, 1995, pp. 176–189). French archival dossier in BnF, Bibliothèque de l&#x27;Arsenal, Fonds Oulipo, `Don Paul Braffort, 1`, `ff. 53–84` (`ark:/12148/cc98168h/ca19869274`; collated in Costagliola d&#x27;Abele, *Chroniques italiennes web*, 47(2), 2024, pp. 73–86).</code></pre></div>
+<h4 id="32-claimsmd-l9-l10-toolsclaimsjson-l2-l15">3.2 <a href="./claims.html"><code>CLAIMS.md</code></a> (<code>L9</code>, <code>L10</code>) &amp; <a href="../tools/claims.json#L2"><code>tools/claims.json</code></a> (<code>L2</code>, <code>L15</code>)<a class="h-anchor" href="#32-claimsmd-l9-l10-toolsclaimsjson-l2-l15" aria-label="Link to section">#</a></h4>
+<ul>
+<li>
+<p><strong>Current Text (<code>CLAIMS.md:9–10</code>):</strong></p>
+<blockquote>
+<p><code>| C14 | Calvino's narrator misprints 12^12 = 8,916,100,448,256 across editions (8,874,296,672,256 in English text; 874,296,672,256 on numbers.html). *Submission Draft §1; live/numbers.html* | **open** | Submission Draft §1 notes both variants against exact BigInt 12^12 = 8,916,100,448,256; printed Pantheon 1995 page 161 and Feb 1973 Playboy p. 61 remain to be Sight-checked for exact digit typography. | Check printed Pantheon (1995) p. 161 and Italian Playboy (1973) p. 61. |</code><br />
+<code>| C01 | IBM asked how far a story could be written with a computer (Paris, 1973), and the story first appeared in the Italian edition of Playboy that year. *Submission Draft §1, §4* | **supported** | Esther Calvino's 1995 introduction to Numbers in the Dark and Paul Braffort's Oulipo account ('Prose and Anticombinatorics', 1977 [1998]) both document the 1973 IBM commission and the February 1973 Italian Playboy publication, now cited inline at §1. | Inspect physical February 1973 Italian Playboy pagination (pp. 58–63) if preparing a facsimile plate. |</code></p>
+</blockquote>
+</li>
+<li>
+<p><strong>Drop-in Replacement for <a href="../tools/claims.json#L2"><code>tools/claims.json</code></a> <code>L2</code> and <code>L15</code> (regenerating <code>CLAIMS.md:9–10</code> via <code>python3 tools/build_index.py</code>):</strong></p>
+</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>json</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>   {&quot;id&quot;:&quot;C01&quot;,&quot;claim&quot;:&quot;IBM asked how far a story could be written with a computer (Paris, 1972–1973), and the story first appeared in the Italian edition of Playboy in Feb.–Mar. 1973.&quot;,&quot;where&quot;:&quot;Submission Draft §1, §4&quot;,&quot;status&quot;:&quot;supported&quot;,&quot;evidence&quot;:&quot;Documented in Esther Calvino&#x27;s 1995 introduction to Numbers in the Dark, Mario Barenghi&#x27;s Meridiani note (Romanzi e racconti III, 1994, p. 1242), Paul Braffort&#x27;s retrospective (&#x27;L&#x27;ordre dans le crime : une expérience cybernétique avec Italo Calvino&#x27;, Europe no. 815, March 1997, pp. 128–139), and Costagliola d&#x27;Abele&#x27;s archival study of BnF Arsenal Don Paul Braffort 1, ff. 53–84 (2024: 75–83), alongside Calvino&#x27;s 1977 Pompidou report &#x27;Prose et anticombinatoire&#x27; (Atlas de littérature potentielle, 1981, pp. 319–331).&quot;,&quot;next&quot;:&quot;Sight-check physical Playboy Italia year II, no. 2–3 (Feb.–Mar. 1973) to resolve scholarly pagination discrepancy (pp. 47–48, 58–60 per Costagliola d&#x27;Abele / D&#x27;Agostino vs. pp. 46–49 per Cronin 2017).&quot;},</code></pre></div>
+<div class="md-code-wrap"><div class="md-code-bar"><span>json</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>   {&quot;id&quot;:&quot;C14&quot;,&quot;claim&quot;:&quot;Calvino&#x27;s narrator misprints 12^12 = 8,916,100,448,256 across editions (8,874,296,672,256 in Italian/English text; 8,874,296,662,256 in 1981 Atlas / 2003 NMR p. 184; 874,296,672,256 online/Wikipedia).&quot;,&quot;where&quot;:&quot;Submission Draft §1; live/numbers.html&quot;,&quot;status&quot;:&quot;open&quot;,&quot;evidence&quot;:&quot;Exact BigInt 12^12 = 8,916,100,448,256; Jonathan Cape 1995 p. 157 prints 8,874,296,672,256 and Atlas 1981 / NMR 2003 p. 184 prints 8,874,296,662,256; physical Playboy Italia year II no. 2–3 (Feb.–Mar. 1973) and US Pantheon 1995 (pp. 176–189) remain to be sight-checked.&quot;,&quot;next&quot;:&quot;Sight-check physical Playboy Italia (Feb.–Mar. 1973) and Pantheon (1995, p. 177) for exact digit typography.&quot;}</code></pre></div>
+<hr />
+<h2 id="4-quantitative-architectural-clarifications">4. Quantitative &amp; Architectural Clarifications<a class="h-anchor" href="#4-quantitative-architectural-clarifications" aria-label="Link to section">#</a></h2>
+<h3 id="41-fixed-alphabetical-chronology-pae-04-address-space-vs-arrayhtml-root">4.1 Fixed Alphabetical Chronology (<code>PAE-04</code> Address Space) vs. <code>array.html</code> <code>ROOT</code> Rotation<a class="h-anchor" href="#41-fixed-alphabetical-chronology-pae-04-address-space-vs-arrayhtml-root" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Exact Code &amp; Text Loci Verified:</strong></li>
+<li><a href="../paeleo/abominable-house/live/ledger.js#L3"><code>paeleo/abominable-house/live/ledger.js</code></a> <code>L3</code> &amp; <code>L99–101</code>: <code>ORDER=['blackmail','drugging','incitement','knifing','prostitution','gun','tying','assault','seduction','slander','snooping','strangling']</code>; <code>run(film)</code> maps <code>k = 0..11</code> strictly in that locked index sequence.</li>
+<li><a href="../paeleo/abominable-house/live/numbers.html#L89"><code>paeleo/abominable-house/live/numbers.html</code></a> <code>L89</code>: <code>&lt;p&gt;&lt;b&gt;Order.&lt;/b&gt; The index is alphabetical, so the copybook does not say which deed came first. The film plays them in index order; the five rules here do not depend on order.&lt;/p&gt;</code></li>
+<li><a href="../paeleo/abominable-house/live/array.html#L69"><code>paeleo/abominable-house/live/array.html</code></a> <code>L69, L179, L258–260, L786</code>: <code>permOrder()</code> places <code>S.aRoot</code> at depth 0 of the quadtree address slice, and <code>leafFilm(permOrder(), S.aPath)</code> restores canonical <code>film[0..11]</code> before calling <code>recompute()</code>.</li>
+<li>
+<p><a href="./abominable-house-submission-draft.html"><code>Abominable_House_Submission_Draft.md</code></a> <code>L108</code> (Current):
+    &gt; <code>- **Lens 1 — The Exact Address Map (\</code>array.html#address`):<strong> Places every one of the $12^{12}$ films at an exact position with </strong>zero sampling<strong> inside a recursive $4 \times 3$ grid (`4` doers × `3` victims across twelve levels), colored by exact rule-survival or policy-payout shares (`50/63 = 79.37%` for Widow Roessler&rsquo;s life policy), equipped with </strong>deed re-rooting<strong> (turning <em>&ldquo;Ogiva strangles the widow&rdquo;</em> from scattered dust when strangling is innermost into one solid block when strangling is outermost), </strong>132 single-deed Hamming neighbours**, and exact `BigInt` query counts.`</p>
+</li>
+<li>
+<p><strong>Drop-in Replacement for <code>Abominable_House_Submission_Draft.md:108</code> (and corresponding <code>read.html:86</code>):</strong></p>
+</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>markdown</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>  - **Lens 1 — The Exact Address Map (`array.html#address`):** Places every one of the $12^{12}$ casting assignments at an exact position with **zero sampling** inside a recursive $4 \times 3$ grid (`4` doers × `3` victims across twelve levels; causal execution chronology in `ledger.js` is held fixed to Parks&#x27;s twelve-slot index order, leaving the $12! = 479,001,600$ chronological permutation axis $S_{12}$—exact joint `BigInt` space $12! \times 12^{12} = 4,270,826,380,475,341,209,600$—for separate temporal variation). Colored by exact rule-survival or policy-payout shares (`50/63 = 79.37%` for Widow Roessler&#x27;s life policy), the map is equipped with **inspection-tree deed re-rooting** (`ROOT`, which rotates hierarchical coordinate slicing so *&quot;Ogiva strangles the widow&quot;* coalesces from scattered dust into one solid block without altering causal execution order), **132 single-deed Hamming neighbours**, and exact `BigInt` query counts.</code></pre></div>
+<ul>
+<li><strong>Drop-in Clarification for <code>paeleo/abominable-house/live/numbers.html:89</code>:</strong></li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>html</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>  &lt;p&gt;&lt;b&gt;Order.&lt;/b&gt; The copybook’s index is alphabetical because its page numbers burned away, leaving &lt;span class=&quot;num&quot;&gt;12! = 479,001,600&lt;/span&gt; possible chronological orders (&lt;span class=&quot;num&quot;&gt;12! × 12&lt;sup&gt;12&lt;/sup&gt; = 4,270,826,380,475,341,209,600&lt;/span&gt; ordered histories). &lt;code&gt;PAE-04&lt;/code&gt;’s 12-digit film address fixes causal playback to Parks’s index order (and &lt;code&gt;array.html&lt;/code&gt;’s &lt;code&gt;ROOT&lt;/code&gt; control rotates tree-inspection order only); the story’s five static rules do not depend on chronological order, whereas sequential ledger survival and rope locks do.&lt;/p&gt;</code></pre></div>
+<hr />
+<h3 id="42-screened-cut-1541585241617-0596-bound-widow-contradiction-dual-resolu">4.2 Screened Cut <code>#1541585241617</code> (<code>0.596</code>) Bound-Widow Contradiction &amp; Dual Resolution<a class="h-anchor" href="#42-screened-cut-1541585241617-0596-bound-widow-contradiction-dual-resolu" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Exact Code &amp; Text Loci Verified:</strong></li>
+<li><a href="./abominable-house-submission-draft.html"><code>Abominable_House_Submission_Draft.md</code></a> <code>L98</code> (<code>read.html:82</code>): <code>...for MCTS lookahead (*The Most Likely Story*, film 1,541,585,241,617, 3 min 23 s)...</code></li>
+<li>Also hardcoded as default screening address in <a href="../paeleo/abominable-house/index.html#L135"><code>paeleo/abominable-house/index.html</code></a> <code>L135</code>, <a href="../paeleo/abominable-house/live/film.html#L664"><code>live/film.html</code></a> <code>L664, L695</code>, <a href="../paeleo/abominable-house/live/guide.html#L157"><code>live/guide.html</code></a> <code>L147–160, L664</code>, and <a href="../paeleo/abominable-house/live/array.html#L121"><code>live/array.html</code></a> <code>L121</code>.</li>
+<li>
+<p>Verified against <a href="../paeleo/abominable-house/live/ledger.js#L71"><code>live/ledger.js</code></a> <code>L71–72, L92</code> &amp; <code>story.js</code>: <code>#1541585241617</code> decodes to <code>[2,0,10,9,2,9,9,4,0,10,9,5]</code> (<code>STORY.score = 0.59635</code> / <code>0.596</code>). At <code>VII Tying</code> (<code>k=6</code>), <code>O→R</code> sets <code>tiedUntil.R = 9</code>; at <code>IX Seduction</code> (<code>k=8 &lt; 9</code>), Widow Roessler acts while still bound (<code>R→B</code>), recording <code>impossible: [{k: 8, who: 'R', why: 'tied'}]</code>. Among its <code>132</code> single-deed Hamming-1 neighbors, <code>28</code> score higher, led by <strong><code>#1541584246289</code></strong> (<code>VII: B→O</code>, <code>STORY.score = 0.79139</code> / <code>0.791</code>, <code>0</code> contradictions); alternatively, keeping the exact casting <code>#1541585241617</code> and permuting chronology so <strong><code>IX</code> executes before <code>VII</code></strong> yields <strong><code>0</code> contradictions</strong>.</p>
+</li>
+<li>
+<p><strong>Drop-in Replacement for <code>Abominable_House_Submission_Draft.md:98</code> (and <code>read.html:82</code>):</strong></p>
+</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>markdown</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>  4. **BDI, Hassabis Constructive Memory, and Park&#x27;s Reflection Stream:** Classical **Belief–Desire–Intention (BDI)** committed plans (**Bratman 1987**; **Rao and Georgeff 1995**) are paired with **Demis Hassabis&#x27;s** thesis on constructive episodic simulation (**Hassabis et al. 2007, 2017**; **Vezhnevets et al. 2023**) for MCTS lookahead (*The Most Likely Story*, `film 1,541,585,241,617`, `3 min 23 s`, believability `0.596`—an instructive soft-heuristic specimen in which Widow Roessler acts while still bound at Deed IX after Ogiva ties her at Deed VII, a contradiction cleared either by the single-deed Hamming-1 casting repair `film 1,541,584,246,289` at `VII: B→O`, believability `0.791`, or by permuting chronology so `IX` precedes `VII`) and **Joon Sung Park et al.&#x27;s (2023)** timestamped **Observation / Reflection / Plan** stream (triggering syntheses when accumulated importance reaches `14`), structured compatibly with **GOLEM** belief states (**Pianzola et al. 2025: 200–203**). Pressing **`T ZERO`** triggers a Genettean descriptive pause (**Yeager 2025: 558–560**), displaying all twelve counterfactual branches.</code></pre></div>
+<hr />
+<h3 id="43-numbershtmls-5112676800-degree-balance-vs-calvinos-full-aesthetic-sym">4.3 <code>numbers.html</code>&lsquo;s <code>5,112,676,800</code> Degree-Balance vs. Calvino&rsquo;s Full Aesthetic Symmetry (<code>746,496</code>)<a class="h-anchor" href="#43-numbershtmls-5112676800-degree-balance-vs-calvinos-full-aesthetic-sym" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Exact Loci Verified:</strong></li>
+<li><a href="../paeleo/abominable-house/live/numbers.html#L99"><code>paeleo/abominable-house/live/numbers.html</code></a> <code>L99</code>:
+    &gt; <code>&lt;aside class="side"&gt;&lt;p&gt;&lt;b&gt;How the aesthetic count is exact.&lt;/b&gt; A balanced story is a 4 × 4 table of how many times each tenant did something to each other (no diagonal), with every row and column summing to 3. There are 138 such tables. Each table can be ordered in 12! / (product of its cells’ factorials) ways. The sum is 5,112,676,800.&lt;/p&gt;&lt;/aside&gt;</code></li>
+<li><a href="../paeleo/abominable-house/live/numbers.html#L205"><code>paeleo/abominable-house/live/numbers.html</code></a> <code>L205</code> (and <code>L165, L176</code>):
+    &gt; <code>['aesthetic','each tenant commits three deeds and suffers three','Calvino’s symmetry',sym,'exact'],</code></li>
+<li>
+<p>Also echoed in <a href="../paeleo/abominable-house/paper.html#L219"><code>paeleo/abominable-house/paper.html:219</code></a>, <a href="../paeleo/abominable-house/index.html#L180"><code>paeleo/abominable-house/index.html:180</code></a>, and <a href="../paeleo/abominable-house/whole-house.html#L184"><code>paeleo/abominable-house/whole-house.html:184</code></a>.</p>
+</li>
+<li>
+<p><strong>Mathematical &amp; Philological Explanation:</strong>
+  <code>5,112,676,800</code> counts 12-slot sequences in which each of the 4 tenants commits 3 deeds and suffers 3 deeds <strong>allowing repeated perpetrator–victim pairs</strong> across the 138 zero-diagonal <span class="md-math">4 ×  4</span> integer matrices with row/column sums equal to 3 (matching the partial symmetry enforced by <code>SELEC2</code> in <em>NMR</em> 2003: 186–187). In <em>&ldquo;Prose et anticombinatoire&rdquo;</em> (<em>Atlas</em> 1981: 326–328; <em>NMR</em> 2003: 185–186), however, Calvino&rsquo;s <strong>full Esthetic Constraints</strong> group the 12 deeds into <strong>4 objective classes of 3 deeds each</strong> (<em>appropriation of will</em>, <em>appropriation of a secret</em>, <em>sexual appropriation</em>, <em>murder</em>) and require:
+  1. Non-self pairs (<span class="md-math">A \neq V</span>);
+  2. Each tenant perpetrates 3 actions (<strong>one on each of the 3 others</strong>) and suffers 3 actions (<strong>one from each of the 3 others</strong>)—using all 12 distinct directed pairs <strong>once each</strong>;
+  3. Each tenant&rsquo;s 3 perpetrated actions belong to <strong>3 different objective classes</strong>, and their 3 suffered actions belong to <strong>3 different objective classes</strong>;
+  4. <strong>No within-class commutativity</strong> (<code>X→Y</code> and <code>Y→X</code> never appear in the same 3-deed class).<br />
+  There are <code>32</code> valid unordered 3-pair sets per class, <code>576</code> ordered partitions of the 12 directed pairs into the 4 objective classes, and <span class="md-math">(3!)<sup>4</sup> = 1,296</span> assignments of the 3 pairs to the 3 labeled deeds within each class, yielding <strong><code>576 × 1,296 = 746,496</code></strong> castings (<code>0.00000837%</code> of <span class="md-math">12<sup>12</sup></span>).</p>
+</li>
+<li>
+<p><strong>Drop-in Replacement for <code>paeleo/abominable-house/live/numbers.html:99</code>:</strong></p>
+</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>html</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>  &lt;aside class=&quot;side&quot;&gt;&lt;p&gt;&lt;b&gt;Two exact symmetry counts: 5,112,676,800 vs. 746,496.&lt;/b&gt; Allowing repeated pairs, a degree-balanced story (&lt;code&gt;SELEC2&lt;/code&gt;) is one of 138 zero-diagonal 4 × 4 tables whose rows and columns sum to 3; ordering each in 12! / (product of cell factorials) ways gives &lt;span class=&quot;num&quot;&gt;5,112,676,800&lt;/span&gt;. Imposing Calvino’s full &lt;i&gt;Prose et anticombinatoire&lt;/i&gt; aesthetic rules—each of the 12 pairs used once across four 3-deed classes, one per class done and suffered, with no within-class reversal—leaves &lt;span class=&quot;num&quot;&gt;576 × (3!)&lt;sup&gt;4&lt;/sup&gt; = 746,496&lt;/span&gt; castings.&lt;/p&gt;&lt;/aside&gt;</code></pre></div>
+<ul>
+<li><strong>Drop-in Replacement for <code>paeleo/abominable-house/live/numbers.html:205</code> (adding the exact <code>746,496</code> row beside <code>5,112,676,800</code>):</strong></li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>javascript</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>   [&#x27;aesthetic (degree balance)&#x27;,&#x27;each tenant commits 3 deeds and suffers 3 (repeated pairs allowed)&#x27;,&#x27;SELEC2 degree symmetry&#x27;,sym,&#x27;exact&#x27;],
+   [&#x27;aesthetic (full 4-class bijection)&#x27;,&#x27;all 12 pairs used once across four 3-deed classes; 3 distinct classes done/suffered; no intra-class X↔Y&#x27;,&#x27;Calvino’s full symmetry&#x27;,746496,&#x27;exact&#x27;],</code></pre></div>
+<p><em>(And in <code>paper.html:219</code>, <code>index.html:180</code>, and <code>whole-house.html:184</code>, update the row label from <code>"Calvino's symmetry, three deeds done and three suffered each"</code> to <code>"Degree-balanced symmetry (three done, three suffered each, repeated pairs allowed; Calvino's full 4-class pair-bijective symmetry leaves 746,496)"</code>.)</em></p>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./oulipopo-burned-houseessay.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">François Le Lionnais, the Oulipopo, and Calvino’s Burned House: Mental Film, Anticombinatorics, and the Unfinished L’ordre dans le crime</div></a><a class="pager-card" href="./oulipopo-burned-houseverification-report.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Independent Cold Verification Report — François Le Lionnais, the Oulipopo, and Calvino’s Burned House</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

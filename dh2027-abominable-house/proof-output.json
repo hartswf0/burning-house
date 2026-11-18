@@ -1,0 +1,390 @@
+{
+  "runtime": "v23.6.0",
+  "hashes": {
+    "kit.js": "32485768b649cccea9d441d16762a50405f9120456762b46480ead04930dd4b5",
+    "ledger.js": "af09d91bf71d124468d0f732f267854232a0341244f793d3f3bcdf66d07ade31",
+    "story.js": "e340c0bbc83579baa632503fa0fb746122b920546ff59cbf8a9a94b9a4edc842",
+    "agents.js": "8f476b139dc06b0d1e82659e6f9ea4bff60e0e6b0d56e1fb508a34307d285807",
+    "crossed.js": "31d01cadb96f15d2b4e3edd775fdfa751c7e7cc7ba46e4af67c9351211795456",
+    "policies.html": "9f0cbd3960c7fcd544884c256e0c81cadc2d8332d240ea9351b081dc59910ee9",
+    "deeds/09-seduction.js": "dbb99dd3785f89e781d783c83ce2b8f43b302e74292158732826bec04213f4f0"
+  },
+  "fanDistIX": {
+    "roesslerBelindoBefore": 0.0005709351941390517,
+    "threeTiedPairsBefore": 0.0013307183466908306,
+    "ogivaInigoBefore": 0.22992144514855983,
+    "ogivaInigoAfter": 0.23022781352393462
+  },
+  "replay": [
+    {
+      "address": "1541585241617",
+      "tying": {
+        "k": 6,
+        "deed": "tying",
+        "A": "O",
+        "V": "R"
+      },
+      "beforeIX": {
+        "tiedUntil": {
+          "R": 9
+        },
+        "Roessler": [
+          "coins",
+          "emptied",
+          "torn",
+          "rope",
+          "gag"
+        ]
+      },
+      "deedIX": {
+        "k": 8,
+        "deed": "seduction",
+        "A": "R",
+        "V": "B"
+      },
+      "frameIX": {
+        "k": 8,
+        "site": "bedroom",
+        "light": 2,
+        "lightName": "by a lamp",
+        "material": "flower",
+        "inhabitants": [
+          "I"
+        ],
+        "dark": false,
+        "found": [
+          {
+            "who": "R",
+            "k": 7,
+            "mat": "curtain"
+          }
+        ]
+      },
+      "ogivaKnowAfterIX": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6
+      ],
+      "ogivaKnowAfterXI": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        9,
+        10,
+        8,
+        7
+      ],
+      "flags": [
+        {
+          "k": 8,
+          "who": "R",
+          "why": "tied"
+        }
+      ],
+      "modelBelievability": 0.5963497467016876
+    },
+    {
+      "address": "1541585260625",
+      "tying": {
+        "k": 6,
+        "deed": "tying",
+        "A": "O",
+        "V": "R"
+      },
+      "beforeIX": {
+        "tiedUntil": {
+          "R": 9
+        },
+        "Roessler": [
+          "coins",
+          "emptied",
+          "torn",
+          "rope",
+          "gag"
+        ]
+      },
+      "deedIX": {
+        "k": 8,
+        "deed": "seduction",
+        "A": "O",
+        "V": "I"
+      },
+      "frameIX": {
+        "k": 8,
+        "site": "bedroom",
+        "light": 2,
+        "lightName": "by a lamp",
+        "material": "flower",
+        "inhabitants": [
+          "B"
+        ],
+        "dark": false,
+        "found": [
+          {
+            "who": "O",
+            "k": 7,
+            "mat": "curtain"
+          }
+        ]
+      },
+      "ogivaKnowAfterIX": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        8,
+        7
+      ],
+      "ogivaKnowAfterXI": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6,
+        8,
+        7,
+        9,
+        10
+      ],
+      "flags": [],
+      "modelBelievability": 0.788462500982251
+    }
+  ],
+  "branchesAtIX": [
+    {
+      "pairDigit": 0,
+      "actor": "R",
+      "victim": "B",
+      "flags": [
+        {
+          "k": 8,
+          "who": "R",
+          "why": "tied"
+        }
+      ],
+      "address": "1541585241617",
+      "filmRuleWeight": 1,
+      "widowVoidDeedsAtF1": [
+        4
+      ],
+      "widowAliveAfterIV": true
+    },
+    {
+      "pairDigit": 1,
+      "actor": "R",
+      "victim": "I",
+      "flags": [
+        {
+          "k": 8,
+          "who": "R",
+          "why": "tied"
+        }
+      ],
+      "address": "1541585243345",
+      "filmRuleWeight": 1,
+      "widowVoidDeedsAtF1": [
+        4
+      ],
+      "widowAliveAfterIV": true
+    },
+    {
+      "pairDigit": 2,
+      "actor": "R",
+      "victim": "O",
+      "flags": [
+        {
+          "k": 8,
+          "who": "R",
+          "why": "tied"
+        }
+      ],
+      "address": "1541585245073",
+      "filmRuleWeight": 1,
+      "widowVoidDeedsAtF1": [
+        4
+      ],
+      "widowAliveAfterIV": true
+    },
+    {
+      "pairDigit": 3,
+      "actor": "B",
+      "victim": "R",
+      "flags": [],
+      "address": "1541585246801",
+      "filmRuleWeight": 1,
+      "widowVoidDeedsAtF1": [
+        4
+      ],
+      "widowAliveAfterIV": true
+    },
+    {
+      "pairDigit": 4,
+      "actor": "B",
+      "victim": "I",
+      "flags": [],
+      "address": "1541585248529",
+      "filmRuleWeight": 1,
+      "widowVoidDeedsAtF1": [
+        4
+      ],
+      "widowAliveAfterIV": true
+    },
+    {
+      "pairDigit": 5,
+      "actor": "B",
+      "victim": "O",
+      "flags": [],
+      "address": "1541585250257",
+      "filmRuleWeight": 1,
+      "widowVoidDeedsAtF1": [
+        4
+      ],
+      "widowAliveAfterIV": true
+    },
+    {
+      "pairDigit": 6,
+      "actor": "I",
+      "victim": "R",
+      "flags": [],
+      "address": "1541585251985",
+      "filmRuleWeight": 1,
+      "widowVoidDeedsAtF1": [
+        4
+      ],
+      "widowAliveAfterIV": true
+    },
+    {
+      "pairDigit": 7,
+      "actor": "I",
+      "victim": "B",
+      "flags": [],
+      "address": "1541585253713",
+      "filmRuleWeight": 1,
+      "widowVoidDeedsAtF1": [
+        4
+      ],
+      "widowAliveAfterIV": true
+    },
+    {
+      "pairDigit": 8,
+      "actor": "I",
+      "victim": "O",
+      "flags": [],
+      "address": "1541585255441",
+      "filmRuleWeight": 1,
+      "widowVoidDeedsAtF1": [
+        4
+      ],
+      "widowAliveAfterIV": true
+    },
+    {
+      "pairDigit": 9,
+      "actor": "O",
+      "victim": "R",
+      "flags": [],
+      "address": "1541585257169",
+      "filmRuleWeight": 1,
+      "widowVoidDeedsAtF1": [
+        4
+      ],
+      "widowAliveAfterIV": true
+    },
+    {
+      "pairDigit": 10,
+      "actor": "O",
+      "victim": "B",
+      "flags": [],
+      "address": "1541585258897",
+      "filmRuleWeight": 1,
+      "widowVoidDeedsAtF1": [
+        4
+      ],
+      "widowAliveAfterIV": true
+    },
+    {
+      "pairDigit": 11,
+      "actor": "O",
+      "victim": "I",
+      "flags": [],
+      "address": "1541585260625",
+      "filmRuleWeight": 1,
+      "widowVoidDeedsAtF1": [
+        4
+      ],
+      "widowAliveAfterIV": true
+    }
+  ],
+  "policy": {
+    "settings": {
+      "q": 0,
+      "ars": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "broad": false,
+      "f": 1,
+      "allWeights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "filmRules": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "all": {
+      "numerator": "7492001071104",
+      "denominator": "8916100448256",
+      "ratio": "121/144",
+      "pay": 0.8402777777777778
+    },
+    "sameVictimRuleAlone": {
+      "ratio": "5/6 (110/132)",
+      "pay": 0.8333333333333334
+    },
+    "otherFourRulesOnly": {
+      "ratio": "64/81",
+      "pay": 0.7901234567901234
+    },
+    "fiveRules": {
+      "numerator": "2113628774400",
+      "denominator": "2663172255744",
+      "ratio": "50/63",
+      "pay": 0.7936507936507937
+    },
+    "independentSevenSlotCount": {
+      "allowed": 10702692,
+      "voided": 2208492
+    }
+  }
+}

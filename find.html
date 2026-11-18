@@ -1,13 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<title>Find</title>
+<title>Find · burning-house Universal Search &amp; Address Resolver</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Search every card, journal entry, document section, claim and file in the burning-house repository, with links between them.">
+<meta name="description" content="Search every DH2027 manuscript, reproducible claim (CL-01..CL-14 &amp; C01..C15), canonical film specimen, zettel card, journal entry, paper section, and file in burning-house — or decode any 12^12 film address.">
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-/* Layout: no page scroll. Search and filters on top; results and the opened item each scroll inside their own pane (stacked on a phone, side by side on a desk). */
-:root{--bg:#fdf8f2;--surface:#f6efe5;--elev:#ede4d6;--ink:#131311;--body:#28241f;--muted:#6b6156;--line:#e0d5c4;--acc:#a85f08;--bad:#a3321f;--ok:#3f6b4a;--mark:#ffe08a;
+/* Layout: no page scroll. Search and filters on top; results and the opened item each scroll inside their own pane. */
+:root{--bg:#fdf8f2;--surface:#f6efe5;--elev:#ede4d6;--ink:#131311;--body:#28241f;--muted:#6b6156;--line:#e0d5c4;--acc:#a85f08;--bad:#a3321f;--ok:#2f6844;--mark:#ffe08a;
  --serif:'Newsreader','Iowan Old Style','Palatino Linotype',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16130f;--surface:#1f1b16;--elev:#2a251e;--ink:#f1e9dc;--body:#ddd3c3;--muted:#a3978a;--line:#39322a;--acc:#e8a244;--bad:#ec7a63;--ok:#8fc49c;--mark:#6b5200;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#16130f;--surface:#1f1b16;--elev:#2a251e;--ink:#f1e9dc;--body:#ddd3c3;--muted:#a3978a;--line:#39322a;--acc:#e8a244;--bad:#ec7a63;--ok:#8fc49c;--mark:#6b5200;color-scheme:dark}
@@ -17,82 +17,385 @@ body{background:var(--bg);color:var(--body);font:16px/1.5 var(--serif);display:g
 header{padding:10px 16px 8px;border-bottom:1px solid var(--line);display:grid;gap:8px}
 .row{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center}
 h1{font:600 22px/1 var(--serif);color:var(--ink);margin:0}
-.links{font:12px var(--mono);margin-left:auto;display:flex;gap:12px}.links a{color:var(--muted)}
-#q{flex:1 1 220px;font:17px var(--serif);padding:8px 10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);min-width:0}
+.links{font:12px var(--mono);margin-left:auto;display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center}
+.links a{color:var(--muted);text-decoration:none}
+.links a:hover,.links a:focus-visible{color:var(--ink);text-decoration:underline}
+.links a.hub-pill{color:var(--ink);border:1px solid var(--ink);padding:2px 7px;background:var(--surface);font-weight:500}
+.kbd-hint{font:11px var(--mono);color:var(--muted);display:none}
+@media (min-width:720px){.kbd-hint{display:inline}}
+kbd{font:500 10.5px var(--mono);border:1px solid var(--line);background:var(--surface);padding:1px 5px;color:var(--ink)}
+#q{flex:1 1 240px;font:17px var(--serif);padding:8px 11px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);min-width:0}
 #q:focus-visible,button:focus-visible,a:focus-visible,.res:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chips button{font:500 11.5px var(--mono);color:var(--ink);background:transparent;border:1px solid var(--muted);padding:5px 9px;cursor:pointer}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chips button{font:500 11.5px var(--mono);color:var(--ink);background:transparent;border:1px solid var(--muted);padding:4px 8px;cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chips button span{color:inherit;opacity:.65;margin-left:5px}
+.quick-try{font:11px var(--mono);color:var(--muted);margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.quick-try button{font:11px var(--mono);color:var(--acc);background:transparent;border:1px dashed var(--line);padding:2px 6px;cursor:pointer}
+.quick-try button:hover{border-color:var(--acc);background:var(--surface)}
 main{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1.15fr);min-height:0}
 #list{overflow:auto;border-bottom:1px solid var(--line)}
 #detail{overflow:auto;padding:14px 16px 40px;background:var(--surface)}
 .res{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:9px 16px;cursor:pointer;color:inherit;font:inherit}
+.res:hover{background:rgba(168,95,8,.05)}
 .res[aria-current="true"]{background:var(--elev)}
 .res .k{font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-right:8px}
 .res b{font:600 16px/1.25 var(--serif);color:var(--ink)}
 .res p{margin:2px 0 0;font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 mark{background:var(--mark);color:inherit;padding:0 1px}
 #count{font:12px var(--mono);color:var(--muted)}
-#detail h2{font:600 24px/1.15 var(--serif);color:var(--ink);margin:2px 0 6px;text-wrap:balance;max-width:30em}
+#detail h2{font:600 24px/1.15 var(--serif);color:var(--ink);margin:2px 0 6px;text-wrap:balance;max-width:32em}
 #detail .meta{font:12px/1.5 var(--mono);color:var(--muted);margin:0 0 12px;overflow-wrap:anywhere}
-#detail h3{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 3px}
-#detail p{margin:0 0 8px;max-width:38em;white-space:pre-wrap}
+#detail h3{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+#detail p{margin:0 0 8px;max-width:40em;white-space:pre-wrap}
 #detail a{color:var(--acc)}
 .pill{font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--ink);padding:1px 6px;color:var(--ink);white-space:nowrap}
-.pill.unsupported,.pill.conflicting{border-color:var(--bad);color:var(--bad)}.pill.open{border-style:dashed}
-.pill.supported,.pill.measured,.pill.resolved{border-color:var(--ok);color:var(--ok)}
+.pill.unsupported,.pill.conflicting{border-color:var(--bad);color:var(--bad)}
+.pill.open,.pill.open_boundary{border-style:dashed;border-color:var(--acc);color:var(--acc)}
+.pill.supported,.pill.measured,.pill.resolved,.pill.reproduced{border-color:var(--ok);color:var(--ok)}
 ul.refs{margin:0;padding-left:18px}ul.refs li{margin-bottom:3px;font-size:15px}
-.open-a{display:inline-block;font:500 12px var(--mono);border:1.5px solid var(--ink);color:var(--ink)!important;text-decoration:none;padding:5px 9px;margin:4px 0 6px}
-@media (min-width:880px){main{grid-template-rows:none;grid-template-columns:minmax(300px,1fr) minmax(0,1.5fr)}#list{border-bottom:0;border-right:1px solid var(--line)}#detail{padding:20px 26px 60px}}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.open-a{display:inline-block;font:500 12px var(--mono);border:1.5px solid var(--ink);color:var(--ink)!important;background:var(--bg);text-decoration:none;padding:5px 10px}
+.open-a.primary{background:var(--ink);color:var(--bg)!important}
+.open-a:hover{opacity:.88}
+.addr-box{border:1.5px solid var(--acc);background:var(--bg);padding:12px 14px;margin:0 0 16px;max-width:44em}
+.addr-box .addr-kicker{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+.addr-box .addr-title{font:600 18px/1.2 var(--serif);color:var(--ink);margin:0 0 6px}
+.addr-box .addr-meta{font:12px/1.5 var(--mono);color:var(--muted);margin-bottom:8px}
+.deed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:4px 10px;font:11.5px/1.4 var(--mono);padding:8px 10px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
+.deed-grid span b{color:var(--ink)}
+@media (min-width:880px){main{grid-template-rows:none;grid-template-columns:minmax(320px,1fr) minmax(0,1.5fr)}#list{border-bottom:0;border-right:1px solid var(--line)}#detail{padding:20px 26px 60px}}
 </style></head><body>
 <header>
- <div class="row"><h1>Find</h1><span id="count"></span><div class="links"><a href="./">Home</a><a href="docs/index.html">Reading Room</a><a href="read.html">Read the paper</a><a href="paeleo/abominable-house/index.html">PAE-04</a><a href="vtx01_build/viewer/index.html">VTX-0.1</a></div></div>
- <div class="row"><input id="q" type="search" placeholder="Search cards, entries, sections, claims, files" aria-label="Search" autocomplete="off"></div>
- <div class="chips" id="chips" role="group" aria-label="Kind"></div>
+ <div class="row">
+  <h1>Find</h1>
+  <span id="count"></span>
+  <span class="kbd-hint"><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> move · <kbd>↵</kbd> open</span>
+  <div class="links">
+   <a href="./">Home</a>
+   <a class="hub-pill" href="dh2027-abominable-house/index.html">DH2027 Hub</a>
+   <a href="docs/index.html">Reading Room</a>
+   <a href="read.html">Read Draft</a>
+   <a href="paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+   <a href="paeleo/abominable-house/index.html">PAE-04</a>
+   <a href="vtx01_build/viewer/index.html">VTX-0.1</a>
+  </div>
+ </div>
+ <div class="row">
+  <input id="q" type="search" placeholder="Search DH2027 papers, CL-01..CL-14 claims, cards, journal, files — or paste a 12¹² film # (e.g. 1541585241617 or 20A929940A95)" aria-label="Search" autocomplete="off">
+ </div>
+ <div class="chips" id="chips" role="group" aria-label="Kind">
+  <div class="quick-try">
+   <span>Try:</span>
+   <button type="button" data-q="50/63">50/63</button>
+   <button type="button" data-q="CL-06">CL-06</button>
+   <button type="button" data-q="1541585241617">#1541585241617</button>
+   <button type="button" data-q="3397918153736">#3397918153736</button>
+   <button type="button" data-q="order of operations">order of operations</button>
+  </div>
+ </div>
 </header>
 <main><div id="list" role="listbox" aria-label="Results"></div><div id="detail" aria-live="polite"></div></main>
 <script src="data/index.js"></script>
 <script>
 const X=window.BH_INDEX,$=id=>document.getElementById(id);
-const KINDS=[['all','All'],['claims','Claims'],['cards','Cards'],['journal','Journal'],['paper','Paper and notes'],['files','Files']];
-const ORDER=['unsupported','conflicting','open','supported','measured','resolved'];
+const KINDS=[
+ ['all','All'],
+ ['dh2027','DH2027'],
+ ['live','Live & Specimens'],
+ ['claims','Claims'],
+ ['cards','Cards'],
+ ['journal','Journal'],
+ ['paper','Papers & Notes'],
+ ['files','Files']
+];
+const ORDER=['unsupported','conflicting','open','open_boundary','reproduced','supported','measured','resolved'];
 const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
-// one flat list of items: kind, title, text to search, and a function that draws the detail
+
+// Exact PAE-04 12^12 base-12 & Policy dual decoder (matches live/ledger.js & live/film.html)
+const N12=8916100448256n;
+const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+const DEED_NAMES=['Blackmail','Drugging','Incitement','Knifing','Prostitution','Gun','Tying','Rape','Seduction','Slander','Snooping','Strangling'];
+const PAIRS=[['R','B'],['R','I'],['R','O'],['B','R'],['B','I'],['B','O'],['I','R'],['I','B'],['I','O'],['O','R'],['O','B'],['O','I']];
+const PI=[2,1,0,9,11,10,6,8,7,3,5,4];
+const DIGITS='0123456789AB';
+
+function parseFilmAddress(raw){
+ if(!raw)return null;
+ let s=raw.trim();
+ const nm=s.match(/[?&]n=(\d{1,13})\b/i)||s.match(/^#\s*([\d,]{1,17})$/);
+ if(nm){
+  const clean=nm[1].replace(/,/g,'');
+  const bi=BigInt(clean);
+  if(bi>=0n&&bi<N12)return decodeBigInt(bi);
+ }
+ const stripped=s.replace(/,/g,'').replace(/(_12|₁₂)$/i,'').trim();
+ if(/^\d{5,13}$/.test(stripped)){
+  const bi=BigInt(stripped);
+  if(bi>=0n&&bi<N12)return decodeBigInt(bi);
+ }
+ if(/^[0-9AB]{12}$/i.test(stripped)){
+  let bi=0n;
+  for(const ch of stripped.toUpperCase())bi=bi*12n+BigInt(DIGITS.indexOf(ch));
+  return decodeBigInt(bi);
+ }
+ return null;
+}
+
+function decodeBigInt(bi){
+ let tmp=bi;
+ const d=[];
+ for(let k=0;k<12;k++){d.unshift(Number(tmp%12n));tmp/=12n}
+ let dual=0n;
+ for(const x of d)dual=dual*12n+BigInt(PI[x]);
+ return {
+  dec:bi.toString(),
+  fmt:bi.toLocaleString('en-US'),
+  base12:d.map(x=>DIGITS[x]).join(''),
+  dual:dual.toString(),
+  dualFmt:dual.toLocaleString('en-US'),
+  digits:d,
+  cast:d.map((idx,k)=>({roman:ROMAN[k],deed:DEED_NAMES[k],pair:PAIRS[idx][0]+'→'+PAIRS[idx][1],digit:DIGITS[idx]}))
+ };
+}
+
 const ITEMS=[];
-X.claims.slice().sort((a,b)=>ORDER.indexOf(a.status)-ORDER.indexOf(b.status)||a.id.localeCompare(b.id)).forEach(c=>ITEMS.push({k:'claims',tag:c.status,title:c.claim,sub:c.where,text:[c.id,c.claim,c.where,c.status,c.evidence,c.next].join(' '),d:c}));
-X.cards.forEach(c=>ITEMS.push({k:'cards',tag:c.short+(c.variant?' v'+c.variant:''),title:c.title,sub:c.id,text:[c.id,c.title,...Object.values(c.fields)].join(' '),d:c}));
-X.entries.forEach(e=>ITEMS.push({k:'journal',tag:String(e.n).padStart(2,'0'),title:e.title,sub:e.kept,text:[e.title,e.when,e.text,e.kept,e.source,e.unchecked,e.exhibit].join(' '),d:e}));
-X.sections.forEach(s=>ITEMS.push({k:'paper',tag:s.role,title:s.heading,sub:s.docname,text:[s.heading,s.docname,s.text].join(' '),d:s}));
-X.files.forEach(f=>ITEMS.push({k:'files',tag:f.kind,title:f.path,sub:kb(f.size),text:f.path+' '+f.kind,d:f}));
+(X.live||[]).forEach(l=>ITEMS.push({k:'live',tag:l.tag,title:l.title,sub:l.sub,text:[l.id,l.tag,l.title,l.sub,l.summary,l.n||'',l.base12||''].join(' '),d:l,primaryHref:l.href}));
+X.claims.slice().sort((a,b)=>{
+ const ia=ORDER.indexOf(a.status),ib=ORDER.indexOf(b.status);
+ return (ia<0?99:ia)-(ib<0?99:ib)||a.id.localeCompare(b.id);
+}).forEach(c=>ITEMS.push({k:'claims',tag:c.id+' · '+c.status,title:c.claim,sub:c.where,text:[c.id,c.claim,c.where,c.status,c.evidence,c.next,c.ledger||''].join(' '),d:c,primaryHref:c.href||'docs/claims.html'}));
+X.sections.forEach(s=>{
+ const isDh=s.role&&s.role.startsWith('dh2027');
+ ITEMS.push({k:isDh?'dh2027':'paper',tag:s.role,title:s.heading,sub:s.docname,text:[s.heading,s.docname,s.role,s.doc,s.text].join(' '),d:s,primaryHref:s.href});
+});
+X.cards.forEach(c=>ITEMS.push({k:'cards',tag:c.short+(c.variant?' v'+c.variant:''),title:c.title,sub:c.id,text:[c.id,c.title,...Object.values(c.fields)].join(' '),d:c,primaryHref:c.href||'docs/zettle.html'}));
+X.entries.forEach(e=>ITEMS.push({k:'journal',tag:String(e.n).padStart(2,'0'),title:e.title,sub:e.kept,text:[e.title,e.when,e.text,e.kept,e.source,e.unchecked,e.exhibit].join(' '),d:e,primaryHref:e.href}));
+X.files.forEach(f=>ITEMS.push({k:'files',tag:f.kind,title:f.path,sub:kb(f.size),text:f.path+' '+f.kind,d:f,primaryHref:f.path}));
 ITEMS.forEach(i=>{i.lc=i.text.toLowerCase();i.tl=i.title.toLowerCase()});
-let kind='all',cur=null,shown=[];
+
+let kind='all',cur=null,shown=[],lastDecoded=null;
 const el=(t,cls,txt)=>{const e=document.createElement(t);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
-function hl(node,text,terms){if(!terms.length){node.textContent=text;return}const re=new RegExp('('+terms.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','ig');let last=0,m;
- while((m=re.exec(text))){node.append(text.slice(last,m.index));const k=el('mark','',m[0]);node.append(k);last=m.index+m[0].length;if(m[0].length===0)re.lastIndex++}node.append(text.slice(last))}
-function snippet(i,terms){if(!terms.length)return i.sub||'';const p=i.lc.indexOf(terms[0]);if(p<0)return i.sub||'';const a=Math.max(0,p-70);return (a?'… ':'')+i.text.slice(a,a+220)}
-function search(){const terms=$('q').value.toLowerCase().split(/\s+/).filter(t=>t.length>1);
+
+function hl(node,text,terms){
+ if(!terms.length){node.textContent=text;return}
+ const re=new RegExp('('+terms.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','ig');
+ let last=0,m;
+ while((m=re.exec(text))){
+  node.append(text.slice(last,m.index));
+  node.append(el('mark','',m[0]));
+  last=m.index+m[0].length;
+  if(m[0].length===0)re.lastIndex++;
+ }
+ node.append(text.slice(last));
+}
+
+function snippet(i,terms){
+ if(!terms.length)return i.sub||'';
+ const p=i.lc.indexOf(terms[0]);
+ if(p<0)return i.sub||'';
+ const a=Math.max(0,p-70);
+ return (a?'… ':'')+i.text.slice(a,a+220);
+}
+
+function renderAddressBox(D,addr){
+ if(!addr)return;
+ const box=el('div','addr-box');
+ box.append(el('div','addr-kicker','12¹² Base-12 Film Address Resolver'));
+ box.append(el('div','addr-title','Film #'+addr.fmt+' ('+addr.base12+'₁₂)'));
+ box.append(el('div','addr-meta','Decimal n = '+addr.dec+' · Base-12 = '+addr.base12+' · Policy Calculator Dual = '+addr.dualFmt));
+ const grid=el('div','deed-grid');
+ addr.cast.forEach(c=>{
+  const sp=el('span','');
+  sp.append(el('b','',c.roman+' '+c.deed+': '),' '+c.pair+' ['+c.digit+']');
+  grid.append(sp);
+ });
+ box.append(grid);
+ const btns=el('div','btn-row');
+ const a1=el('a','open-a primary','Play in Film Bank (?n='+addr.dec+') ↗');
+ a1.href='paeleo/abominable-house/live/film.html?n='+addr.dec;
+ const a2=el('a','open-a','Locate in 12¹² Array (#address) ↗');
+ a2.href='paeleo/abominable-house/live/array.html?n='+addr.dec+'#address';
+ const a3=el('a','open-a','Open Side-Panel Guide at Film ↗');
+ a3.href='paeleo/abominable-house/live/guide.html?n='+addr.dec;
+ btns.append(a1,a2,a3);
+ box.append(btns);
+ D.append(box);
+}
+
+function search(){
+ const rawQ=$('q').value;
+ lastDecoded=parseFilmAddress(rawQ);
+ const cleaned=rawQ.toLowerCase().replace(/,/g,'');
+ const terms=cleaned.split(/\s+/).filter(t=>t.length>1);
  let r=ITEMS.filter(i=>(kind==='all'||i.k===kind)&&terms.every(t=>i.lc.includes(t)));
- if(terms.length)r=r.map(i=>[terms.reduce((s,t)=>s+(i.tl.includes(t)?6:0)+Math.min(5,i.lc.split(t).length-1),i.k==='files'?-2:0),i]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
- else if(kind==='all')r=r.filter(i=>i.k==='claims'||i.k==='journal');
- shown=r.slice(0,300);const L=$('list');L.textContent='';
- shown.forEach((i,n)=>{const b=el('button','res');b.setAttribute('role','option');b.append(el('span','k',i.k==='claims'?i.tag:i.k==='files'?i.tag:(i.k==='paper'?i.d.docname:i.k)+' '+(i.k==='paper'?'':i.tag)));const t=el('b');hl(t,i.title,terms);b.append(t);const p=el('p');hl(p,snippet(i,terms),terms);b.append(p);b.onclick=()=>open(i);if(i===cur)b.setAttribute('aria-current','true');L.append(b)});
- $('count').textContent=r.length+(r.length>300?' (first 300 shown)':'')+' of '+ITEMS.length+(terms.length||kind!=='all'?'':' · showing claims and journal; type to search everything');
- if(!cur||!shown.includes(cur))open(shown[0]||null,true)}
+ if(terms.length){
+  r=r.map(i=>{
+   const boost=(i.k==='live'?5:i.k==='dh2027'?3:i.k==='claims'?3:i.k==='files'?-2:0);
+   const sc=terms.reduce((s,t)=>s+(i.tl.includes(t)?7:0)+Math.min(5,i.lc.split(t).length-1),boost);
+   return [sc,i];
+  }).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+ }else if(kind==='all'){
+  r=ITEMS.filter(i=>i.k==='live'||i.k==='claims'||(i.k==='dh2027'&&i.d.role==='dh2027'));
+ }
+ shown=r.slice(0,300);
+ const L=$('list');L.textContent='';
+ shown.forEach((i)=>{
+  const b=el('button','res');
+  b.setAttribute('role','option');
+  const tagTxt=i.k==='claims'?i.tag:i.k==='files'?i.tag:i.k==='live'?'live · '+i.tag:(i.k==='paper'||i.k==='dh2027')?(i.d.role+' · '+i.d.docname):i.k+' '+i.tag;
+  b.append(el('span','k',tagTxt));
+  const t=el('b');hl(t,i.title,terms);b.append(t);
+  const p=el('p');hl(p,snippet(i,terms),terms);b.append(p);
+  b.onclick=()=>openItem(i);
+  if(i===cur)b.setAttribute('aria-current','true');
+  L.append(b);
+ });
+ $('count').textContent=r.length+(r.length>300?' (first 300 shown)':'')+' of '+ITEMS.length+(terms.length||kind!=='all'?'':' · showing live workbenches, DH2027 & claims; type to search all '+ITEMS.length);
+ if(!cur||!shown.includes(cur))openItem(shown[0]||null,true);
+ else if(lastDecoded)openItem(cur,true);
+}
+
 function sec(D,h,t){if(!t)return;D.append(el('h3','',h));D.append(el('p','',t))}
-function link(D,href,label){const a=el('a','open-a',label);a.href=href;D.append(a)}
-function open(i,quiet){cur=i;const D=$('detail');D.textContent='';document.querySelectorAll('.res').forEach((b,n)=>b.setAttribute('aria-current',shown[n]===i));if(!i){D.append(el('p','','Nothing matches.'));return}const d=i.d;
- if(i.k==='claims'){const m=el('p','meta');m.append(el('span','pill '+d.status,d.status),'  '+d.id+' · '+d.where);D.append(m);D.append(el('h2','',d.claim));link(D,'docs/claims.html','Open styled Claims table');sec(D,'Evidence',d.evidence);sec(D,'What would settle it',d.next)}
- else if(i.k==='cards'){D.append(el('p','meta',d.id+(d.variant?' · variant '+d.variant+' of 2':'')+' · '+d.words+' words'));D.append(el('h2','',d.title));if(d.href)link(D,d.href,'Open in styled Zettelkasten edition');
-  D.append(el('h3','','Used in'));if(d.refs.length){const u=el('ul','refs');d.refs.forEach(r=>{const li=el('li'),a=el('a','',r.label);a.href=r.href;li.append(a);u.append(li)});D.append(u)}else D.append(el('p','','No journal entry or document section cites this card yet.'));
-  for(const[k,v]of Object.entries(d.fields))sec(D,k.toLowerCase(),v)}
- else if(i.k==='journal'){D.append(el('p','meta','Journal entry '+d.n+' · '+d.when));D.append(el('h2','',d.title));link(D,d.href,'Open the entry with its exhibits');sec(D,'Seen',d.text);sec(D,'Line kept',d.kept);sec(D,'Not checked',d.unchecked);sec(D,'How it is known',d.source)}
- else if(i.k==='paper'){D.append(el('p','meta',d.docname+' · '+d.role+' · '+d.doc));D.append(el('h2','',d.heading));link(D,d.href,(d.href.startsWith('read.html')||d.href.startsWith('docs/'))?'Open in the reading edition':'Open the file');sec(D,'Text',d.text)}
- else{D.append(el('p','meta',d.kind+' · '+kb(d.size)));D.append(el('h2','',d.path));link(D,d.path,'Open the file')}
- if(!quiet)D.scrollTop=0}
-function setKind(k){kind=KINDS.some(x=>x[0]===k)?k:'all';document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));cur=null;search();try{history.replaceState(null,'',kind==='all'?location.pathname:'#'+kind)}catch(e){}}
-KINDS.forEach(([k,n])=>{const b=el('button','',n);b.dataset.k=k;b.append(el('span','',String(k==='all'?ITEMS.length:ITEMS.filter(i=>i.k===k).length)));b.onclick=()=>setKind(k);$('chips').append(b)});
+function btnLink(row,href,label,primary){const a=el('a','open-a'+(primary?' primary':''),label);a.href=href;row.append(a)}
+
+function openItem(i,quiet){
+ cur=i;
+ const D=$('detail');D.textContent='';
+ document.querySelectorAll('.res').forEach((b,n)=>b.setAttribute('aria-current',shown[n]===i));
+ if(lastDecoded)renderAddressBox(D,lastDecoded);
+ if(!i){
+  if(!lastDecoded)D.append(el('p','','Nothing matches. Try fewer words, switch category chips above, or paste any 12¹² decimal/base-12 film number.'));
+  return;
+ }
+ const d=i.d;
+ if(i.k==='live'){
+  D.append(el('p','meta','LIVE WORKBENCH / SPECIMEN · '+d.id+' · '+d.sub));
+  D.append(el('h2','',d.title));
+  const btns=el('div','btn-row');
+  btnLink(btns,d.href,'Launch Live ↗',true);
+  if(d.alt_href)btnLink(btns,d.alt_href,d.alt_label||'Secondary View ↗',false);
+  D.append(btns);
+  sec(D,'What it does',d.summary);
+  if(d.n&&(!lastDecoded||lastDecoded.dec!==d.n)){
+   renderAddressBox(D,decodeBigInt(BigInt(d.n)));
+  }
+ }
+ else if(i.k==='claims'){
+  const m=el('p','meta');
+  m.append(el('span','pill '+d.status,d.status.replace('_',' ')),'  '+d.id+' · '+d.where);
+  D.append(m);
+  D.append(el('h2','',d.claim));
+  const btns=el('div','btn-row');
+  btnLink(btns,d.href||'docs/claims.html',d.ledger==='dh2027'?'Open DH2027 Master Evidence Ledger':'Open Styled Claims Table',true);
+  if(d.ledger==='dh2027')btnLink(btns,'dh2027-abominable-house/index.html#claims','Inspect in DH2027 Hub',false);
+  if(d.source_url)btnLink(btns,d.source_url,'External / Canonical Source ↗',false);
+  D.append(btns);
+  sec(D,'Evidence & Settings',d.evidence);
+  sec(D,'Verification / Next Step',d.next);
+ }
+ else if(i.k==='cards'){
+  D.append(el('p','meta',d.id+(d.variant?' · variant '+d.variant+' of 2':'')+' · '+d.words+' words'));
+  D.append(el('h2','',d.title));
+  const btns=el('div','btn-row');
+  if(d.href)btnLink(btns,d.href,'Open in Styled Zettelkasten Edition',true);
+  D.append(btns);
+  D.append(el('h3','','Referenced in ('+d.refs.length+')'));
+  if(d.refs.length){
+   const u=el('ul','refs');
+   d.refs.forEach(r=>{const li=el('li'),a=el('a','',r.label);a.href=r.href;li.append(a);u.append(li)});
+   D.append(u);
+  }else D.append(el('p','','No journal entry or document section cites this card ID directly.'));
+  for(const[k,v]of Object.entries(d.fields))sec(D,k.toLowerCase(),v);
+ }
+ else if(i.k==='journal'){
+  D.append(el('p','meta','Journal entry '+d.n+' · '+d.when));
+  D.append(el('h2','',d.title));
+  const btns=el('div','btn-row');
+  btnLink(btns,d.href,'Open Entry with Exhibits',true);
+  D.append(btns);
+  sec(D,'Seen',d.text);sec(D,'Line kept',d.kept);sec(D,'Not checked',d.unchecked);sec(D,'How it is known',d.source);
+ }
+ else if(i.k==='paper'||i.k==='dh2027'){
+  D.append(el('p','meta',d.docname+' · '+d.role+' · '+d.doc));
+  D.append(el('h2','',d.heading));
+  const btns=el('div','btn-row');
+  btnLink(btns,d.href,(d.href.startsWith('read.html')||d.href.startsWith('docs/'))?'Open Styled Web Edition':('Open '+d.doc),true);
+  if(d.pdf)btnLink(btns,d.pdf,'Open Typeset PDF ↗',false);
+  if(i.k==='dh2027')btnLink(btns,'dh2027-abominable-house/index.html','DH2027 Hub',false);
+  btnLink(btns,d.doc,'Raw Markdown',false);
+  D.append(btns);
+  sec(D,'Section Text',d.text);
+ }
+ else{
+  D.append(el('p','meta',d.kind+' · '+kb(d.size)));
+  D.append(el('h2','',d.path));
+  const btns=el('div','btn-row');
+  btnLink(btns,d.path,'Open File',true);
+  D.append(btns);
+ }
+ if(!quiet)D.scrollTop=0;
+}
+
+function setKind(k){
+ kind=KINDS.some(x=>x[0]===k)?k:'all';
+ document.querySelectorAll('#chips > button[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));
+ cur=null;search();
+ try{
+  const qs=$('q').value.trim()?('?q='+encodeURIComponent($('q').value.trim())):'';
+  history.replaceState(null,'',location.pathname+qs+(kind==='all'?'':'#'+kind));
+ }catch(e){}
+}
+
+const chipsEl=$('chips'),quickTry=chipsEl.querySelector('.quick-try');
+KINDS.forEach(([k,n])=>{
+ const b=el('button','',n);
+ b.dataset.k=k;
+ b.append(el('span','',String(k==='all'?ITEMS.length:ITEMS.filter(i=>i.k===k).length)));
+ b.onclick=()=>setKind(k);
+ chipsEl.insertBefore(b,quickTry);
+});
+
+document.querySelectorAll('.quick-try button[data-q]').forEach(btn=>{
+ btn.onclick=()=>{
+  $('q').value=btn.dataset.q;
+  setKind('all');
+  $('q').focus();
+ };
+});
+
 $('q').addEventListener('input',()=>{cur=null;search()});
+
+window.addEventListener('keydown',e=>{
+ if((e.key==='/'&&document.activeElement!==$('q')&&!['INPUT','TEXTAREA'].includes((document.activeElement||{}).tagName))||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){
+  e.preventDefault();$('q').focus();$('q').select();return;
+ }
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+  if(!shown.length)return;
+  e.preventDefault();
+  const idx=Math.max(0,shown.indexOf(cur));
+  const next=e.key==='ArrowDown'?Math.min(shown.length-1,idx+1):Math.max(0,idx-1);
+  openItem(shown[next]);
+  const nodes=document.querySelectorAll('#list .res');
+  if(nodes[next])nodes[next].scrollIntoView({block:'nearest'});
+  return;
+ }
+ if(e.key==='Enter'&&document.activeElement===$('q')){
+  if(lastDecoded){
+   e.preventDefault();
+   const target='paeleo/abominable-house/live/film.html?n='+lastDecoded.dec;
+   if(e.metaKey||e.ctrlKey)window.open(target,'_blank');else location.href=target;
+   return;
+  }
+  if(cur&&cur.primaryHref){
+   e.preventDefault();
+   if(e.metaKey||e.ctrlKey)window.open(cur.primaryHref,'_blank');else location.href=cur.primaryHref;
+  }
+ }
+});
+
 addEventListener('hashchange',()=>setKind(location.hash.slice(1)));
+const initParams=new URLSearchParams(location.search);
+if(initParams.get('q'))$('q').value=initParams.get('q');
 setKind(location.hash.slice(1));
 </script></body></html>

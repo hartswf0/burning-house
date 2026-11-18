@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Literary &amp; Oulipo Philology Dossier: PAE-04 (The Burning of the Abominable House) — burning-house</title>
+  <meta name="description" content="Primary Wave 1–4 specialist audit note (dh2027-abominable-house/working/literary.md)." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Specialist Audits &amp; Wave Logs</div>
+        <div class="rail-stats">
+          <span>6,163 words</span>
+          <span>· ~27 min read</span>
+          <span>· 13 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#1-chronological-archival-stemma-19722003">1. Chronological &amp; Archival Stemma (1972–2003)</a></li>
+<li class="toc-item lvl-2"><a href="#2-primary-philological-audits-verbatim-close-readings">2. Primary Philological Audits &amp; Verbatim Close Readings</a></li>
+<li class="toc-item lvl-3"><a href="#21-the-three-distinct-verb-lists-parkss-non-alphabetical-freeze">2.1 The Three Distinct Verb Lists &amp; Parks’s Non-Alphabetical Freeze</a></li>
+<li class="toc-item lvl-3"><a href="#22-complete-four-witness-stemma-of-the-1212-number-problem">2.2 Complete Four-Witness Stemma of the 1212 Number Problem</a></li>
+<li class="toc-item lvl-3"><a href="#23-all-five-insurance-contracts-in-the-1973-text-vs-policieshtml">2.3 All Five Insurance Contracts in the 1973 Text vs. policies.html</a></li>
+<li class="toc-item lvl-3"><a href="#24-waldemars-split-epistemology-algebraic-models-the-mental-film-staged">2.4 Waldemar’s Split Epistemology: Algebraic Models, the “Mental Film,” Staged Suicide, and Skiller’s Noise</a></li>
+<li class="toc-item lvl-3"><a href="#25-what-calvino-braffort-actually-built-in-19771981-selec1-selec2-arsena">2.5 What Calvino &amp; Braffort Actually Built in 1977/1981 (SELEC1, SELEC2, &amp; Arsenal ff. 53–84)</a></li>
+<li class="toc-item lvl-3"><a href="#26-secondary-theoretical-grounding-map">2.6 Secondary &amp; Theoretical Grounding Map</a></li>
+<li class="toc-item lvl-2"><a href="#3-master-separation-table-calvinos-texts-vs-pae-04-authored-rules">3. Master Separation Table: Calvino’s Texts vs. PAE-04 Authored Rules</a></li>
+<li class="toc-item lvl-2"><a href="#4-how-the-insurance-motive-skillers-noise-reframe-oulipian-anticombinato">4. How the Insurance Motive &amp; Skiller’s Noise Reframe Oulipian Anticombinatorics</a></li>
+<li class="toc-item lvl-2"><a href="#5-single-strongest-calvino-scholar-objection-operational-rebuttal">5. Single Strongest Calvino-Scholar Objection &amp; Operational Rebuttal</a></li>
+<li class="toc-item lvl-3"><a href="#the-objection-the-anti-mechanical-authored-rules-fallacy-critique">The Objection (The “Anti-Mechanical / Authored-Rules Fallacy” Critique)</a></li>
+<li class="toc-item lvl-3"><a href="#concrete-operational-rebuttal-across-candidate-beams">Concrete Operational Rebuttal Across Candidate Beams</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Specialist Audits &amp; Wave Logs · dh2027-abominable-house/working/literary.md</div>
+        <h1 class="doc-title">Literary &amp; Oulipo Philology Dossier: PAE-04 (The Burning of the Abominable House)</h1>
+        <p class="doc-subtitle">Primary Wave 1–4 specialist audit note (dh2027-abominable-house/working/literary.md).</p>
+        <div class="doc-byline">
+          <span>6,163 words · ~27 min read · 13 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/working/literary.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/working/literary.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="literary-oulipo-philology-dossier-pae-04-the-burning-of-the-abominable-h">Literary &amp; Oulipo Philology Dossier: PAE-04 (<em>The Burning of the Abominable House</em>)</h1>
+<p><strong>Agent:</strong> <code>historian</code> (Wave 1 Literary &amp; Oulipo Philology Specialist)<br />
+<strong>Target Corpus:</strong> Italo Calvino (1972–1981 / trans. Motte 1986 [2003], trans. Parks 1995), Paul Braffort (1997), PAE-04 (<code>paeleo/abominable-house/</code>), sibling boundary Lab 7 (<code>lab7/by-what-light/</code>), <code>zettle.md</code> / <code>zettle-past.md</code>, <code>Abominable_House_Journal_38/</code>, <code>ESSAY-TRACES/AlbaniCalvinoConferenceInglese (1).pdf</code>, and DH2027 candidate beams.<br />
+<strong>Scope Note:</strong> Every claim below strictly separates (A) Calvino&rsquo;s 1973 Italian fiction and Tim Parks&rsquo;s 1995 English translation, (B) Calvino &amp; Braffort&rsquo;s 1977/1981 Oulipo computer experiment, (C) secondary philological/theoretical scholarship, and (D) Watson Hartsoe&rsquo;s authored operational commitments in PAE-04 (<code>live/ledger.js</code>, <code>live/story.js</code>, <code>live/policies.html</code>).</p>
+<hr />
+<h2 id="1-chronological-archival-stemma-19722003">1. Chronological &amp; Archival Stemma (1972–2003)<a class="h-anchor" href="#1-chronological-archival-stemma-19722003" aria-label="Link to section">#</a></h2>
+<p>A Calvino specialist will immediately test whether the paper conflates the <strong>1973 manually written story</strong> with the <strong>1977 Centre Pompidou computer prototype</strong>. Primary archival sources establish seven distinct stages:</p>
+<ol>
+<li><strong>8 November 1972 — First Oulipo Presentation (<em>Les mystères de la maison abominable</em>):</strong> Invited as guest of honor to the monthly Oulipo luncheon at François Le Lionnais&rsquo;s home (introduced by Raymond Queneau), Calvino pitched a combinatorial detective-novel project provisionally titled <em>Les mystères de la maison abominable</em>, in which <em>&ldquo;four particularly perverse characters commit twelve crimes, but it is not said who commits what; it is the reader&rsquo;s job to find out&rdquo;</em> (Costagliola d&rsquo;Abele 2014: 201; Bénabou 1990: 41; Albani, trans. Kolb, p. 52 n. 16; Braffort 1997: §1).</li>
+<li><strong>February–March 1973 — Manual Composition &amp; Publication of <em>&ldquo;L&rsquo;incendio della casa abominevole&rdquo;</em>:</strong> Published in the Italian edition of <em>Playboy</em> (Feb.–Mar. 1973; Barenghi 1994: 1242; Albani p. 52; note that Braffort 1997 §1 slips in writing <em>&ldquo;l&rsquo;édition américaine de Playboy&rdquo;</em>). As Esther Calvino records in her preface to the posthumous collections, the story grew out of <em>&ldquo;a rather vague question posed by IBM: to what extent would it be possible to write a story with the aid of a computer? That was in Paris in 1973, and this kind of instrument was not easily accessible&rdquo;</em> (quoted in Braffort 1997: §1 &amp; n. 6; Esther Calvino in <em>Numbers in the Dark</em>, 1995: 3–4). <strong>Historical boundary:</strong> No computer generated or filtered the 1973 story; Calvino worked entirely by hand.</li>
+<li><strong>14 February 1973 — Election to the Oulipo:</strong> Unanimously elected <em>membre étranger</em> (with the title <em>Brigadier</em>) alongside Harry Mathews (<code>"Calvino, Matthews: membres étrangers à l'unanimité"</code>, Oulipo minutes, cited in Costagliola d&rsquo;Abele 2014: 88; Albani p. 49). Paul Braffort and Jacques Roubaud subsequently visited Calvino&rsquo;s Art Déco house on Avenue de la Porte de Châtillon, and Calvino visited Braffort&rsquo;s laboratory at the Département de Mathématique, Université Paris XI (Orsay), for early tests on his synopsis <em>L&rsquo;ordre dans le crime</em> (Braffort 1997: §1).</li>
+<li><strong>January 1977 — Parallel Correspondence with William Skyvington:</strong> Susie Cronin (2017: 69–85) documents Calvino&rsquo;s January 1977 archival correspondence with former IBM programmer and <em>Machina sapiens</em> (1976) author <strong>William Skyvington</strong>, testing an independent computational path shortly before the Pompidou presentation.</li>
+<li><strong>15 June 1977 — Centre Pompidou A.R.T.A. Colloquium (<em>&ldquo;Écrivains, ordinateurs, algorithmes&rdquo;</em>):</strong> Organized with Blaise Gautier (<em>Revue parlée</em>) and Christian Cavadia (director of A.R.T.A., <em>Atelier de Recherches Techniques Avancées</em>). In the afternoon session chaired by Yvon Belaval, Calvino delivered <em>&ldquo;Un exemple de littérature assistée&rdquo;</em>, presenting two outputs (<code>SELEC1</code> and <code>SELEC2</code>) from Braffort&rsquo;s compatibility-matrix filter (Braffort 1997: §1–2). First printed by Braffort&rsquo;s G.A.I. (<em>Génie Automatique et Informatique</em>).</li>
+<li><strong>1981 — <em>Atlas de littérature potentielle</em> (<em>&ldquo;Prose et anticombinatoire&rdquo;</em>):</strong> Calvino&rsquo;s 1977 talk was reprinted unchanged in Part IV (<em>Oulipo et informatique</em>, §5, pp. 319–331, Paris: Gallimard, 1981; Folio Essais no. 109, 1988). As Braffort (1997: §1) documents, this text is a <strong>montage of two distinct documents</strong>: (i) the opening pages of Calvino&rsquo;s own French self-translation of the 1973 story, retitled <em>&ldquo;L&rsquo;incendie de la maison maudite&rdquo;</em> (<em>&ldquo;The Fire in the Cursed House&rdquo;</em> in Motte 1986: 143–47; <em>New Media Reader</em> 2003: 183–85), and (ii) his structural synopsis <em>&ldquo;L&rsquo;ordre dans le crime&rdquo;</em> (<em>&ldquo;Order in Crime&rdquo;</em>, Motte 1986: 147–52; <em>New Media Reader</em> 2003: 185–87).</li>
+<li><strong>1993–1995 — Posthumous Story Editions &amp; English Translation:</strong> Collected in Italian in <em>Prima che tu dica &ldquo;Pronto&rdquo;</em> (Milan: Mondadori, 1993; critical dossier in <em>Romanzi e racconti</em>, vol. III, ed. Barenghi, Milanini, &amp; Falcetto, Mondadori <em>i Meridiani</em>, 1994, note p. 1242); translated into French by Jean-Paul Manganaro in <em>La grande bonace des Antilles</em> (Seuil, 1995); translated into English by <strong>Tim Parks</strong> as <em>&ldquo;The Burning of the Abominable House&rdquo;</em> in <em>Numbers in the Dark and Other Stories</em> (<strong>London: Jonathan Cape, 1995, pp. 156–169</strong>; <strong>New York: Pantheon Books, 1995, pp. 176–189</strong>). <em>(Citation rule: always match publisher to page range—Cape is pp. 156–69, as cited in Duncan 2012: 102–3, 108; Pantheon is pp. 176–89.)</em></li>
+</ol>
+<hr />
+<h2 id="2-primary-philological-audits-verbatim-close-readings">2. Primary Philological Audits &amp; Verbatim Close Readings<a class="h-anchor" href="#2-primary-philological-audits-verbatim-close-readings" aria-label="Link to section">#</a></h2>
+<h3 id="21-the-three-distinct-verb-lists-parkss-non-alphabetical-freeze">2.1 The Three Distinct Verb Lists &amp; Parks&rsquo;s Non-Alphabetical Freeze<a class="h-anchor" href="#21-the-three-distinct-verb-lists-parkss-non-alphabetical-freeze" aria-label="Link to section">#</a></h3>
+<p>In the 1973 story, the charred copybook recovered beside Widow Roessler&rsquo;s body carries twelve transitive crimes on its front index page, explicitly described in the narrative as listed <strong>in alphabetical order</strong>, while a thirteenth unindexed transitive act (<em>Incendiare</em> / setting fire to the house) destroys the interior pages. Across the primary witnesses, <strong>three non-identical sequences</strong> exist—and Tim Parks&rsquo;s 1995 English list <strong>breaks strict English alphabetical order at slots VI–VII</strong>:</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Slot</th>
+<th style="text-align: left;">1973 Italian (<em>Playboy</em> Italia; <em>Prima che tu dica &ldquo;Pronto&rdquo;</em> 1993) — <strong>Strict Italian A–Z</strong></th>
+<th style="text-align: left;">1981 French <em>Atlas</em> / Motte trans. (1986: 144; <em>NMR</em> 2003: 183–84) — <strong>Strict English A–Z</strong></th>
+<th style="text-align: left;">1995 Tim Parks trans. (Cape p. 156; Pantheon p. 176; Duncan 2012: 102) — <strong>Quasi-Alphabetical Hybrid</strong></th>
+<th style="text-align: left;">PAE-04 <code>ledger.js</code> L3 (<code>ORDER</code> 0–11) &amp; <code>policies.html</code> L182 (<code>DEEDS</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>I (0)</strong></td>
+<td style="text-align: left;"><em>Accoltellare</em> (stab/knife)</td>
+<td style="text-align: left;">To Bind and Gag</td>
+<td style="text-align: left;">Blackmail</td>
+<td style="text-align: left;"><code>blackmail</code> / <code>Blackmail</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>II (1)</strong></td>
+<td style="text-align: left;"><em>Diffamare</em> (slander/defame)</td>
+<td style="text-align: left;">To Blackmail</td>
+<td style="text-align: left;">Drugging</td>
+<td style="text-align: left;"><code>drugging</code> / <code>Drugging</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>III (2)</strong></td>
+<td style="text-align: left;"><em>Drogare</em> (drug)</td>
+<td style="text-align: left;">To Drug</td>
+<td style="text-align: left;">Incitement to Suicide</td>
+<td style="text-align: left;"><code>incitement</code> / <code>Incitement to suicide</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>IV (3)</strong></td>
+<td style="text-align: left;"><em>Indurre al suicidio</em> (incite to suicide)</td>
+<td style="text-align: left;">To Prostitute</td>
+<td style="text-align: left;">Knifing</td>
+<td style="text-align: left;"><code>knifing</code> / <code>Knifing</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>V (4)</strong></td>
+<td style="text-align: left;"><em>Legare e imbavagliare</em> (tie &amp; gag)</td>
+<td style="text-align: left;">To Push to Suicide</td>
+<td style="text-align: left;">Prostitution</td>
+<td style="text-align: left;"><code>prostitution</code> / <code>Prostitution</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>VI (5)</strong></td>
+<td style="text-align: left;"><em>Minacciare con pistola</em> (threaten w/ gun)</td>
+<td style="text-align: left;">To Rape</td>
+<td style="text-align: left;"><strong>Threatening with a gun</strong> <em>(out of A–Z!)</em></td>
+<td style="text-align: left;"><code>gun</code> / <code>Threatening with a gun</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>VII (6)</strong></td>
+<td style="text-align: left;"><em>Prostituire</em> (prostitute)</td>
+<td style="text-align: left;">To Seduce</td>
+<td style="text-align: left;"><strong>Tying and Gagging</strong> <em>(out of A–Z!)</em></td>
+<td style="text-align: left;"><code>tying</code> / <code>Tying and gagging</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>VIII (7)</strong></td>
+<td style="text-align: left;"><em>Ricattare</em> (blackmail)</td>
+<td style="text-align: left;">To Slander</td>
+<td style="text-align: left;">Rape</td>
+<td style="text-align: left;"><code>assault</code> <em>(curtain holdout)</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>IX (8)</strong></td>
+<td style="text-align: left;"><em>Sedurre</em> (seduce)</td>
+<td style="text-align: left;">To Spy Upon</td>
+<td style="text-align: left;">Seduction</td>
+<td style="text-align: left;"><code>seduction</code> / <code>Seduction</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>X (9)</strong></td>
+<td style="text-align: left;"><em>Spiare</em> (spy/snoop)</td>
+<td style="text-align: left;">To Stab</td>
+<td style="text-align: left;">Slander</td>
+<td style="text-align: left;"><code>slander</code> / <code>Slander</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>XI (10)</strong></td>
+<td style="text-align: left;"><em>Strozzare</em> (strangle)</td>
+<td style="text-align: left;">To Strangle</td>
+<td style="text-align: left;">Snooping</td>
+<td style="text-align: left;"><code>snooping</code> / <code>Snooping</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>XII (11)</strong></td>
+<td style="text-align: left;"><em>Violentare</em> (rape/violate)</td>
+<td style="text-align: left;">To Threaten with a Revolver</td>
+<td style="text-align: left;">Strangling</td>
+<td style="text-align: left;"><code>strangling</code> / <code>Strangling</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>(13th)</em></td>
+<td style="text-align: left;"><em>(Incendiare — unindexed frame event)</em></td>
+<td style="text-align: left;"><em>(To Set Ablaze)</em></td>
+<td style="text-align: left;"><em>(Setting the house on fire)</em></td>
+<td style="text-align: left;"><em>(Scene 13 Arson, <code>story.js</code> L80)</em></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Copybook titles across translations:</strong>
+- Italian (1973): <em>Relazione sugli atti abominevoli compiuti in questa casa</em>
+- Motte (2003 [1986]: 183): <em>Accounts of horrible acts perpetrated in this house</em>
+- Parks (1995, Cape p. 156): <em>An Account of the Abominable Deeds Committed in this House</em></p>
+<p><strong>Three Philological Consequences for PAE-04:</strong>
+1. <strong>Why Calvino had TWO multiplicative axes (<span class="md-math">12<sup>12</sup></span> AND <span class="md-math">12!</span>):</strong> In the 1973 story, the surviving front-page index is <strong>alphabetical</strong>, whereas the burned interior pages recorded the deeds <strong>chronologically</strong>. Because an alphabetical index erases chronological order, Waldemar notes that <strong>each</strong> of the <span class="md-math">12<sup>12</sup></span> ordered-pair castings must still be multiplied by all <span class="md-math">12! = 479,001,600</span> chronological permutations (<em>&ldquo;each series of twelve pairs will have to be multiplied by the twelve-factorial ways in which the twelve headings can follow one another in time&rdquo;</em>, Parks 1995, Cape p. 157; cf. Calvino 2003 [1981]: 184: <em>&ldquo;even without counting all the permutations in the order of these twelve acts&rdquo;</em>). Unconstrained two-axis product: <span class="md-math">12<sup>12</sup>  ×  12! = 4,270,826,380,475,341,209,600  ≈  4.27  ×  10<sup>21</sup></span>.
+2. <strong>Parks&rsquo;s non-alphabetical anomaly (<code>VI Threatening</code>, <code>VII Tying</code> before <code>VIII Rape</code>):</strong> Whereas Motte (1986: 144; 2003: 183–84) re-alphabetized strictly from <code>To Bind and Gag</code> to <code>To Threaten with a Revolver</code>, Parks (1995: 156; quoted verbatim in Duncan 2012: 102) left <code>Threatening with a gun</code> and <code>Tying and Gagging</code> at positions 6 and 7—preserving their Italian proximity to <em>Prostituire</em> (<code>Legare</code> #5, <code>Minacciare</code> #6, <code>Prostituire</code> #7)—before resuming <code>Rape, Seduction, Slander, Snooping, Strangling</code> at positions 8–12.
+3. <strong>How PAE-04&rsquo;s fixed index turns Parks&rsquo;s anomaly into both the Rope Lock and the Staged-Suicide Foreclosure:</strong> PAE-04 (<code>ledger.js</code> L3, <code>story.js</code> L6, <code>policies.html</code> L182) adopts Parks&rsquo;s exact 1995 sequence (<code>0..11</code>, renaming <code>Rape</code> to <code>assault</code> staged behind a holdout curtain in <code>ledger.js</code> L3, L16) and <strong>freezes the copybook index as chronological fabula time</strong> (<code>story.js</code> L80: <code>"the twelve entries, in the copybook's order"</code>). That single modeling choice:
+   - Assigns every candidate film a unique 12-digit base-12 address over <span class="md-math">12<sup>12</sup> = 8,916,100,448,256</span> castings;
+   - Places <code>gun</code> (<code>k = 5</code>, Deed VI) immediately before <code>tying</code> (<code>k = 6</code>, Deed VII) and locks <code>st.tiedUntil[e.V] = e.k + 3</code> (<code>ledger.js</code> L72, L92) across <strong>Deed VIII (<code>assault</code>) and Deed IX (<code>seduction</code>)</strong>, releasing at <strong>Deed X (<code>slander</code>)</strong>—the exact structural hinge of <code>#1541585241617 -&gt; #1541585260625</code>; and
+   - Places <code>knifing</code> (<code>k = 3</code>, Deed IV) strictly before <code>strangling</code> (<code>k = 11</code>, Deed XII), structurally <strong>foreclosing</strong> Waldemar&rsquo;s <code>Strangling -&gt; Knifing</code> post-mortem cover-up in <code>ledger.js</code> while leaving <code>w[8]</code> (<code>'One victim both strangled and knifed'</code>, <code>policies.html</code> L192, L249) testable as an order-agnostic pair weight in the insurance sieve.</p>
+<hr />
+<h3 id="22-complete-four-witness-stemma-of-the-1212-number-problem">2.2 Complete Four-Witness Stemma of the <span class="md-math">12<sup>12</sup></span> Number Problem<a class="h-anchor" href="#22-complete-four-witness-stemma-of-the-1212-number-problem" aria-label="Link to section">#</a></h3>
+<p><em>(Resolves <code>Journal_38</code> Entry 22 and <code>Anticombinatory Forensic Report</code> Table 5 <code>UNKNOWN</code> via direct collation of Duncan 2012: 102, Calvino/Motte 2003 [1981]: 184, and Braffort 1997: §2a.)</em></p>
+<p>Calvino <strong>did print a specific 13-digit figure</strong> in 1973—and <strong>miscalculated it by hand</strong>, setting off a four-witness cascade of arithmetic and scale errors across fifty years of print and web transmission:</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Witness</th>
+<th style="text-align: left;">Printed / Verbal Figure</th>
+<th style="text-align: left;">Numeric Value</th>
+<th style="text-align: left;">Exact Arithmetic / Philological Diagnosis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. Mathematical Truth (<span class="md-math">12<sup>12</sup></span>)</strong> (<code>numbers.html</code> L74; <code>D.all</code> L165)</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><strong><code>8,916,100,448,256</code></strong></td>
+<td style="text-align: left;">Exact value of <span class="md-math">12<sup>12</sup> = (12<sup>6</sup>)<sup>2</sup> = 2,985,984<sup>2</sup></span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Calvino 1973 (<em>Playboy</em> Italia) -&gt; Mondadori 1993 -&gt; Parks 1995 (Cape p. 157) -&gt; Braffort 1997 (<em>Europe</em> 815, §2a)</strong></td>
+<td style="text-align: left;"><em>&ldquo;eight thousand eight hundred and seventy-four billion, two hundred and ninety-six million, six hundred and seventy-two thousand, two hundred and fifty-six&rdquo;</em> (Parks 1995, Cape p. 157, quoted verbatim in Duncan 2012: 102); <code>8 874 296 672 256</code> (Braffort 1997: §2a)</td>
+<td style="text-align: left;"><strong><code>8,874,296,672,256</code></strong></td>
+<td style="text-align: left;"><strong>Exact manual carry slip:</strong> <span class="md-math">8,874,296,672,256 = 2,985,984  ×  2,971,984 = 12<sup>6</sup>  ×  (12<sup>6</sup> - 14,000)</span>. Squaring <span class="md-math">12<sup>6</sup> = 2,985,984</span> by hand past an 8-digit display, Calvino dropped <span class="md-math">14,000</span> (<code>85 -&gt; 71</code> in the thousands/ten-thousands columns) in one multiplicand, erasing <strong><span class="md-math">41,803,776,000</span></strong> valid castings while keeping the final digits <code>...256</code> (<span class="md-math">984<sup>2</sup> = 968,256</span>). <strong>PLUS Continental scale calque:</strong> Italian <em>miliardi</em> / French <em>milliards</em> (<span class="md-math">10<sup>9</sup></span>) rendered as English <em>&ldquo;eight thousand eight hundred and seventy-four billion&rdquo;</em> (<span class="md-math">8,874  ×  10<sup>9</sup></span>), avoiding US <em>&ldquo;trillion&rdquo;</em> (<span class="md-math">10<sup>12</sup></span>) and inviting <span class="md-math">10<sup>3</sup></span> long-scale misreadings.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. Calvino 1981 (<em>Atlas</em> p. 320) -&gt; Motte 1986: 145 -&gt; <em>New Media Reader</em> 2003: 184</strong></td>
+<td style="text-align: left;"><em>&ldquo;in the neighborhood of eight thousand eight hundred seventy-four billion two hundred ninety-six million six hundred </em><em>sixty-two</em><em> thousand two hundred fifty-six&rdquo;</em> (<code>NMR</code> 2003: 184)</td>
+<td style="text-align: left;"><strong><code>8,874,296,662,256</code></strong></td>
+<td style="text-align: left;"><strong>Second transcription corruption (<code>672 -&gt; 662</code>):</strong> Proves the <code>8,874,296,...</code> carry error already stood in Calvino&rsquo;s 1973/1977 manuscripts two decades before Mondadori 1993 and Parks 1995, while dropping another <span class="md-math">10,000</span> in the <em>Atlas</em>/Motte text and hedging with <em>&ldquo;in the neighborhood of&rdquo;</em> despite printing unit digits (<code>...two hundred fifty-six</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. Wikipedia Summary (<code>numbers.html</code> L72)</strong></td>
+<td style="text-align: left;"><code>874,296,672,256</code></td>
+<td style="text-align: left;"><strong><code>874,296,672,256</code></strong></td>
+<td style="text-align: left;"><strong>Leading-digit truncation:</strong> Drops <em>&ldquo;eight thousand&rdquo;</em> (<code>8,</code>), amputating <span class="md-math">8  ×  10<sup>12</sup></span> (over 90% of the state space).</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="23-all-five-insurance-contracts-in-the-1973-text-vs-policieshtml">2.3 All Five Insurance Contracts in the 1973 Text vs. <code>policies.html</code><a class="h-anchor" href="#23-all-five-insurance-contracts-in-the-1973-text-vs-policieshtml" aria-label="Link to section">#</a></h3>
+<p>Collation of Calvino&rsquo;s opening dossier (<code>New Media Reader</code> 2003 [1981]: 184; Parks 1995, Cape pp. 157–59) and closing paragraph (Braffort 1997: §2b; Parks 1995, Cape p. 169) confirms <strong>four policies on the boarding house and its dead occupants</strong> plus a <strong>fifth policy on Waldemar&rsquo;s own studio</strong>, all underwritten by <strong>Skiller</strong> for the same company:</p>
+<ol>
+<li><strong>Policy P1 — Fire Insurance on the House (<code>Inigo: fire</code>, <code>policies.html</code> L251):</strong>
+   - <em>Textual basis (<code>NMR</code> 2003: 184; Parks 1995: 157–58):</em> Young <strong>Inigo</strong>, hereditary member of the House of Lords disinherited by his aristocratic family, owned this single small boarding house as his sole surviving patrimony and lived in one room as sublessee of Widow Roessler (who held the building on a long lease) in exchange for a rent reduction. His noble family claims the fire payout <strong>unless</strong> Inigo <em>&ldquo;appeared as both guilty incendiary and victim of a criminal plot&rdquo;</em> (<code>NMR</code> 2003: 184).
+   - <em>PAE-04 operationalization (<code>policies.html</code> L218–220, L251–252):</em> Priced via <code>ars[2]</code> over 5 arson candidates (<code>Widow, Ogiva, Inigo, Belindo, Skiller/5th-way</code>: <code>4/5 = 80%</code> payout on initial 5-way load <code>ars=[1,1,1,1,1]</code>; <code>3/4 = 75%</code> on 4-tenant <code>ars=[1,1,1,1,0]</code>).</li>
+<li><strong>Policy P2 — Widow Roessler&rsquo;s Annual Life Insurance (<code>Widow: life</code>, <code>policies.html</code> L202, L220, L235, L251):</strong>
+   - <em>Textual basis (<code>NMR</code> 2003: 184; Parks 1995: 158):</em> Widow Roessler renewed an annual life policy naming her adopted daughter <strong>Ogiva</strong> (a completely bald <em>haute couture</em> model) as beneficiary. With both dead in the fire, the legal guardians of Ogiva&rsquo;s <strong>three-year-old child living in South Africa</strong> claim the payout <em>&ldquo;unless it were proved that it was she [Ogiva] who had killed (To Stab? To Strangle?) the Widow Roessler&rdquo;</em> (<code>NMR</code> 2003: 184).
+   - <em>PAE-04 operationalization (<code>policies.html</code> L181 <code>OW=pid(1,0)</code>, L202, L235):</em> Voided when <code>KNF</code> (<code>Deed IV</code>) or <code>STR</code> (<code>Deed XII</code>) assigns <code>Ogiva -&gt; Widow Roessler</code> (<code>121/144 = 84.03%</code> baseline payout -&gt; <strong><code>50/63 = 79.37%</code></strong> under <code>FILM</code>). <strong>Beam 2 forensic anchor:</strong> Flipping Deed IV (<code>Knifing</code>) from <code>Ogiva -&gt; Widow Roessler</code> (<code>#3399208098824</code>) to <code>Inigo -&gt; Widow Roessler</code> (<code>#3397918153736</code>) flips Policy 2 directly from <code>VOID</code> to <code>PAY</code> while keeping Widow Roessler dead from Deed IV onward with <code>0</code> <code>impossible</code> flags! Moreover, crossing <code>policies.html</code> (<code>f=1</code>) against <code>ledger.js</code>&lsquo;s stateful <code>knifing</code> survival rule (<code>L77</code>, requiring prior weakening <code>'rope','emptied','torn','drowsy'</code>) exposes <code>78,022,624,680</code> syntactic clause-voids in <code>FILM ∩ LEDGER</code> where Ogiva stabs an unweakened Widow who survives Deed IV.</li>
+<li><strong>Policy P3 — Ogiva&rsquo;s Wig Collection Policy (<code>Ogiva: wigs</code>, <code>policies.html</code> L220, L251):</strong>
+   - <em>Textual basis (<code>NMR</code> 2003: 184; Parks 1995: 158):</em> Bald model Ogiva separately insured her priceless wig collection; the child&rsquo;s guardians in South Africa claim <em>&ldquo;except if she were responsible for its destruction&rdquo;</em> (<code>NMR</code> 2003: 184).
+   - <em>PAE-04 operationalization (<code>policies.html</code> L218–220):</em> Symmetric arson-weight pricing via <code>ars[1]</code>.</li>
+<li><strong>Policy P4 — Belindo Kid&rsquo;s Seasonal Wrestling Tour Default Policy (<code>Belindo: tour</code>, <code>policies.html</code> L203, L210, L217, L236–237, L251):</strong>
+   - <em>Textual basis (<code>NMR</code> 2003: 184; Parks 1995: 158):</em> Widow Roessler acted as astute impresario to her only paying tenant, Uzbek ex-middleweight champion <strong>Belindo Kid</strong>, insuring his upcoming seasonal tour against <em>&ldquo;contract default through illness, incapacity, or accident.&rdquo;</em> A consortium of wrestling promoters holds rights over the sum <strong>unless</strong> <em>&ldquo;the old lady pushed him to suicide, perhaps through slandering him, blackmailing him, or drugging him&rdquo;</em> (<code>NMR</code> 2003: 184).
+   - <em>PAE-04 operationalization (<code>policies.html</code> L181 <code>WB=pid(0,3)</code>, L217, L236–237):</em> Narrow clause (<code>st.broad = false</code>: <code>INC = Roessler -&gt; Belindo</code> only) pays <code>11/12</code> (<code>91.67%</code>); Broad clause (<code>st.broad = true</code>: <code>INC</code> or <code>SLA</code>, <code>BLK</code>, <code>DRG = Roessler -&gt; Belindo</code>, matching Calvino&rsquo;s exact parenthetical!) drops payout to <code>14641/20736</code> (<code>70.61%</code>) baseline and <code>605/864</code> (<code>70.02%</code>) under <code>FILM</code>. Meanwhile in <code>ledger.js</code> (<code>L6, L78</code>), Belindo&rsquo;s low fear/grudge temper makes his despair <code>load &lt;= 1.5</code> across all <span class="md-math">12<sup>12</sup></span> castings (<code>0</code> suicide deaths at Deed III)!</li>
+<li><strong>Policy P5 — Waldemar&rsquo;s Own Fire-Insurance Contract (Frame-Narrative Trap, Parks 1995: 169; Braffort 1997: §2b):</strong>
+   - <em>Textual basis:</em> At the final doorbell, Waldemar recalls that <strong>Skiller had persuaded him too to sign a fire-insurance policy on his studio/laboratory</strong>. Waldemar deduces that Skiller has come to murder him, burn his laboratory and punch cards, and frame Waldemar&rsquo;s death as a botched fraudulent arson—bringing the unindexed 13th act (<em>Incendiare</em>) into the programmer&rsquo;s room as Waldemar hears the approaching fire-engine sirens he pre-called and clicks off his revolver&rsquo;s safety catch (Parks 1995, Cape p. 169; Braffort 1997: §2b).</li>
+</ol>
+<hr />
+<h3 id="24-waldemars-split-epistemology-algebraic-models-the-mental-film-staged">2.4 Waldemar&rsquo;s Split Epistemology: Algebraic Models, the &ldquo;Mental Film,&rdquo; Staged Suicide, and Skiller&rsquo;s Noise<a class="h-anchor" href="#24-waldemars-split-epistemology-algebraic-models-the-mental-film-staged" aria-label="Link to section">#</a></h3>
+<p>Three episodes in the second half of the 1973 story (cut from the 1981 <em>Atlas</em> excerpt, preserved in Parks 1995: 160–69 and analyzed in Duncan 2012: 102–4 and Braffort 1997: §2b) directly govern PAE-04&rsquo;s dual architecture:</p>
+<ol>
+<li><strong>The Split Between Algebraic Sieve and &ldquo;Mental Film&rdquo; (Parks 1995, Cape p. 161; quoted in Duncan 2012: 103):</strong>
+   - Sitting in his studio before flowcharts, punch cards, and four colored chalk circles (<code>R, O, I, B</code>) linked by arrows on a blackboard, Waldemar confesses that his mind splits in two: half of him works inside the formal graph (<em>&ldquo;constructing algebraic models&rdquo;</em>), while the other half cannot stop <em>&ldquo;evoking the scenes in a mental film packed with fades and metamorphoses&rdquo;</em> (Parks 1995: 161; Duncan 2012: 103). PAE-04 literalizes both halves side-by-side: <code>policies.html</code> + <code>ledger.js</code> execute the algebraic sieve while <code>film.html</code> renders the fades, curtains, props, and metamorphoses.</li>
+<li><strong>The Staged-Suicide Reversal (<code>Strangling -&gt; Knifing</code>, Parks 1995, Cape pp. 162–64):</strong>
+   - Waldemar initially encodes an objective exclusion (<code>w[8]</code> in <code>policies.html</code> L249: <code>'One victim both strangled and knifed'</code>): once a victim is strangled, stabbing them is redundant. Almost immediately, his &ldquo;mental film&rdquo; overturns his own filter: what if the killer <strong>strangled</strong> the victim first and then <strong>stabbed</strong> the body (or planted a blade) to <strong>stage a suicide or disguise homicide</strong>? Relaxing <code>w[8]</code> (<code>0 -&gt; 1</code>) re-admits double-lethal pairs—and as <code>policies.html</code> (<code>wA</code>, L192) reveals, relaxing <code>w[8]</code> under <code>FILM</code> actually shifts Widow Life payout from <code>50/63</code> down to <code>64/81</code> (<code>-2/567</code>), <em>saving</em> Skiller&rsquo;s company money!</li>
+<li><strong>Skiller as 5th Actant, the &ldquo;Second Programmer,&rdquo; and Deliberate Circuit-Overload &ldquo;Noise&rdquo; (Parks 1995, Cape pp. 165–69; Braffort 1997: §2b):</strong>
+   - Spotting a newspaper photo of Skiller beside Belindo Kid and Ogiva, Waldemar realizes the closed-world <span class="md-math">N = 4</span> hypothesis is false: Skiller entered the house, manipulated its tenants, and orchestrated the fire. Worse, Waldemar suspects Skiller hired a <strong>second programmer</strong> on <strong>another computer</strong> to lace the copybook&rsquo;s twelve headings with calculated <strong>&ldquo;noise&rdquo;</strong> (<code>q</code> in <code>policies.html</code> L219, L252) to overload an investigator&rsquo;s circuits—before wondering whether he himself is that unwitting second programmer. Braffort (1997: §2b) counts <strong>eight actants</strong> in total: the <span class="md-math">4</span> dead residents, Skiller (5th), Waldemar (6th), and the <strong>two computer programs</strong> (7th and 8th).</li>
+</ol>
+<hr />
+<h3 id="25-what-calvino-braffort-actually-built-in-19771981-selec1-selec2-arsena">2.5 What Calvino &amp; Braffort Actually Built in 1977/1981 (<code>SELEC1</code>, <code>SELEC2</code>, &amp; Arsenal <code>ff. 53–84</code>)<a class="h-anchor" href="#25-what-calvino-braffort-actually-built-in-19771981-selec1-selec2-arsena" aria-label="Link to section">#</a></h3>
+<p>Collating Fournel (<a href="../ESSAY-TRACES/Fournel_Calvino_2003_NMR_OULIPO.pdf">Fournel_Calvino_2003_NMR_OULIPO.pdf</a>, pp. 182–83), Calvino (<em>NMR</em> 2003 [1981]: 185–87), Braffort (1997: §2), Duncan (2012: 101–5), and Costagliola d&rsquo;Abele (<a href="../ESSAY-TRACES/Costagliola_dAbele_Calvino_Archival.pdf">Costagliola_dAbele_Calvino_Archival.pdf</a>, 2024: 75–83) establishes the exact archival witness structure, technical scope, and failure mode of the 1977 Pompidou prototype:</p>
+<ol>
+<li><strong>Matrix Architecture, Arsenal <code>ff. 53–84</code>, &amp; Programming-Language Guardrail:</strong> Paul Fournel (<em>&ldquo;Computer and Writer: The Center Pompidou Experiment&rdquo;</em>, <em>NMR</em> 2003 [1981]: 182–83) classifies A.R.T.A.&rsquo;s Beaubourg experiments into Type 1 (<code>Author → Computer → Work</code>, including Calvino&rsquo;s <em>Order in Crime</em>) vs. reader-operated Types 2–3, <strong>without naming any programming language</strong>; nor does source code survive in <code>BnF Bibliothèque de l'Arsenal, Fonds Oulipo, Don Paul Braffort, 1, Chemise Italo Calvino, ff. 53–84</code> (<code>ff. 53–61</code>: <code>9</code> unpublished French continuation folios suppressed from <em>Atlas</em>; <code>ff. 62–63</code>: notes + 26 Oct 1981 letter; <code>ff. 64–77</code>: hybrid draft with <code>4</code> autograph leaves <code>64, 68, 76, 77</code>; <code>ff. 83–84</code>: <code>SELEC1</code>/<code>SELEC2</code> output typescripts; Costagliola d&rsquo;Abele 2024, 83). Because APL is documented only for post-1981 ALAMO workshops, <code>SELEC1</code>/<code>SELEC2</code> must be cited strictly as <strong>static vertex/edge compatibility-matrix filters</strong> (<em>&ldquo;matrices de compatibilité de nature à la fois logique et sémantique&rdquo;</em>, Braffort 1997: §2), never as <code>APL/FORTRAN</code>.</li>
+<li><strong>Unpublished Four-Class Verb Taxonomy &amp; Two Exact Symmetry Counts (<code>5,112,676,800</code> vs. <code>746,496</code>):</strong>
+   - In <em>L&rsquo;ordre dans le crime</em>, Calvino grouped 12 crimes into <strong>four 3-verb classes</strong>: (1) <em>Appropriation of Will</em> (Incite, Blackmail, Drug), (2) <em>Appropriation of a Secret</em> (Spy Upon, Extort a Confession From, Abuse the Confidence Of), (3) <em>Sexual Appropriation</em> (Seduce, Prostitute, Rape -&gt; printed in <code>SELEC1</code>/<code>SELEC2</code> as <code>CONSTRAINS</code>, <code>BUYS</code>, <code>SEDUCES</code>), and (4) <em>Murder</em> (Strangle, Stab/<code>CUTS THE THROAT OF</code>/<code>POISONS</code>, Push to Suicide).
+   - Two distinct combinatorial symmetry counts apply: (a) 3-done / 3-suffered degree balance across 12 slots allowing repeated pairs yields <strong><code>5,112,676,800</code></strong> (<code>numbers.html:99</code>); whereas (b) Calvino&rsquo;s full 4-class no-repeat, no-intra-class-commutativity <em>Esthetic Constraints</em> (<em>NMR</em> 2003: 186; cf. Braffort 1997: §2a) yield <strong><code>746,496</code></strong> castings (<code>192</code> valid 3-slot class configurations composed across 4 disjoint classes covering all 12 non-self pairs once each).</li>
+<li><strong>Character Re-Skinning (<code>A, B, C, D</code> -&gt; <code>ARNO, CLEM, DANI, BABY</code>):</strong>
+   - In the unpublished synopsis (Braffort 1997: §2a), <code>A, B, C, D</code> still denoted <code>A = Belindo Kid</code>, <code>B = Widow Roessler</code>, <code>C = young Inigo</code>, <code>D = Ogiva</code>.
+   - In the published 1977/1981 <em>Atlas</em> text (<code>NMR</code> 2003: 186–87), they were renamed <strong><code>ARNO, CLEM, DANI, BABY</code></strong>, with <code>C</code> rewritten as an <em>&ldquo;innocent Boy Scout&rdquo;</em> who <em>&ldquo;cannot have the intention of poisoning anyone; if one gives him drugs, he vomits them; he has no secrets to hide&rdquo;</em> (<code>NMR</code> 2003: 186) and <code>B</code> as a rich, miserly, frigid woman.</li>
+<li><strong>The Explicitly Forgone Domain — Dynamic State Mutation (<code>NMR</code> 2003: 186; Braffort 1997: §2a):</strong>
+   - Verbatim locus classicus (<em>New Media Reader</em> 2003: 186; cf. Braffort 1997: §2a with Calvino&rsquo;s eight exclamation points <code>"pu en acquérir d'autres!!!!!!!!"</code>):
+     &gt; <em>&ldquo;Each character could change in the course of the story (after having accomplished or undergone certain actions), losing certain incompatibilities or acquiring others. For the moment, we forgo the exploration of this domain.&rdquo;</em></li>
+<li><strong>Why <code>SELEC1</code> and <code>SELEC2</code> Failed (<code>NMR</code> 2003: 187; Duncan 2012: 102):</strong>
+   - <strong><code>SELEC1</code></strong> lacked irreflexivity (<span class="md-math">a \neq b</span>), outputting four autocrimes: <code>ARNO EXTORTS A CONFESSION FROM ARNO</code> (#2), <code>CLEM DRUGS CLEM</code> (#9), <code>CLEM BLACKMAILS CLEM</code> (#10), and <code>BABY POISONS BABY</code> (#12).
+   - <strong><code>SELEC2</code></strong> enforced irreflexivity (<span class="md-math">a \neq b</span>) and 3-regular degree balance, <strong>yet still leaked post-mortem actions</strong> because static matrices carried no mutable <code>alive</code> state across time:<ul>
+<li>
+<h1 id="1-dani-poisons-arno---5-clem-blackmails-arno-blackmailing-a-poisoned-cor">1 <code>DANI POISONS ARNO</code> -&gt; #5 <strong><code>CLEM BLACKMAILS ARNO</code></strong> (blackmailing a poisoned corpse);</h1>
+</li>
+<li>
+<h1 id="8-baby-cuts-the-throat-of-dani---10-clem-buys-dani-buying-a-throat-slit">8 <code>BABY CUTS THE THROAT OF DANI</code> -&gt; #10 <strong><code>CLEM BUYS DANI</code></strong> (buying a throat-slit corpse).</h1>
+</li>
+<li>Calvino concludes (<em>NMR</em> 2003: 187): <em>&ldquo;In the second, these defects have disappeared, but the order of succession is incompatible with the survival of the victims.&rdquo;</em> Braffort (1997: §3) confirms <em>L&rsquo;ordre dans le crime</em> remained unfinished because static syntactic filters (<em>OuSin</em>) could not enforce evolving semantic state (<em>Semantic Oulipo</em> / <em>OuSem</em>, Roubaud 2023: 171–76).</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h3 id="26-secondary-theoretical-grounding-map">2.6 Secondary &amp; Theoretical Grounding Map<a class="h-anchor" href="#26-secondary-theoretical-grounding-map" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Clifford Geertz (1973: 452)</strong> — <em>&ldquo;Deep Play: Notes on the Balinese Cockfight&rdquo;</em>, in <em>The Interpretation of Cultures</em> (Basic Books, pp. 412–53, at <strong>p. 452</strong>): <em>&ldquo;The culture of a people is an ensemble of texts, themselves ensembles, which the anthropologist strains to read over the shoulders of those to whom they properly belong.&rdquo;</em> Anchors <strong>Beam 3</strong> (<em>Reading Over the Machine&rsquo;s Shoulder</em>): reading over the shoulder of an explicit generative rule-system whose survivor corpus is literally an ensemble of texts.</li>
+<li><strong>Dennis Duncan (2012: 93–109, DOI <code>10.1215/00104124-1539226</code>)</strong> — Contrasts <strong>Llullian</strong> exhaustive combinatorics against <strong>Lucretian</strong> clinamen in Calvino; pp. <strong>101–105</strong> establish the canonical English philological reading of <em>&ldquo;The Burning of the Abominable House&rdquo;</em> and <code>SELEC2</code>.</li>
+<li><strong>Susie Cronin (2017: 69–85, DOI <code>10.1080/02614340.2016.1258866</code>)</strong> — Connects <em>&ldquo;L&rsquo;incendio&rdquo;</em>, the 1977 Pompidou A.R.T.A. experiment, and Calvino&rsquo;s January 1977 letters with former IBM researcher <strong>William Skyvington</strong>, showing that machine failure functions for Calvino as an epistemological probe into human interpretive agency.</li>
+<li><strong>Natalie Berkman (2017: 181–92, DOI <code>10.4000/genesis.2993</code>; 2022: 209–14, DOI <code>10.3726/b16721</code>)</strong> — Proves from Oulipo archives that Calvino&rsquo;s formal schemas act as generative scaffolds whose <strong>productive breakdown</strong> produces literary form (<em>Genesis</em> 45 on <em>If on a winter&rsquo;s night a traveler</em>; 2022 monograph Ch. 5 on Oulipo informatics and <em>&ldquo;Prose and Anticombinatorics&rdquo;</em>).</li>
+<li><strong>Noah Wardrip-Fruin (2009)</strong> — <em>Expressive Processing</em> (MIT Press): distinguishes the <strong>Tale-Spin effect</strong> (complex internal state hidden behind opaque output) from the <strong>SimCity effect</strong> (surface design that renders underlying state rules inspectable), grounding PAE-04&rsquo;s multi-projection <strong>semascope</strong> (<code>film.html</code> <code>#panel</code>, <code>array.html</code>, <code>policies.html</code>).</li>
+<li><strong>Lev Manovich (2001: 218–43)</strong> — <em>The Language of New Media</em> (MIT Press): frames <strong>database</strong> (<span class="md-math">12<sup>12</sup></span> paradigm) and <strong>narrative</strong> (syntagmatic 12-step trajectory) as competing forms mediated here by an explicit anticombinatory sieve.</li>
+<li><strong>Kartik Chandra, Tzu-Mao Li, Joshua B. Tenenbaum, &amp; Jonathan Ragan-Kelley (2024: 54–70, DOI <code>10.1111/tops.12710</code>; SIGGRAPH 2023 DOI <code>10.1145/3588432.3591510</code>), Chris L. Baker, Rebecca Saxe, &amp; Joshua B. Tenenbaum (2009: 329–49, DOI <code>10.1016/j.cognition.2009.07.005</code>), &amp; Noah D. Goodman, Joshua B. Tenenbaum, &amp; Tobias Gerstenberg (2015: 623–54, DOI <code>10.7551/mitpress/9383.003.0035</code>)</strong> — Ground <strong>Inverse Inverse Planning</strong> (<code>PIE</code> / audience belief engineering) and <strong>Probabilistic Language of Thought (<code>PLoT</code>)</strong> tug-of-war strength/harm updates implemented directly in <code>ledger.js</code> (<code>L22–29, L50–55, L95</code>).</li>
+<li><strong>Joon Sung Park et al. (2023: 1–22, DOI <code>10.1145/3586183.3606763</code>)</strong> — <em>Generative Agents</em> memory-stream architecture audited in <code>agents.js</code> and <code>ledger.js</code> (<code>memories()</code>, <code>L102–105</code>).</li>
+<li><strong>Frank Thomas &amp; Ollie Johnston (1981: 24–27)</strong> — <em>The Illusion of Life: Disney Animation</em>: canonical <strong>half-filled flour sack</strong> volume-and-posture exercise grounding <code>player.html</code> / <code>film.html</code> sacks. <em>(Strict boundary: NEVER attribute flour sacks to Sybille Krämer!)</em></li>
+<li><strong>Sybille Krämer (2023, DOI <code>10.22148/001c.55592</code>)</strong> — <em>Journal of Cultural Analytics</em> 7(4): <strong>cultural technique of flattening</strong> (2D tabular/diagrammatic inscription making structural relations surveyable), grounding <code>policies.html</code>, <code>array.html</code>, and <code>#panel</code>.</li>
+<li><strong>John Whitney (1980)</strong> — <em>Digital Harmony</em>: differential polar-rose harmonic motion (<code>r = Rr * cos((n/d) * a)</code>), grounding <code>09-seduction.js</code> (<code>L296–309</code>, 8-lobed reduced <code>4:3</code> rose &amp; <code>L341–387</code> WebAudio <code>440 Hz -&gt; 880 Hz</code> shift).</li>
+<li><strong>Alison Knowles &amp; James Tenney (1967 [1968])</strong> — <em>A House of Dust</em> (explicitly cited in <code>ledger.js</code> L57): slot-filling room/light/inhabitant/material frame transformed in <code>ledger.js</code> (<code>L57–94</code>) from memoryless combinatorics into stateful forensic trace propagation.</li>
+<li><strong>Peter Naur (1985: 253–61, DOI <code>10.1016/0165-6074(85)90032-8</code>) &amp; Willard McCarty (2004: 254–70, DOI <code>10.1002/9780470999875.ch19</code>)</strong> — <em>Programming as Theory Building</em> and <em>Modeling</em> (epistemic value of where an explicit model breaks or diverges).</li>
+<li><strong>Roland Barthes (1957 [trans. 1972]: 15–25), Akira Kurosawa (1982: 183), Stanisław Lem (1973 [trans. 1984]: 209–32), &amp; Karin Kukkonen (2020, DOI <code>10.1093/oso/9780190050955.001.0001</code>)</strong> — Barthes&rsquo;s <em>&ldquo;The World of Wrestling&rdquo;</em> grounds <code>ledger.js</code>&lsquo;s 15-archetype myth engine (<code>L30–46</code>); Kurosawa&rsquo;s <em>Something Like an Autobiography</em> (on <em>Rashomon</em>&lsquo;s egoistic protective lies) grounds <code>story.js</code>&lsquo;s <code>lies()</code> (<code>L82–85</code>); Lem&rsquo;s critique of Todorov and Kukkonen&rsquo;s <em>Probability Designs</em> (published 2020) ground sequential probability revision across narrative time.</li>
+</ul>
+<hr />
+<h2 id="3-master-separation-table-calvinos-texts-vs-pae-04-authored-rules">3. Master Separation Table: Calvino&rsquo;s Texts vs. PAE-04 Authored Rules<a class="h-anchor" href="#3-master-separation-table-calvinos-texts-vs-pae-04-authored-rules" aria-label="Link to section">#</a></h2>
+<p>Reviewers must see an explicit philological firewall between Calvino&rsquo;s texts (1973/1981) and PAE-04&rsquo;s authored JS engines (<code>live/ledger.js</code>, <code>live/story.js</code>, <code>live/policies.html</code>), as well as sibling work <em>By What Light</em> (<code>lab7/by-what-light/film-src/engine.js</code>):</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Mechanism / Rule</th>
+<th style="text-align: left;">Calvino 1973 Story (<em>Playboy</em> Italia; Parks 1995, Cape pp. 156–69)</th>
+<th style="text-align: left;">Calvino &amp; Braffort 1977/1981 (<em>Atlas</em> 319–31; <em>NMR</em> 2003: 183–87; Braffort 1997)</th>
+<th style="text-align: left;">PAE-04 Authored Operational Rule (<code>paeleo/abominable-house/live/</code>)</th>
+<th style="text-align: left;">Sibling Boundary: <em>By What Light</em> (<code>lab7/by-what-light/film-src/engine.js</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. Character Set &amp; Traits</strong></td>
+<td style="text-align: left;"><strong>4 named residents</strong> (<code>Widow Roessler, Ogiva, Inigo, Belindo Kid</code>) + <strong>Skiller</strong> (5th) + <strong>Waldemar</strong> (6th) + <strong>2 programs</strong> (7th–8th).</td>
+<td style="text-align: left;">Renamed <strong><code>ARNO, CLEM, DANI, BABY</code></strong> (<code>C</code> = Boy Scout who vomits on drugs; <code>B</code> = frigid rich woman). Closed <span class="md-math">N=4</span> world.</td>
+<td style="text-align: left;"><code>IDS = ['R','B','I','O']</code> (<code>ledger.js</code> L4) with numeric <code>TEMPER</code> (<code>L6</code>), <code>PRIOR_STR</code> (<code>L23</code>), Barthes <code>ARCH0</code> (<code>L32</code>), and LEGOS <code>CAST</code>/<code>MOTIVE</code> (<code>story.js</code> L8–18); <code>policies.html</code> uses <code>TS = ['R','O','I','B']</code> (<code>L178</code>) + 5th arsonist (<code>ars[4]</code>, <code>L252</code>).</td>
+<td style="text-align: left;"><code>SACKS = ['R','O','I','B']</code> (<code>engine.js</code> L4), zero trait priors.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Verb Order &amp; Time</strong></td>
+<td style="text-align: left;">Alphabetical copybook index <span class="md-math"> × </span> <strong><span class="md-math">12! = 479,001,600</span></strong> chronological orders (Parks 1995: 157).</td>
+<td style="text-align: left;">12 modified verbs in <strong>4 classes of 3</strong>; ordered 12-step permutations (<code>SELEC1</code>/<code>SELEC2</code>).</td>
+<td style="text-align: left;"><strong>Freezes Parks&rsquo;s 1995 quasi-alphabetical index (<code>I–XII</code>) as chronological time</strong> (<code>ledger.js</code> L3; <code>story.js</code> L80), giving base-12 addresses over <span class="md-math">12<sup>12</sup> = 8,916,100,448,256</span>.</td>
+<td style="text-align: left;">Same fixed 12-beat Parks order (<code>DEEDS</code>, <code>engine.js</code> L5).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. Irreflexivity (<span class="md-math">A \neq V</span>)</strong></td>
+<td style="text-align: left;">Implicitly binary (<span class="md-math">4  ×  3 = 12</span> ordered pairs, Parks 1995: 157).</td>
+<td style="text-align: left;">Missing in <code>SELEC1</code> (4 autocrimes); enforced in <code>SELEC2</code> (<span class="md-math">a \neq b</span>, <em>NMR</em> 2003: 187).</td>
+<td style="text-align: left;">Enforced in <code>PAIRS</code> (<code>a !== v</code>, <span class="md-math">12</span> pairs, <code>ledger.js</code> L4; <code>policies.html</code> L179).</td>
+<td style="text-align: left;">Enforced in <code>PAIRS</code> (<code>a !== b</code>, <code>engine.js</code> L14).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. Lethal Verbs, Refusal, &amp; Corpse Persistence</strong></td>
+<td style="text-align: left;">Lists <strong>3 lethal verbs</strong> (<em>Knifing, Strangling, Incitement to Suicide</em>). Waldemar <strong>relaxes</strong> double-murder exclusion to allow <strong><code>Strangling -&gt; Knifing</code> staged suicide</strong> (Parks 1995: 162–64).</td>
+<td style="text-align: left;">Lists <strong>3 murder verbs</strong> (Strangle, Stab/Poison, Push to Suicide). States corpses cannot act/suffer (<em>NMR</em> 2003: 186), <strong>but <code>SELEC2</code> violates it twice</strong> (<code>ARNO</code> &amp; <code>DANI</code>, p. 187).</td>
+<td style="text-align: left;"><strong>History-dependent mortality (<code>ledger.js</code> L11–20, L70–79):</strong> (i) <code>strangling</code> kills unless <code>V === 'B'</code> (<code>refusedBy:'B'</code>, <code>L20, L73</code>); (ii) <code>knifing</code> kills iff <code>V !== 'B'</code> AND <code>prior</code> body carries <code>'rope','emptied','torn','drowsy'</code> (<code>L77</code>); (iii) <code>incitement</code> kills iff despair <code>load &gt; 1.5</code> (<code>L78</code>, killing ONLY Ogiva in 27 openings; Belindo has <code>0</code> deaths across <span class="md-math">12<sup>12</sup></span>). Dead actors/victims flag <code>st.impossible</code> (<code>why:'dead'</code>, <code>L70</code>), leaving <strong><code>3,316,025,558,016</code></strong> <code>LEDGER</code>-consistent films.</td>
+<td style="text-align: left;"><code>KILLS</code> = <code>{KNIFING, STRANGLING}</code> unconditionally (<code>engine.js</code> L8, L26, L49); hard-prunes dead pairs.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5. Rope / Tying Duration (<code>Deed VII</code>)</strong></td>
+<td style="text-align: left;">Lists <em>Legare e imbavagliare</em> (<code>Tying and Gagging</code>); <strong>no two-deed auto-untie timer</strong> in Calvino; notes Belindo cannot be tied without prior gun threat.</td>
+<td style="text-align: left;">Subsumed under <code>CONSTRAINS</code>; dynamic state changes <strong>explicitly forgone</strong> (<em>NMR</em> 2003: 186).</td>
+<td style="text-align: left;"><strong>Authored two-deed lock (<code>ledger.js</code> L72, L92):</strong> <code>st.tiedUntil[e.V] = e.k + 3</code> at <code>tying</code> (<code>k=6</code>), flagging <code>st.impossible</code> (<code>why:'tied'</code>) if bound victim <strong>acts</strong> at <strong>Deed VIII (<code>k=7</code>) or Deed IX (<code>k=8</code>)</strong>, auto-releasing at <strong>Deed X (<code>k=9</code>)</strong>. Meanwhile <code>story.js</code> L36 &amp; <code>policies.html</code> <code>w[1]</code> (<code>L188, L242</code>) encode gun-before-tying on Belindo.</td>
+<td style="text-align: left;"><strong>Permanent tie</strong> (<code>t.tied |= 1 &lt;&lt; b</code>, <code>engine.js</code> L27, L50) with hard pruning; no gun rule.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>6. Rooms, Lighting, &amp; Trace Discovery</strong></td>
+<td style="text-align: left;">Atmospheric boarding-house rooms, wigs, revolver, and fire; no deterministic room/light table.</td>
+<td style="text-align: left;">Absent from <code>SELEC1</code>/<code>SELEC2</code>.</td>
+<td style="text-align: left;"><strong>Authored Knowles–Tenney frame (<code>ledger.js</code> L57–64, L86–94):</strong> Fixed <code>SITE</code> per deed (<code>parlour, kitchen, attic, stairwell, cellar, bedroom</code>), fire-clock <code>lightAt(site, k)</code> (<code>L64</code>), co-located live witness learning (<code>light &gt;= 1</code>, <code>L88–89</code>), trace discovery (<code>L90</code>), fading <code>flower</code>/<code>keyhole</code> (<code>L62, L91</code>), and <code>snooping</code> full <code>know</code> transfer (<code>L85</code>).</td>
+<td style="text-align: left;">Rooms (<code>6</code>), lights (<code>4</code>), and witness bitmasks <strong>branch</strong> the search tree (<code>1152^12</code> / <code>192^12</code>, <code>engine.js</code> L21–69).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>7. Paraphrased Flowchart Exclusions (<code>w[0..8]</code>)</strong></td>
+<td style="text-align: left;">Narrator sketches pairwise exclusions on blackboard (<code>Belindo</code> vs strangling/knifing/tying, sexual redundancy, secret redundancy, double murder) and second-guesses them (Parks 1995: 160–65).</td>
+<td style="text-align: left;">Static compatibility matrices + <strong>3-regular bi-square balance</strong> (Braffort 1997: §2a).</td>
+<td style="text-align: left;"><strong>Dual encoding:</strong> Soft believability multipliers in <code>story.js</code> (<code>L32–43</code>) AND exact factored weights <code>w[0..8]</code> in <code>policies.html</code> (<code>L186–195, L240–250</code>), where <code>FILM = [0,0,1,1,1,0,1,0,0]</code> yields <strong><code>Z = 2,663,172,255,744</code></strong> (<code>FILM ∩ LEDGER = 1,105,927,357,284</code>).</td>
+<td style="text-align: left;">Uses strict hard-pruned first-free-deed + <code>grudge</code> bitmask (<code>engine.js</code> L28) instead of <code>w[0..8]</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>8. Insurance Sieve (<code>P1–P4</code>), 5th Arsonist, &amp; Noise <code>q</code></strong></td>
+<td style="text-align: left;"><strong>Explicit in 1973 text:</strong> 4 house/resident policies + Waldemar&rsquo;s 5th studio policy + Skiller as 5th actant + planted copybook noise (Parks 1995: 157–59, 166–69).</td>
+<td style="text-align: left;"><strong>Present in French story excerpt</strong> (<em>NMR</em> 2003: 184), <strong>erased completely from <code>SELEC1</code>/<code>SELEC2</code></strong>.</td>
+<td style="text-align: left;"><strong>Operationalized in <code>policies.html</code> (<code>L196–238, L251–252</code>):</strong> Exact rational pricing of <code>P1–P4</code> with <code>st.broad</code> toggle on <code>P4</code>, 5-way arson <code>ars[0..4]</code> (5th slot = outsider/Skiller), and planted-index noise prior <code>st.q</code>.</td>
+<td style="text-align: left;">Absent from <code>engine.js</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-how-the-insurance-motive-skillers-noise-reframe-oulipian-anticombinato">4. How the Insurance Motive &amp; Skiller&rsquo;s Noise Reframe Oulipian Anticombinatorics<a class="h-anchor" href="#4-how-the-insurance-motive-skillers-noise-reframe-oulipian-anticombinato" aria-label="Link to section">#</a></h2>
+<p>In standard Oulipo scholarship (Motte 1986; Duncan 2012), <em>&ldquo;Prose and Anticombinatorics&rdquo;</em> is read as a <strong>purely formalist problem</strong>: poetry proliferates (<span class="md-math">10<sup>14</sup></span> sonnets in Queneau 1961), whereas narrative prose must prune syntactic absurdities (<code>SELEC1</code> -&gt; <code>SELEC2</code>). Because the 1981 <em>Atlas</em> montage severed the second half of the 1973 <em>Playboy</em> story—replacing Roessler, Ogiva, Inigo, and Belindo with <code>ARNO, CLEM, DANI, BABY</code> and cutting Skiller&rsquo;s fraud—critics treat Waldemar&rsquo;s exclusions as <strong>disinterested narrative grammar</strong>.</p>
+<p>Restoring the full 1973 story alongside PAE-04&rsquo;s executable engines (<code>ledger.js</code> + <code>story.js</code> + <code>policies.html</code>) reframes Oulipian anticombinatorics across three axes:</p>
+<ol>
+<li><strong>From Neutral Grammar to Interested Actuarial Sieve:</strong>
+   - Skiller hires Waldemar not to discover truth or literary beauty, but to isolate trajectories where <strong>the insurer avoids paying</strong> Policies <code>P1–P4</code> (<code>NMR</code> 2003: 184; Braffort 1997: §2a).
+   - PAE-04 exposes two distinct levels of actuarial distortion:<ul>
+<li><em>Hermeneutic clause elasticity (<code>st.broad</code> on Policy 4):</em> Toggling <code>policies.html</code> (<code>L217, L236–237</code>) from Narrow (<code>INC</code> only) to Broad (<code>INC + SLA + BLK + DRG</code>, Calvino&rsquo;s exact <em>&ldquo;perhaps through slandering him, blackmailing him, or drugging him&rdquo;</em>) slashes Belindo Tour payouts from <strong><code>11/12</code> (<code>91.67%</code>) to <code>605/864</code> (<code>70.02%</code>)</strong> under <code>FILM</code> without altering a single underlying event.</li>
+<li><em>Syntactic vs. stateful divergence (<code>FILM</code> vs. <code>LEDGER</code>):</em> In <code>policies.html</code> (<code>FILM</code>), imposing Waldemar&rsquo;s pairwise exclusions pulls Widow Life payout <em>down</em> (<code>121/144 = 84.03% -&gt; 50/63 = 79.37%</code>), seemingly helping Skiller—yet relaxing <code>w[8]</code> (<code>'One victim both strangled and knifed'</code>, Waldemar&rsquo;s staged-suicide insight!) drops Widow Life even further to <strong><code>64/81</code> (<code>79.01%</code>)</strong>, meaning Waldemar&rsquo;s narrative sophistication unwittingly saves his employer <code>2/567</code>! Conversely, enforcing stateful <code>ledger.js</code> survival (<code>LEDGER_OK</code>) pushes Widow Life <em>up</em> (<code>85.34%</code> syntactic / <code>91.65%</code> actual mortality) and exposes <strong><code>78,022,624,680</code> false-void stories</strong> in <code>FILM ∩ LEDGER</code> where Ogiva&rsquo;s Deed IV stabbing fails to kill an unweakened Widow (<code>ledger.js</code> L77).</li>
+</ul>
+</li>
+<li><strong>Constraint Confounding (Šeļa, Haider, &amp; Plecháč 2025 Bridge):</strong>
+   - Just as Šeļa, Haider, and Plecháč (2025: 116–19) demonstrate that formal poetic meter mechanically induces apparent lexical/semantic clusters, PAE-04 demonstrates <strong>narrative constraint confounding</strong>: freezing the 12-deed index, room lighting (<code>lightAt</code>), and rope-lock/survival bottlenecks mechanically concentrates surviving trajectories into asymmetric structural pockets (e.g., Belindo&rsquo;s <code>0</code> suicide deaths at Deed III vs. Ogiva&rsquo;s <code>27</code> fatal openings) before any human psychology enters.</li>
+<li><strong>Skiller&rsquo;s Noise (<code>q</code>) &amp; the Closed-World Fallacy (<span class="md-math">N=4</span> vs. <span class="md-math">N=5..8</span>):</strong>
+   - Both <code>SELEC2</code> and <code>ledger.js</code> posit a closed <span class="md-math">N = 4</span> world (<code>R, B, I, O</code>). Yet in <code>policies.html</code> (<code>L218–220</code>), introducing Skiller either as the 5th arsonist (<code>ars[4] = 1</code>, raising Fire and Wigs payouts from <code>75%</code> to <code>80%</code>) or as the fabricator of a noisy copybook index (<code>q &gt; 0</code>, driving <code>pay(v) = q + (1-q)(1-v)</code> monotonically <em>upward</em> toward <code>100%</code>) creates the <strong>Skiller Paradox</strong>: legally admitting an external manipulator destroys the insurer&rsquo;s voiding clauses, which is <em>why</em> Skiller needs Waldemar&rsquo;s computer to project an <span class="md-math">N = 5</span> crime onto a closed <span class="md-math">N = 4</span> vertex set—and why Skiller must burn Waldemar&rsquo;s studio (<code>Policy P5</code>) once Waldemar spots the 5th actant.</li>
+</ol>
+<hr />
+<h2 id="5-single-strongest-calvino-scholar-objection-operational-rebuttal">5. Single Strongest Calvino-Scholar Objection &amp; Operational Rebuttal<a class="h-anchor" href="#5-single-strongest-calvino-scholar-objection-operational-rebuttal" aria-label="Link to section">#</a></h2>
+<h3 id="the-objection-the-anti-mechanical-authored-rules-fallacy-critique">The Objection (The &ldquo;Anti-Mechanical / Authored-Rules Fallacy&rdquo; Critique)<a class="h-anchor" href="#the-objection-the-anti-mechanical-authored-rules-fallacy-critique" aria-label="Link to section">#</a></h3>
+<p>A specialist referee in Italian Studies / Oulipo philology (citing Duncan 2012, Costagliola d&rsquo;Abele 2014, Cronin 2017, and Berkman 2017, 2022) will press <strong>one formidable two-part objection</strong>:</p>
+<blockquote>
+<p><em>&ldquo;First, philologically, PAE-04 silently substitutes authored JavaScript rules for Calvino&rsquo;s text: you freeze Tim Parks&rsquo;s 1995 English verb list—which is not even alphabetical (<code>Threatening</code> and <code>Tying</code> precede <code>Rape</code>)—as chronological fabula time, erasing Calvino&rsquo;s explicit <span class="md-math">12!</span> temporal permutation axis, making <code>Knifing</code> fatal only on pre-weakened non-Belindo victims (<code>ledger.js</code> L77), making <code>Incitement</code> fatal only on Ogiva (<code>L78</code>), and inventing a two-deed rope auto-untie (<code>tiedUntil = k + 3</code>, <code>L92</code>) and Knowles–Tenney room/light table (<code>L59–64</code>) absent from Calvino. Second, hermeneutically, Calvino&rsquo;s point in both 1973 and 1977 (<code>SELEC2</code>&lsquo;s failure, Waldemar&rsquo;s &lsquo;mental film,&rsquo; Skiller&rsquo;s noise) is an </em><em>ironic critique</em><em> proving that narrative meaning </em><em>cannot</em><em> be captured by an algorithmic sieve. Building a working machine mistakes your own arbitrary parameters for Calvino&rsquo;s story while inverting his anti-positivist parable into computational triumphalism.&rdquo;</em></p>
+</blockquote>
+<h3 id="concrete-operational-rebuttal-across-candidate-beams">Concrete Operational Rebuttal Across Candidate Beams<a class="h-anchor" href="#concrete-operational-rebuttal-across-candidate-beams" aria-label="Link to section">#</a></h3>
+<p>This objection is <strong>devastating if the paper claims to have &ldquo;solved&rdquo; or &ldquo;reconstructed&rdquo; Calvino&rsquo;s true hidden plot</strong>, and <strong>completely disarmed—indeed turned into the paper&rsquo;s sharpest asset—if every beam obeys three rules</strong>:</p>
+<ol>
+<li><strong>Mandatory Provenance Transparency (All Beams):</strong>
+   - Never label <code>3,316,025,558,016</code> (<code>LEDGER</code>-consistent) or <code>2,663,172,255,744</code> (<code>FILM</code>) <em>&ldquo;Calvino&rsquo;s valid stories.&rdquo;</em> Label them <strong>explicit operationalizations</strong> in Naur&rsquo;s (1985) and McCarty&rsquo;s (2004) sense, and explicitly state which commitments come verbatim from Calvino (12 binary pairs <span class="md-math">a \neq v</span>, corpse inactivity, <code>P1–P4</code> exclusion clauses, <code>w[0..8]</code> blackboard heuristics, <code>ars[4]</code> 5th actant, <code>q</code> copybook noise) vs. which operationalize Calvino&rsquo;s explicitly <em>&ldquo;forgone&rdquo;</em> domain of dynamic state change (<em>NMR</em> 2003: 186: Parks&rsquo;s fixed index <code>I–XII</code>, <code>tiedUntil = k + 3</code>, conditional <code>knifing</code>/<code>incitement</code> survival, and Knowles–Tenney room/light trace propagation).</li>
+<li><strong>Beam-Specific Defense:</strong>
+   - <strong>Beam 1 (<code>#1541585241617 -&gt; #1541585260625</code>, Deed IX Rope/Witness Recast + Sieve Short Paper):</strong> Explicitly identify the two-deed rope lock (<code>ledger.js</code> L72, L92) as an <strong>authored physicalization of <code>Tying and Gagging</code> inside Calvino&rsquo;s forgone state-change domain</strong>. Its epistemic claim is not <em>&ldquo;Calvino secretly intended a 2-step timer,&rdquo;</em> but rather: as soon as static Oulipian matrices (<code>SELEC2</code>) are upgraded with <em>any</em> persistent bodily state (<code>alive</code>, <code>tiedUntil</code>, room traces), local edits trigger non-local causal and audiovisual cascades across the ledger, canvas, and score.
+   - <strong>Beam 2 (<code>#3399208098824 -&gt; #3397918153736</code>, Deed IV Direct Payout Flip + Sieve Short Paper):</strong> Carries the <strong>strongest philological immunity</strong> because its controlled one-deed flip (<code>IV Knifing: Ogiva -&gt; Widow Roessler</code> vs. <code>Inigo -&gt; Widow Roessler</code>) rests directly on <strong>Calvino&rsquo;s verbatim Policy 2 clause</strong> (<em>&ldquo;unless it were proved that it was she [Ogiva] who had killed (To Stab? To Strangle?) the Widow Roessler&rdquo;</em>, <em>NMR</em> 2003: 184; Parks 1995: 158) while keeping Widow Roessler&rsquo;s death at Deed IV and <code>0</code>-contradiction legality invariant across Deeds V–XII.
+   - <strong>Beam 3 (<em>Reading Over the Machine&rsquo;s Shoulder</em> Long Paper):</strong> Makes the Calvino scholar&rsquo;s objection <strong>the thesis of the paper</strong>. PAE-04 does <em>not</em> refute Duncan (2012) or Cronin (2017) by &ldquo;completing&rdquo; Braffort&rsquo;s unfinished <code>SELEC2</code>; rather, building the stateful machine (<code>ledger.js</code> + <code>story.js</code> + <code>policies.html</code>) provides <strong>the exact formal proof of Calvino&rsquo;s critique</strong>. Repairing <code>SELEC2</code>&lsquo;s corpse leaks exposes incompatible projections (<code>FILM</code> vs. <code>LEDGER_OK</code>, <code>78.0B</code> false Widow-Life voids, <code>w[8]</code> staged-suicide sign-flip, <code>st.broad</code> clause elasticity, <code>ledger.js:90</code> trace-omniscience shortcuts, and <code>q</code>/<code>ars[4]</code> open-world breakdown)—demonstrating that what humanists read &ldquo;over the machine&rsquo;s shoulder&rdquo; (Geertz 1973: 452) is precisely the structural seam where formal law fails to contain human fraud.</li>
+</ol>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-work-dh.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">Deep DH2025 &amp; Digital Arts Comparator Audit (working/dh.md)</div></a><a class="pager-card" href="./dh2027-work-policy.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Actuarial &amp; Combinatorial Sieve Analysis (PAE-04: The Burning of the Abominable House)</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

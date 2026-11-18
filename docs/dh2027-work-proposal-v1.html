@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Flour Sack and the Sieve: Reading Calvino through an Editable Film — burning-house</title>
+  <meta name="description" content="Primary Wave 1–4 specialist audit note (dh2027-abominable-house/working/proposal-v1.md)." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Specialist Audits &amp; Wave Logs</div>
+        <div class="rail-stats">
+          <span>1,670 words</span>
+          <span>· ~7 min read</span>
+          <span>· 6 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#from-pruning-stories-to-replaying-them">From Pruning Stories to Replaying Them</a></li>
+<li class="toc-item lvl-2"><a href="#a-single-edit-across-twelve-replays">A Single Edit Across Twelve Replays</a></li>
+<li class="toc-item lvl-2"><a href="#what-the-rope-carries-across-a-cut">What the Rope Carries Across a Cut</a></li>
+<li class="toc-item lvl-2"><a href="#what-the-sieve-pays-and-what-a-reader-can-test">What the Sieve Pays and What a Reader Can Test</a></li>
+<li class="toc-item lvl-2"><a href="#generative-ai-disclosure">Generative AI Disclosure</a></li>
+<li class="toc-item lvl-2"><a href="#references">References</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Specialist Audits &amp; Wave Logs · dh2027-abominable-house/working/proposal-v1.md</div>
+        <h1 class="doc-title">The Flour Sack and the Sieve: Reading Calvino through an Editable Film</h1>
+        <p class="doc-subtitle">Primary Wave 1–4 specialist audit note (dh2027-abominable-house/working/proposal-v1.md).</p>
+        <div class="doc-byline">
+          <span>1,670 words · ~7 min read · 6 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/working/proposal-v1.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/working/proposal-v1.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="the-flour-sack-and-the-sieve-reading-calvino-through-an-editable-film">The Flour Sack and the Sieve: Reading Calvino through an Editable Film</h1>
+<p><strong>Watson Hartsoe</strong> · Georgia Institute of Technology<br />
+DH2027 · Short Paper · Digital Art(s) Track</p>
+<p>Four tenants are dead. A charred copybook preserves an alphabetical index of twelve abominable deeds while leaving their perpetrators, victims, and sequence to be inferred. In Italo Calvino&rsquo;s 1973 story &ldquo;The Burning of the Abominable House,&rdquo; the insurance agent Skiller hires a programmer, Waldemar, because reconstructing who did what determines which claims must pay (Calvino 1995, 156–69). <em>PAE-04</em> adapts this premise as browser cinema performed by four color-coded flour sacks (Hartsoe 2026a, 2026b). A viewer can pause any deed, recast its pair, and replay the consequences. Across twelve versions of one scene, recasting determines whether a bound character acts, who witnesses the encounter, and when a third tenant acquires evidence, while an actuarial sieve voids the same claim across all twelve. How does an editable film make the consequences of choosing, witnessing, and excluding a possible story available to close reading?</p>
+<h2 id="from-pruning-stories-to-replaying-them">From Pruning Stories to Replaying Them<a class="h-anchor" href="#from-pruning-stories-to-replaying-them" aria-label="Link to section">#</a></h2>
+<p>On 8 November 1972, Calvino pitched <em>Les mystères de la maison abominable</em> at an Oulipo luncheon shortly before his election to the group in February 1973 (Albani 2024, 49, 52; Costagliola d&rsquo;Abele 2014, 201). Working with Paul Braffort on computational &ldquo;anticombinatorics,&rdquo; he tested relational filters to prune impossible histories, reporting a <code>SELEC2</code> result in which a blackmail transaction occurred after one party&rsquo;s throat had been cut (Braffort 1997, 128–39; Calvino 2003, 186–87). Cronin (2017, 69–85) situates Braffort&rsquo;s matrix filtering beside Calvino&rsquo;s stalled 1977 exchange with IBM programmer William Skyvington, and Berkman (2022, 209–14) traces Calvino&rsquo;s shifting formal constraints. Crucially, Duncan (2012, 101–5) reads Waldemar&rsquo;s turn from calculation to imagining a film as an exercise of judgment: Waldemar cancels his rule against stabbing a strangled victim once he pictures a staged suicide.</p>
+<p><em>PAE-04</em> puts a related contradiction inside a playable cut. Following Sybille Krämer&rsquo;s (2023) &ldquo;cultural technique of flattening,&rdquo; faceless flour sacks stage violent and sexual headings through posture, occlusion, and persistent marks without depicting assaults on human bodies. Alison Knowles and James Tenney&rsquo;s computer poem <em>A House of Dust</em> (1967) combined material, place, light, and inhabitants in generated quatrains; <em>PAE-04</em> turns those four terms into state rules governing who observes a deed and who discovers its trace. Where Elena Pierazzo (2025, 1014–15) clusters 8.26 trillion manuscript combinations toward reference witnesses and Daniel Benmergui&rsquo;s <em>Storyteller</em> (2023) lets players swap reactive comic panels, <em>PAE-04</em> pairs the accumulated state of a continuous cut with an exact insurance counter. Following Willard McCarty (2004, 254–70), an unexpected output becomes an instrument for questioning a model&rsquo;s assumptions.</p>
+<h2 id="a-single-edit-across-twelve-replays">A Single Edit Across Twelve Replays<a class="h-anchor" href="#a-single-edit-across-twelve-replays" aria-label="Link to section">#</a></h2>
+<p>The Film Bank and Deed Bank fix the twelve deeds in index order and assign one of twelve ordered non-self pairs among Widow Roessler, Belindo Kid, Inigo, and Ogiva (<code>R, B, I, O</code>) to each slot. Twelve base-12 digits address all <span class="md-math">12<sup>12</sup> = 8,916,100,448,256</span> castings. At runtime, the Film Bank composes deed, consequence, memory, and transition modules against a deterministic ledger (<code>ledger.js</code>) tracking mortality, rope restraint, room illumination, material traces, and tenant knowledge. Pausing <code>T ZERO</code> offers the twelve pairings for the active deed alongside local proposal weights (<code>agents.js</code>, <code>crossed.js</code>).</p>
+<p>Starting from address <code>1541585241617</code>—linked from the public screening labeled &ldquo;The most likely story&rdquo;—our check (<code>check-pae04.cjs</code>, pinned at commit <code>2f3a56e20b4e</code> and mirrored at Hartsoe 2026a) holds eleven digits fixed and replays all twelve pairings of Deed <code>IX</code> (<em>Seduction</em>). Full state through Deed <code>VIII</code> matches across every replay. Each assignment is mapped by tenant name into the Policy Calculator (<code>R, O, I, B</code> in <code>policies.html</code>) and tested against its five binary film rules and Widow Roessler&rsquo;s life clause. Table 1 compares the screening-linked address with its highest-ranked eligible edit.</p>
+<p><strong>Table 1.</strong> Two Deed <code>IX</code> pairings from the twelve-branch sweep, replayed in the Film Bank ledger and evaluated under the Policy Calculator&rsquo;s five binary film rules (<code>f = 1, q = 0</code>, narrow clause; Hartsoe 2026a, 2026b).</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Observation</th>
+<th style="text-align: left;">Screening-linked address</th>
+<th style="text-align: left;">Edited address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Film Bank replay</td>
+<td style="text-align: left;"><code>1541585241617</code></td>
+<td style="text-align: left;"><code>1541585260625</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Deed <code>IX</code> (<em>Seduction</em>)</td>
+<td style="text-align: left;">Roessler to Belindo</td>
+<td style="text-align: left;">Ogiva to Inigo</td>
+</tr>
+<tr>
+<td style="text-align: left;">Local <code>T ZERO</code> weight (unmasked / masked)</td>
+<td style="text-align: left;"><code>0.057%</code> / <code>0%</code></td>
+<td style="text-align: left;"><code>22.992%</code> / <code>23.023%</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ledger contradiction flag at <code>IX</code></td>
+<td style="text-align: left;">Tied actor (<code>Roessler</code>)</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr>
+<td style="text-align: left;">Third-party bedroom witness at <code>IX</code></td>
+<td style="text-align: left;">Inigo</td>
+<td style="text-align: left;">Belindo</td>
+</tr>
+<tr>
+<td style="text-align: left;">Finds Deed <code>VIII</code>&lsquo;s curtain trace at <code>IX</code></td>
+<td style="text-align: left;">Roessler</td>
+<td style="text-align: left;">Ogiva</td>
+</tr>
+<tr>
+<td style="text-align: left;">When Ogiva learns of Deeds <code>VIII</code> and <code>IX</code></td>
+<td style="text-align: left;">At Deed <code>XI</code> (<em>Snooping</em>)</td>
+<td style="text-align: left;">At Deed <code>IX</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Five-rule policy sieve</td>
+<td style="text-align: left;">Admitted (<code>weight = 1</code>)</td>
+<td style="text-align: left;">Admitted (<code>weight = 1</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Widow-life clause (<code>fatality = 1</code>)</td>
+<td style="text-align: left;">Voids at Deed <code>IV</code></td>
+<td style="text-align: left;">Voids at Deed <code>IV</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-the-rope-carries-across-a-cut">What the Rope Carries Across a Cut<a class="h-anchor" href="#what-the-rope-carries-across-a-cut" aria-label="Link to section">#</a></h2>
+<p>At Deed <code>VII</code>, Ogiva binds Roessler (<code>tiedUntil.R = 9</code>), barring her from acting during the next two slots. Yet the screening-linked cut casts <code>Roessler → Belindo</code> in Deed <code>IX</code>. Each of the three <code>IX</code> pairings with Roessler acting raises a <code>tied</code> flag; the other nine finish clean. Under default motivation settings (<code>0.50, 0.50, 0.40</code>), the three tied-actor pairs retain <code>0.133%</code> of local weight (<code>0.057%</code> on <code>Roessler → Belindo</code>), while the whole-film scorer applies a soft penalty (<code>0.596</code> vs. <code>0.788</code> believability) and <code>T ZERO</code> keeps it selectable. Staging it lets the viewer inspect the rope bands and faint green contradiction scanlines in one shot (Figure 1A).</p>
+<p><img alt="Figure 1A" src="../dh2027-abominable-house/working/exhibit/fig1-a-1541585241617.png" />
+<img alt="Figure 1B" src="../dh2027-abominable-house/working/exhibit/fig1-b-1541585260625.png" /></p>
+<p><strong>Figure 1.</strong> Matched crops of Deed <code>IX</code> at <code>141.363</code> seconds in <code>CUT</code> playback (<code>commit 2f3a56e20b4e</code>). Left (<code>A</code>, <code>1541585241617</code>): scanlines cross the frame as bound Roessler leans toward Belindo. Right (<code>B</code>, <code>1541585260625</code>): Ogiva and Inigo synchronize under the same <code>4:3</code> harmonic rose with Inigo&rsquo;s torn seam from <code>VIII</code> visible; the reading panel reports witness and trace changes.</p>
+<p>Masking out tied actors leaves <code>Ogiva → Inigo</code> (<code>1541585260625</code>) first in local ranking (<code>23.023%</code>). Modeled on John Whitney&rsquo;s harmonic motion (<code>09-seduction.js</code>), both pairings share a <code>4:3</code> sway-frequency ratio (<code>8:6</code> for <code>Ogiva → Inigo</code>), blooming the same geometric rose (Figure 1B). In the edit, Inigo carries a zigzag tear from Belindo&rsquo;s curtained assault in <code>VIII</code> into that gesture of courtship. In the lamp-lit bedroom, the edit makes Belindo the witness and Ogiva the finder of <code>VIII</code>&lsquo;s curtain. That change propagates to Deed <code>XI</code>, where Ogiva snoops on Roessler in both cuts: in <code>1541585241617</code>, she learns <code>VIII</code> and <code>IX</code> at <code>XI</code>; in <code>1541585260625</code>, she already knows both at <code>IX</code>.</p>
+<h2 id="what-the-sieve-pays-and-what-a-reader-can-test">What the Sieve Pays and What a Reader Can Test<a class="h-anchor" href="#what-the-sieve-pays-and-what-a-reader-can-test" aria-label="Link to section">#</a></h2>
+<p>Deed <code>IX</code> falls outside the five admission rules and the two slots (<code>IV</code> <em>Knifing</em>, <code>XII</code> <em>Strangling</em>) that can void Widow Roessler&rsquo;s life policy. All twelve branches pass the sieve, and all twelve void her claim at <code>IV</code> (<code>Ogiva → Roessler</code>) at <code>fatality = 1</code>—even though <code>ledger.js</code> records uninjured Roessler surviving <code>IV</code> in every branch. Reading both tools on one address exposes two non-commuting rules for counting a death.</p>
+<p>Across all <span class="md-math">12<sup>12</sup></span> assignments (<code>fatality = 1</code>, planted-list prior <code>0</code>, narrow clause), the widow&rsquo;s policy pays in <code>121/144</code> (<code>84.03%</code>). Under the five binary film rules—verified by dynamic programming and independent seven-slot enumeration scaled by <span class="md-math">12<sup>5</sup></span>—it pays in <code>2,113,628,774,400</code> of <code>2,663,172,255,744</code> assignments (<code>50/63</code>, or <code>79.37%</code>). Isolating the order-independent rule against stabbing and strangling the same victim <em>lowers</em> payout from <code>84.03%</code> to <code>83.33%</code> (<code>5/6</code>) alone, yet <em>raises</em> it from <code>79.01%</code> (<code>64/81</code>) to <code>79.37%</code> when added to the other four rules: the payment effect of Waldemar&rsquo;s reconsidered constraint depends on prior exclusions.</p>
+<p>These results describe modeled assignments at the pinned source; the screening&rsquo;s original search seed is unlogged, witness and trace disclosures appear in the reading panel outside the two-sack crop, and viewer perception without captions remains an open test. In a ten-minute talk, recasting Deed <code>IX</code> live in <code>T ZERO</code> beside the policy counter lets an audience see restraint, memory, and liability diverge—locating where reconstruction becomes authorial judgment.</p>
+<h2 id="generative-ai-disclosure">Generative AI Disclosure<a class="h-anchor" href="#generative-ai-disclosure" aria-label="Link to section">#</a></h2>
+<p><em>PAE-04</em> credits SCION agent swarms and Claude in earlier production notes and working drafts (Hartsoe 2026a). For this DH2027 submission, AI agents assisted with literature and source verification, executing and extending the pinned Node.js reproduction scripts (<code>check-pae04.cjs</code>), drafting and revising the manuscript, and running three isolated fresh-context simulated peer reviews (<code>reviewer-literature</code>, <code>reviewer-method</code>, <code>reviewer-art</code>). All numerical counts, ledger states, and bibliographic locators were programmatically verified against the pinned repository code and cited sources, and the author takes full editorial responsibility for the text and claims.</p>
+<h2 id="references">References<a class="h-anchor" href="#references" aria-label="Link to section">#</a></h2>
+<p>Albani, Paolo. 2024. &ldquo;Calvino Oulipiano: Rules and Inventions.&rdquo; Translated by Claire Kolb, 49–56. Conference paper.</p>
+<p>Benmergui, Daniel. 2023. <em>Storyteller</em>. Annapurna Interactive.</p>
+<p>Berkman, Natalie. 2022. <em>OuLiPo and the Mathematics of Literature</em>. Peter Lang.</p>
+<p>Braffort, Paul. 1997. &ldquo;L&rsquo;ordre dans le crime: Une expérience cybernétique avec Italo Calvino.&rdquo; <em>Europe</em> 815: 128–39.</p>
+<p>Calvino, Italo. 1995 [1973]. &ldquo;The Burning of the Abominable House.&rdquo; In <em>Numbers in the Dark and Other Stories</em>, translated by Tim Parks, 156–69. Jonathan Cape.</p>
+<p>Calvino, Italo. 2003 [1977]. &ldquo;Prose and Anticombinatorics.&rdquo; In <em>The New Media Reader</em>, edited by Noah Wardrip-Fruin and Nick Montfort, 183–87. MIT Press.</p>
+<p>Costagliola d&rsquo;Abele, Michele. 2014. <em>L&rsquo;Oulipo e Calvino</em>. Peter Lang.</p>
+<p>Cronin, Susie. 2017. &ldquo;Cybernetic Collaborations, Literature Machines and Italo Calvino&rsquo;s &lsquo;L&rsquo;incendio della casa abominevole.&rsquo;&rdquo; <em>The Italianist</em> 37 (1): 69–85. https://doi.org/10.1080/02614340.2016.1258866.</p>
+<p>Duncan, Dennis. 2012. &ldquo;Calvino, Llull, Lucretius: Two Models of Literary Combinatorics.&rdquo; <em>Comparative Literature</em> 64 (1): 93–109. https://doi.org/10.1215/00104124-1454145.</p>
+<p>Hartsoe, Watson. 2026a. <em>The Burning of the Abominable House (PAE-04)</em>. Live suite and mirror, <code>burning-house</code>. https://hartswf0.github.io/burning-house/paeleo/abominable-house/.</p>
+<p>Hartsoe, Watson. 2026b. <em>PAE-04 Source Repository</em>, commit <code>2f3a56e20b4ecfdaa5f7522d7741729cec9ac5ee</code>. https://github.com/hartswf0/bolas/tree/2f3a56e20b4ecfdaa5f7522d7741729cec9ac5ee/paeleo/abominable-house.</p>
+<p>Knowles, Alison, and James Tenney. 1967. <em>A House of Dust</em>. Computer-generated poem.</p>
+<p>Krämer, Sybille. 2023. &ldquo;Should We Really &lsquo;Hermeneutise&rsquo; the Digital Humanities? A Plea for the Epistemic Productivity of a &lsquo;Cultural Technique of Flattening&rsquo; in the Humanities.&rdquo; <em>Journal of Cultural Analytics</em> 7 (4). https://doi.org/10.22148/001c.55592.</p>
+<p>McCarty, Willard. 2004. &ldquo;Modeling: A Study in Words and Meanings.&rdquo; In <em>A Companion to Digital Humanities</em>, edited by Susan Schreibman, Ray Siemens, and John Unsworth, 254–70. Blackwell.</p>
+<p>Pierazzo, Elena. 2025. &ldquo;What Do You Do with 8 Thousand Billion Variants? Toward Structural and Quantitative Philology.&rdquo; In <em>Digital Humanities 2025: Book of Abstracts</em>, 1014–15. ADHO. https://zenodo.org/records/19494802.</p>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-work-policy.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">Actuarial &amp; Combinatorial Sieve Analysis (PAE-04: The Burning of the Abominable House)</div></a><a class="pager-card" href="./dh2027-work-replay.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Wave 1 Computational Replay &amp; State-Space Audit (replay-lab)</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

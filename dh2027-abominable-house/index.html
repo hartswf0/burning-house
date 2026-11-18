@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DH2027 Command Hub &amp; Order of Operations · The Burning of the Abominable House</title>
+  <meta name="description" content="Interactive order-of-operations pipeline, ConfTool submission shelf, CL-01..CL-14 reproducible claims explorer, canonical 12^12 film launcher, and 10 exhibit plates for PAE-04 at ADHO DH2027 Galway." />
+  <link rel="icon" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('bh_dh2027_theme');
+        if (s === 'paper' || s === 'ochre' || s === 'night') {
+          document.documentElement.setAttribute('data-theme', s);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root,
+    html[data-theme="paper"] {
+      --bg: #fdf8f2;
+      --surface: #f6efe5;
+      --elev: #ede4d6;
+      --ink: #131311;
+      --body: #28241f;
+      --muted: #6b6156;
+      --line: #dcd0be;
+      --line-strong: #131311;
+      --acc: #9e331e;
+      --gold: #a85f08;
+      --ok: #26603c;
+      --mark: #ffe08a;
+      --serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      color-scheme: light;
+    }
+    html[data-theme="ochre"] {
+      --bg: #e49725;
+      --surface: #d88b19;
+      --elev: #c97d0e;
+      --ink: #110c05;
+      --body: #1d1508;
+      --muted: #452e0d;
+      --line: rgba(17, 12, 5, 0.24);
+      --line-strong: #110c05;
+      --acc: #681707;
+      --gold: #4e1f04;
+      --ok: #134224;
+      --mark: #fff0b8;
+      color-scheme: light;
+    }
+    html[data-theme="night"] {
+      --bg: #15120e;
+      --surface: #1e1a15;
+      --elev: #29231c;
+      --ink: #f2eadc;
+      --body: #dcd2c1;
+      --muted: #a19585;
+      --line: #383128;
+      --line-strong: #d8cbb8;
+      --acc: #ef8367;
+      --gold: #e8a244;
+      --ok: #88c79b;
+      --mark: #6b5200;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--body);
+      font: 17px/1.55 var(--serif);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--acc); text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+    kbd {
+      font: 500 10.5px var(--mono);
+      border: 1px solid var(--line);
+      background: var(--bg);
+      padding: 1px 5px;
+      color: var(--ink);
+    }
+
+    /* Sticky Top Global Wayfinder */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      padding: 9px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font: 12px var(--mono);
+    }
+    .topbar .brand {
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .topbar nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center;
+    }
+    .topbar nav a { color: var(--muted); }
+    .topbar nav a:hover { color: var(--ink); }
+    .topbar nav a.active-pill {
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      padding: 2px 7px;
+      font-weight: 500;
+    }
+    .theme-group {
+      margin-left: auto;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .theme-group button {
+      font: 500 11px var(--mono);
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 3px 7px;
+      cursor: pointer;
+    }
+    .theme-group button.on {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    /* Hero Header */
+    .hero-head {
+      border-bottom: 1.5px solid var(--line-strong);
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 900px) {
+      .hero-head { grid-template-columns: 1.45fr 0.85fr; align-items: end; }
+    }
+    .kicker {
+      font: 600 11.5px var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--acc);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font: 600 clamp(28px, 4.2vw, 44px)/1.08 var(--serif);
+      color: var(--ink);
+      margin: 0 0 10px;
+      text-wrap: balance;
+    }
+    .lead {
+      margin: 0;
+      font-size: 18px;
+      color: var(--body);
+      max-width: 44em;
+    }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font: 11.5px/1.4 var(--mono);
+    }
+    .stat-cell {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 9px 11px;
+    }
+    .stat-cell b {
+      display: block;
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    /* Section Headings */
+    .sec-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin: 34px 0 14px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+    .sec-bar h2 {
+      font: 600 24px/1.15 var(--serif);
+      color: var(--ink);
+      margin: 0;
+    }
+    .sec-bar .sub {
+      font: 12px var(--mono);
+      color: var(--muted);
+    }
+
+    /* Interactive Order-of-Operations Pipeline */
+    .phase-wrap {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .phase-box {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 12px 14px;
+    }
+    .phase-label {
+      font: 600 11.5px var(--mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .stage-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+    }
+    .stage-btn {
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      padding: 9px 10px;
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .stage-btn:hover { border-color: var(--ink); }
+    .stage-btn.active {
+      border-color: var(--acc);
+      background: var(--elev);
+      box-shadow: inset 3px 0 0 var(--acc);
+    }
+    .stage-btn .st-id {
+      font: 600 11px var(--mono);
+      color: var(--acc);
+      display: flex;
+      justify-content: space-between;
+    }
+    .stage-btn .st-title {
+      font: 600 14.5px/1.2 var(--serif);
+      color: var(--ink);
+    }
+    .stage-btn .st-meta {
+      font: 10.5px/1.35 var(--mono);
+      color: var(--muted);
+    }
+
+    .stage-inspector {
+      border: 1.5px solid var(--line-strong);
+      background: var(--bg);
+      padding: 16px 18px;
+      margin-bottom: 10px;
+      display: grid;
+      gap: 12px;
+    }
+    .si-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .si-top h3 {
+      font: 600 21px/1.2 var(--serif);
+      color: var(--ink);
+      margin: 0;
+    }
+    .si-cols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      font-size: 15.5px;
+    }
+    @media (min-width: 860px) {
+      .si-cols { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    .si-col {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+    }
+    .si-col h4 {
+      font: 600 10.5px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin: 0 0 5px;
+    }
+    .si-col p { margin: 0; font-size: 14.5px; line-height: 1.45; }
+
+    /* Submission Shelf */
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 12px;
+    }
+    .ms-card {
+      border: 1.5px solid var(--line-strong);
+      background: var(--surface);
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ms-card.archived {
+      border-style: dashed;
+      border-color: var(--muted);
+      opacity: 0.9;
+    }
+    .ms-badge {
+      display: inline-block;
+      font: 600 10.5px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 6px;
+      border: 1px solid var(--ok);
+      color: var(--ok);
+      background: var(--bg);
+    }
+    .ms-card.archived .ms-badge {
+      border-color: var(--muted);
+      color: var(--muted);
+    }
+    .ms-card h3 {
+      font: 600 19px/1.18 var(--serif);
+      color: var(--ink);
+      margin: 6px 0 4px;
+    }
+    .ms-meta {
+      font: 11.5px/1.45 var(--mono);
+      color: var(--muted);
+    }
+    .ms-desc {
+      font-size: 15px;
+      margin: 6px 0 0;
+      color: var(--body);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .btn {
+      display: inline-block;
+      font: 500 11.5px var(--mono);
+      padding: 5px 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink) !important;
+      text-decoration: none !important;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--ink);
+      color: var(--bg) !important;
+    }
+    .btn:hover { opacity: 0.86; }
+
+    /* Explorer & Search */
+    .search-shell {
+      position: sticky;
+      top: 41px;
+      z-index: 20;
+      background: var(--bg);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
+      display: grid;
+      gap: 8px;
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    #hubSearch {
+      flex: 1 1 280px;
+      font: 17px var(--serif);
+      padding: 8px 12px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    #hubSearch:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .tabs button {
+      font: 500 11.5px var(--mono);
+      padding: 4px 9px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .tabs button.on {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .filter-pill {
+      font: 500 11.5px var(--mono);
+      background: var(--elev);
+      border: 1px solid var(--acc);
+      color: var(--acc);
+      padding: 3px 8px;
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .filter-pill button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    /* Live Address Resolver inside Hub */
+    #addrMount { margin-bottom: 14px; }
+    .addr-card {
+      border: 1.5px solid var(--acc);
+      background: var(--surface);
+      padding: 12px 14px;
+    }
+    .addr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 4px 10px;
+      font: 11.5px/1.4 var(--mono);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      margin: 8px 0;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 12px;
+    }
+    .item-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .item-card:hover { border-color: var(--line-strong); }
+    .ic-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font: 600 10.5px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+    }
+    .ic-top .stage-tag {
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 0 5px;
+      background: var(--bg);
+    }
+    .item-card h3 {
+      font: 600 18px/1.22 var(--serif);
+      color: var(--ink);
+      margin: 2px 0 3px;
+    }
+    .item-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--body);
+      line-height: 1.45;
+    }
+    .ic-loc {
+      font: 11px/1.4 var(--mono);
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    .thumb {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: #0d0c0a;
+      cursor: pointer;
+    }
+    mark { background: var(--mark); color: inherit; padding: 0 1px; }
+
+    /* Modal Preview Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(12, 10, 8, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      width: min(1140px, 96vw);
+      height: min(88vh, 920px);
+      background: var(--bg);
+      border: 1.5px solid var(--line-strong);
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+    .modal-head {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font: 12px var(--mono);
+      background: var(--surface);
+    }
+    .modal-body {
+      overflow: auto;
+      background: var(--bg);
+      height: 100%;
+    }
+    .modal-body iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #fff;
+    }
+    .modal-body img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+    .modal-body pre {
+      margin: 0;
+      padding: 16px;
+      font: 12.5px/1.5 var(--mono);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">burning-house</a>
+    <span>/</span>
+    <span style="color:var(--ink);font-weight:600;">dh2027-abominable-house</span>
+    <nav aria-label="Global navigation">
+      <a href="../find.html" title="Universal repository search">Universal Find (<kbd>/</kbd>)</a>
+      <a href="../docs/index.html">Reading Room (65)</a>
+      <a class="active-pill" href="#pipeline">Order of Operations</a>
+      <a href="#submissions">ConfTool PDFs</a>
+      <a href="#explorer">Claims &amp; Explorer</a>
+      <a href="../paeleo/abominable-house/live/array.html#address">12¹² Array + Barrel</a>
+      <a href="../paeleo/abominable-house/live/film.html">Film Bank</a>
+      <a href="../paeleo/abominable-house/live/policies.html">Policies</a>
+      <a href="./side-panel-guide.html">Side-Panel Guide</a>
+      <a href="../vtx01_build/viewer/index.html">VTX-0.1</a>
+    </nav>
+    <div class="theme-group" role="group" aria-label="Color theme">
+      <button type="button" data-th="paper">Paper</button>
+      <button type="button" data-th="ochre">Ochre</button>
+      <button type="button" data-th="night">Night</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-head">
+      <div>
+        <div class="kicker">ADHO DH2027 Galway · Verification Archive &amp; Interactive Navigator</div>
+        <h1>The Burning of the Abominable House</h1>
+        <p class="lead">
+          Complete dependency order and instant search across the executable <code>12¹²</code> flour-sack cinema,
+          exact <code>BigInt</code> actuarial sieve, cognitive <code>#panel</code> stack, and persistent 5-wave SCION paper swarm
+          (Board <code>#1–#72</code>, <code>50/50</code> peer-review repairs closed, <code>0</code> gatekeeper defects).
+        </p>
+      </div>
+      <div class="stat-strip">
+        <div class="stat-cell"><b>8,916,100,448,256</b><span>12¹² base-12 castings (CL-01)</span></div>
+        <div class="stat-cell"><b>50 / 63 (79.37%)</b><span>Widow: life under 5-rule FILM (CL-08)</span></div>
+        <div class="stat-cell"><b>78,022,624,680</b><span>Syntactic false voids (CL-09)</span></div>
+        <div class="stat-cell"><b>97.00 / 100</b><span>Flagship Long Paper rubric mean</span></div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE ORDER OF OPERATIONS -->
+    <div class="sec-bar" id="pipeline">
+      <h2>1. Order of Operations — How This System Was Built</h2>
+      <span class="sub">Click any stage (<code>A1–A6</code> or <code>W0–W5</code>) to inspect dependencies &amp; filter artifacts below</span>
+    </div>
+
+    <div class="phase-wrap">
+      <div class="phase-box">
+        <div class="phase-label">
+          <span>Phase A · Upstream Executable Artwork &amp; Counterfactual Sieves (Read-Only Evidence Base)</span>
+          <span>50 locked JS modules · SHA-256 verified</span>
+        </div>
+        <div class="stage-track" id="trackA"></div>
+      </div>
+
+      <div class="phase-box">
+        <div class="phase-label">
+          <span>Phase B · Persistent 5-Wave SCION Paper Swarm (Board #1–#72) + Post-Wave Console Pass</span>
+          <span>10 specialist &amp; cold-critic agents · 14/14 claims reproduced</span>
+        </div>
+        <div class="stage-track" id="trackB"></div>
+      </div>
+    </div>
+
+    <div class="stage-inspector" id="stageInspector" aria-live="polite"></div>
+
+    <!-- SECTION 2: CONFTOOL SUBMISSION SHELF -->
+    <div class="sec-bar" id="submissions">
+      <h2>2. ConfTool Submission Shelf — Ready-to-File Manuscripts</h2>
+      <span class="sub">Deadline: 20 Nov 2026 (AoE) · Digital Art(s) Track · Open Review · <a href="../docs/dh2027-author-handoff.html">Full Filing Guide →</a></span>
+    </div>
+
+    <div class="shelf-grid">
+      <article class="ms-card">
+        <div>
+          <span class="ms-badge">Option A Primary · 97.00 / 100</span>
+          <h3>Reading Over the Machine's Shoulder (Long Paper · Beam 3)</h3>
+          <div class="ms-meta">2,778 body words (window 2,680–2,830) · 4 figures · 20-min talk</div>
+          <p class="ms-desc">Unites 12¹² flour-sack stagecraft, Waldemar's split "mental film" &amp; Lucretian <em>clinamen</em> (Duncan 2012), Deed IX &amp; IV minimal pairs, the 50/63 sieve, and cognitive storytelling limits.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn primary" href="./long-paper.pdf" target="_blank">Open PDF ↗</a>
+          <button type="button" class="btn" onclick="openPreview('./long-paper.pdf','long-paper.pdf (97.00/100)','frame')">Preview PDF</button>
+          <a class="btn" href="../docs/dh2027-long-paper.html">Styled Web</a>
+          <a class="btn" href="./long-paper.md">Raw .md</a>
+        </div>
+      </article>
+
+      <article class="ms-card">
+        <div>
+          <span class="ms-badge">Option B Short · 94.33 / 100</span>
+          <h3>The Widow's Policy and the Wrestler's Knife (Short Paper · Beam 2)</h3>
+          <div class="ms-meta">1,124 body words (window 1,115–1,155) · 2 figures · 10-min talk</div>
+          <p class="ms-desc">Focused 10-minute argument proving local VOID→PAYS inversion at Deed IV (#3399208098824 → #3397918153736) and global 84.03%→79.37% constraint confounding.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn primary" href="./paper.pdf" target="_blank">Open PDF ↗</a>
+          <button type="button" class="btn" onclick="openPreview('./paper.pdf','paper.pdf (94.33/100)','frame')">Preview PDF</button>
+          <a class="btn" href="../docs/dh2027-short-paper.html">Styled Web</a>
+          <a class="btn" href="./paper.md">Raw .md</a>
+        </div>
+      </article>
+
+      <article class="ms-card">
+        <div>
+          <span class="ms-badge">Companion Kiosk · 94.33 / 100</span>
+          <h3>Three Interactive Stations (Galway Poster / Live Demo)</h3>
+          <div class="ms-meta">672 body words (window 580–680) · 1 figure · Live 3-station demo</div>
+          <p class="ms-desc">Hands-on Galway kiosk pairing Film Bank T ZERO recasting, Skiller's Policies BigInt sliders, and the 30-second Side-Panel Field Guide.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn primary" href="./poster-demo.pdf" target="_blank">Open PDF ↗</a>
+          <button type="button" class="btn" onclick="openPreview('./poster-demo.pdf','poster-demo.pdf (94.33/100)','frame')">Preview PDF</button>
+          <a class="btn" href="../docs/dh2027-poster-demo.html">Styled Web</a>
+          <a class="btn" href="./side-panel-guide.html">Station 3 Guide</a>
+        </div>
+      </article>
+
+      <article class="ms-card archived">
+        <div>
+          <span class="ms-badge">Archived Backup · 82.67 / 100</span>
+          <h3>The Flour Sack and the Sieve (Beam 1 Short Paper)</h3>
+          <div class="ms-meta">1,131 body words · Preserved for provenance (beam_width=3 → top_k=2)</div>
+          <p class="ms-desc">Cinema-first short paper tracking the VII–VIII–IX rope-and-curtain relay; superseded for primary filing by Long Paper (Beam 3) and Short Paper (Beam 2).</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn" href="./proposal.pdf" target="_blank">Open PDF ↗</a>
+          <button type="button" class="btn" onclick="openPreview('../docs/dh2027-proposal-beam1.html','Beam 1 Styled Edition','frame')">Preview Web</button>
+          <a class="btn" href="../docs/dh2027-claim-and-outline.html">Why Beam 2+3 Won</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- SECTION 3: FACETED SEARCH & EXPLORER -->
+    <div class="sec-bar" id="explorer">
+      <h2>3. Search &amp; Move Through Everything (<span id="shownCount">0</span> items)</h2>
+      <span class="sub">Press <kbd>/</kbd> or <kbd>⌘K</kbd> to filter · Paste any <code>12¹²</code> decimal or base-12 film address to decode &amp; launch</span>
+    </div>
+
+    <div class="search-shell">
+      <div class="search-row">
+        <input id="hubSearch" type="search" placeholder="Filter manuscripts, CL-01..CL-14 claims, specimens, exhibits, cold reviews, scripts — or paste film #1541585241617…" autocomplete="off" />
+        <span id="stageFilterBadge"></span>
+        <a class="btn" href="../find.html" id="escalateSearchLink">Search Whole Repo (1,036) →</a>
+      </div>
+      <div class="tabs" id="catTabs" role="tablist" aria-label="Explorer category"></div>
+    </div>
+
+    <div id="addrMount"></div>
+    <div class="cards-grid" id="cardsGrid"></div>
+  </main>
+
+  <!-- In-Page Preview Modal -->
+  <div class="backdrop" id="modalBackdrop" onclick="if(event.target===this)closePreview()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <strong id="modalTitle" style="color:var(--ink)">Preview</strong>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a class="btn" id="modalRawBtn" href="#" target="_blank">Open Full Tab ↗</a>
+          <button type="button" class="btn primary" onclick="closePreview()">Close (Esc)</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Order-of-Operations Dependency Stages
+    const STAGES = [
+      {
+        id: 'A1', phase: 'A', name: 'PAE-03 Flour-Sack Grammar',
+        short: '17 builder ≠ critic rounds',
+        inputs: 'Thomas & Johnston (1981) flour-sack principle; Foldès (1967) Hunger transformation; Kuleshov captionless legibility test.',
+        ops: 'Built single-sack procedural silhouette/volume rig and ran 17 independent critic rounds rejecting unreadable pose drift.',
+        outputs: 'Established silhouette, volume-conservation, and 7-lever compositing grammar inherited by PAE-04 & VTX-0.1.'
+      },
+      {
+        id: 'A2', phase: 'A', name: 'PAE-04 Stagecraft (Π₁)',
+        short: '96 rigs → 144 ordered pairs',
+        inputs: 'Calvino (1973 / Parks 1995) 4 tenants (R, B, I, O) & fixed 12-deed copybook order (I Blackmail .. XII Strangling).',
+        ops: 'Authored 48 character-deed rigs (96 role-parameterized configs → 144 playable ordered-pair takes) in 1920×1080 Canvas + WebAudio.',
+        outputs: 'live/deeds/*.js, live/conseq/*.js, live/memory/*.js, live/trans/*.js, live/film.html (CL-01, CL-02, CL-05, CL-13).'
+      },
+      {
+        id: 'A3', phase: 'A', name: 'Physical & Epistemic Ledger (Π₂)',
+        short: '28-state vitality DP · 3.32T valid',
+        inputs: 'Base-12 film vector d ∈ {0..11}¹² (8,916,100,448,256 castings) + room/light/material trace schedule.',
+        ops: 'Deterministic step(st,e) tracking alive, tiedUntil (VII → VIII/IX), room witnesses, trace discovery (L90), PLoT tug-of-war, and Barthes masks.',
+        outputs: 'live/ledger.js; |LEDGER_OK| = 3,316,025,558,016 (37.19%); exposes trace-discovery epistemic shortcut (CL-03, CL-09, CL-10).'
+      },
+      {
+        id: 'A4', phase: 'A', name: 'Skiller Actuarial Sieve (Π₄)',
+        short: 'Factored BigInt · 50/63 Widow: life',
+        inputs: 'Skiller’s 5 insurance policies + Waldemar’s 9 exclusion weights (FILM = [0,0,1,1,1,0,1,0,0], WIDE = [0,0,.2,0,.2,0,.1,0,.5]).',
+        ops: 'Exact subgroup factorization over independent deed cliques ({I,V,VIII,XII}, {III,VI}, {IV,X}) in exact BigInt rationals.',
+        outputs: 'live/policies.html (Z(FILM) = 2,663,172,255,744; Widow: life 121/144 → 50/63; 78,022,624,680 syntactic false voids; CL-06..CL-09).'
+      },
+      {
+        id: 'A5', phase: 'A', name: 'PIE Minds, Atlas & 12¹² Array (Π₃)',
+        short: '1,000,000 runs + 91/125 Six Memos',
+        inputs: 'Practical / Intentional / Erotic-Symbolic (PIE) weights, Tenenbaum inverse planning, Park memory stream, Kurosawa lies.',
+        ops: 'Ran 1M first-ledger rollouts, 1,728 prefix openings (325/352 house divergence), 6,030-story MAP-Elites Six Memos grid, and 6-view Array.',
+        outputs: 'live/story.js, live/agents.js, live/crossed.js, live/numbers.html, live/array.html (CL-04, CL-11, CL-12).'
+      },
+      {
+        id: 'A6', phase: 'A', name: 'VTX-0.1 & Sibling Firewall',
+        short: '1-line patch + By What Light scope',
+        inputs: 'PAE-03/04 procedural contracts + strict non-overlap boundary with external Lab 7 optical study (Hartsoe 2026c).',
+        ops: 'Built 384-frame VTX-0.1 lamp-room minimal pair (Rev 1 rejected vs Rev 2 accepted) & isolated uncollected human ballot claims.',
+        outputs: 'vtx01_build/*, CLAIMS.md (C01..C15), and DH2027 scope boundary CL-14.'
+      },
+      {
+        id: 'W0', phase: 'B', name: 'Wave 0 · Corpus Freeze & Seed',
+        short: 'CFP verification + baseline scripts',
+        inputs: 'SCION_DH2027_Abominable_House.xml prompt contract + live ADHO DH2027 Galway CFP/FAQ & rubric weights.',
+        ops: 'Verified deadline (20 Nov 2026 AoE) & word windows; froze paeleo/ & lab7/ read-only; ran check-pae04.cjs & reproduce-deed-iv.cjs.',
+        outputs: 'proof-output.json, reentry-deed-iv-output.json, working/proposal-v1.md rehearsal baseline.'
+      },
+      {
+        id: 'W1', phase: 'B', name: 'Wave 1 · 5-Agent Specialist Audit',
+        short: 'Board #1–#26 + @verifier gate',
+        inputs: 'Frozen 50 JS modules, policies.html //CORE, print witnesses (1973/1981/1995), and DH2027 citation corpus.',
+        ops: '5 parallel specialists (@replay-lab, @policy-sieve, @cinema-eye, @historian, @dh-comparator) audited & cross-checked by @verifier.',
+        outputs: 'manifest.md, sources.md, working/{replay,policy,cinema,literary,dh,wave1-audit}.md, replay-metrics.json, policy-ablations.json, 8 PNGs.'
+      },
+      {
+        id: 'W2', phase: 'B', name: 'Wave 2 · 3-Beam Selection & Ledger',
+        short: 'Board #27–#42 · beam_width=3 → top_k=2',
+        inputs: 'Wave 1 verified metrics + 4-projection formalization (Π₁ stage, Π₂ ledger, Π₃ PIE, Π₄ actuarial sieve).',
+        ops: 'Evaluated 3 beams, selected Beam 3 (Long Paper) + Beam 2 (Short Paper) + Poster/Demo, built Side-Panel Guide & 980-line gatekeeper.',
+        outputs: 'claim-and-outline.md, theory.md, method.md, close-reading.md, evidence.jsonl (CL-01..14), side-panel-guide.html, check-all-manuscripts.cjs.'
+      },
+      {
+        id: 'W3', phase: 'B', name: 'Wave 3 · 3 Cold ADHO Peer Reviews',
+        short: 'Board #43–#47 · 50 blind findings',
+        inputs: 'Locked Wave 2 manuscripts + evidence.jsonl inspected in fresh, isolated critic contexts with zero drafting memory.',
+        ops: '@critic-literary (18 items), @critic-arts (14 items), and @critic-method (18 items) scored all 4 deliverables on the 100-pt ADHO rubric.',
+        outputs: 'reviews/critic-literary.md, reviews/critic-arts.md, reviews/critic-method.md (50 actionable repair items).'
+      },
+      {
+        id: 'W4', phase: 'B', name: 'Wave 4 · 50/50 Repairs & 4 PDFs',
+        short: 'Board #48–#72 · 0 gatekeeper defects',
+        inputs: '50 Wave 3 critic objections + Headless Chrome print pipeline (render-pdfs.py) + check-all-manuscripts.cjs.',
+        ops: 'Resolved 50/50 objections (octave ratio, 23.023% untied T ZERO, 4-projection SVG, Pantheon/Cape pagination); critics re-scored 97.00 / 94.33.',
+        outputs: 'long-paper.pdf (97.00), paper.pdf (94.33), poster-demo.pdf (94.33), proposal.pdf (82.67), reviews.md, author-handoff.md, run.json.'
+      },
+      {
+        id: 'W5', phase: 'B', name: 'Post-Wave · 5-Ring Barrel & Search Hub',
+        short: 'array.html console + universal index',
+        inputs: 'Live 12¹² Array console (#orbCv) + 65 Markdown sources + evidence.jsonl + find.html.',
+        ops: 'Rebuilt native High-DPI 5-ring barrel controller & 4-panel telemetry in array.html; built 65 styled docs, universal search, and this hub.',
+        outputs: 'live/array.html (6-view coupled barrel + ?orb remote), docs/dh2027-*.html, find.html address decoder, dh2027-abominable-house/index.html.'
+      }
+    ];
+
+    // 2. Complete Searchable Catalog of DH2027 Artifacts, Claims, Specimens & Exhibits
+    const CATALOG = [
+      // Manuscripts & Core Ledgers
+      { cat: 'specimens', stage: 'W5', tag: 'Tier 3 · Write-Back Workbench', title: 'Check the Angle & Write Back: Dual-Statement Grammar, Bourguet Rule Terminal & v0.2 Seams', desc: 'Validates Skiller vs. focalized tenant statements against room/door/light records, computes exact BigInt survivors for custom user rules with co-signed Bourguet folios, and previews non-destructive PAE-04 v0.2 seam repairs.', loc: 'write-back.html · verify-write-back.cjs', live: './write-back.html', previewFrame: './write-back.html', raw: './verify-write-back.cjs' },
+      { cat: 'specimens', stage: 'W5', tag: 'Tier 2 · Double-Blind Ballot (C13)', title: '3-Trial Double-Blind Perceptual Ballot Suite (VTX-0.1 + PAE-04 Deeds IV & IX)', desc: 'Randomized caption-free A/B kinematic protocol across lamp-room tipping, stiletto+wipe vs ear-blade+flight, and rope-bound 440 Hz vs 880 Hz seduction; exports SHA-256 JSONL ballots verified by aggregate-ballots.cjs.', loc: 'blind-ballot.html · aggregate-ballots.cjs', live: './blind-ballot.html', previewFrame: './blind-ballot.html', raw: './aggregate-ballots.cjs' },
+      { cat: 'specimens', stage: 'W5', tag: 'Oulipopo · 4-Reel 1920×1080 Screening', title: 'Oulipopo Burned House Exhibition & 4-Reel Screening Room', desc: 'Live 1920×1080 chronology reordering (S₁₂), "perhaps" optical cross-dissolve superposition, Deed IX stairwell mirror, and Case D copybook salting workbenches.', loc: '../oulipopo-burned-house/screening.html · index.html', live: '../oulipopo-burned-house/screening.html', altLive: '../oulipopo-burned-house/index.html', altLabel: '3 Workbenches' },
+      { cat: 'audits', stage: 'W1', tag: 'Tier 2 · Six-Witness Collation (C14)', title: 'Six-Witness Textual & Archival Collation (1972–2003) & Arsenal Sight-Check Protocol', desc: 'Collates 1973 Playboy Italia, BnF Arsenal Don Paul Braffort 1 ff. 53–84, 1981 Atlas, 1994 Meridiani, 1995 Parks (Cape/Pantheon, explaining VI–VII Italian L/M retention), and 2003 Motte.', loc: 'witness-collation.md', web: '../docs/dh2027-witness-collation.html', raw: './witness-collation.md' },
+      { cat: 'manuscripts', stage: 'W5', tag: 'Unified Studio Meta-Essay', title: 'The Ledger and the Curtain: Worldtext, Non-Commuting Machines & the Accountable Clinamen', desc: 'Synthesizes what the entire archive says across Against the Rearview Mirror, Reading Over the Machine’s Shoulder, PAE-00, PAE-02, PAE-03, VTX-0.1, PAE-04, Lab 7, Arsenal ff. 53–84, and the 13 Ouxpo × SCION workshops.', loc: '../The_Ledger_and_the_Curtain_Metaessay.pdf · .md', pdf: '../The_Ledger_and_the_Curtain_Metaessay.pdf', web: '../docs/the-ledger-and-the-curtain-metaessay.html', raw: '../The_Ledger_and_the_Curtain_Metaessay.md' },
+      { cat: 'audits', stage: 'A1', tag: 'Upstream Rig · 17 Critic Rounds', title: 'PAE-03 Flour-Sack Brief & 17 Independent Critic Rounds', desc: 'Single-sack silhouette, volume-conservation, and builder ≠ critic rejection archive establishing the visual grammar inherited by PAE-04 & VTX-0.1.', loc: 'paeleo/flour-tower/BRIEF.md · docs/pae03-critic-all.html', web: '../docs/pae03-critic-all.html', raw: '../paeleo/flour-tower/BRIEF.md' },
+      { cat: 'manuscripts', stage: 'W4', tag: 'Flagship Long Paper · 97.00', title: "Reading Over the Machine's Shoulder (Beam 3)", desc: '2,778-word ADHO DH2027 Long Paper uniting 12¹² stagecraft, Waldemar’s split "mental film" & Lucretian clinamen (Duncan 2012), Deed IX & IV minimal pairs, 50/63 sieve, 78.02B false voids, and cognitive limits.', loc: 'long-paper.pdf · long-paper.md', pdf: './long-paper.pdf', web: '../docs/dh2027-long-paper.html', raw: './long-paper.md' },
+      { cat: 'manuscripts', stage: 'W4', tag: 'Short Paper · 94.33', title: "The Widow's Policy and the Wrestler's Knife (Beam 2)", desc: '1,124-word ADHO DH2027 Short Paper proving local VOID→PAYS inversion at Deed IV, Duncan (2012) clinamen & Waldemar split mind, and global 84.03%→79.37% constraint confounding.', loc: 'paper.pdf · paper.md', pdf: './paper.pdf', web: '../docs/dh2027-short-paper.html', raw: './paper.md' },
+      { cat: 'manuscripts', stage: 'W4', tag: 'Live Demo / Poster · 94.33', title: 'Three Interactive Stations (Galway Kiosk Proposal)', desc: '672-word live demo staging both halves of Waldemar’s mind across Film Bank T ZERO, Skiller’s Policies BigInt sieve, and the Side-Panel Field Guide.', loc: 'poster-demo.pdf · poster-demo.md', pdf: './poster-demo.pdf', web: '../docs/dh2027-poster-demo.html', raw: './poster-demo.md' },
+      { cat: 'manuscripts', stage: 'W4', tag: 'Archived Backup · 82.67', title: 'The Flour Sack and the Sieve (Beam 1 Short Paper)', desc: '1,131-word cinema-first backup Short Paper preserved to document competitive beam selection (beam_width=3 → top_k=2).', loc: 'proposal.pdf · proposal.md', pdf: './proposal.pdf', web: '../docs/dh2027-proposal-beam1.html', raw: './proposal.md' },
+      { cat: 'manuscripts', stage: 'W5', tag: 'Archival & Media Dossier', title: 'Le Lionnais, Oulipopo, Braffort & Waldemar’s "Mental Film" (1962–1997)', desc: 'Synthesizes Le Lionnais Cases A–D & tree mystery, the 8 Nov 1972 Calvino/Perec twin-houses lunch, BnF Arsenal ff. 53–84 (9 suppressed French folios), 4 fault lines stalling L’Ordre dans le crime (5.11B vs 746,496), Crepax, Fournel, and PAE-04’s 3 adaptation axes.', loc: 'oulipopo-mental-film-dossier.md', web: '../docs/dh2027-oulipopo-mental-film.html', raw: './oulipopo-mental-film-dossier.md' },
+      { cat: 'manuscripts', stage: 'W5', tag: 'PAELEO Studio Essay · 8 pp. PDF + Audit', title: 'Against the Rearview Mirror: Worldtext, Formal Friction & Paleofuture', desc: 'Watson Hartsoe’s horizontal PAELEO Studio essay (Queneau velvet gloves, Perec Lieux vs 99/100, Braffort & Jouet 1994 3-tier ALAMO, PAE-00 dog refusal, SCION 54, PAE-04 6.69T cut, Bajohr operative ekphrasis) + full comparative audit against DH2027.', loc: '../Against_the_Rearview_Mirror.pdf · against-the-rearview-mirror-comparison.md', pdf: '../Against_the_Rearview_Mirror.pdf', web: '../docs/dh2027-against-rearview-mirror.html', raw: './against-the-rearview-mirror-comparison.md' },
+      { cat: 'manuscripts', stage: 'W5', tag: 'Interactive Atlas · 13 SCION Prompts', title: 'Ouxpo × SCION Atlas (1960–Present): ALAMO Rimbaudelaires, Visual Constraints & 13 Prompts', desc: 'Single-page interactive Rimbaudelaire prosodic simulator, Oubapo/Oupeinpo/Oucipo/Ou’inpo constraint anatomy, and 13 executable XML SCION system prompts across all Three Waves of Ouxpo.', loc: 'ouxpo-scion-atlas.html · ouxpo-scion-atlas.md', live: './ouxpo-scion-atlas.html', previewFrame: './ouxpo-scion-atlas.html', web: '../docs/dh2027-ouxpo-scion-atlas.html', raw: './ouxpo-scion-atlas.md' },
+      { cat: 'audits', stage: 'W1', tag: 'Primary Source · Comparative Literature 64.1', title: 'Duncan (2012) · "Calvino, Llull, Lucretius: Two Models of Literary Combinatorics"', desc: 'Distinguishes two phases in Calvino’s combinatorics ("à la Queneau" → "à la Perec", p. 94), quotes Waldemar’s split between "algebraic models" and "a mental film packed with fades and metamorphoses" (p. 103; Cape 161 / Pantheon 181 / Kindle 155), and theorizes Lucretius’s clinamen (pp. 103–8).', loc: 'ESSAY-TRACES/Duncan_2012_Calvino_Llull_Lucretius.pdf', pdf: '../ESSAY-TRACES/Duncan_2012_Calvino_Llull_Lucretius.pdf', web: '../docs/dh2027-sources.html' },
+      { cat: 'audits', stage: 'W1', tag: 'Primary Source · Chroniques italiennes web 47.2', title: 'Costagliola d’Abele (2024) · Arsenal ff. 53–84 & 8 Nov 1972 Oulipo Audit', desc: 'Documents Fournel’s 27 Oct 1972 invitation, Le Lionnais’s 30 Oct 1972 letter & 8 Nov 1972 electronic-machines suggestion alongside Perec’s La Vie mode d’emploi, and BnF Arsenal Don Paul Braffort 1 ff. 53–84 (9 unpublished French continuation folios ff. 53–61 & 26 Oct 1981 letter).', loc: 'ESSAY-TRACES/Costagliola_dAbele_Calvino_Archival.pdf', pdf: '../ESSAY-TRACES/Costagliola_dAbele_Calvino_Archival.pdf', web: '../docs/dh2027-oulipopo-mental-film.html' },
+      { cat: 'audits', stage: 'W1', tag: 'Primary Source · The New Media Reader Ch. 12', title: 'Fournel & Calvino (2003 [1981]) · Centre Pompidou & "Prose and Anticombinatorics"', desc: 'Primary English witness for Fournel’s 3-type Beaubourg taxonomy (Author→Computer→Work vs. reader-operated, pp. 182–83) and Calvino’s 4-class Esthetic Constraints (746,496), forgone dynamic change, and SELEC1/SELEC2 post-mortem leaks (pp. 183–87).', loc: 'ESSAY-TRACES/Fournel_Calvino_2003_NMR_OULIPO.pdf', pdf: '../ESSAY-TRACES/Fournel_Calvino_2003_NMR_OULIPO.pdf', web: '../docs/dh2027-oulipopo-mental-film.html' },
+      { cat: 'manuscripts', stage: 'W4', tag: 'Submission Guide', title: 'Author Handoff, ConfTool Checklist & Galway Scripts', desc: 'Step-by-step Option A/B/C ConfTool upload guide, verified word counts, SHA-256 hashes, and 20-min / 10-min / 90-sec presentation scripts.', loc: 'author-handoff.md', web: '../docs/dh2027-author-handoff.html', raw: './author-handoff.md' },
+      { cat: 'manuscripts', stage: 'W2', tag: 'Beam Architecture', title: 'Claim & Outline — Multi-Beam Selection Matrix', desc: 'Non-overlap firewall against By What Light (Hartsoe 2026c), side-by-side comparison of Beams 1–3, and section word budgets.', loc: 'claim-and-outline.md', web: '../docs/dh2027-claim-and-outline.html', raw: './claim-and-outline.md' },
+      { cat: 'manuscripts', stage: 'W2', tag: 'Master Evidence Ledger', title: 'Evidence & Reproducibility Ledger (CL-01..CL-14)', desc: 'Human-readable companion to evidence.jsonl documenting every BigInt count, closed-form fraction, specimen address, and CLI command.', loc: 'evidence.md · evidence.jsonl', web: '../docs/dh2027-evidence.html', raw: './evidence.md' },
+      { cat: 'manuscripts', stage: 'W2', tag: 'Interactive Guide', title: 'Side-Panel Field Guide (#panel Slide Deck & Paper)', desc: 'Visual slide deck and scholarly guide unpacking Tenenbaum inverse planning, PLoT tug-of-war, Barthes wrestling masks, BDI + Park stream, and Kurosawa lies.', loc: 'side-panel-guide.html', live: './side-panel-guide.html', previewFrame: './side-panel-guide.html' },
+      { cat: 'manuscripts', stage: 'W2', tag: 'Formal Methods', title: 'Method Specification — Π₁..Π₄, Factored Sieve & PIE/MCTS', desc: 'Complete mathematical formulation of base-12 bijections, 28-state ledger DP, factored group counters, and 1,000,000 PIE rollouts.', loc: 'method.md', web: '../docs/dh2027-method.html', raw: './method.md' },
+      { cat: 'manuscripts', stage: 'W2', tag: 'Humanities Theory', title: 'Theoretical Synthesis — Geertz, Stemmatology, Barthes & Tenenbaum', desc: 'Connects Calvino’s Oulipian combinatorics and quantitative codicology to Barthesian wrestling semiology and probabilistic cognition.', loc: 'theory.md', web: '../docs/dh2027-theory.html', raw: './theory.md' },
+      { cat: 'manuscripts', stage: 'W2', tag: 'Cinema Close Reading', title: 'Frame-Accurate Close Reading of Canvas & WebAudio', desc: 'Optical and acoustic inspection of Deed IV Foldès blades, Deed VIII alcove curtain, Deed IX 4:3 Whitney rose, and #panel seams.', loc: 'close-reading.md', web: '../docs/dh2027-close-reading.html', raw: './close-reading.md' },
+      { cat: 'manuscripts', stage: 'W1', tag: 'Bibliography', title: 'Verified Bibliography & Primary Print Witnesses (sources.md)', desc: 'Checked citations across Calvino (1973), OuLiPo Atlas (1981), Parks (1995 Cape/Pantheon), Foldès (1967), Whitney (1980), Tenenbaum, and Park.', loc: 'sources.md', web: '../docs/dh2027-sources.html', raw: './sources.md' },
+      { cat: 'manuscripts', stage: 'W1', tag: 'Parity & Hashes', title: 'Repository Parity Manifest & CFP Rules (manifest.md)', desc: 'Byte-for-byte SHA-256 parity across burning-house and bolas for all 50 JS modules + policies.html //CORE.', loc: 'manifest.md', web: '../docs/dh2027-manifest.html', raw: './manifest.md' },
+      { cat: 'manuscripts', stage: 'W4', tag: 'AI Provenance', title: 'Two-Layer Generative AI Disclosure (ai-use.md)', desc: 'Separates Layer A (upstream PAE-03/04 artwork + 17 critic rounds) from Layer B (5-wave SCION paper swarm + human verification).', loc: 'ai-use.md', web: '../docs/dh2027-ai-use.html', raw: './ai-use.md' },
+      { cat: 'manuscripts', stage: 'W5', tag: 'Overview', title: 'Portfolio README & End-to-End Dependency Map', desc: 'Concise Markdown front door to Phase A (A1–A6) and Phase B (Waves 0–4 + console bridge).', loc: 'README.md', web: '../docs/dh2027-readme.html', raw: './README.md' },
+
+      // 14 Reproducible Claims (CL-01..CL-14)
+      { cat: 'claims', stage: 'A2', tag: 'CL-01 · reproduced', title: 'CL-01 · 12¹² = 8,916,100,448,256 & Four-Witness Print Stemma', desc: 'Fixing Parks’s 12-deed copybook order collapses 12¹²·12! (4.27×10²¹) to 12¹² = 8,916,100,448,256 and resolves the 8,874,296,672,256 manual multiplication slip in Calvino 1973 / Atlas 1981 / Parks 1995.', loc: 'live/ledger.js:3-4; live/numbers.html:72-74; working/literary.md', web: '../docs/dh2027-evidence.html', live: '../paeleo/abominable-house/live/numbers.html' },
+      { cat: 'claims', stage: 'A2', tag: 'CL-02 · reproduced', title: 'CL-02 · 50/50 JS Module Parity & 96-Rig → 144-Pair Stagecraft', desc: 'All 50 PAE-04 JS modules + policies.html //CORE serve with byte-for-byte SHA-256 parity across burning-house and bolas; 5 of 7 archetype levers active in leverComposite().', loc: 'manifest.md; live/film.html:497-504; live/policies.html:177-238', web: '../docs/dh2027-manifest.html', live: '../paeleo/abominable-house/live/player.html' },
+      { cat: 'claims', stage: 'A3', tag: 'CL-03 · reproduced', title: 'CL-03 · Public Baseline #1,541,585,241,617 Raises Tied Paradox', desc: '"The most likely story" (20A929940A95₁₂) binds Roessler at VII (O→R) and casts R→B at IX, raising {k:8, who:"R", why:"tied"} with 180 green scanlines and a syntactic false void at IV.', loc: 'live/ledger.js:70-79; live/film.html?n=1541585241617', web: '../docs/dh2027-evidence.html', live: '../paeleo/abominable-house/live/film.html?n=1541585241617' },
+      { cat: 'claims', stage: 'A5', tag: 'CL-04 · reproduced', title: 'CL-04 · 15/132 Hamming-1 Repairs & Split Top Rank', desc: 'Across all 132 single-deed neighbors of #1541585241617, exactly 15 clear impossible (6 at VII, 9 at IX), splitting rank between #1541584246289 (believ 0.7914) and #1541585260625 (#1 PIE 0.1608, 4/4 strands, 23.023% untied T ZERO).', loc: 'live/agents.js; live/crossed.js; reproduce.cjs', web: '../docs/dh2027-evidence.html', live: '../paeleo/abominable-house/live/film.html?n=1541585260625' },
+      { cat: 'claims', stage: 'A2', tag: 'CL-05 · reproduced', title: 'CL-05 · Deed IX Recast Shifts Unison 440→880 Hz & +2.5s Memory Beat', desc: 'Recasting IX R→B to O→I preserves the 8-lobed 4:3 Whitney polar rose, shifts WebAudio unison up 1 octave (A4→A5), clears 180 scanlines, swaps VIII curtain finder (R→O), and lengthens WATCH 222.3s→224.8s.', loc: 'live/deeds/09-seduction.js:230-387; exhibit/fig1-b-1541585260625.png', web: '../docs/dh2027-close-reading.html', live: '../paeleo/abominable-house/live/film.html?n=1541585260625' },
+      { cat: 'claims', stage: 'A4', tag: 'CL-06 · reproduced', title: 'CL-06 · Deed IV Recast Flips Widow: life VOID ($0) → PAYS (100%)', desc: 'Recasting IV O→R (#3399208098824) to I→R (#3397918153736) holds Roessler death (k=3), 0 contradictions, and FILM=1 invariant while flipping Widow: life VOID→PAYS and swapping Foldès stiletto + erase for ear blade + flee.', loc: 'live/deeds/04-knifing.js; reproduce-deed-iv.cjs', web: '../docs/dh2027-short-paper.html', live: '../paeleo/abominable-house/live/film.html?n=3397918153736' },
+      { cat: 'claims', stage: 'A4', tag: 'CL-07 · reproduced', title: 'CL-07 · Exact Subgroup Sieve: Z(FILM) = 2,663,172,255,744 (29.87%)', desc: 'Factored clique counters reduce 12¹² to 63×117×1,452×12⁵ = 2,663,172,255,744 under 5-rule FILM, 2,046,961,400,140.8 under WIDE, and 1,699,032,360,960 under all 9 exclusions.', loc: 'live/policies.html:177-238; working/policy.md', web: '../docs/dh2027-work-policy.html', live: '../paeleo/abominable-house/live/policies.html' },
+      { cat: 'claims', stage: 'A4', tag: 'CL-08 · reproduced', title: 'CL-08 · Widow: life 121/144 → 50/63 & Double-Murder Sign Reversal', desc: 'Exonerating Belindo concentrates IV+XII suspicion on Ogiva (84.03% → 79.37%); Waldemar’s double-murder rule lowers survival alone (-1/144) yet reverses sign inside Rules 1–4 (64/81 → 50/63 = +0.35 pp).', loc: 'live/policies.html:177-249; working/policy-ablations.json', web: '../docs/dh2027-work-policy.html', live: '../paeleo/abominable-house/live/policies.html' },
+      { cat: 'claims', stage: 'A4', tag: 'CL-09 · reproduced', title: 'CL-09 · 28-State Vitality DP & 78,022,624,680 Syntactic False Voids', desc: '|LEDGER_OK| = 3,316,025,558,016 (37.19%) and |FILM ∩ LEDGER_OK| = 1,105,927,357,284 (12.40%), where 201.34B syntactic voids exceed 123.31B fatal Ogiva→Roessler stories by 78,022,624,680 false voids.', loc: 'live/ledger.js:68-80; exhibit/fig-four-projections.png', web: '../docs/dh2027-method.html', live: '../paeleo/abominable-house/live/numbers.html' },
+      { cat: 'claims', stage: 'A3', tag: 'CL-10 · reproduced', title: 'CL-10 · ledger.js:90 Trace-Discovery Epistemic Shortcut', desc: 'Room trace discovery appends tr.k to flat st.know[person] (triggering memory beats & XI Snooping cascades) while bypassing synchronous PLoT belief (L95) and Park stream (agents.js:40) updates.', loc: 'live/ledger.js:85-95; live/agents.js:40; working/replay.md', web: '../docs/dh2027-work-replay.html' },
+      { cat: 'claims', stage: 'A5', tag: 'CL-11 · reproduced', title: 'CL-11 · 325 / 352 (92.33%) Equivalence-House Divergence', desc: '1,728 three-deed prefixes collapse into 589 signature() houses (352 multi-path), and 325/352 diverge across Deeds IV–XII because signature() omits know, loc, traces, belief, and stream.', loc: 'live/crossed.js:71-85; working/replay.md', web: '../docs/dh2027-work-replay.html' },
+      { cat: 'claims', stage: 'A5', tag: 'CL-12 · reproduced', title: 'CL-12 · 1,000,000 PIE Runs & Barthesian BRUTE Myth Drift', desc: 'Shifting PIE from Practical to Symbolic BRUTE drives Belindo knifing 0.073→0.386 and drugging 0.068→0.427 against narrator exclusions; MAP-Elites fills 91/125 Six Memos cells (champion #1975006913643, 0.9236).', loc: 'live/numbers.html:165; live/atlasdata.js', web: '../docs/dh2027-work-replay.html', live: '../paeleo/abominable-house/live/numbers.html' },
+      { cat: 'claims', stage: 'A2', tag: 'CL-13 · reproduced', title: 'CL-13 · Strict Two-Character Canvas vs. #panel Paratext Seam', desc: 'deeds/*.js renders strictly two sacks (A, V) on Canvas while placing third-party witnesses and trace finds on the 1.8s chapter card and #panel; conseq/04-knifing.js summons Belindo without updating know.B.', loc: 'live/deeds/04-knifing.js; live/conseq/04-knifing.js:28-32', web: '../docs/dh2027-close-reading.html' },
+      { cat: 'claims', stage: 'A6', tag: 'CL-14 · open boundary', title: 'CL-14 · Empirical Ballot & Sibling-Submission Firewall', desc: 'Zero human viewer comprehension claims (0 VTX-0.1 ballots collected, C13); unlogged original MP4 seed; physical 1973 Playboy / 1995 Pantheon sight-checks open (C14); strict firewall vs. By What Light (Hartsoe 2026c).', loc: 'CLAIMS.md (C09, C13, C14); manifest.md', web: '../docs/dh2027-evidence.html', live: '../vtx01_build/viewer/index.html?mode=blind_test' },
+
+      // Canonical Film Specimens & Live Consoles
+      { cat: 'specimens', stage: 'W5', tag: 'Live Console · 6 Views', title: '12¹² Array + Native 5-Ring Barrel Controller', desc: 'Explore all 8,916,100,448,256 films across 6 coupled views (ARRAY, TREE, CHARACTER, COMPARE, ADDRESS, BEHAVIOUR) with tactile 5-ring barrel & 4-panel telemetry.', loc: 'paeleo/abominable-house/live/array.html#address', live: '../paeleo/abominable-house/live/array.html#address', altLive: '../paeleo/abominable-house/live/array.html?orb', altLabel: 'Phone Orb (?orb)' },
+      { cat: 'specimens', stage: 'A3', tag: 'Specimen · 20A929940A95₁₂', title: 'Film #1,541,585,241,617 — "The Most Likely Story" (Deed IX Tied)', desc: 'Public baseline screening: VII Ogiva→Roessler binds R, IX Roessler→Belindo triggers 180 green scanlines (why:"tied") and syntactic false void on Widow: life.', loc: 'n=1541585241617 · Policy dual 150,933,512,062', live: '../paeleo/abominable-house/live/film.html?n=1541585241617', altLive: '../paeleo/abominable-house/live/array.html?n=1541585241617#address', altLabel: 'Open in Array' },
+      { cat: 'specimens', stage: 'A5', tag: 'Specimen · 20A92994B995₁₂', title: 'Film #1,541,585,260,625 — Deed IX Repair (Ogiva→Inigo, #1 PIE)', desc: 'Hamming-1 recast at Deed IX: clears 180 scanlines, shifts unison 440→880 Hz (A4→A5), restores 4/4 strands (believ 0.7885), and adds +2.5s Ogiva memory beat.', loc: 'n=1541585260625 · 23.023% untied T ZERO', live: '../paeleo/abominable-house/live/film.html?n=1541585260625', altLive: '../paeleo/abominable-house/live/array.html?n=1541585260625#address', altLabel: 'Open in Array' },
+      { cat: 'specimens', stage: 'A4', tag: 'Specimen · 46A957AB8548₁₂', title: 'Film #3,399,208,098,824 — Deed IV Baseline (Ogiva→Roessler, VOID)', desc: 'Zero-contradiction FILM-admissible take: Foldès stiletto + IDOL halo + GrabCut "erase" kills drugged Roessler at k=3 and VOIDS Widow: life ($0).', loc: 'n=3399208098824 · Policy dual 8,572,068,656,491', live: '../paeleo/abominable-house/live/film.html?n=3399208098824', altLive: '../paeleo/abominable-house/live/array.html?n=3399208098824#address', altLabel: 'Open in Array' },
+      { cat: 'specimens', stage: 'A4', tag: 'Specimen · 46A657AB8548₁₂', title: 'Film #3,397,918,153,736 — Deed IV Counterfactual (Inigo→Roessler, PAYS)', desc: 'Single-digit recast at Deed IV: holds Roessler death at k=3 & FILM=1 invariant while flipping Widow: life to PAYS (100%) and swapping stiletto for curved ear blade.', loc: 'n=3397918153736 · Policy dual 8,573,358,601,579', live: '../paeleo/abominable-house/live/film.html?n=3397918153736', altLive: '../paeleo/abominable-house/live/array.html?n=3397918153736#address', altLabel: 'Open in Array' },
+      { cat: 'specimens', stage: 'A5', tag: 'Specimen · 27B293684683₁₂', title: 'Film #1,975,006,913,643 — Six Memos MAP-Elites Champion (0.9236)', desc: 'Top-scoring story across the 91/125 Six Memos quality-diversity archive (Lightness, Quickness, Exactitude, Visibility, Multiplicity).', loc: 'n=1975006913643 · believ = 0.9236 PROBABLE', live: '../paeleo/abominable-house/live/film.html?n=1975006913643', altLive: '../paeleo/abominable-house/live/array.html?n=1975006913643#behaviour', altLabel: '6 BEHAVIOUR' },
+
+      // 10 Exhibit Plates
+      { cat: 'exhibits', stage: 'W1', tag: 'Exhibit Plate · Deed IX', title: 'fig1-a · #1541585241617 Deed IX Tied Scanlines (R→B)', desc: '180 green contradiction scanlines over the 8-lobed 4:3 Whitney harmonic rose when bound Roessler acts at Deed IX.', loc: 'exhibit/fig1-a-1541585241617.png', img: './exhibit/fig1-a-1541585241617.png' },
+      { cat: 'exhibits', stage: 'W1', tag: 'Exhibit Plate · Deed IX', title: 'fig1-b · #1541585260625 Deed IX Repaired (O→I, 880 Hz)', desc: 'Scanline-free Deed IX repair under the bedroom lamp with 4/4 strands holding and A5 octave shift.', loc: 'exhibit/fig1-b-1541585260625.png', img: './exhibit/fig1-b-1541585260625.png' },
+      { cat: 'exhibits', stage: 'W1', tag: 'Exhibit Plate · T ZERO', title: 'tzero-ix · 12-Way T ZERO Counterfactual Fan at Deed IX', desc: 'Pause-and-recast 4×3 candidate grid exposing 3 tied R→* cells (0.133% raw weight) vs #1 O→I (22.992% raw / 23.023% untied).', loc: 'exhibit/tzero-ix-1541585241617.png', img: './exhibit/tzero-ix-1541585241617.png' },
+      { cat: 'exhibits', stage: 'W1', tag: 'Exhibit Plate · Deed IV', title: 'deed-iv-a · #3399208098824 Foldès Stiletto & IDOL Halo (VOID)', desc: 'Ogiva→Roessler knifing in the lit kitchen: straight stiletto, warm IDOL halo (0.537), and GrabCut "erase" voiding Widow: life.', loc: 'exhibit/deed-iv-a-3399208098824.png', img: './exhibit/deed-iv-a-3399208098824.png' },
+      { cat: 'exhibits', stage: 'W1', tag: 'Exhibit Plate · Deed IV', title: 'deed-iv-b · #3397918153736 Curved Ear Blade (PAYS 100%)', desc: 'Inigo→Roessler knifing minimal pair: curved ear blade + "flee", same k=3 mortality, flipping Widow: life to PAYS (100%).', loc: 'exhibit/deed-iv-b-3397918153736.png', img: './exhibit/deed-iv-b-3397918153736.png' },
+      { cat: 'exhibits', stage: 'W4', tag: 'Architecture Diagram', title: 'fig-four-projections · Π₁ Stage, Π₂ Ledger, Π₃ PIE, Π₄ Sieve', desc: 'Vector diagram of the four projections over Ω = 12¹² showing |LEDGER_OK| (3.32T), Z(FILM) (2.66T), |FILM ∩ LEDGER_OK| (1.11T), and 78.02B false voids.', loc: 'exhibit/fig-four-projections.svg · .png', img: './exhibit/fig-four-projections.png', raw: './exhibit/fig-four-projections.svg' },
+      { cat: 'exhibits', stage: 'W1', tag: 'Exhibit Plate · Policies', title: 'fig-policies-sieve · Skiller’s Actuarial Calculator (50/63)', desc: 'Interactive 5-rule FILM preset displaying Z(FILM) = 2,663,172,255,744 and exact Widow: life payout probabilities.', loc: 'exhibit/fig-policies-sieve.png', img: './exhibit/fig-policies-sieve.png' },
+      { cat: 'exhibits', stage: 'W1', tag: 'Exhibit Plate · Deed VII', title: 'deed-vii-tying · #1541585241617 Rope Binding Origin', desc: 'Deed VII (Ogiva→Roessler) setting tiedUntil.R = 9 and planting the physical constraint violated two deeds later at IX.', loc: 'exhibit/deed-vii-tying-1541585241617.png', img: './exhibit/deed-vii-tying-1541585241617.png' },
+      { cat: 'exhibits', stage: 'W1', tag: 'Exhibit Plate · Deed VIII', title: 'deed-viii-curtain · #1541585241617 Bedroom Alcove Curtain', desc: 'Deed VIII leaving the curtain trace in the bedroom later discovered at IX and cascaded into XI Snooping.', loc: 'exhibit/deed-viii-curtain-1541585241617.png', img: './exhibit/deed-viii-curtain-1541585241617.png' },
+
+      // Specialist Audits & Cold Peer Reviews
+      { cat: 'audits', stage: 'W3', tag: 'Cold Peer Review · Literary', title: 'Literary & Oulipian Philology Cold Review (@critic-literary)', desc: '18-point cold ADHO audit verifying print stemma, Parks copybook order, Cape/Pantheon dual pagination, and Barthesian framing → final 97/94/95.', loc: 'reviews/critic-literary.md', web: '../docs/dh2027-work-reviews-critic-literary.html', raw: './reviews/critic-literary.md' },
+      { cat: 'audits', stage: 'W3', tag: 'Cold Peer Review · Digital Arts', title: 'Digital Arts & Procedural Cinema Cold Review (@critic-arts)', desc: '14-point cold ADHO audit verifying Foldès/Whitney citations, 440→880 Hz octave math, Canvas/#panel seam, and kiosk timing → final 97/95/96.', loc: 'reviews/critic-arts.md', web: '../docs/dh2027-work-reviews-critic-arts.html', raw: './reviews/critic-arts.md' },
+      { cat: 'audits', stage: 'W3', tag: 'Cold Peer Review · Method', title: 'Computational Method & Actuarial Sieve Cold Review (@critic-method)', desc: '18-point cold ADHO audit verifying 28-state DP, 23.023% untied T ZERO, 78.02B false voids, and IEEE-754 float note → final 97/94/92.', loc: 'reviews/critic-method.md', web: '../docs/dh2027-work-reviews-critic-method.html', raw: './reviews/critic-method.md' },
+      { cat: 'audits', stage: 'W4', tag: 'Repair Synthesis', title: 'Wave 3 → Wave 4 Peer-Review Synthesis & 50/50 Repair Table', desc: 'Item-by-item log mapping every literary, arts, and computational objection to exact manuscript line edits and final scores.', loc: 'reviews.md · review.md', web: '../docs/dh2027-reviews.html', raw: './reviews.md' },
+      { cat: 'audits', stage: 'W1', tag: 'Wave 1 Audit · @replay-lab', title: 'Replay Lab Specialist Memo — State Machine, T ZERO & PIE/MCTS', desc: 'Exhaustive audit of #1541585241617 132-neighbor sphere, ledger.js:90 epistemic shortcut, and 325/352 equivalence-house divergence.', loc: 'working/replay.md · working/replay-metrics.json', web: '../docs/dh2027-work-replay.html', raw: './working/replay.md' },
+      { cat: 'audits', stage: 'W1', tag: 'Wave 1 Audit · @policy-sieve', title: 'Policy Sieve Specialist Memo — BigInt Subgroup & 32-Subset Ablations', desc: 'Closed-form derivations across all 2⁵=32 FILM rule subsets, double-murder sign reversal (+2/567), and 28-state vitality intersection.', loc: 'working/policy.md · working/policy-ablations.json', web: '../docs/dh2027-work-policy.html', raw: './working/policy.md' },
+      { cat: 'audits', stage: 'W1', tag: 'Wave 1 Audit · @cinema-eye', title: 'Cinema Eye Specialist Memo — Optical, Acoustic & #panel Inspection', desc: 'Frame-level audit of 5 active levers, Whitney harmonic rings, WebAudio unison slides, and conseq/04-knifing.js doorway summon.', loc: 'working/cinema.md', web: '../docs/dh2027-work-cinema.html', raw: './working/cinema.md' },
+      { cat: 'audits', stage: 'W1', tag: 'Wave 1 Audit · @historian', title: 'Historian Specialist Memo — 1973–2003 Textual Stemma & Oulipo', desc: 'Collates 1973 Playboy, 1981 Atlas de littérature potentielle, 1995 Parks (Cape/Pantheon), 1997 Braffort, and 2003 Motte.', loc: 'working/literary.md', web: '../docs/dh2027-work-literary.html', raw: './working/literary.md' },
+      { cat: 'audits', stage: 'W1', tag: 'Wave 1 Audit · @dh-comparator', title: 'DH Comparator Memo — ADHO Positioning & Sibling Firewall', desc: 'Situates PAE-04 in ADHO computational literary studies, generative agents, and digital art while enforcing non-overlap with By What Light.', loc: 'working/dh.md', web: '../docs/dh2027-work-dh.html', raw: './working/dh.md' },
+      { cat: 'audits', stage: 'W4', tag: 'Gatekeeper Logs', title: 'Verifier Wave 1, Wave 2 & Wave 4 Audit Sign-Offs', desc: 'Independent @verifier sign-off logs across Waves 1, 2, and 4 plus run.json swarm provenance manifest (#1–#72).', loc: 'working/wave1-audit.md · wave2-audit.md · wave4-audit.md · run.json', web: '../docs/dh2027-work-wave4-audit.html', raw: './run.json' },
+
+      // Verification & Build Scripts
+      { cat: 'scripts', stage: 'W2', tag: 'CLI Reproduction · Exit 0', title: 'reproduce.cjs — Master 12¹² Sieve, DP & Replay Verifier', desc: 'Single-command Node verifier recomputing CL-01..CL-13 exact BigInt counts, 132-neighbor sphere, 28-state DP, and 50-file SHA-256 parity.', loc: 'node dh2027-abominable-house/reproduce.cjs', previewText: './reproduce.cjs', raw: './reproduce.cjs' },
+      { cat: 'scripts', stage: 'W2', tag: 'Gatekeeper · 0 Defects', title: 'working/check-all-manuscripts.cjs — 10-Suite Automated Gatekeeper', desc: 'Checks exact ADHO word windows, banned-phrase firewalls, figure existence, JSONL schema, citation parity, and read-only source tree.', loc: 'node dh2027-abominable-house/working/check-all-manuscripts.cjs', previewText: './working/check-all-manuscripts.cjs', raw: './working/check-all-manuscripts.cjs' },
+      { cat: 'scripts', stage: 'W0', tag: 'Seed Verifiers', title: 'check-pae04.cjs & reproduce-deed-iv.cjs — Minimal-Pair Harnesses', desc: 'Fast CLI harnesses verifying Deed IX (#1541585241617 → #1541585260625) and Deed IV (#3399208098824 → #3397918153736) minimal pairs.', loc: 'check-pae04.cjs · reproduce-deed-iv.cjs', previewText: './reproduce-deed-iv.cjs', raw: './check-pae04.cjs' },
+      { cat: 'scripts', stage: 'W4', tag: 'Typesetting Pipeline', title: 'working/render-pdfs.py — Headless Chrome Academic PDF Builder', desc: 'Compiles Markdown + embedded high-DPI exhibit figures into print-ready ADHO PDFs with exact word-count stripping.', loc: 'python3 dh2027-abominable-house/working/render-pdfs.py', previewText: './working/render-pdfs.py', raw: './working/render-pdfs.py' }
+    ];
+
+    const CATS = [
+      ['all', 'All'],
+      ['manuscripts', 'Manuscripts & Guides'],
+      ['claims', 'Claims (CL-01..14)'],
+      ['specimens', 'Live & Specimens'],
+      ['exhibits', 'Exhibits (9)'],
+      ['audits', 'Audits & Cold Reviews'],
+      ['scripts', 'Scripts & Gatekeepers']
+    ];
+
+    // Base-12 / Decimal Film Address Resolver
+    const N12 = 8916100448256n;
+    const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+    const DEEDS = ['Blackmail','Drugging','Incitement','Knifing','Prostitution','Gun','Tying','Rape','Seduction','Slander','Snooping','Strangling'];
+    const PAIRS = [['R','B'],['R','I'],['R','O'],['B','R'],['B','I'],['B','O'],['I','R'],['I','B'],['I','O'],['O','R'],['O','B'],['O','I']];
+    const PI = [2,1,0,9,11,10,6,8,7,3,5,4];
+    const DIGS = '0123456789AB';
+
+    function parseAddress(raw) {
+      if (!raw) return null;
+      const s = raw.trim();
+      const nm = s.match(/[?&]n=(\d{1,13})\b/i) || s.match(/^#\s*([\d,]{1,17})$/);
+      if (nm) {
+        const bi = BigInt(nm[1].replace(/,/g, ''));
+        if (bi >= 0n && bi < N12) return decodeBi(bi);
+      }
+      const clean = s.replace(/,/g, '').replace(/(_12|₁₂)$/i, '').trim();
+      if (/^\d{5,13}$/.test(clean)) {
+        const bi = BigInt(clean);
+        if (bi >= 0n && bi < N12) return decodeBi(bi);
+      }
+      if (/^[0-9AB]{12}$/i.test(clean)) {
+        let bi = 0n;
+        for (const ch of clean.toUpperCase()) bi = bi * 12n + BigInt(DIGS.indexOf(ch));
+        return decodeBi(bi);
+      }
+      return null;
+    }
+
+    function decodeBi(bi) {
+      let t = bi;
+      const d = [];
+      for (let k = 0; k < 12; k++) { d.unshift(Number(t % 12n)); t /= 12n; }
+      let dual = 0n;
+      for (const x of d) dual = dual * 12n + BigInt(PI[x]);
+      return {
+        dec: bi.toString(),
+        fmt: bi.toLocaleString('en-US'),
+        base12: d.map(x => DIGS[x]).join(''),
+        dualFmt: dual.toLocaleString('en-US'),
+        cast: d.map((idx, k) => `<span><b>${ROMAN[k]} ${DEEDS[k]}:</b> ${PAIRS[idx][0]}→${PAIRS[idx][1]} [${DIGS[idx]}]</span>`).join('')
+      };
+    }
+
+    let activeStage = 'W4';
+    let filterStage = null;
+    let activeCat = 'all';
+
+    function setTheme(th) {
+      document.documentElement.setAttribute('data-theme', th);
+      try { localStorage.setItem('bh_dh2027_theme', th); } catch (e) {}
+      document.querySelectorAll('.theme-group button').forEach(b => b.classList.toggle('on', b.dataset.th === th));
+    }
+    document.querySelectorAll('.theme-group button').forEach(b => b.onclick = () => setTheme(b.dataset.th));
+    setTheme(document.documentElement.getAttribute('data-theme') || 'paper');
+
+    function renderPipeline() {
+      const mount = (phase, elId) => {
+        document.getElementById(elId).innerHTML = STAGES.filter(s => s.phase === phase).map(s => {
+          const count = CATALOG.filter(c => c.stage === s.id).length;
+          return `<button type="button" class="stage-btn ${activeStage === s.id ? 'active' : ''}" onclick="selectStage('${s.id}')">
+            <span class="st-id"><span>${s.id}</span><span>${count} items</span></span>
+            <span class="st-title">${s.name}</span>
+            <span class="st-meta">${s.short}</span>
+          </button>`;
+        }).join('');
+      };
+      mount('A', 'trackA');
+      mount('B', 'trackB');
+
+      const st = STAGES.find(s => s.id === activeStage) || STAGES[0];
+      const count = CATALOG.filter(c => c.stage === st.id).length;
+      const isFiltered = filterStage === st.id;
+      document.getElementById('stageInspector').innerHTML = `
+        <div class="si-top">
+          <h3><span style="color:var(--acc);font-family:var(--mono);font-size:15px;margin-right:8px;">[${st.id}]</span>${st.name}</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn ${isFiltered ? 'primary' : ''}" onclick="toggleStageFilter('${st.id}')">
+              ${isFiltered ? 'Showing Stage ' + st.id + ' Only (Reset)' : 'Filter Explorer to ' + st.id + ' (' + count + ' items) ↓'}
+            </button>
+            ${filterStage ? '<button type="button" class="btn" onclick="clearStageFilter()">Show All Stages</button>' : ''}
+          </div>
+        </div>
+        <div class="si-cols">
+          <div class="si-col"><h4>1. Prerequisites &amp; Inputs</h4><p>${st.inputs}</p></div>
+          <div class="si-col"><h4>2. Operation &amp; Verification Gate</h4><p>${st.ops}</p></div>
+          <div class="si-col"><h4>3. Produced Artifacts &amp; Claims</h4><p>${st.outputs}</p></div>
+        </div>
+      `;
+    }
+
+    function selectStage(id) {
+      activeStage = id;
+      filterStage = (filterStage === id) ? null : id;
+      renderPipeline();
+      renderExplorer();
+    }
+    function toggleStageFilter(id) {
+      filterStage = (filterStage === id) ? null : id;
+      renderPipeline();
+      renderExplorer();
+      if (filterStage) document.getElementById('explorer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function clearStageFilter() {
+      filterStage = null;
+      renderPipeline();
+      renderExplorer();
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function hi(text, terms) {
+      let s = esc(text);
+      if (!terms.length) return s;
+      const re = new RegExp('(' + terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'ig');
+      return s.replace(re, '<mark>$1</mark>');
+    }
+
+    function renderExplorer() {
+      const qRaw = document.getElementById('hubSearch').value || '';
+      const qClean = qRaw.toLowerCase().replace(/,/g, '').trim();
+      const terms = qClean.split(/\s+/).filter(Boolean);
+
+      document.getElementById('escalateSearchLink').href = qRaw.trim()
+        ? ('../find.html?q=' + encodeURIComponent(qRaw.trim()))
+        : '../find.html';
+
+      // Stage filter badge
+      const badgeEl = document.getElementById('stageFilterBadge');
+      badgeEl.innerHTML = filterStage
+        ? `<span class="filter-pill">Stage ${filterStage} <button type="button" onclick="clearStageFilter()" title="Clear stage filter">✕</button></span>`
+        : '';
+
+      // Address resolver
+      const addr = parseAddress(qRaw);
+      const addrEl = document.getElementById('addrMount');
+      if (addr) {
+        addrEl.innerHTML = `<div class="addr-card">
+          <div style="font:600 11px var(--mono);color:var(--acc);text-transform:uppercase;letter-spacing:.07em;">12¹² Base-12 Film Address Decoded</div>
+          <div style="font:600 20px var(--serif);color:var(--ink);margin:2px 0;">Film #${addr.fmt} (${addr.base12}₁₂) · Policy Dual ${addr.dualFmt}</div>
+          <div class="addr-grid">${addr.cast}</div>
+          <div class="btn-row">
+            <a class="btn primary" href="../paeleo/abominable-house/live/film.html?n=${addr.dec}">Play in Film Bank (?n=${addr.dec}) ↗</a>
+            <a class="btn" href="../paeleo/abominable-house/live/array.html?n=${addr.dec}#address">Locate in 12¹² Array (#address) ↗</a>
+            <a class="btn" href="../paeleo/abominable-house/live/guide.html?n=${addr.dec}">Open Side-Panel Guide at Film ↗</a>
+          </div>
+        </div>`;
+      } else {
+        addrEl.innerHTML = '';
+      }
+
+      // Tabs with live counts under current query + stage filter
+      const matchTermsStage = item => {
+        if (filterStage && item.stage !== filterStage) return false;
+        if (!terms.length) return true;
+        const hay = (item.title + ' ' + item.desc + ' ' + item.tag + ' ' + item.loc + ' ' + item.stage).toLowerCase().replace(/,/g, '');
+        return terms.every(t => hay.includes(t));
+      };
+
+      document.getElementById('catTabs').innerHTML = CATS.map(([id, label]) => {
+        const cnt = CATALOG.filter(c => (id === 'all' || c.cat === id) && matchTermsStage(c)).length;
+        return `<button type="button" class="${activeCat === id ? 'on' : ''}" onclick="setCat('${id}')">${label} (${cnt})</button>`;
+      }).join('');
+
+      const rows = CATALOG.filter(c => (activeCat === 'all' || c.cat === activeCat) && matchTermsStage(c));
+      document.getElementById('shownCount').textContent = rows.length;
+
+      document.getElementById('cardsGrid').innerHTML = rows.map((r, idx) => {
+        const btns = [];
+        if (r.pdf) {
+          btns.push(`<a class="btn primary" href="${r.pdf}" target="_blank">PDF ↗</a>`);
+          btns.push(`<button type="button" class="btn" onclick="openPreview('${r.pdf}','${esc(r.title)}','frame')">Preview</button>`);
+        }
+        if (r.live) {
+          btns.push(`<a class="btn ${r.pdf ? '' : 'primary'}" href="${r.live}">Open Live ↗</a>`);
+        }
+        if (r.altLive) {
+          btns.push(`<a class="btn" href="${r.altLive}">${esc(r.altLabel || 'Alt View')} ↗</a>`);
+        }
+        if (r.web) {
+          btns.push(`<a class="btn ${(!r.pdf && !r.live) ? 'primary' : ''}" href="${r.web}">Styled Web</a>`);
+          if (!r.pdf && !r.previewFrame) {
+            btns.push(`<button type="button" class="btn" onclick="openPreview('${r.web}','${esc(r.title)}','frame')">Preview</button>`);
+          }
+        }
+        if (r.previewFrame) {
+          btns.push(`<button type="button" class="btn" onclick="openPreview('${r.previewFrame}','${esc(r.title)}','frame')">Preview</button>`);
+        }
+        if (r.img) {
+          btns.push(`<button type="button" class="btn primary" onclick="openPreview('${r.img}','${esc(r.title)}','img')">Inspect Plate</button>`);
+          btns.push(`<a class="btn" href="${r.img}" target="_blank">Full PNG ↗</a>`);
+        }
+        if (r.previewText) {
+          btns.push(`<button type="button" class="btn primary" onclick="openPreview('${r.previewText}','${esc(r.title)}','text')">Inspect Code</button>`);
+        }
+        if (r.raw) {
+          btns.push(`<a class="btn" href="${r.raw}">Raw</a>`);
+        }
+        const imgHtml = r.img
+          ? `<img class="thumb" loading="lazy" src="${r.img}" alt="${esc(r.title)}" onclick="openPreview('${r.img}','${esc(r.title)}','img')" />`
+          : '';
+        return `<article class="item-card">
+          <div>
+            <div class="ic-top">
+              <span>${hi(r.tag, terms)}</span>
+              <span class="stage-tag" title="Order-of-operations stage">${r.stage}</span>
+            </div>
+            <h3>${hi(r.title, terms)}</h3>
+            ${imgHtml}
+            <p>${hi(r.desc, terms)}</p>
+          </div>
+          <div>
+            <div class="ic-loc">${hi(r.loc, terms)}</div>
+            <div class="btn-row">${btns.join('')}</div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function setCat(id) {
+      activeCat = id;
+      renderExplorer();
+    }
+
+    async function openPreview(url, title, mode) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalRawBtn').href = url;
+      const body = document.getElementById('modalBody');
+      body.innerHTML = '';
+      document.getElementById('modalBackdrop').classList.add('open');
+      if (mode === 'img') {
+        const im = document.createElement('img');
+        im.src = url;
+        im.alt = title;
+        body.appendChild(im);
+      } else if (mode === 'text') {
+        const pre = document.createElement('pre');
+        pre.textContent = 'Loading ' + url + '…';
+        body.appendChild(pre);
+        try {
+          const res = await fetch(url);
+          const txt = await res.text();
+          pre.textContent = txt.slice(0, 60000) + (txt.length > 60000 ? '\n\n… [truncated in preview; click Open Full Tab ↗ for entire file]' : '');
+        } catch (e) {
+          pre.textContent = 'Click "Open Full Tab ↗" above to view ' + url + '.';
+        }
+      } else {
+        const ifr = document.createElement('iframe');
+        ifr.src = url;
+        ifr.title = title;
+        body.appendChild(ifr);
+      }
+    }
+
+    function closePreview() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+      document.getElementById('modalBody').innerHTML = '';
+    }
+
+    document.getElementById('hubSearch').addEventListener('input', renderExplorer);
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closePreview(); return; }
+      const tag = (document.activeElement || {}).tagName;
+      if ((e.key === '/' && !['INPUT','TEXTAREA'].includes(tag)) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+        e.preventDefault();
+        const inp = document.getElementById('hubSearch');
+        inp.focus();
+        inp.select();
+      }
+    });
+
+    if (location.hash === '#claims') activeCat = 'claims';
+    renderPipeline();
+    renderExplorer();
+  </script>
+</body>
+</html>

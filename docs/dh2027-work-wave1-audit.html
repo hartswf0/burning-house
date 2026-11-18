@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wave 1 Adversarial Evidence, Code, Visual, &amp; Citation Audit (verifier) — burning-house</title>
+  <meta name="description" content="Primary Wave 1–4 specialist audit note (dh2027-abominable-house/working/wave1-audit.md)." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Specialist Audits &amp; Wave Logs</div>
+        <div class="rail-stats">
+          <span>2,713 words</span>
+          <span>· ~12 min read</span>
+          <span>· 8 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#1-specialist-audit-matrix-peer-bounce-resolution-log">1. Specialist Audit Matrix &amp; Peer-Bounce Resolution Log</a></li>
+<li class="toc-item lvl-2"><a href="#2-canonical-master-numbers-bijections-rational-ledger">2. Canonical Master Numbers, Bijections, &amp; Rational Ledger</a></li>
+<li class="toc-item lvl-3"><a href="#21-combinatorial-universes-four-witness-1212-print-stemma">2.1 Combinatorial Universes &amp; Four-Witness 1212 Print Stemma</a></li>
+<li class="toc-item lvl-3"><a href="#22-exact-closed-form-insurance-payouts-f-1-q-0">2.2 Exact Closed-Form Insurance Payouts (f = 1, q = 0)</a></li>
+<li class="toc-item lvl-3"><a href="#23-cast-order-involution-pi-canonical-specimen-films">2.3 Cast-Order Involution (\pi) &amp; Canonical Specimen Films</a></li>
+<li class="toc-item lvl-2"><a href="#3-six-cross-branch-discoveries-synthesized-across-wave-1">3. Six Cross-Branch Discoveries Synthesized Across Wave 1</a></li>
+<li class="toc-item lvl-2"><a href="#4-non-negotiable-guardrails-for-wave-2-drafters-showcase-builder">4. Non-Negotiable Guardrails for Wave 2 Drafters &amp; showcase-builder</a></li>
+<li class="toc-item lvl-2"><a href="#5-adversarial-evaluation-of-competing-paper-beams-beam-width-3---select">5. Adversarial Evaluation of Competing Paper Beams (beam_width = 3 -&gt; select_top_k = 2)</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Specialist Audits &amp; Wave Logs · dh2027-abominable-house/working/wave1-audit.md</div>
+        <h1 class="doc-title">Wave 1 Adversarial Evidence, Code, Visual, &amp; Citation Audit (verifier)</h1>
+        <p class="doc-subtitle">Primary Wave 1–4 specialist audit note (dh2027-abominable-house/working/wave1-audit.md).</p>
+        <div class="doc-byline">
+          <span>2,713 words · ~12 min read · 8 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/working/wave1-audit.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/working/wave1-audit.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="wave-1-adversarial-evidence-code-visual-citation-audit-verifier">Wave 1 Adversarial Evidence, Code, Visual, &amp; Citation Audit (<code>verifier</code>)</h1>
+<ul>
+<li><strong>Gate Verdict:</strong> <strong>CLEARED (<code>0</code> unresolved defects across all 5 Wave 1 branches)</strong></li>
+<li><strong>Audited Codebase:</strong> <code>/Users/gaia/burning house/paeleo/abominable-house/live/</code> (strictly read-only; <code>0</code> modified files verified via <code>git status</code>)</li>
+<li><strong>Reproducibility Harness:</strong> <code>node dh2027-abominable-house/reproduce.cjs /Users/gaia/burning house/paeleo/abominable-house/live</code> — <strong>Exit <code>0</code></strong> (<code>Node v23.6.0</code>; all BigInt DP counts, exact rational fractions, 132-neighbor sphere metrics, and SHA-256 digests independently re-verified)</li>
+</ul>
+<hr />
+<h2 id="1-specialist-audit-matrix-peer-bounce-resolution-log">1. Specialist Audit Matrix &amp; Peer-Bounce Resolution Log<a class="h-anchor" href="#1-specialist-audit-matrix-peer-bounce-resolution-log" aria-label="Link to section">#</a></h2>
+<p>Every Wave 1 deliverable was audited line-by-line against primary source code (<code>live/*.js</code>, <code>live/*.html</code>), archival witnesses (<code>ESSAY-TRACES/AlbaniCalvinoConferenceInglese (1).pdf</code>, <code>BoA_DH2025</code>, <code>DH2025_Concrete_Papers_and_Works_Cited.md</code>), live Crossref/DataCite metadata (<code>16/16</code> DOIs verified), standalone <code>BigInt</code> rational scripts, and direct visual inspection of all <code>7</code> PNG exhibits.</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Specialist</th>
+<th style="text-align: left;">Owned Deliverables Audited</th>
+<th style="text-align: left;">Peer-Bounce Cycle(s)</th>
+<th style="text-align: left;">Final Audit Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>cinema-eye</code></strong></td>
+<td style="text-align: left;"><code>working/cinema.md</code>, <code>close-reading.md</code>, <code>exhibit/*.png</code> (<code>7</code> plates)</td>
+<td style="text-align: left;"><code>#8</code> <span class="md-math"> → </span> bounced <code>#12</code> (<code>6</code> code/timing/gender fixes: 8-lobed <code>4:3</code> rose &amp; <code>09-seduction.js</code> L296–309/L341–387, <code>policies.html</code> description, <code>PACE</code> <code>222.3s/224.8s</code> &amp; <code>174.3s/176.8s</code>, <code>parlour</code>/<code>attic</code>, scratch removal, <code>Widow Roessler</code> female pronouns) <span class="md-math"> → </span> fixed <code>#13</code></td>
+<td style="text-align: left;"><strong>PASSED (<code>0</code> errors)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>replay-lab</code></strong></td>
+<td style="text-align: left;"><code>reproduce.cjs</code>, <code>working/replay-metrics.json</code>, <code>working/replay.md</code>, <code>method.md</code></td>
+<td style="text-align: left;"><code>#9</code> <span class="md-math"> → </span> bounced <code>#15</code> (<code>working/replay.md</code> scratch-note removal, Barthes final <code>PREDATOR</code> for <code>I</code>, <code>3 at VIII (R-&gt;*)</code>, <code>reproduce.cjs</code> L1172 comment <code>X=O-&gt;B, XI=O-&gt;R</code>) <span class="md-math"> → </span> fixed <code>#19</code></td>
+<td style="text-align: left;"><strong>PASSED (<code>0</code> errors)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>policy-sieve</code></strong></td>
+<td style="text-align: left;"><code>working/policy-ablations.json</code>, <code>working/policy.md</code></td>
+<td style="text-align: left;"><code>#11</code> <span class="md-math"> → </span> bounced <code>#14</code> (<code>working/policy.md</code> L241 Inigo max Deed III despair load <code>0.910 -&gt; 0.758</code>) <span class="md-math"> → </span> fixed <code>#20</code></td>
+<td style="text-align: left;"><strong>PASSED (<code>0</code> errors)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>historian</code></strong></td>
+<td style="text-align: left;"><code>working/literary.md</code>, <code>sources.md</code></td>
+<td style="text-align: left;"><code>#21</code> <span class="md-math"> → </span> bounced <code>#22</code> (<code>working/literary.md</code> L51 exact <code>12^12 * 12! = 4,270,826,380,475,341,209,600</code>, L68 <code>numbers.html L74/L165</code>, L147 <code>Lem 209–32</code>, <code>Goodman et al. 2015: 623–654</code>) <span class="md-math"> → </span> fixed <code>#24</code></td>
+<td style="text-align: left;"><strong>PASSED (<code>0</code> errors)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>dh-comparator</code></strong></td>
+<td style="text-align: left;"><code>manifest.md</code>, <code>theory.md</code>, <code>working/dh.md</code>, <code>claim-and-outline.md</code></td>
+<td style="text-align: left;"><code>#10</code> <span class="md-math"> → </span> bounced <code>#16</code> (<code>theory.md</code> <code>Inigo -&gt; Widow Roessler</code>, <code>ledger.js</code> locators, <code>0</code>-contradiction phrasing, <code>//CORE</code> SHA-256 <code>2684d528...</code>) <span class="md-math"> → </span> fixed <code>#18</code>; Round 2 <code>#23</code> (<code>Albani ca. 2024</code>, <code>Braffort 1997</code>, <code>Atlas pp. 319–331</code>, <code>Cape pp. 156–169 / Pantheon pp. 176–189</code>) <span class="md-math"> → </span> fixed <code>#25</code></td>
+<td style="text-align: left;"><strong>PASSED (<code>0</code> errors)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-canonical-master-numbers-bijections-rational-ledger">2. Canonical Master Numbers, Bijections, &amp; Rational Ledger<a class="h-anchor" href="#2-canonical-master-numbers-bijections-rational-ledger" aria-label="Link to section">#</a></h2>
+<p>Wave 2 drafters (<code>beam-1</code>, <code>beam-2</code>, <code>beam-3</code>) and <code>showcase-builder</code> MUST cite numbers exclusively from this verified table.</p>
+<h3 id="21-combinatorial-universes-four-witness-1212-print-stemma">2.1 Combinatorial Universes &amp; Four-Witness <span class="md-math">12<sup>12</sup></span> Print Stemma<a class="h-anchor" href="#21-combinatorial-universes-four-witness-1212-print-stemma" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Quantity / Witness</th>
+<th style="text-align: left;">Exact Integer / Fraction</th>
+<th style="text-align: left;">Share / Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Raw castings (<span class="md-math">12<sup>12</sup></span>, fixed 12-deed index)</strong></td>
+<td style="text-align: left;"><strong><code>8,916,100,448,256</code></strong></td>
+<td style="text-align: left;"><code>1/1</code> (<code>100%</code>; <code>numbers.html</code> L74, <code>D.all</code> L165; <span class="md-math">(12<sup>6</sup>)<sup>2</sup> = 2,985,984<sup>2</sup></span>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Two-axis unconstrained space (<span class="md-math">12<sup>12</sup>  ×  12!</span>)</strong></td>
+<td style="text-align: left;"><strong><code>4,270,826,380,475,341,209,600</code></strong></td>
+<td style="text-align: left;"><span class="md-math">8,916,100,448,256  ×  479,001,600  ≈  4.27  ×  10<sup>21</sup></span> (alphabetical index <span class="md-math"> × </span> chronological order)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Witness 2: Calvino 1973 / Parks 1995 (Cape p. 157; Pantheon p. 177) / Braffort 1997 (§2a)</strong></td>
+<td style="text-align: left;"><strong><code>8,874,296,672,256</code></strong></td>
+<td style="text-align: left;"><span class="md-math">12<sup>6</sup>  ×  (12<sup>6</sup> - 14,000) = 2,985,984  ×  2,971,984</span> (<code>-41,803,776,000</code> manual carry slip + Continental <em>miliardi</em> <span class="md-math"> → </span> <em>&ldquo;eight thousand eight hundred and seventy-four billion&rdquo;</em>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Witness 3: <em>Atlas</em> (1981: 320) / Motte (1986: 145) / <em>NMR</em> (2003: 184)</strong></td>
+<td style="text-align: left;"><strong><code>8,874,296,662,256</code></strong></td>
+<td style="text-align: left;">Second transcription slip (<code>672 -&gt; 662</code>, <code>-10,000</code> further) + <em>&ldquo;in the neighborhood of&rdquo;</em> hedge</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Witness 4: Wikipedia truncation (<code>numbers.html</code> L72)</strong></td>
+<td style="text-align: left;"><strong><code>874,296,672,256</code></strong></td>
+<td style="text-align: left;">Drops leading <code>"eight thousand"</code> (<code>8,</code>), erasing <span class="md-math">&gt;90\%</span> of <span class="md-math">12<sup>12</sup></span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Step 1 (<code>w[7]=0</code>: Belindo does not knife)</strong></td>
+<td style="text-align: left;"><strong><code>6,687,075,336,192</code></strong></td>
+<td style="text-align: left;"><strong><code>3 / 4</code></strong> (<code>75.0000%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Step 2 (<code>w[7]=w[0]=0</code>: + Nobody strangles Belindo)</strong></td>
+<td style="text-align: left;"><strong><code>5,015,306,502,144</code></strong></td>
+<td style="text-align: left;"><strong><code>9 / 16</code></strong> (<code>56.2500%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Step 3 (<code>w[7]=w[0]=w[1]=0</code>: All 3 Wrestler rules)</strong></td>
+<td style="text-align: left;"><strong><code>4,074,936,532,992</code></strong></td>
+<td style="text-align: left;"><strong><code>117 / 256</code></strong> (<code>45.7031%</code>; adds Belindo tied only after gun threat)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Step 4 (<code>w[7]=w[0]=w[1]=w[5]=0</code>: 4-rule without <code>w[8]</code>)</strong></td>
+<td style="text-align: left;"><strong><code>3,424,078,614,528</code></strong></td>
+<td style="text-align: left;"><strong><code>1,573 / 4,096</code></strong> (<code>38.4033%</code>; adds slander/blackmail/snooping exclusion)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Step 5 (<code>FILM</code>: <code>w = [0,0,1,1,1,0,1,0,0]</code>, all 5 rules)</strong></td>
+<td style="text-align: left;"><strong><code>2,663,172,255,744</code></strong></td>
+<td style="text-align: left;"><strong><code>11,011 / 36,864</code></strong> (<code>29.8692%</code>); <span class="md-math">88,452  ×  1,728  ×  1,452  ×  12 = 63  ×  117  ×  1,452  ×  12<sup>5</sup></span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>WIDE</code> graded preset (<code>[0,0,.2,0,.2,0,.1,0,.5]</code>)</strong></td>
+<td style="text-align: left;"><strong><code>10,234,807,000,704 / 5</code></strong></td>
+<td style="text-align: left;"><strong><code>36,561,239 / 159,252,480</code></strong> (<code>22.9580%</code> = <code>2,046,961,400,140.8</code>; IEEE-754 float sum rounds to <code>...140</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>All 9 Hard Rules (<code>w = [0,0,0,0,0,0,0,0,0]</code>)</strong></td>
+<td style="text-align: left;"><strong><code>1,699,032,360,960</code></strong></td>
+<td style="text-align: left;"><strong><code>126,445 / 663,552</code></strong> (<code>19.0558%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>LEDGER_OK</code> temporal vitality (<code>impossible.length === 0</code>, 28-state DP)</strong></td>
+<td style="text-align: left;"><strong><code>3,316,025,558,016</code></strong></td>
+<td style="text-align: left;"><strong><code>54,841 / 147,456</code></strong> (<code>37.1914%</code>); <code>0</code> deaths: <code>827,721,483,264</code>; <code>1</code> death: <code>2,484,877,658,112</code>; <code>2</code> deaths: <code>3,426,416,640</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Exact intersection <code>\|FILM ∩ LEDGER_OK\|</code></strong></td>
+<td style="text-align: left;"><strong><code>1,105,927,357,284</code></strong></td>
+<td style="text-align: left;"><strong><code>1,137,785,347 / 9,172,942,848</code></strong> (<code>12.4037%</code> of <span class="md-math">12<sup>12</sup></span>; <code>41.5267%</code> of <code>FILM</code>; <code>33.3510%</code> of <code>LEDGER_OK</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Balanced 3-act / 3-suffer castings (<code>numbers.html</code> L80)</strong></td>
+<td style="text-align: left;"><strong><code>5,112,676,800</code></strong></td>
+<td style="text-align: left;"><code>0.057342%</code> of <span class="md-math">12<sup>12</sup></span> (<code>138</code> zero-diagonal <span class="md-math">4 ×  4</span> matrices)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pierazzo (DH2025: 1014–1015) textual comparator</strong></td>
+<td style="text-align: left;"><strong><code>8,255,648,563,200</code></strong></td>
+<td style="text-align: left;">Cremonini, <em>Il Capitolo dei Frati</em> variant states (<span class="md-math">0.9259  ×  12<sup>12</sup></span>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sibling boundary (<em>By What Light</em>, <code>lab7/</code> — STRICT FIREWALL)</strong></td>
+<td style="text-align: left;"><strong><code>3,790,040,669,283,834,371,506,176</code></strong></td>
+<td style="text-align: left;">Valid trajectories in <span class="md-math">1152<sup>12</sup></span> (<code>85,008</code>-state bitmask DP — <strong>at most 1-sentence external pointer</strong>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-exact-closed-form-insurance-payouts-f-1-q-0">2.2 Exact Closed-Form Insurance Payouts (<code>f = 1</code>, <code>q = 0</code>)<a class="h-anchor" href="#22-exact-closed-form-insurance-payouts-f-1-q-0" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Regime</th>
+<th style="text-align: left;"><code>[1] Widow: life</code></th>
+<th style="text-align: left;"><code>[3] Belindo: tour</code> (Broad)</th>
+<th style="text-align: left;"><code>[3] Belindo: tour</code> (Narrow)</th>
+<th style="text-align: left;"><code>[0] Inigo: fire</code> (<code>4-ten</code> / <code>5-way</code>)</th>
+<th style="text-align: left;"><code>[2] Ogiva: wigs</code> (<code>4-ten</code> / <code>5-way</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Unconstrained <code>ALL</code> (<span class="md-math">12<sup>12</sup></span>)</strong></td>
+<td style="text-align: left;"><strong><code>121 / 144</code></strong> (<code>84.0278%</code>)</td>
+<td style="text-align: left;"><strong><code>14,641 / 20,736</code></strong> (<code>70.6067%</code>)</td>
+<td style="text-align: left;"><strong><code>11 / 12</code></strong> (<code>91.6667%</code>)</td>
+<td style="text-align: left;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+<td style="text-align: left;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Step 1 (<code>w[7]=0</code>: no Belindo knife)</strong></td>
+<td style="text-align: left;"><strong><code>22 / 27</code></strong> (<code>81.4815%</code>)</td>
+<td style="text-align: left;"><strong><code>14,641 / 20,736</code></strong> (<code>70.6067%</code>)</td>
+<td style="text-align: left;"><strong><code>11 / 12</code></strong> (<code>91.6667%</code>)</td>
+<td style="text-align: left;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+<td style="text-align: left;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Wrestler rules (<code>w[7]=w[0]=0</code> or <code>+w[1]=0</code>)</strong></td>
+<td style="text-align: left;"><strong><code>64 / 81</code></strong> (<code>79.0123%</code>)</td>
+<td style="text-align: left;"><strong><code>14,641 / 20,736</code></strong> (<code>70.6067%</code>)</td>
+<td style="text-align: left;"><strong><code>11 / 12</code></strong> (<code>91.6667%</code>)</td>
+<td style="text-align: left;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+<td style="text-align: left;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4-rule (<code>FILM</code> without <code>w[8]</code>: <code>+w[5]=0</code>)</strong></td>
+<td style="text-align: left;"><strong><code>64 / 81</code></strong> (<code>79.0123%</code>)</td>
+<td style="text-align: left;"><strong><code>605 / 864</code></strong> (<code>70.0231%</code>)</td>
+<td style="text-align: left;"><strong><code>11 / 12</code></strong> (<code>91.6667%</code>)</td>
+<td style="text-align: left;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+<td style="text-align: left;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>FILM</code> 5-rule (<code>w = [0,0,1,1,1,0,1,0,0]</code>)</strong></td>
+<td style="text-align: left;"><strong><code>50 / 63</code></strong> (<code>79.3651%</code>)</td>
+<td style="text-align: left;"><strong><code>605 / 864</code></strong> (<code>70.0231%</code>)</td>
+<td style="text-align: left;"><strong><code>11 / 12</code></strong> (<code>91.6667%</code>)</td>
+<td style="text-align: left;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+<td style="text-align: left;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>WIDE</code> (<code>[0,0,.2,0,.2,0,.1,0,.5]</code>)</strong></td>
+<td style="text-align: left;"><strong><code>125,399 / 158,475</code></strong> (<code>79.1286%</code>)</td>
+<td style="text-align: left;"><strong><code>318,725 / 456,408</code></strong> (<code>69.8334%</code>)</td>
+<td style="text-align: left;"><strong><code>5,795 / 6,339</code></strong> (<code>91.4182%</code>)</td>
+<td style="text-align: left;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+<td style="text-align: left;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>LEDGER_OK</code> (syntactic vs. actual mortality)</strong></td>
+<td style="text-align: left;"><strong><code>46,799 / 54,841</code></strong> (<code>85.3358%</code>) vs. <strong><code>50,264 / 54,841</code></strong> (<code>91.6541%</code>)</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>FILM ∩ LEDGER_OK</code> (syntactic vs. actual)</strong></td>
+<td style="text-align: left;"><strong><code>930,649,088 / 1,137,785,347</code></strong> (<code>81.7948%</code>) vs. <strong><code>1,010,919,278 / 1,137,785,347</code></strong> (<code>88.8497%</code>)</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Note on <code>policies.html</code> weight &amp; arson conventions:</strong> <code>w[i] = 1</code> <strong>retains</strong> stories matching feature <code>i</code>; <code>w[i] = 0</code> <strong>excludes</strong> them (<code>FILM = [0,0,1,1,1,0,1,0,0]</code> excludes <code>w[0]</code> Belindo strangled, <code>w[1]</code> Belindo tied without gun threat, <code>w[5]</code> slanderer snoops/blackmails victim, <code>w[7]</code> Belindo uses knife, and <code>w[8]</code> same victim strangled &amp; knifed). Initial load sets <code>ars = [1,1,1,1,1]</code> (<code>4/5 = 80.0%</code> on Fire/Wigs); clicking <code>#preBase</code> sets <code>ars = [1,1,1,1,0]</code> (<code>3/4 = 75.0%</code>).</li>
+</ul>
+<h3 id="23-cast-order-involution-pi-canonical-specimen-films">2.3 Cast-Order Involution (<span class="md-math">\pi</span>) &amp; Canonical Specimen Films<a class="h-anchor" href="#23-cast-order-involution-pi-canonical-specimen-films" aria-label="Link to section">#</a></h3>
+<p><code>ledger.js</code> / <code>film.html</code> index <code>IDS = ['R','B','I','O']</code>, whereas <code>policies.html</code> indexes <code>TS = ['R','O','I','B']</code> (<code>B &lt;-&gt; O</code> swap), inducing the self-inverse digit involution <span class="md-math">\pi = [2, 1, 0, 9, 11, 10, 6, 8, 7, 3, 5, 4]</span>:</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Specimen Role</th>
+<th style="text-align: left;"><code>film.html</code> / <code>ledger.js</code> Address (<code>base-12</code>)</th>
+<th style="text-align: left;"><code>policies.html</code> Dual Address (<code>base-12</code>)</th>
+<th style="text-align: left;"><code>impossible</code></th>
+<th style="text-align: left;"><code>STORY.believ</code> (<code>Strands</code>)</th>
+<th style="text-align: left;"><code>FILM</code></th>
+<th style="text-align: left;"><code>Widow: life</code> (Syntactic / Actual)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Gallery #1 (Rope Lock at IX)</strong></td>
+<td style="text-align: left;"><strong><code>#1541585241617</code></strong> (<code>20A929940A95</code>)</td>
+<td style="text-align: left;"><strong><code>#150933512062</code></strong> (<code>0253033B253A</code>)</td>
+<td style="text-align: left;"><code>1</code> (<code>IX: R tied</code>)</td>
+<td style="text-align: left;"><code>0.596350</code> (<code>PLAUSIBLE</code>, <code>2/4</code>)</td>
+<td style="text-align: left;"><code>1</code></td>
+<td style="text-align: left;"><strong>VOID</strong> / <em>(False Void: unweakened <code>R</code> survives IV <code>O-&gt;R</code>!)</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Deed IX Repair (<code>IX: R-&gt;B</code> <span class="md-math"> → </span> <code>O-&gt;I</code>)</strong></td>
+<td style="text-align: left;"><strong><code>#1541585260625</code></strong> (<code>20A92994BA95</code>)</td>
+<td style="text-align: left;"><strong><code>#150933515518</code></strong> (<code>0253033B453A</code>)</td>
+<td style="text-align: left;"><code>0</code></td>
+<td style="text-align: left;"><code>0.788463</code> (<code>PROBABLE</code>, <code>4/4</code>, <code>#1</code> <code>PIE = 0.160804</code>)</td>
+<td style="text-align: left;"><code>1</code></td>
+<td style="text-align: left;"><strong>VOID</strong> / <em>(False Void: unweakened <code>R</code> survives IV <code>O-&gt;R</code>!)</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>#1 <code>believ</code> Neighbor (<code>VII: O-&gt;R</code> <span class="md-math"> → </span> <code>B-&gt;O</code>)</strong></td>
+<td style="text-align: left;"><strong><code>#1541584246289</code></strong> (<code>20A929540A95</code>)</td>
+<td style="text-align: left;"><strong><code>#150935253886</code></strong> (<code>025303AB253A</code>)</td>
+<td style="text-align: left;"><code>0</code></td>
+<td style="text-align: left;"><code>0.791395</code> (<code>PROBABLE</code>, <code>3/4</code>, <code>PIE = 0.140180</code>)</td>
+<td style="text-align: left;"><code>1</code></td>
+<td style="text-align: left;"><strong>VOID</strong> / <em>(False Void: unweakened <code>R</code> survives IV <code>O-&gt;R</code>!)</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Deed IV Widow Void (<code>IV: O-&gt;R</code> after <code>II: I-&gt;R</code>)</strong></td>
+<td style="text-align: left;"><strong><code>#3399208098824</code></strong> (<code>46A957AB8548</code>)</td>
+<td style="text-align: left;"><strong><code>#8572068656491</code></strong> (<code>B653A8547AB7</code>)</td>
+<td style="text-align: left;"><code>0</code></td>
+<td style="text-align: left;"><code>0.313095</code> (<code>PLAUSIBLE</code>, <code>3/4</code>, <code>PIE = 0.095912</code>)</td>
+<td style="text-align: left;"><code>1</code></td>
+<td style="text-align: left;"><strong>VOID (<code>$0</code>)</strong> / <strong>True Fatal <code>O-&gt;R</code> (<code>alive.R = false</code> at <code>k=3</code>)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Deed IV Widow Pays (<code>IV: I-&gt;R</code> after <code>II: I-&gt;R</code>)</strong></td>
+<td style="text-align: left;"><strong><code>#3397918153736</code></strong> (<code>46A657AB8548</code>)</td>
+<td style="text-align: left;"><strong><code>#8573358601579</code></strong> (<code>B656A8547AB7</code>)</td>
+<td style="text-align: left;"><code>0</code></td>
+<td style="text-align: left;"><code>0.299436</code> (<code>POSSIBLE</code>, <code>2/4</code>, <code>PIE = 0.081760</code>)</td>
+<td style="text-align: left;"><code>1</code></td>
+<td style="text-align: left;"><strong>PAYS (<code>100%</code>)</strong> / <strong>True Fatal <code>I-&gt;R</code> (<code>alive.R = false</code> at <code>k=3</code>)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-six-cross-branch-discoveries-synthesized-across-wave-1">3. Six Cross-Branch Discoveries Synthesized Across Wave 1<a class="h-anchor" href="#3-six-cross-branch-discoveries-synthesized-across-wave-1" aria-label="Link to section">#</a></h2>
+<ol>
+<li><strong>Parks&rsquo;s 1995 Non-Alphabetical Freeze Generates Both Structural Traps (<code>historian</code> + <code>replay-lab</code> + <code>policy-sieve</code>):</strong>
+   - Unlike Motte (1986/2003), Tim Parks (1995: 156) left <code>VI Threatening with a gun</code> and <code>VII Tying and Gagging</code> before <code>VIII Rape</code> (preserving Italian <em>Legare/Minacciare/Prostituire</em> proximity). Freezing Parks&rsquo;s copybook index as chronological fabula time (<code>0..11</code>) simultaneously (a) creates the <code>k=6 -&gt; k=7,8</code> rope lock (<code>tiedUntil = k + 3</code> releasing at <code>k=9</code>) that traps <code>#1541585241617</code>, and (b) places <code>IV Knifing</code> (<code>k=3</code>) strictly before <code>XII Strangling</code> (<code>k=11</code>), foreclosing Waldemar&rsquo;s <code>Strangling -&gt; Knifing</code> post-mortem cover-up in <code>ledger.js</code> while leaving <code>w[8]</code> testable in <code>policies.html</code>.</li>
+<li><strong>Waldemar&rsquo;s <code>w[8]</code> Interaction Reversal &amp; the <code>78.02B</code> Syntactic/Causal Gap (<code>policy-sieve</code>):</strong>
+   - Alone, excluding <code>w[8]</code> (<code>same victim both strangled and knifed</code>) <em>hurts</em> Widow Life (<code>121/144 -&gt; 5/6 = -0.6944 pp</code>). Inside the 4-rule <code>FILM</code> context (<code>64/81</code>), adding <code>w[8]=0</code> <strong>reverses sign</strong> and <em>raises</em> Widow Life by <strong><code>+2/567</code> (<code>+0.3527 pp</code>, <code>64/81 -&gt; 50/63</code>)</strong> by pruning surviving <code>O-&gt;R</code> double-murder pairings more heavily than non-<code>O-&gt;R</code> pairings (also breaking perpetrator/victim symmetry between <code>w[0]</code> <code>65/81</code> and <code>w[7]</code> <code>22/27 = 66/81</code> around <code>FILM</code>).
+   - Across <code>FILM ∩ LEDGER_OK</code> (<code>1,105,927,357,284</code> stories), <code>policies.html</code> voids <code>Widow: life</code> on <code>201,336,443,748</code> stories (<code>O-&gt;R</code> at IV or XII), whereas <code>Ogiva</code> actually kills <code>Widow Roessler</code> in <code>ledger.js</code> on only <code>123,313,819,068</code> stories—exposing <strong><code>78,022,624,680</code> false-void stories</strong> (<code>38.75%</code> of voids) where unweakened <code>R</code> survives IV <code>O-&gt;R</code> (including <code>#1541585241617</code> and <code>#1541585260625</code>). Meanwhile, <code>dPay/dq &gt; 0</code> for all 3 tenant policies under authenticity discount <code>q</code>, and <code>LEDGER_OK</code> alone pushes Widow payout to <code>91.65%</code> vs. <code>FILM</code>&lsquo;s <code>79.37%</code> (actuarially incentivizing Skiller to fund Braffort/Waldemar&rsquo;s psychological sieve!).</li>
+<li><strong>132-Neighbor Sphere Multi-Projection Non-Commutativity (<code>replay-lab</code> + <code>policy-sieve</code>):</strong>
+   - Around <code>#1541585241617</code>, exactly <code>15 / 132</code> single-deed edits clear <code>impossible</code> (<code>6</code> at VII, <code>9</code> at IX; all <code>15</code> preserve <code>FILM = 1</code>; <code>108</code> keep <code>impossible = 1</code>; <code>9</code> worsen <code>impossible</code> to <code>2</code> or <code>5</code>). Ranking them splits across projections: <strong><code>#1541584246289</code> (<code>VII: B-&gt;O</code>)</strong> is <code>#1</code> in <code>STORY.believ</code> (<code>0.791395</code>, <code>3/4</code> strands), whereas gallery neighbor <strong><code>#1541585260625</code> (<code>IX: O-&gt;I</code>)</strong> is <code>#2</code> in <code>believ</code> (<code>0.788463</code>) but <code>#1</code> in <code>PIE</code> likelihood (<code>0.160804</code>) and uniquely achieves <strong><code>4/4</code> <code>CROSSED.strands</code></strong> at the top of the leaderboard. Furthermore, <code>0 / 132</code> Hamming-1 edits simultaneously clear the rope lock AND flip <code>Widow: life</code> to <code>PAYS</code> (minimum Hamming distance = <code>2</code>).</li>
+<li><strong>The <code>ledger.js:90</code> <code>found</code> Trace Half-Shortcut &amp; XI <code>Snooping</code> Cascade (<code>replay-lab</code>):</strong>
+   - Pushing <code>tr.k</code> into flat <code>st.know[person]</code> (<code>ledger.js:90</code>) grants whoever enters a lit room retroactive culprit+victim knowledge of an earlier trace in <code>LEDGER.memories</code>, <code>XI Snooping</code>, <code>CROSSED.strands</code>, and <code>ATLAS</code>, while <strong>skipping</strong> synchronous <code>PLoT</code> (<code>L95</code>) and <code>Park</code> stream (<code>agents.js:40</code>) updates. In <code>#1541585241617 -&gt; #1541585260625</code>, swapping IX from <code>R-&gt;B</code> to <code>O-&gt;I</code> (<code>bedroom</code>, <code>light = 2</code>) hands VIII&rsquo;s <code>curtain</code> discovery to <code>O</code> instead of <code>R</code> (so <code>R</code> loses <code>7</code> and <code>8</code> entering XI <code>Snooping</code>), whereas darkening <code>bedroom</code> (<code>light = 0</code>) at IX on <code>#1541585241617</code> blinds <code>Inigo</code> (<code>stream: 7 -&gt; 3</code> records), blinds <code>Roessler</code> to VIII&rsquo;s <code>curtain</code>, and transitively strips <code>7</code> from <code>Ogiva</code> at XI (<code>Snooping O-&gt;R</code>, <code>vi: 7/12 -&gt; 6/12</code>).</li>
+<li><strong><code>CROSSED.openings</code> Markovian Leak (<code>replay-lab</code>):</strong>
+   - Across all <code>1,728</code> 3-deed openings, <code>0</code> are rejected (because the <code>27</code> openings where <code>Ogiva</code> dies by <code>III Incitement</code> (<code>despair = 1.522 &gt; 1.5</code>; max entering III for others: <code>R: 1.466</code>, <code>B: 1.086</code>, <code>I: 0.758</code>) only trigger <code>impossible</code> if <code>O</code> acts at <code>IV+</code>), collapsing into <code>589</code> <code>CROSSED.signature</code> equivalence classes (<code>237</code> singletons, <code>352</code> multi-path houses up to size <code>14</code>). Crucially, <strong><code>325 / 352</code> (<code>92.3%</code>)</strong> of multi-path houses diverge into distinct deterministic greedy continuations across Deeds IV–XII because <code>signature()</code> omits <code>know</code>, <code>loc</code>, <code>traces</code>, <code>mind</code>, <code>belief</code>, and <code>stream</code>.</li>
+<li><strong>Canvas-vs-DOM Epistemic Boundary &amp; Stagecraft Asymmetries (<code>cinema-eye</code>):</strong>
+   - Neither <code>04-knifing.js</code> nor <code>conseq/04-knifing.js</code> draws room witness <code>Inigo</code> or <code>Ogiva</code> discovering Deed II&rsquo;s <code>cup</code> (<code>#3399208098824</code> vs. <code>#3397918153736</code>)—both reside strictly on the <code>1.8s</code> chapter card and right-hand DOM <code>#panel</code>, while <code>conseq/04</code> hardcodes <code>Belindo</code> at the doorway in both films. <code>leverComposite</code> applies <strong>5 of 7</strong> behavioral levers (<code>loom, shrink, grey, halo, shadow</code>) to deeds (<code>weight, tempo</code> act only in <code>memory/conseq/trans</code>); <code>film.html:587</code> hardcodes <code>"a dead sack acted"</code> on the Fire card even when <code>why === 'tied'</code>; <code>09-seduction.js</code> renders an <strong>8-lobed</strong> polar rose (<code>n=4, d=3</code> reduced, <code>0..3π</code>) while shifting WebAudio unison <code>440 Hz -&gt; 880 Hz</code> (<code>PACE='watch'</code> <code>222.3s</code>/<code>224.8s</code>; <code>PACE='fast'</code> <code>174.3s</code>/<code>176.8s</code>).</li>
+</ol>
+<hr />
+<h2 id="4-non-negotiable-guardrails-for-wave-2-drafters-showcase-builder">4. Non-Negotiable Guardrails for Wave 2 Drafters &amp; <code>showcase-builder</code><a class="h-anchor" href="#4-non-negotiable-guardrails-for-wave-2-drafters-showcase-builder" aria-label="Link to section">#</a></h2>
+<ol>
+<li><strong>Strict Sibling Non-Overlap Firewall (<code>By What Light</code>):</strong> Mention <code>lab7/by-what-light/</code> in <strong>at most ONE subordinate clause/sentence</strong> as separate companion work on room-occupancy/lighting (<code>1152^12</code>). Zero bitmask-DP derivations or cross-work architectural blending.</li>
+<li><strong>Codebase Parity &amp; URL Discipline (<code>C07</code>, <code>manifest.md</code>):</strong> All <code>50</code> <code>.js</code> files and <code>policies.html</code> <code>//CORE</code> (<code>SHA-256: 2684d528ff3ee1ee2984788c782ca4411dbc4f43664577808f15ab9e91d59c0f</code>) are identical across local and live deployments, but HTML wrappers diverge: cite <code>https://hartswf0.github.io/bolas/paeleo/abominable-house/</code> as canonical live hub (<code>reorder.html</code> exists ONLY on <code>bolas</code>; <code>array.html#&lt;address&gt;</code> hash deep-linking exists ONLY on <code>burning-house</code>).</li>
+<li><strong>Provenance &amp; Reception Honesty (<code>C09</code>, <code>C10</code>, <code>C13</code>):</strong>
+   - Describe <code>ledger.js</code>, <code>policies.html</code>, <code>story.js</code>, and <code>agents.js</code> strictly as <strong>explicit authored operationalizations</strong> of Calvino (1973/1981) and Braffort (1997)—never as &ldquo;Calvino&rsquo;s true valid count.&rdquo;
+   - Cite <strong><code>17</code> independent critic rounds</strong> (<code>C09</code>), never <code>12</code>.
+   - Cite exact directional <code>PIE</code> shares (<code>Belindo</code> knifing <code>0.073</code> Practical vs. <code>0.386</code> Symbolic; drugging <code>0.068</code> vs. <code>0.427</code> over <code>333,333</code> runs, <code>C10</code>).
+   - Make <strong>ZERO</strong> claims of empirical human viewer reception (<code>VTX-0.1</code> has <strong><code>0</code> collected human ballots</strong>, <code>C13</code>).</li>
+<li><strong>Bibliographic &amp; Attribution Precision (<code>sources.md</code>, <code>working/dh.md</code>):</strong>
+   - <strong>Pierazzo, Elena (2025)</strong> is <strong>sole author</strong> (pp. <code>1014–1015</code>, DOI <code>10.5281/zenodo.19494802</code>)—never <code>Pierazzo et al.</code>.
+   - <strong>Thomas &amp; Johnston (1981: 24–27)</strong> = flour-sack animation; <strong>Krämer (2023)</strong> = diagrammatic flattening (<strong>never</strong> swap).
+   - <strong>Kukkonen (2020)</strong> (<em>not</em> 2024); <strong>Albani (ca. 2024)</strong> (<em>not</em> 2012); <strong>Braffort (1997)</strong> (<em>not</em> 1998); <strong>Atlas (1981: 319–31)</strong>; <strong>Parks (Cape 1995: 156–69; Pantheon 1995: 176–89)</strong>; <strong>Goodman, Tenenbaum, &amp; Gerstenberg (2015: 623–54)</strong>; <strong>Lem (1973 [trans. 1984]: 209–32)</strong>; <strong>Widow Roessler</strong> = <code>she/her</code>.</li>
+</ol>
+<hr />
+<h2 id="5-adversarial-evaluation-of-competing-paper-beams-beam-width-3---select">5. Adversarial Evaluation of Competing Paper Beams (<code>beam_width = 3 -&gt; select_top_k = 2</code>)<a class="h-anchor" href="#5-adversarial-evaluation-of-competing-paper-beams-beam-width-3---select" aria-label="Link to section">#</a></h2>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Beam</th>
+<th style="text-align: left;">Format &amp; Core Thesis</th>
+<th style="text-align: left;">Verified Strengths</th>
+<th style="text-align: left;">Adversarial Risks to Guard Against in Wave 2</th>
+<th style="text-align: left;">Recommended Selection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Beam 3</strong> (<em>Reading Over the Machine&rsquo;s Shoulder</em>)</td>
+<td style="text-align: left;"><strong>Long Paper (<code>2,700–2,825w</code> incl. captions)</strong> · Digital Art(s) Track + <em>Anthology of Computers and the Humanities</em></td>
+<td style="text-align: left;">Unifies all 4 non-commuting projections (<span class="md-math">\Pi<sub>1</sub></span> Canvas flour sacks, <span class="md-math">\Pi<sub>2</sub></span> <code>ledger.js</code> <code>3.32T</code>, <span class="md-math">\Pi<sub>3</sub></span> <code>story.js</code>/<code>agents.js</code> cognitive watchers, <span class="md-math">\Pi<sub>4</sub></span> <code>policies.html</code> <code>2.66T</code>); turns <code>PIE</code> <code>Practical</code> (<code>0.073</code>) vs. <code>Symbolic</code> (<code>0.386</code>) divergence, the <code>78.02B</code> false-void gap, and the <code>ledger.js:90</code> / <code>CROSSED</code> leaks into a rigorous McCarty/Calvino <em>model-breakdown</em> argument.</td>
+<td style="text-align: left;">Must enforce strict section word budgets so all 4 projections stay sharp rather than sprawling; keep <code>Table 1</code> and mandatory AI disclosure outside counted body words per CFP.</td>
+<td style="text-align: left;"><strong>SELECT #1 (Flagship Long Paper)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Beam 2</strong> (<em>The Widow&rsquo;s Policy and the Wrestler&rsquo;s Knife</em>)</td>
+<td style="text-align: left;"><strong>Short Paper (<code>1,135–1,170w</code> incl. captions)</strong> · Digital Art(s) Track</td>
+<td style="text-align: left;">Jewel-box mathematical &amp; visual punch: Deed IV single-digit flip (<code>#3399208098824 -&gt; #3397918153736</code>, invariant death &amp; <code>0</code> contradictions, Foldès stiletto <span class="md-math"> → </span> curved blade, <code>VOID -&gt; PAYS</code>) paired with <code>121/144 -&gt; 64/81 -&gt; 50/63</code> (<code>+2/567</code> Waldemar twist) and Šeļa et al. (2025) formal-constraint confounding.</td>
+<td style="text-align: left;">In <code>3399208098824</code> vs <code>3397918153736</code>, <code>Inigo</code> witness and <code>Ogiva</code> <code>cup</code> discovery appear in <code>#panel</code>/chapter card while Canvas swaps stiletto vs curved blade (<code>conseq/04</code> draws <code>Belindo</code> in both)—state this Canvas-vs-DOM split accurately! Enrich with 2 sentences on Beam 1&rsquo;s Deed IX trace relay (<code>#1541585241617 -&gt; #1541585260625</code>).</td>
+<td style="text-align: left;"><strong>SELECT #2 (High-Precision Short Paper)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Beam 1</strong> (<em>Twelve Deeds, Four Flour Sacks</em>)</td>
+<td style="text-align: left;"><strong>Short Paper (<code>~1,150w</code>)</strong> · Digital Art(s) Track</td>
+<td style="text-align: left;">Clean stagecraft &amp; trace-relay micro-study (<code>#1541585241617 -&gt; #1541585260625</code>, 8-lobed Whitney rose <code>440 -&gt; 880 Hz</code>, XI <code>Snooping</code> trace cascade).</td>
+<td style="text-align: left;">Overlaps Short-Paper slot with Beam 2 under ADHO ConfTool sole-presenting-author constraints while sacrificing the closed-form actuarial confounding theorem (<code>121/144 -&gt; 50/63</code>).</td>
+<td style="text-align: left;"><strong>RESERVE #3 (Draft in <code>beam_width=3</code> tournament; fold best stagecraft/trace insights into Beam 3 §3 &amp; Beam 2 §2 + Showcase)</strong></td>
+</tr>
+</tbody>
+</table></div>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-work-review-method.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">ADHO DH2027 Independent Peer Review (reviewer-method: Computational &amp; Reproducibility Specialist)</div></a><a class="pager-card" href="./dh2027-work-wave2-audit.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Wave 2 Adversarial Gate Audit &amp; Pre-Critique Portfolio Clearance (PAE-04 DH2027)</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

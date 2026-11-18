@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="night">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>1920×1080 Oulipo SCION Screening Room · Mental Film &amp; Reorder in Crime</title>
+  <meta name="description" content="Full-screen 1920×1080 procedural animation screening room with WebAudio granular sound for François Le Lionnais, the Oulipopo, and Calvino’s Burned House—powered by PAE-04 DEEDS, CONSEQS, MEMORIES, TRANS, and ReorderEngine." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get('plate');
+        var s = q || localStorage.getItem('bh_screen_plate') || 'night';
+        if (['paper', 'notebook', 'ochre', 'night'].indexOf(s) !== -1) {
+          document.documentElement.setAttribute('data-plate', s);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./mental-film.css" />
+</head>
+<body class="screening-body">
+  <header class="topbar">
+    <nav class="topbar-nav" aria-label="Screening room navigation">
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="nav-sep">/</span>
+      <a class="nav-crumb" href="./index.html">← Interactive Workbenches</a>
+      <span class="nav-sep">·</span>
+      <span style="font-weight:700;color:var(--accent);">1920×1080 Oulipo SCION Screening Room</span>
+      <span class="nav-sep">|</span>
+      <a class="nav-crumb" href="./essay-reader.html">Monograph Reader</a>
+      <a class="nav-crumb" href="../paeleo/abominable-house/live/film.html">PAE-04 Film Bank</a>
+      <a class="nav-crumb" href="../paeleo/abominable-house/live/player.html">Deed Bank</a>
+    </nav>
+    <div class="plate-group" role="group" aria-label="Screening room plate">
+      <button type="button" class="plate-btn" data-set-plate="paper" aria-pressed="false">Paper</button>
+      <button type="button" class="plate-btn" data-set-plate="notebook" aria-pressed="false">Notebook</button>
+      <button type="button" class="plate-btn" data-set-plate="ochre" aria-pressed="false">Ochre</button>
+      <button type="button" class="plate-btn active" data-set-plate="night" aria-pressed="true">Night</button>
+    </div>
+  </header>
+
+  <div class="screening-grid">
+    <!-- ═══ LEFT: 1920×1080 CINEMA STAGE + TRANSPORT ═══ -->
+    <main class="screening-stage-col" aria-label="1920 by 1080 procedural cinema stage">
+      <div class="screening-viewport" id="stageViewport">
+        <canvas id="screenCanvas" class="screening-canvas" width="1920" height="1080" aria-label="1920x1080 Oulipo SCION procedural animation canvas"></canvas>
+        <div class="screening-tap" id="tapOverlay" role="button" tabindex="0" aria-label="Start 1920x1080 screening with granular WebAudio sound">
+          <div class="screening-tap-inner">
+            <div style="font-size:15px;font-weight:700;color:#ffb08e;margin-bottom:4px;">▶ CLICK TO SCREEN IN 1920×1080 WITH GRANULAR SOUND</div>
+            <div style="font-size:11px;letter-spacing:0.06em;color:#cbbfa9;">Real PAE-04 Procedural Flour-Sack Rigs · Barthes Levers · K.SND Cloth &amp; Flour Grains</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screening-transport-bar">
+        <div class="screening-transport-row">
+          <button type="button" class="btn sm primary" id="playPauseBtn">▶ PLAY</button>
+          <button type="button" class="btn sm" id="prevBeatBtn" title="Previous segment / act">⏮ PREV</button>
+          <button type="button" class="btn sm" id="nextBeatBtn" title="Next segment / act">NEXT ⏭</button>
+          <button type="button" class="btn sm" id="restartBtn" title="Restart active reel">↺ RESTART</button>
+          <button type="button" class="btn sm" id="soundBtn" aria-pressed="false">🔇 SOUND OFF</button>
+          <button type="button" class="btn sm active" id="leversBtn" aria-pressed="true" title="Barthesian archetype scaling, halo, shadow &amp; corpse grey">LEVERS: ON</button>
+          <button type="button" class="btn sm" id="fullscreenBtn" title="Toggle fullscreen cinema">⛶ FULLSCREEN</button>
+          <span class="mono" style="margin-left:auto;font-size:11.5px;color:var(--muted);" id="timecodeReadout">00:00.0 / 00:00.0</span>
+        </div>
+        <div class="screening-transport-row">
+          <input type="range" id="reelScrubber" class="screening-scrub" min="0" max="1000" value="0" aria-label="Film timeline scrubber" />
+          <span class="mono" style="font-size:11px;color:var(--ink);" id="activeSegmentBadge">Loading PAE-04 modules…</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- ═══ RIGHT: FOUR REELS, PRESETS & LIVE FORENSIC INSPECTOR ═══ -->
+    <aside class="screening-sidebar" aria-label="Reel selector and Oulipo SCION controls">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;">
+          <span class="kicker" style="margin:0;">Select 1920×1080 Oulipo SCION Reel</span>
+          <span class="badge ok" id="moduleCountBadge">30/30 PAE-04 Modules</span>
+        </div>
+        <div class="reel-tabs" role="tablist" aria-label="Four Oulipo SCION reels">
+          <button type="button" class="reel-tab active" data-reel="reel1" role="tab" aria-selected="true">
+            <strong>Reel I · Reorder in Crime</strong>
+            SCION #1 · 12-Deed Cut (π ∈ S₁₂)
+          </button>
+          <button type="button" class="reel-tab" data-reel="reel2" role="tab" aria-selected="false">
+            <strong>Reel II · Fades &amp; Metamorphoses</strong>
+            SCION #22 &amp; #25 · Dual-Rig Dissolve
+          </button>
+          <button type="button" class="reel-tab" data-reel="reel3" role="tab" aria-selected="false">
+            <strong>Reel III · Deed IX Mirror</strong>
+            SCION #4 &amp; #17 · Cutaway Ray-Trace
+          </button>
+          <button type="button" class="reel-tab" data-reel="reel4" role="tab" aria-selected="false">
+            <strong>Reel IV · The Four Doorways</strong>
+            SCION #8 &amp; #19 · Case D &amp; Sirens
+          </button>
+        </div>
+      </div>
+
+      <!-- Active SCION Module Lineage Card -->
+      <div class="scion-meta-box" id="scionLineageBox">
+        <div class="mono" style="font-size:10.5px;font-weight:700;color:var(--accent);" id="scionBadgeTitle">SCION #1 · LA MACHINE À TUER LE TEMPS</div>
+        <div id="scionBadgeBody" style="margin-top:3px;">
+          Fixed 12-shot pool re-edited across chronological permutations <code>π ∈ S₁₂</code> with live <code>ReorderEngine</code> body-mark propagation (<code>rope</code>, <code>gag</code>, <code>drowsy</code>, <code>torn</code>, <code>emptied</code>, <code>cinched</code>).
+        </div>
+      </div>
+
+      <!-- ── REEL I CONTROLS ── -->
+      <section id="pane_reel1" class="reel-pane">
+        <div class="mono" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">
+          Reel I Specimen Cuts &amp; A/B Comparison
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;" id="reel1PresetList">
+          <button type="button" class="preset-btn active" data-r1-cut="screened">
+            A · Screened Cut #1541585241617 (Alpha · 0.596 · Widow Bound at IX)
+          </button>
+          <button type="button" class="preset-btn" data-r1-cut="chronofix">
+            B · Reordered IX &lt; VII Cut on #1541585241617 (0.762 · 0 Contradictions!)
+          </button>
+          <button type="button" class="preset-btn" data-r1-cut="absplit">
+            ⇄ Split-Screen A/B Compare: Alpha (Bound) vs. Reordered IX &lt; VII (Unbound)
+          </button>
+          <button type="button" class="preset-btn" data-r1-cut="suicide">
+            C · Waldemar Staged-Suicide #1542444230416 (XII Strangling → IV Knifing)
+          </button>
+          <button type="button" class="preset-btn" data-r1-cut="castfix">
+            D · One-Deed Casting Fix #1541584246289 (VII: B→O · 0.791 · 0 Errors)
+          </button>
+          <button type="button" class="preset-btn" data-r1-cut="calvinosym">
+            E · Calvino Aesthetic Symmetry #798131369871 (746,496 Pool · 0 Errors)
+          </button>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;align-items:center;">
+          <span class="mono" style="font-size:10.5px;color:var(--muted);">PACE:</span>
+          <button type="button" class="btn sm active" data-r1-pace="cut">Director’s Cut</button>
+          <button type="button" class="btn sm" data-r1-pace="fast">Fast Deeds (72s)</button>
+          <button type="button" class="btn sm" data-r1-pace="full">Uncut + All Conseqs</button>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+          <button type="button" class="btn sm" id="r1CueBugBtn" title="Jump directly to VII Tying / IX Seduction sequence">Cue VII→IX Beat</button>
+          <button type="button" class="btn sm" id="r1SuicideRuleBtn" aria-pressed="false">Waldemar Suicide Rule: OFF</button>
+        </div>
+
+        <div class="ledger-score-row" style="margin-top:10px;">
+          <div class="stat-box">
+            <div class="k">Score</div>
+            <div class="v" id="r1ScoreVal">0.596</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">Contradictions</div>
+            <div class="v err" id="r1ContraVal">1</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">Widow Policy</div>
+            <div class="v err" id="r1PolicyVal">VOID</div>
+          </div>
+        </div>
+
+        <div class="mono" style="font-size:10.5px;color:var(--muted);margin:8px 0 4px;">
+          Click any beat to jump · Use ▲/▼ to reorder <code>π ∈ S₁₂</code> live:
+        </div>
+        <div class="reel-step-list" id="r1StepList" role="list"></div>
+      </section>
+
+      <!-- ── REEL II CONTROLS ── -->
+      <section id="pane_reel2" class="reel-pane" style="display:none;">
+        <div class="mono" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">
+          Reel II · Dual-Buffer 1920×1080 Optical Dissolve
+        </div>
+        <p style="font-size:13px;margin:0 0 8px;color:var(--muted);">
+          Runs <strong>two simultaneous 1920×1080 PAE-04 rigs</strong> (<code>offA</code> &amp; <code>offB</code>) with synchronized dual granular WebAudio buses. Watch the 4-chapter reel or drag <code>α</code> manually:
+        </p>
+        <div style="display:flex;flex-direction:column;gap:5px;" id="reel2PairList">
+          <button type="button" class="preset-btn active" data-r2-ch="0">
+            1 · IX Seduction (SCION-6 Whitney): O→B (8:3 Rose) ⇄ R→B (4:3) ⇄ I→O (6:8)
+          </button>
+          <button type="button" class="preset-btn" data-r2-ch="1">
+            2 · II Drugging (SCION-41): I→O (Laced Cigarettes) ⇄ R→B (Cup Stimulant)
+          </button>
+          <button type="button" class="preset-btn" data-r2-ch="2">
+            3 · IV Knifing (SCION-7 Foldès): O→R (Murder) ⇄ O→I (Staged Suicide on Corpse)
+          </button>
+          <button type="button" class="preset-btn" data-r2-ch="3">
+            4 · Chronology Dissolve: VII Tying (O→R Bound) ⇄ IX Seduction (R→B Unbound)
+          </button>
+        </div>
+
+        <div class="slider-row" style="margin-top:10px;">
+          <div class="slider-label-line">
+            <span>Optical Cross-Dissolve (<code>Fade = Perhaps</code>)</span>
+            <strong id="r2AlphaReadout">Auto-Oscillating</strong>
+          </div>
+          <input type="range" id="r2AlphaSlider" min="0" max="100" value="50" aria-label="Manual optical dissolve alpha" />
+          <div style="display:flex;gap:6px;margin-top:4px;">
+            <button type="button" class="btn sm active" id="r2AutoBtn">Auto-Breathe Dissolve: ON</button>
+            <button type="button" class="btn sm" id="r2Hold50Btn">Hold α = 0.50 (“Perhaps”)</button>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+          <div class="rule-card">
+            <div class="mono" style="font-size:10px;font-weight:700;color:var(--accent);">BUFFER A (TAKE 1)</div>
+            <select id="r2DeedA" class="slot-pair-select" style="margin-top:4px;" aria-label="Buffer A deed"></select>
+            <select id="r2PairA" class="slot-pair-select" style="margin-top:4px;" aria-label="Buffer A cast pair"></select>
+          </div>
+          <div class="rule-card">
+            <div class="mono" style="font-size:10px;font-weight:700;color:var(--accent);">BUFFER B (TAKE 2)</div>
+            <select id="r2DeedB" class="slot-pair-select" style="margin-top:4px;" aria-label="Buffer B deed"></select>
+            <select id="r2PairB" class="slot-pair-select" style="margin-top:4px;" aria-label="Buffer B cast pair"></select>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── REEL III CONTROLS ── -->
+      <section id="pane_reel3" class="reel-pane" style="display:none;">
+        <div class="mono" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">
+          Reel III · Engraved Cutaway + Stairwell Mirror Ray-Trace
+        </div>
+        <p style="font-size:13px;margin:0 0 8px;color:var(--muted);">
+          Stages <code>09-seduction.js</code> inside <code>trans/00.js</code>’s engraved boarding-house section while <code>11-snooping.js</code> spies from the stairwell keyhole:
+        </p>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <button type="button" class="preset-btn active" data-r3-mode="auto">
+            ▶ Full 3-Act Mirror Film (Blocked Wall → Angled Mirror → Blackmail Consequence)
+          </button>
+          <button type="button" class="preset-btn" data-r3-mode="blocked">
+            Act I Hold · Blocked Masonry Partition (0 Corridor Witnesses)
+          </button>
+          <button type="button" class="preset-btn" data-r3-mode="mirror">
+            Act II Hold · Angled Bedroom Mirror (38° Specular Sightline to Keyhole!)
+          </button>
+          <button type="button" class="preset-btn" data-r3-mode="blackmail">
+            Act III Hold · Downstream 01-blackmail.js Licensed by Reflected Secret
+          </button>
+        </div>
+
+        <div class="slider-row" style="margin-top:10px;">
+          <div class="slider-label-line">
+            <span>Bedroom Mirror Angle (<code>θ</code>)</span>
+            <strong id="r3AngleReadout">38° (Aligned)</strong>
+          </div>
+          <input type="range" id="r3AngleSlider" min="0" max="55" value="38" aria-label="Bedroom mirror reflection angle" />
+        </div>
+
+        <div style="display:flex;gap:6px;align-items:center;margin-top:8px;">
+          <span class="mono" style="font-size:11px;color:var(--muted);">Keyhole Observer:</span>
+          <button type="button" class="btn sm active" data-r3-obs="O">Ogiva (O)</button>
+          <button type="button" class="btn sm" data-r3-obs="I">Inigo (I)</button>
+        </div>
+
+        <div class="diagnostic-banner ok" id="r3Readout" style="margin-top:10px;">
+          <strong>Énigmatika Sightline Theorem:</strong> At <code>θ = 38°</code>, light rays from <code>IX · Seduction (R→B)</code> reflect off the upstairs mirror into <code>Ogiva</code>’s stairwell keyhole without altering the index.
+        </div>
+      </section>
+
+      <!-- ── REEL IV CONTROLS ── -->
+      <section id="pane_reel4" class="reel-pane" style="display:none;">
+        <div class="mono" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">
+          Reel IV · The Four Doorways &amp; Case D Complicity Finale
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <button type="button" class="preset-btn active" data-r4-act="-1">
+            ▶ Continuous 4-Doorway Film (32s Scored Threshold Sequence)
+          </button>
+          <button type="button" class="preset-btn" data-r4-act="0">
+            Doorway I (0–8s) · Insurer Skiller Rings at the Burned Boarding House
+          </button>
+          <button type="button" class="preset-btn" data-r4-act="1">
+            Doorway II (8–16s) · Waldemar Morphs into the Threshold Visitor
+          </button>
+          <button type="button" class="preset-btn" data-r4-act="2">
+            Doorway III (16–24s) · Rival Programmer Salts the Copybook (Case D)
+          </button>
+          <button type="button" class="preset-btn" data-r4-act="3">
+            Doorway IV (24–32s) · Waldemar’s Doorbell &amp; Fire-Brigade Sirens
+          </button>
+        </div>
+
+        <div class="rule-card" style="margin-top:10px;">
+          <div class="rule-card-head">
+            <span>Case D · Reader-as-Culprit Salted Slot</span>
+          </div>
+          <select id="r4SaltSelect" class="slot-pair-select" style="margin-top:4px;" aria-label="Case D salted index slot">
+            <option value="3" selected>Salt IV · Knifing (Flips Widow Policy VOID → PAYS!)</option>
+            <option value="6">Salt VII · Tying (Erases Widow Bondage Contradiction!)</option>
+            <option value="-1">No Salted Slot (Authentic 12-Deed Copybook)</option>
+            <option value="0">Salt I · Blackmail</option>
+            <option value="2">Salt III · Incitement</option>
+            <option value="8">Salt IX · Seduction</option>
+            <option value="11">Salt XII · Strangling</option>
+          </select>
+          <p id="r4CaseDReadout" style="margin-top:6px;">
+            <strong>Case D Verdict (#1542444230416 / #1541585241617):</strong> Excising <code>IV · Knifing</code> suppresses Ogiva’s blade trace and flips Widow Roessler’s 20M-franc policy to <code>PAYS</code>.
+          </p>
+        </div>
+      </section>
+
+      <!-- Live Cast Body Marks Footer -->
+      <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--rule-strong);">
+        <div class="mono" style="font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:5px;">
+          Carried Sack Marks &amp; Voices (K.CAST / K.SND)
+        </div>
+        <div id="castMarksStrip" style="display:grid;grid-template-columns:1fr 1fr;gap:5px;font-family:var(--font-mono);font-size:10.5px;"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ═══ REAL PAE-04 PROCEDURAL ANIMATION & GRANULAR SOUND ENGINE ═══ -->
+  <script>
+    window.DEEDS = window.DEEDS || {};
+    window.CONSEQS = window.CONSEQS || {};
+    window.MEMORIES = window.MEMORIES || {};
+    window.TRANS = window.TRANS || {};
+    function CONSEQ(d) { window.CONSEQS[d.deed] = d; }
+    function MEMORY(d) { window.MEMORIES[d.who] = d; }
+    function TRANSITION(d) { window.TRANS[d.k] = d; }
+  </script>
+  <script src="../paeleo/abominable-house/live/kit.js"></script>
+  <script src="../paeleo/abominable-house/live/ledger.js"></script>
+  <script src="../paeleo/abominable-house/live/story.js"></script>
+  <script src="./reorder-engine.js"></script>
+
+  <!-- 12 Real 1920×1080 PAE-04 Deed Rigs -->
+  <script src="../paeleo/abominable-house/live/deeds/01-blackmail.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/02-drugging.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/03-incitement.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/04-knifing.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/05-prostitution.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/06-gun.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/07-tying.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/08-assault.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/09-seduction.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/10-slander.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/11-snooping.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/12-strangling.js"></script>
+
+  <!-- 12 Real 1920×1080 PAE-04 Consequence Rigs -->
+  <script src="../paeleo/abominable-house/live/conseq/01-blackmail.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/02-drugging.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/03-incitement.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/04-knifing.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/05-prostitution.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/06-gun.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/07-tying.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/08-assault.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/09-seduction.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/10-slander.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/11-snooping.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/12-strangling.js"></script>
+
+  <!-- 4 Real 1920×1080 PAE-04 Memory Rigs -->
+  <script src="../paeleo/abominable-house/live/memory/R.js"></script>
+  <script src="../paeleo/abominable-house/live/memory/B.js"></script>
+  <script src="../paeleo/abominable-house/live/memory/I.js"></script>
+  <script src="../paeleo/abominable-house/live/memory/O.js"></script>
+
+  <!-- Engraved Cutaway Opening (TRANS 00) & 9-Room Fire Pullout (TRANS 12) -->
+  <script src="../paeleo/abominable-house/live/trans/00.js"></script>
+  <script src="../paeleo/abominable-house/live/trans/12.js"></script>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ── 1. PLATE SWITCHER ── */
+    var VALID_PLATES = ['paper', 'notebook', 'ochre', 'night'];
+    function setPlate(p) {
+      if (VALID_PLATES.indexOf(p) === -1) p = 'night';
+      document.documentElement.setAttribute('data-plate', p);
+      try { localStorage.setItem('bh_screen_plate', p); } catch (e) {}
+      document.querySelectorAll('[data-set-plate]').forEach(function (btn) {
+        var on = btn.getAttribute('data-set-plate') === p;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    document.querySelectorAll('[data-set-plate]').forEach(function (btn) {
+      btn.addEventListener('click', function () { setPlate(btn.getAttribute('data-set-plate')); });
+    });
+    setPlate(document.documentElement.getAttribute('data-plate') || 'night');
+
+    /* ── 2. CONSTANTS & OFFSCREEN 1920×1080 BUFFERS ── */
+    var W = 1920, H = 1080;
+    var IDS = ['R', 'B', 'I', 'O'];
+    var WHO = { R: 'Widow Roessler', B: 'Belindo Kid', I: 'Inigo', O: 'Ogiva' };
+    var SHORT = { R: 'Roessler', B: 'Belindo', I: 'Inigo', O: 'Ogiva' };
+    var COL = { R: '#6e3a33', B: '#2a2622', I: '#c9b089', O: '#7a3b8f' };
+    var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+    var ORDER = ['blackmail', 'drugging', 'incitement', 'knifing', 'prostitution', 'gun', 'tying', 'assault', 'seduction', 'slander', 'snooping', 'strangling'];
+    var DEED_NAMES = ['Blackmail', 'Drugging', 'Incitement to Suicide', 'Knifing', 'Prostitution', 'Threatening with a Gun', 'Tying and Gagging', 'Rape', 'Seduction', 'Slander', 'Snooping', 'Strangling'];
+    var TIERN = ['PREPOSTEROUS', 'POSSIBLE', 'PLAUSIBLE', 'PROBABLE', 'CERTAIN'];
+    var PAIRS = [];
+    IDS.forEach(function (a) { IDS.forEach(function (v) { if (a !== v) PAIRS.push([a, v]); }); });
+
+    var K_FALLBACK = {
+      W: 1920, H: 1080,
+      hash: function (n) { var s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); },
+      cl: function (a, b, x) { return Math.max(a, Math.min(b, x)); },
+      lerp: function (a, b, u) { return a + (b - a) * u; },
+      sm: function (a, b, x) { var u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); },
+      eo: function (a, b, x) { var u = Math.max(0, Math.min(1, (x - a) / (b - a))); return 1 - Math.pow(1 - u, 3); },
+      CAST: {
+        R: { w: 168, h: 122, fill: '#d6bf96' },
+        B: { w: 244, h: 214, fill: '#e8d5ae' },
+        I: { w: 128, h: 98, fill: '#e2cea5' },
+        O: { w: 80, h: 184, fill: '#f0e4c8' }
+      }
+    };
+    var KRef = (typeof K !== 'undefined' && K) ? K : (window.K || K_FALLBACK);
+
+    var mainCanvas = document.getElementById('screenCanvas');
+    var g = mainCanvas.getContext('2d');
+
+    function makeOff(w, h) {
+      var c = document.createElement('canvas');
+      c.width = w || W;
+      c.height = h || H;
+      return c;
+    }
+
+    var LAY = { bg: makeOff(), V: makeOff(), A: makeOff() };
+    var LAY_B = { bg: makeOff(), V: makeOff(), A: makeOff() };
+    var offA = makeOff(), offB = makeOff(), offHouse = makeOff(), offSnooping = makeOff();
+    var STILLS = {};
+
+    function resetCtx(ctx) {
+      if (!ctx) return;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+      if ('filter' in ctx) ctx.filter = 'none';
+    }
+
+    // Count loaded PAE-04 modules
+    var deedCount = Object.keys(window.DEEDS || {}).length;
+    var conseqCount = Object.keys(window.CONSEQS || {}).length;
+    var memCount = Object.keys(window.MEMORIES || {}).length;
+    var transCount = Object.keys(window.TRANS || {}).length;
+    var totalMods = deedCount + conseqCount + memCount + transCount;
+    var modBadge = document.getElementById('moduleCountBadge');
+    if (modBadge) {
+      modBadge.textContent = totalMods + '/30 PAE-04 Modules';
+      modBadge.className = 'badge ' + (deedCount === 12 ? 'ok' : 'warn');
+    }
+
+    /* ── 3. WEBAUDIO GRANULAR SOUND ENGINE (K.SND) ── */
+    var ac = null;
+    var compNode = null;
+    var segBus = null;
+    var soundEnabled = false;
+
+    function ensureAudio() {
+      if (!ac) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        ac = new AC();
+        compNode = ac.createDynamicsCompressor();
+        compNode.connect(ac.destination);
+      }
+      if (ac.state === 'suspended') {
+        try { ac.resume(); } catch (e) {}
+      }
+      return true;
+    }
+
+    function freshBus(gainVal) {
+      if (!ac || !soundEnabled) return null;
+      if (segBus) {
+        try { segBus.disconnect(); } catch (e) {}
+      }
+      segBus = ac.createGain();
+      segBus.gain.value = gainVal != null ? gainVal : 0.88;
+      segBus.connect(compNode);
+      return segBus;
+    }
+
+    function updateSoundBtn() {
+      var btn = document.getElementById('soundBtn');
+      if (!btn) return;
+      btn.textContent = soundEnabled ? '🔊 SOUND ON' : '🔇 SOUND OFF';
+      btn.classList.toggle('active', soundEnabled);
+      btn.setAttribute('aria-pressed', soundEnabled ? 'true' : 'false');
+    }
+
+    /* ── 4. CORE PAE-04 COMPOSITING HELPERS ── */
+    function still(e, ts) {
+      var key = e.deed + e.A + e.V + (ts != null ? ts : 'c');
+      if (STILLS[key]) return STILLS[key];
+      var cv = makeOff();
+      var q = cv.getContext('2d');
+      q.fillStyle = '#0c0b09';
+      q.fillRect(0, 0, W, H);
+      var D = window.DEEDS && window.DEEDS[e.deed];
+      if (D && typeof D.draw === 'function') {
+        try { D.draw(q, ts != null ? ts : (D.contact || 2.8) + 0.3, e.A, e.V, KRef, {}); } catch (err) {}
+      }
+      STILLS[key] = cv;
+      return cv;
+    }
+
+    function fallbackSackRig(target, lt, A, V, carry, headline) {
+      resetCtx(target);
+      target.fillStyle = '#141210';
+      target.fillRect(0, 0, W, H);
+      target.strokeStyle = 'rgba(239,230,211,0.2)';
+      target.lineWidth = 2;
+      target.beginPath();
+      target.moveTo(120, 860);
+      target.lineTo(1800, 860);
+      target.stroke();
+      [ [A, 680], [V, 1240] ].forEach(function (item, idx) {
+        var id = item[0], x = item[1] + (idx === 0 ? 1 : -1) * Math.sin(lt * 1.2) * 60;
+        var dims = KRef.CAST[id] || { w: 160, h: 140, fill: '#dfd0b2' };
+        target.fillStyle = dims.fill;
+        target.strokeStyle = COL[id] || '#6e3a33';
+        target.lineWidth = 6;
+        target.fillRect(x - dims.w / 2, 860 - dims.h * 1.6, dims.w, dims.h * 1.6);
+        target.strokeRect(x - dims.w / 2, 860 - dims.h * 1.6, dims.w, dims.h * 1.6);
+      });
+      if (headline) {
+        target.fillStyle = '#f3ead8';
+        target.font = '700 42px Georgia, serif';
+        target.textAlign = 'center';
+        target.fillText(headline, 960, 120);
+      }
+    }
+
+    function renderDeedToCtx(target, D, lt, e, st, useLevers, layerBank) {
+      var bank = layerBank || LAY;
+      var carry = (st && st.body) ? st.body : { R: [], B: [], I: [], O: [] };
+      if (!D || typeof D.draw !== 'function') {
+        fallbackSackRig(target, lt, e.A, e.V, carry, e.deed + ' (' + e.A + '→' + e.V + ')');
+        return;
+      }
+      var clampedT = Math.max(0, Math.min(5.999, lt));
+      if (useLevers && D.marks && st && st.levers) {
+        var order = D.layers || ['bg', 'V', 'A'];
+        var mk = null;
+        try { mk = D.marks(clampedT, e.A, e.V, KRef); } catch (err) { mk = null; }
+        for (var i = 0; i < order.length; i++) {
+          var ly = order[i];
+          var q = bank[ly].getContext('2d');
+          resetCtx(q);
+          q.clearRect(0, 0, W, H);
+          q.save();
+          try { D.draw(q, clampedT, e.A, e.V, KRef, { layer: ly, carry: carry }); } catch (err) {}
+          q.restore();
+        }
+        resetCtx(target);
+        target.fillStyle = '#000';
+        target.fillRect(0, 0, W, H);
+        for (var j = 0; j < order.length; j++) {
+          var ly2 = order[j];
+          if (ly2 === 'bg' || !mk || !mk[ly2]) {
+            target.drawImage(bank[ly2], 0, 0);
+            continue;
+          }
+          var who = ly2 === 'A' ? e.A : e.V;
+          var lv = st.levers[who] || { loom: 0, shrink: 0, grey: 0, halo: 0, shadow: 0 };
+          var b = mk[ly2];
+          var f = 1 + 0.14 * Math.max(-1, Math.min(1, lv.loom || 0)) - 0.22 * (lv.shrink || 0);
+          var cx = b.x + b.w / 2, by = b.y + b.h;
+          var fl = [];
+          if ((lv.grey || 0) > 0.05) fl.push('grayscale(' + Math.min(1, lv.grey) + ') brightness(' + (1 - 0.25 * lv.grey) + ')');
+          if ((lv.halo || 0) > 0.15) fl.push('drop-shadow(0 0 ' + Math.round(28 * lv.halo) + 'px rgba(255,236,180,' + Math.min(0.9, lv.halo) + '))');
+          if ((lv.shadow || 0) > 0.15) fl.push('drop-shadow(' + Math.round(-60 * lv.shadow) + 'px ' + Math.round(-30 * lv.shadow) + 'px ' + Math.round(18 * lv.shadow) + 'px rgba(0,0,0,' + Math.min(0.8, 0.35 + lv.shadow * 0.4) + '))');
+          target.save();
+          if ('filter' in target) target.filter = fl.join(' ') || 'none';
+          target.translate(cx, by);
+          target.scale(f, f);
+          target.translate(-cx, -by);
+          target.drawImage(bank[ly2], 0, 0);
+          target.restore();
+        }
+      } else {
+        resetCtx(target);
+        target.fillStyle = '#000';
+        target.fillRect(0, 0, W, H);
+        target.save();
+        try { D.draw(target, clampedT, e.A, e.V, KRef, { carry: carry }); } catch (err) {}
+        target.restore();
+      }
+    }
+
+    function getMemories(L, who, k) {
+      if (window.ReorderEngine && typeof window.ReorderEngine.memories === 'function') {
+        try { return window.ReorderEngine.memories(L, who, k); } catch (e) {}
+      }
+      if (window.LEDGER && typeof window.LEDGER.memories === 'function') {
+        try { return window.LEDGER.memories(L, who, k); } catch (e) {}
+      }
+      return [];
+    }
+
+    /* ── 5. GLOBAL SCREENING STATE ── */
+    var state = {
+      reel: 'reel1',
+      playing: false,
+      useLevers: true,
+      t: 0,
+      dur: 60,
+      lastNow: performance.now(),
+      curSegKey: '',
+
+      // Reel I state
+      r1: {
+        cut: 'screened',
+        pace: 'cut',
+        n: '1541585241617',
+        digits: [5, 0, 3, 9, 10, 1, 9, 4, 0, 6, 9, 5],
+        order: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+        stagedSuicide: false,
+        abSplit: false,
+        runA: null,
+        runB: null,
+        scoreA: null,
+        scoreB: null,
+        segs: []
+      },
+
+      // Reel II state
+      r2: {
+        chapter: 0,
+        autoAlpha: true,
+        manualAlpha: 0.5,
+        deedA: 8, pairA: 10, // O->B Seduction
+        deedB: 8, pairB: 0,  // R->B Seduction
+        lastAudioCycle: -1
+      },
+
+      // Reel III state
+      r3: {
+        mode: 'auto',
+        angle: 38,
+        observer: 'O',
+        lastActAudio: -1
+      },
+
+      // Reel IV state
+      r4: {
+        lockAct: -1,
+        saltedSlot: 3,
+        lastActAudio: -1
+      }
+    };
+
+    var REEL1_PRESETS = {
+      screened: {
+        n: '1541585241617',
+        order: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+        stagedSuicide: false,
+        abSplit: false
+      },
+      chronofix: {
+        n: '1541585241617',
+        order: [0, 1, 2, 3, 4, 5, 8, 6, 7, 9, 10, 11],
+        stagedSuicide: false,
+        abSplit: false
+      },
+      absplit: {
+        n: '1541585241617',
+        order: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+        stagedSuicide: false,
+        abSplit: true
+      },
+      suicide: {
+        n: '1542444230416',
+        order: [0, 1, 2, 11, 3, 4, 5, 6, 7, 8, 9, 10],
+        stagedSuicide: true,
+        abSplit: false
+      },
+      castfix: {
+        n: '1541584246289',
+        order: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+        stagedSuicide: false,
+        abSplit: false
+      },
+      calvinosym: {
+        n: '798131369871',
+        order: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+        stagedSuicide: false,
+        abSplit: false
+      }
+    };
+
+    var REEL2_CHAPTERS = [
+      { title: 'IX · Seduction (Whitney Polar Harmonics): O→B (8:3) ⇄ R→B (4:3)', deedA: 8, pairA: 10, deedB: 8, pairB: 0, carryB: null },
+      { title: 'II · Drugging (Laced Smoke vs. Cup Stimulant): I→O ⇄ R→B', deedA: 1, pairA: 8, deedB: 1, pairB: 0, carryB: null },
+      { title: 'IV · Knifing (Foldès Morph): O→R Murder ⇄ O→I Staged Suicide on Corpse', deedA: 3, pairA: 9, deedB: 3, pairB: 11, carryB: { R: [], B: [], I: ['cinched', 'greyed'], O: [] } },
+      { title: 'Chronology Dissolve: VII Tying (O→R Bound) ⇄ IX Seduction (R→B Unbound)', deedA: 6, pairA: 9, deedB: 8, pairB: 0, carryB: null }
+    ];
+
+    /* ── 6. BUILD REEL I TIMELINE FROM REORDERENGINE ── */
+    function runChronologySafe(nStr, orderArr, rulesObj) {
+      if (window.ReorderEngine && typeof window.ReorderEngine.runChronology === 'function') {
+        var r = window.ReorderEngine.runChronology(nStr, orderArr, rulesObj);
+        var sc = window.ReorderEngine.scoreFilm(nStr, orderArr, rulesObj);
+        return { ledger: r, score: sc };
+      }
+      // Fallback via LEDGER if ReorderEngine unavailable
+      var digits = [];
+      var bn = BigInt(nStr);
+      for (var i = 11; i >= 0; i--) { digits[i] = Number(bn % 12n); bn /= 12n; }
+      var L = window.LEDGER ? window.LEDGER.run(digits) : { ev: [], states: [] };
+      var SC = window.STORY ? window.STORY.score(digits) : { total: 0.5, ev: [] };
+      return { ledger: L, score: SC };
+    }
+
+    function buildReel1() {
+      var r1 = state.r1;
+      var rules = { stagedSuicideKnifing: r1.stagedSuicide, deedIXMirror: false, saltedIndexSlot: null };
+      var packA = runChronologySafe(r1.n, r1.order, rules);
+      r1.runA = packA.ledger;
+      r1.scoreA = packA.score;
+      r1.digits = packA.ledger.digits || r1.digits;
+
+      if (r1.abSplit) {
+        var orderB = [0, 1, 2, 3, 4, 5, 8, 6, 7, 9, 10, 11];
+        var packB = runChronologySafe(r1.n, orderB, rules);
+        r1.runB = packB.ledger;
+        r1.scoreB = packB.score;
+      } else {
+        r1.runB = null;
+        r1.scoreB = null;
+      }
+
+      var segs = [];
+      var at = 0;
+      function push(s) { s.t0 = at; at += s.dur; segs.push(s); }
+
+      if (!r1.abSplit && r1.pace !== 'fast' && window.TRANS && window.TRANS[0]) {
+        push({ type: 'trans0', k: 0, dur: window.TRANS[0].dur || 3.5 });
+      }
+
+      var L = r1.runA;
+      for (var k = 0; k < L.ev.length; k++) {
+        var e = L.ev[k];
+        if (r1.pace !== 'fast' && !r1.abSplit) {
+          push({ type: 'card', k: k, dur: 1.75 });
+          var mems = getMemories(L, e.A, k).filter(function (m) { return m.other === e.V && m.weight > (r1.pace === 'cut' ? 0.58 : 0.3); });
+          if (mems.length && window.MEMORIES && window.MEMORIES[e.A]) {
+            push({ type: 'memory', k: k, who: e.A, dur: 2.4 });
+          }
+        }
+        var pre = r1.pace === 'fast' ? 0 : 0.6, post = r1.pace === 'fast' ? 0 : 0.8;
+        push({ type: 'deed', k: k, pre: pre, dur: 6.0 + pre + post });
+
+        if (!r1.abSplit && window.CONSEQS && window.CONSEQS[e.deed]) {
+          var isImportant = r1.pace === 'full' || (k >= 5 && k <= 9) || k === 3 || k === 11;
+          if (r1.pace !== 'fast' && isImportant) {
+            push({ type: 'conseq', k: k, dur: window.CONSEQS[e.deed].dur || 2.6 });
+          }
+        }
+      }
+
+      if (!r1.abSplit && r1.pace !== 'fast' && window.TRANS && window.TRANS[12] && L.ev.length === 12) {
+        push({ type: 'trans12', k: 12, dur: window.TRANS[12].dur || 3.5 });
+      }
+      push({ type: 'fire', k: 11, dur: 5.5 });
+
+      r1.segs = segs;
+      if (state.reel === 'reel1') {
+        state.dur = at;
+        if (state.t >= state.dur) state.t = 0;
+      }
+      state.curSegKey = '';
+      renderReel1UI();
+    }
+
+    function renderReel1UI() {
+      var r1 = state.r1;
+      if (!r1.runA || !r1.scoreA) return;
+      var sc = r1.scoreA.believ != null ? r1.scoreA.believ : (r1.scoreA.total || 0);
+      var scB = r1.scoreB ? (r1.scoreB.believ != null ? r1.scoreB.believ : (r1.scoreB.total || 0)) : 0;
+      var finalSt = r1.runA.states[r1.runA.states.length - 1];
+      var contra = finalSt && finalSt.impossible ? finalSt.impossible.length : 0;
+      var pol = r1.runA.policies ? r1.runA.policies.widowLifeStaticStatus : 'PAYS';
+
+      var scEl = document.getElementById('r1ScoreVal');
+      var cEl = document.getElementById('r1ContraVal');
+      var pEl = document.getElementById('r1PolicyVal');
+      if (scEl) scEl.textContent = r1.abSplit ? (sc.toFixed(3) + ' vs ' + scB.toFixed(3)) : sc.toFixed(3);
+      if (cEl) {
+        cEl.textContent = r1.abSplit ? (contra + ' vs 0') : String(contra);
+        cEl.className = 'v ' + (contra === 0 || r1.abSplit ? 'ok' : 'err');
+      }
+      if (pEl) {
+        pEl.textContent = pol;
+        pEl.className = 'v ' + (pol === 'PAYS' ? 'ok' : 'err');
+      }
+
+      var suicBtn = document.getElementById('r1SuicideRuleBtn');
+      if (suicBtn) {
+        suicBtn.textContent = 'Waldemar Suicide Rule: ' + (r1.stagedSuicide ? 'ON (Staging Prop)' : 'OFF (Fatal)');
+        suicBtn.classList.toggle('active', r1.stagedSuicide);
+        suicBtn.setAttribute('aria-pressed', r1.stagedSuicide ? 'true' : 'false');
+      }
+
+      var list = document.getElementById('r1StepList');
+      if (!list) return;
+      list.innerHTML = '';
+      r1.runA.ev.forEach(function (ev, stepIdx) {
+        var stAfter = r1.runA.states[stepIdx + 1];
+        var imp = stAfter.impossible.find(function (x) { return x.k === stepIdx; });
+        var fab = stAfter.fabricatedEvidence && stAfter.fabricatedEvidence.find(function (x) { return x.k === stepIdx; });
+        var row = document.createElement('div');
+        row.className = 'reel-step-row' + (imp ? ' err' : (fab ? ' staged' : ''));
+        row.setAttribute('data-step-idx', String(stepIdx));
+        row.innerHTML =
+          '<span><b>' + (stepIdx + 1) + '.</b> ' + ROMAN[ev.deedIndex != null ? ev.deedIndex : stepIdx] + '</span>' +
+          '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
+            (ev.deedName || DEED_NAMES[ev.deedIndex || 0]) + ' · <b>' + ev.A + '→' + ev.V + '</b>' +
+            (imp ? ' <span style="color:var(--err);">[' + imp.why.toUpperCase() + ']</span>' : '') +
+            (fab ? ' <span style="color:var(--ok);">[STAGED]</span>' : '') +
+          '</span>' +
+          '<span style="display:flex;gap:2px;">' +
+            '<button type="button" class="icon-btn" data-move-step="' + stepIdx + '" data-dir="-1" title="Move earlier" ' + (stepIdx === 0 ? 'disabled' : '') + '>▲</button>' +
+            '<button type="button" class="icon-btn" data-move-step="' + stepIdx + '" data-dir="1" title="Move later" ' + (stepIdx === 11 ? 'disabled' : '') + '>▼</button>' +
+          '</span>';
+
+        row.addEventListener('click', function (evClick) {
+          if (evClick.target.closest('button')) return;
+          seekToStep(stepIdx);
+        });
+        list.appendChild(row);
+      });
+
+      list.querySelectorAll('[data-move-step]').forEach(function (btn) {
+        btn.addEventListener('click', function (evClick) {
+          evClick.stopPropagation();
+          var idx = Number(btn.getAttribute('data-move-step'));
+          var dir = Number(btn.getAttribute('data-dir'));
+          var target = idx + dir;
+          if (target < 0 || target >= 12) return;
+          var tmp = r1.order[idx];
+          r1.order[idx] = r1.order[target];
+          r1.order[target] = tmp;
+          r1.abSplit = false;
+          buildReel1();
+          seekToStep(target);
+        });
+      });
+    }
+
+    function seekToStep(stepIdx) {
+      var seg = state.r1.segs.find(function (s) { return s.k === stepIdx && (s.type === 'card' || s.type === 'deed'); }) || state.r1.segs[0];
+      if (seg) {
+        state.t = seg.t0;
+        state.curSegKey = '';
+      }
+    }
+
+    /* ── 7. REEL I RENDERER & GRANULAR AUDIO ── */
+    function segAtReel1(t) {
+      var segs = state.r1.segs;
+      for (var i = 0; i < segs.length; i++) {
+        if (t < segs[i].t0 + segs[i].dur) return segs[i];
+      }
+      return segs[segs.length - 1];
+    }
+
+    function drawCard1920(target, L, SC, k, lt, dur) {
+      var e = L.ev[k];
+      var D = window.DEEDS && window.DEEDS[e.deed];
+      var evScore = (SC && SC.ev && SC.ev[k]) ? SC.ev[k] : { raw: 0.72, tier: 'PLAUSIBLE' };
+      var cv = still(e, 0);
+      resetCtx(target);
+      target.fillStyle = '#0b0a09';
+      target.fillRect(0, 0, W, H);
+      var a = KRef.sm(0, 0.35, lt) * (1 - KRef.sm(dur - 0.3, dur, lt));
+      target.save();
+      target.globalAlpha = 0.32 * a;
+      if ('filter' in target) target.filter = 'blur(6px) grayscale(0.6)';
+      target.drawImage(cv, 0, 0);
+      target.restore();
+
+      target.globalAlpha = a;
+      target.fillStyle = '#efe6d3';
+      target.textAlign = 'center';
+      var dIdx = e.deedIndex != null ? e.deedIndex : k;
+      target.font = '700 42px SFMono-Regular, Menlo, monospace';
+      target.fillStyle = '#e87a56';
+      target.fillText('CHRONOLOGICAL STEP ' + (k + 1) + ' OF 12 · INDEX ENTRY ' + ROMAN[dIdx], 960, 210);
+
+      target.fillStyle = '#efe6d3';
+      target.font = '800 132px Georgia, serif';
+      target.fillText((e.deedName || DEED_NAMES[dIdx]).toUpperCase(), 960, 375);
+
+      target.font = '600 46px Georgia, serif';
+      target.fillStyle = '#d8ccb8';
+      target.fillText(WHO[e.A] + '  →  ' + WHO[e.V], 960, 455);
+
+      if (D && D.marks) {
+        try {
+          var m = D.marks(0, e.A, e.V, KRef);
+          target.strokeStyle = 'rgba(239,230,211,0.55)';
+          target.lineWidth = 3;
+          target.setLineDash([10, 8]);
+          [m.A, m.V].forEach(function (r) { if (r) target.strokeRect(r.x, r.y, r.w, r.h); });
+          target.setLineDash([]);
+        } catch (err) {}
+      }
+
+      // Five-notch believability dial
+      var ti = Math.max(0, TIERN.indexOf(evScore.tier));
+      var cx = 960, cy = 690, R0 = 112;
+      var cols = ['#b33', '#b77a1f', '#6b8f3a', '#2f7f8f', '#5a4fb0'];
+      for (var i = 0; i < 5; i++) {
+        var a0 = Math.PI * (1 + i / 5) + 0.04, a1 = Math.PI * (1 + (i + 1) / 5) - 0.04;
+        target.beginPath();
+        target.arc(cx, cy, R0, a0, a1);
+        target.lineWidth = 20;
+        target.strokeStyle = i === ti ? cols[i] : 'rgba(239,230,211,0.15)';
+        target.stroke();
+      }
+      var ang = Math.PI * (1 + Math.min(0.999, evScore.raw || 0.65) * KRef.eo(0.2, 1.0, lt));
+      target.beginPath();
+      target.moveTo(cx, cy);
+      target.lineTo(cx + Math.cos(ang) * (R0 - 28), cy + Math.sin(ang) * (R0 - 28));
+      target.lineWidth = 5;
+      target.strokeStyle = '#efe6d3';
+      target.stroke();
+
+      var fr = L.states[k + 1] && L.states[k + 1].frames && L.states[k + 1].frames[k];
+      if (fr) {
+        target.font = '400 32px SFMono-Regular, Menlo, monospace';
+        target.fillStyle = '#cbbfa9';
+        var witTxt = fr.inhabitants && fr.inhabitants.length
+          ? ((fr.dark ? 'unseen by ' : 'witnessed by ') + fr.inhabitants.map(function (x) { return SHORT[x]; }).join(' & '))
+          : 'witnessed by no bystander';
+        target.fillText('a deed of ' + fr.material + ' · in the ' + fr.site + ' · ' + fr.lightName + ' · ' + witTxt, 960, 860);
+      }
+      if (D && D.lineage) {
+        target.font = '600 24px SFMono-Regular, Menlo, monospace';
+        target.fillStyle = '#e87a56';
+        target.fillText('SCION-' + D.scion + ' · ' + D.lineage, 960, 945);
+      }
+      target.globalAlpha = 1;
+    }
+
+    function drawFire1920(target, L, lt) {
+      var lastIdx = L.ev.length - 1;
+      var e = L.ev[lastIdx];
+      var D = window.DEEDS && window.DEEDS[e.deed];
+      renderDeedToCtx(target, D, 5.99, e, L.states[lastIdx], state.useLevers, LAY);
+      resetCtx(target);
+      var haze = KRef.sm(0, 1.2, lt), fire = KRef.sm(1.0, 1.8, lt), blk = KRef.sm(1.7, 2.8, lt);
+      for (var i = 0; i < 420; i++) {
+        if (KRef.hash(i * 0.7) > haze) continue;
+        target.fillStyle = 'rgba(251,247,238,' + (0.58 * haze) + ')';
+        target.beginPath();
+        target.arc(KRef.hash(i * 1.3) * W + Math.sin(lt * 2 + i) * 8, KRef.hash(i * 2.7) * H, 2 + KRef.hash(i) * 3, 0, 7);
+        target.fill();
+      }
+      if (fire > 0) {
+        var gr = target.createRadialGradient(960, 620, 10, 960, 620, 80 + fire * 1500);
+        gr.addColorStop(0, 'rgba(255,250,220,' + fire + ')');
+        gr.addColorStop(0.35, 'rgba(255,160,50,' + (fire * 0.9) + ')');
+        gr.addColorStop(1, 'rgba(180,50,20,0)');
+        target.fillStyle = gr;
+        target.fillRect(0, 0, W, H);
+      }
+      if (blk > 0) {
+        target.fillStyle = 'rgba(8,6,5,' + (blk * 0.92) + ')';
+        target.fillRect(0, 0, W, H);
+        for (var j = 0; j < 95; j++) {
+          var life = (lt * 0.42 + KRef.hash(j * 3.1)) % 1;
+          target.fillStyle = 'rgba(255,' + ((130 + KRef.hash(j) * 90) | 0) + ',50,' + (blk * (1 - life)) + ')';
+          target.fillRect(KRef.hash(j * 1.9) * W + life * 90, H - life * 720 - KRef.hash(j * 5) * 200, 4, 4);
+        }
+        target.fillStyle = 'rgba(246,238,224,' + blk + ')';
+        target.textAlign = 'center';
+        target.font = '700 54px Georgia, serif';
+        target.fillText('THE ABOMINABLE HOUSE BURNS TO ASHES', 960, 500);
+        var errs = L.states[L.states.length - 1].impossible.length;
+        target.font = '600 28px SFMono-Regular, Menlo, monospace';
+        target.fillStyle = errs === 0 ? '#8ce0a4' : '#ff8a7a';
+        target.fillText(
+          'Film #' + state.r1.n + ' · ' + errs + ' ledger contradiction(s) · Widow Life Policy: ' +
+          (L.policies ? L.policies.widowLifeStaticStatus : 'PAYS'),
+          960, 566
+        );
+      }
+    }
+
+    function drawHudBanner(target, topLabel, mainTitle, rightBadge, rightColor) {
+      resetCtx(target);
+      target.fillStyle = 'rgba(12, 10, 9, 0.78)';
+      target.fillRect(36, 26, W - 72, 86);
+      target.strokeStyle = rightColor || 'rgba(232, 122, 86, 0.55)';
+      target.lineWidth = 2;
+      target.strokeRect(36, 26, W - 72, 86);
+
+      target.textAlign = 'left';
+      target.fillStyle = '#e87a56';
+      target.font = '700 21px SFMono-Regular, Menlo, monospace';
+      target.fillText(topLabel, 58, 58);
+
+      target.fillStyle = '#f6efe2';
+      target.font = '700 32px Georgia, serif';
+      target.fillText(mainTitle, 58, 96);
+
+      if (rightBadge) {
+        target.textAlign = 'right';
+        target.fillStyle = rightColor || '#efe6d3';
+        target.font = '700 23px SFMono-Regular, Menlo, monospace';
+        target.fillText(rightBadge, W - 58, 76);
+      }
+    }
+
+    function soundReel1Seg(s, lt) {
+      var bus = freshBus(0.88);
+      if (!bus || !KRef.SND) return;
+      var t0 = ac.currentTime - lt + 0.04;
+      var L = state.r1.runA;
+      var cacheKeyArr = state.r1.digits.concat(state.r1.order);
+      try {
+        if (s.type === 'deed') {
+          var e = L.ev[s.k];
+          var D = window.DEEDS[e.deed];
+          if (D && D.sound) D.sound(ac, bus, t0 + (s.pre || 0), e.A, e.V, KRef);
+          if (state.r1.abSplit && state.r1.runB) {
+            var eB = state.r1.runB.ev[s.k];
+            var DB = window.DEEDS[eB.deed];
+            var busR = ac.createGain();
+            busR.gain.value = 0.45;
+            busR.connect(bus);
+            if (DB && DB.sound) DB.sound(ac, busR, t0 + (s.pre || 0), eB.A, eB.V, KRef);
+          }
+        } else if (s.type === 'card') {
+          KRef.SND.grain(ac, bus, t0 + 0.05, { bp: 1800, d: 0.08, a: 0.12 });
+          KRef.SND.pluck(ac, bus, t0 + 0.32, 48 + (s.k % 7) * 2, 0.18, 1.2);
+        } else if (s.type === 'conseq') {
+          var ec = L.ev[s.k];
+          var C = window.CONSEQS[ec.deed];
+          if (C && C.sound) C.sound(ac, bus, t0, ec, L.states[s.k + 1], KRef);
+        } else if (s.type === 'memory') {
+          var M = window.MEMORIES[s.who];
+          if (M && M.sound) M.sound(ac, bus, t0, 'beat', getMemories(L, s.who, s.k), KRef);
+        } else if (s.type === 'trans0' && window.TRANS[0] && window.TRANS[0].sound) {
+          window.TRANS[0].sound(ac, bus, t0, { film: cacheKeyArr, ledger: L, k: 0, still: still, DEEDS: window.DEEDS, CONSEQS: window.CONSEQS, MEMORIES: window.MEMORIES }, KRef);
+        } else if (s.type === 'trans12' && window.TRANS[12] && window.TRANS[12].sound) {
+          window.TRANS[12].sound(ac, bus, t0, { film: cacheKeyArr, ledger: L, k: 12, still: still, DEEDS: window.DEEDS, CONSEQS: window.CONSEQS, MEMORIES: window.MEMORIES }, KRef);
+        } else if (s.type === 'fire') {
+          KRef.SND.cloud(ac, bus, t0, 1.2, 180, { a: 0.04, d: [0.01, 0.05], bp: 3000 }, function (u) { return u; });
+          KRef.SND.thump(ac, bus, t0 + 1.15, 1.3, 38);
+          KRef.SND.cloud(ac, bus, t0 + 1.2, 3.8, 150, { a: 0.05, d: [0.01, 0.06], bp: 900 }, function (u) { return 1 - u; });
+        }
+      } catch (err) {}
+    }
+
+    function renderReel1Frame() {
+      var r1 = state.r1;
+      var s = segAtReel1(state.t);
+      if (!s) return;
+      var lt = Math.max(0, Math.min(s.dur - 0.001, state.t - s.t0));
+      var segKey = 'r1:' + r1.cut + ':' + r1.pace + ':' + r1.order.join(',') + ':' + r1.stagedSuicide + ':' + s.type + ':' + s.k;
+      if (segKey !== state.curSegKey) {
+        state.curSegKey = segKey;
+        if (state.playing && soundEnabled && ensureAudio()) soundReel1Seg(s, lt);
+        document.querySelectorAll('#r1StepList .reel-step-row').forEach(function (row) {
+          row.classList.toggle('active', Number(row.getAttribute('data-step-idx')) === s.k);
+        });
+      }
+
+      var L = r1.runA;
+      var cacheKeyArr = r1.digits.concat(r1.order);
+
+      if (s.type === 'trans0' && window.TRANS[0]) {
+        resetCtx(g);
+        g.fillStyle = '#000';
+        g.fillRect(0, 0, W, H);
+        g.save();
+        try { window.TRANS[0].draw(g, lt, { film: cacheKeyArr, ledger: L, k: 0, still: still, DEEDS: window.DEEDS, CONSEQS: window.CONSEQS, MEMORIES: window.MEMORIES }, KRef); } catch (e) {}
+        g.restore();
+        updateMetaBadge('SCION #50 · HISTORICAL PRINT STAGE (TRANS/00)', 'Engraved cutaway of Widow Roessler’s boarding house transilluminated into the opening deed of permutation π.', L.states[0].body);
+        document.getElementById('activeSegmentBadge').textContent = 'Opening Cutaway · Engraved Boarding House';
+        return;
+      }
+
+      if (s.type === 'trans12' && window.TRANS[12]) {
+        resetCtx(g);
+        g.fillStyle = '#000';
+        g.fillRect(0, 0, W, H);
+        g.save();
+        try { window.TRANS[12].draw(g, lt, { film: cacheKeyArr, ledger: L, k: 12, still: still, DEEDS: window.DEEDS, CONSEQS: window.CONSEQS, MEMORIES: window.MEMORIES }, KRef); } catch (e) {}
+        g.restore();
+        updateMetaBadge('SCION #47 · SOUND-TO-ACTION 9-ROOM PULLOUT (TRANS/12)', 'Twelve index entries struck as a descending scale across all 9 rooms; living witnesses flinch; the 13th note drops the fatal spark.', L.states[12].body);
+        document.getElementById('activeSegmentBadge').textContent = 'Finale Pullout · 9 Rooms & Thirteenth Spark';
+        return;
+      }
+
+      if (s.type === 'card') {
+        drawCard1920(g, L, r1.scoreA, s.k, lt, s.dur);
+        document.getElementById('activeSegmentBadge').textContent = 'Chapter ' + (s.k + 1) + '/12 · ' + ROMAN[L.ev[s.k].deedIndex] + ' ' + L.ev[s.k].deedName;
+        return;
+      }
+
+      if (s.type === 'memory') {
+        resetCtx(g);
+        g.fillStyle = '#000';
+        g.fillRect(0, 0, W, H);
+        var mems = getMemories(L, s.who, s.k).map(function (m) { return Object.assign({}, m, { still: still(L.ev[m.k]) }); });
+        var M = window.MEMORIES && window.MEMORIES[s.who];
+        if (M && M.beat) {
+          g.save();
+          try { M.beat(g, lt, mems, L.states[s.k], KRef, { still: still, ledger: L, who: s.who }); } catch (e) {}
+          g.restore();
+          updateMetaBadge('SCION-' + M.scion + ' · MEMORY STREAM (' + WHO[s.who].toUpperCase() + ')', M.lineage + ' — ' + M.op, L.states[s.k].body);
+        }
+        document.getElementById('activeSegmentBadge').textContent = 'Memory Beat · ' + WHO[s.who] + ' recalls prior deeds';
+        return;
+      }
+
+      if (s.type === 'conseq') {
+        var ec = L.ev[s.k];
+        var C = window.CONSEQS && window.CONSEQS[ec.deed];
+        resetCtx(g);
+        g.fillStyle = '#000';
+        g.fillRect(0, 0, W, H);
+        if (C && C.beat) {
+          g.save();
+          try { C.beat(g, lt, ec, L.states[s.k + 1], KRef, { still: still, ledger: L }); } catch (e) {}
+          g.restore();
+          updateMetaBadge('SCION-' + C.scion + ' · CONSEQUENCE OF ' + ec.deed.toUpperCase(), C.lineage + ' — ' + C.op, L.states[s.k + 1].body);
+        }
+        document.getElementById('activeSegmentBadge').textContent = 'Consequence · ' + ec.deedName + ' (' + ec.A + '→' + ec.V + ')';
+        return;
+      }
+
+      if (s.type === 'fire') {
+        drawFire1920(g, L, lt);
+        document.getElementById('activeSegmentBadge').textContent = 'Arson Finale · The Boarding House Burns';
+        return;
+      }
+
+      // Deed segment (single or A/B split-screen comparison!)
+      var deedT = Math.max(0, Math.min(5.999, lt - (s.pre || 0)));
+      var eA = L.ev[s.k];
+      var DA = window.DEEDS && window.DEEDS[eA.deed];
+      var stA = L.states[s.k];
+      var stAfterA = L.states[s.k + 1];
+      var impA = stAfterA.impossible.find(function (q) { return q.k === s.k; });
+      var fabA = stAfterA.fabricatedEvidence && stAfterA.fabricatedEvidence.find(function (q) { return q.k === s.k; });
+
+      if (r1.abSplit && r1.runB) {
+        var qA = offA.getContext('2d'), qB = offB.getContext('2d');
+        renderDeedToCtx(qA, DA, deedT, eA, stA, state.useLevers, LAY);
+        if (impA) {
+          resetCtx(qA);
+          qA.fillStyle = 'rgba(235, 80, 70, 0.14)';
+          for (var y = 0; y < H; y += 8) qA.fillRect(0, y, W, 3);
+        }
+
+        var eB = r1.runB.ev[s.k];
+        var DB = window.DEEDS && window.DEEDS[eB.deed];
+        var stB = r1.runB.states[s.k];
+        renderDeedToCtx(qB, DB, deedT, eB, stB, state.useLevers, LAY_B);
+
+        resetCtx(g);
+        g.fillStyle = '#000';
+        g.fillRect(0, 0, W, H);
+        // Side-by-side 1920x1080 comparison panels with center crop preserving figure centers (x=340..1580 -> 960px wide!)
+        g.drawImage(offA, 480, 0, 960, 1080, 0, 0, 956, 1080);
+        g.drawImage(offB, 480, 0, 960, 1080, 964, 0, 956, 1080);
+        g.fillStyle = '#e87a56';
+        g.fillRect(956, 0, 8, 1080);
+
+        // Split headers
+        g.fillStyle = 'rgba(12,10,9,0.84)';
+        g.fillRect(24, 24, 910, 92);
+        g.fillRect(986, 24, 910, 92);
+        g.strokeStyle = impA ? '#ff6f5e' : 'rgba(239,230,211,0.35)';
+        g.lineWidth = 2;
+        g.strokeRect(24, 24, 910, 92);
+        g.strokeStyle = '#6dbd84';
+        g.strokeRect(986, 24, 910, 92);
+
+        g.textAlign = 'left';
+        g.font = '700 20px SFMono-Regular, Menlo, monospace';
+        g.fillStyle = '#ffb08e';
+        g.fillText('CUT A · ALPHA ORDER (Step ' + (s.k + 1) + '/12 · ' + ROMAN[eA.deedIndex] + ')', 44, 56);
+        g.fillStyle = '#f6efe2';
+        g.font = '700 28px Georgia, serif';
+        g.fillText(eA.deedName + ' (' + SHORT[eA.A] + ' → ' + SHORT[eA.V] + ')' + (impA ? ' — ⚠ BOUND!' : ''), 44, 96);
+
+        g.font = '700 20px SFMono-Regular, Menlo, monospace';
+        g.fillStyle = '#8ce0a4';
+        g.fillText('CUT B · REORDERED IX < VII (Step ' + (s.k + 1) + '/12 · ' + ROMAN[eB.deedIndex] + ')', 1006, 56);
+        g.fillStyle = '#f6efe2';
+        g.font = '700 28px Georgia, serif';
+        g.fillText(eB.deedName + ' (' + SHORT[eB.A] + ' → ' + SHORT[eB.V] + ') — ✓ 0 ERRORS', 1006, 96);
+
+        updateMetaBadge('SCION #1 · SPLIT-SCREEN CHRONOLOGY PROOF', 'Same 12 base-12 digits (#1541585241617): left plays alphabetical order (Widow bound at VII before IX); right swaps IX before VII (0 contradictions).', stA.body);
+        document.getElementById('activeSegmentBadge').textContent = 'A/B Split Step ' + (s.k + 1) + '/12 · ' + eA.deedName + ' vs. ' + eB.deedName;
+        return;
+      }
+
+      renderDeedToCtx(g, DA, deedT, eA, stA, state.useLevers, LAY);
+
+      // Memory flashes inside deed (doer at 0.1s, victim at 1.4s)
+      [['A', 0.1], ['V', 1.4]].forEach(function (pair) {
+        var role = pair[0], tStart = pair[1];
+        var who = role === 'A' ? eA.A : eA.V;
+        var M = window.MEMORIES && window.MEMORIES[who];
+        var u = deedT - tStart;
+        if (!M || !M.flash || u < 0 || u > 1.5) return;
+        var mems2 = getMemories(L, who, s.k).filter(function (m) { return m.weight > 0.25; }).map(function (m) { return Object.assign({}, m, { still: still(L.ev[m.k]) }); });
+        if (!mems2.length) return;
+        var mk = (DA && DA.marks) ? DA.marks(deedT, eA.A, eA.V, KRef)[role] : { x: role === 'A' ? 400 : 1300, y: 600, w: 200, h: 250 };
+        resetCtx(g);
+        g.save();
+        try { M.flash(g, u, mk, mems2, KRef, { still: still, ledger: L, who: who, state: stA }); } catch (err) {}
+        g.restore();
+      });
+
+      if (impA) {
+        resetCtx(g);
+        g.fillStyle = 'rgba(120, 220, 150, 0.08)';
+        for (var y2 = 0; y2 < H; y2 += 6) g.fillRect(0, y2, W, 2);
+      }
+
+      var rightStatus = impA
+        ? ('⚠ CONTRADICTION: ' + SHORT[impA.who] + ' IS ' + impA.why.toUpperCase())
+        : (fabA ? '✓ WALDEMAR RULE: POST-MORTEM STAGED SUICIDE' : ('✓ CONSISTENT · Marks: ' + (stAfterA.body[eA.V].join(',') || 'clean')));
+      var rightCol = impA ? '#ff7b6b' : (fabA ? '#8ce0a4' : '#cbbfa9');
+
+      drawHudBanner(
+        g,
+        'STEP ' + (s.k + 1) + '/12 · INDEX ' + ROMAN[eA.deedIndex] + ' · SCION-' + (DA ? DA.scion : '?') + ' (' + (DA ? DA.lineage : '') + ')',
+        WHO[eA.A] + ' — ' + eA.deedName + ' → ' + WHO[eA.V],
+        rightStatus,
+        rightCol
+      );
+
+      if (DA) {
+        updateMetaBadge('SCION-' + DA.scion + ' · ' + DA.title.toUpperCase() + ' (' + DA.lineage + ')', DA.op, stAfterA.body);
+      }
+      document.getElementById('activeSegmentBadge').textContent = 'Step ' + (s.k + 1) + '/12 · ' + ROMAN[eA.deedIndex] + ' ' + eA.deedName + ' (' + eA.A + '→' + eA.V + ')';
+    }
+
+    /* ── 8. REEL II: DUAL-BUFFER 1920×1080 LIVE RIG DISSOLVE ── */
+    function renderReel2Frame() {
+      var r2 = state.r2;
+      var chIdx = r2.autoAlpha ? (Math.floor(state.t / 9) % REEL2_CHAPTERS.length) : r2.chapter;
+      var localT = state.t % 9;
+      var deedTime = (state.t * 0.92) % 5.95;
+
+      if (r2.autoAlpha && chIdx !== r2.chapter) {
+        r2.chapter = chIdx;
+        var ch = REEL2_CHAPTERS[chIdx];
+        r2.deedA = ch.deedA; r2.pairA = ch.pairA;
+        r2.deedB = ch.deedB; r2.pairB = ch.pairB;
+        syncReel2Controls();
+      }
+
+      var alpha = r2.autoAlpha ? (0.5 - 0.5 * Math.cos((localT / 9) * Math.PI * 2)) : r2.manualAlpha;
+      var sl = document.getElementById('r2AlphaSlider');
+      var rd = document.getElementById('r2AlphaReadout');
+      if (r2.autoAlpha && sl) sl.value = String(Math.round(alpha * 100));
+      if (rd) rd.textContent = 'α = ' + alpha.toFixed(2) + (Math.abs(alpha - 0.5) < 0.14 ? ' · “PERHAPS” SUPERPOSITION' : (alpha < 0.5 ? ' · Take 1 Dominant' : ' · Take 2 Dominant'));
+
+      // Dual synchronized granular audio every 6-second rig cycle
+      var audioCycle = Math.floor((state.t * 0.92) / 5.95);
+      var r2Key = 'r2:' + r2.deedA + ':' + r2.pairA + ':' + r2.deedB + ':' + r2.pairB + ':' + audioCycle;
+      if (r2Key !== state.curSegKey) {
+        state.curSegKey = r2Key;
+        if (state.playing && soundEnabled && ensureAudio()) {
+          var bus = freshBus(0.85);
+          if (bus) {
+            KRef.SND_BUDGET = 68;
+            var bA = ac.createGain(), bB = ac.createGain();
+            bA.gain.value = Math.cos(alpha * Math.PI * 0.5) * 0.85;
+            bB.gain.value = Math.sin(alpha * Math.PI * 0.5) * 0.85;
+            bA.connect(bus); bB.connect(bus);
+            var dObjA = window.DEEDS[ORDER[r2.deedA]], dObjB = window.DEEDS[ORDER[r2.deedB]];
+            var pA = PAIRS[r2.pairA], pB = PAIRS[r2.pairB];
+            var nowA = ac.currentTime + 0.04;
+            try { if (dObjA && dObjA.sound) dObjA.sound(ac, bA, nowA, pA[0], pA[1], KRef); } catch (e) {}
+            try { if (dObjB && dObjB.sound) dObjB.sound(ac, bB, nowA, pB[0], pB[1], KRef); } catch (e) {}
+          }
+        }
+      }
+
+      var pairA = PAIRS[r2.pairA], pairB = PAIRS[r2.pairB];
+      var DA = window.DEEDS[ORDER[r2.deedA]], DB = window.DEEDS[ORDER[r2.deedB]];
+      var activeCh = REEL2_CHAPTERS[r2.chapter] || REEL2_CHAPTERS[0];
+      var carryA = (r2.deedA === 6) ? { R: ['rope', 'gag'], B: [], I: [], O: [] } : { R: [], B: [], I: [], O: [] };
+      var carryB = activeCh.carryB || { R: [], B: [], I: [], O: [] };
+
+      var qA = offA.getContext('2d'), qB = offB.getContext('2d');
+      renderDeedToCtx(qA, DA, deedTime, { deed: ORDER[r2.deedA], A: pairA[0], V: pairA[1] }, { body: carryA }, false, LAY);
+      renderDeedToCtx(qB, DB, deedTime, { deed: ORDER[r2.deedB], A: pairB[0], V: pairB[1] }, { body: carryB }, false, LAY_B);
+
+      resetCtx(g);
+      g.fillStyle = '#000';
+      g.fillRect(0, 0, W, H);
+      g.globalAlpha = 1;
+      g.drawImage(offA, 0, 0);
+      g.globalAlpha = alpha;
+      g.drawImage(offB, 0, 0);
+
+      // Optical halation glow at midpoint ("Fade = Perhaps")
+      var midGlow = Math.sin(alpha * Math.PI);
+      if (midGlow > 0.05) {
+        g.save();
+        g.globalCompositeOperation = 'screen';
+        g.globalAlpha = 0.22 * midGlow;
+        g.drawImage(offA, 0, 0);
+        g.restore();
+      }
+      g.globalAlpha = 1;
+
+      drawHudBanner(
+        g,
+        'REEL II · SCION #22 LA CITÉ RAYMOND QUENEAU & #25 LE MAKI MOCOCO · OPTICAL DISSOLVE α = ' + alpha.toFixed(2),
+        ROMAN[r2.deedA] + ' ' + DEED_NAMES[r2.deedA] + ' (' + SHORT[pairA[0]] + '→' + SHORT[pairA[1]] + ')  ⇄  ' +
+        ROMAN[r2.deedB] + ' ' + DEED_NAMES[r2.deedB] + ' (' + SHORT[pairB[0]] + '→' + SHORT[pairB[1]] + ')',
+        Math.abs(alpha - 0.5) < 0.16 ? 'FADE = “PERHAPS” (BOTH HYPOTHESES ACTIVE)' : (alpha < 0.5 ? 'HYPOTHESIS A' : 'HYPOTHESIS B'),
+        '#ffb08e'
+      );
+
+      updateMetaBadge(
+        'SCION #22 & #25 · DUAL 1920×1080 RIG CROSS-DISSOLVE',
+        'Two full 1920×1080 PAE-04 deed engines run concurrently on offA & offB while holding the burned copybook entry constant: Calvino’s “mental film packed with fades and metamorphoses.”',
+        alpha < 0.5 ? carryA : carryB
+      );
+      document.getElementById('activeSegmentBadge').textContent = 'Reel II · Dual-Rig Dissolve α = ' + alpha.toFixed(2);
+    }
+
+    /* ── 9. REEL III: DEED IX MIRROR & ÉNIGMATIKA ENGRAVED CUTAWAY ── */
+    function renderReel3Frame() {
+      var r3 = state.r3;
+      var act = 0;
+      if (r3.mode === 'auto') {
+        act = state.t < 8 ? 0 : (state.t < 18 ? 1 : 2);
+      } else if (r3.mode === 'blocked') act = 0;
+      else if (r3.mode === 'mirror') act = 1;
+      else act = 2;
+
+      var ang = r3.mode === 'auto'
+        ? (act === 0 ? 8 : (act === 1 ? KRef.lerp(12, 38, KRef.sm(8, 10.5, state.t)) : 38))
+        : r3.angle;
+      var aligned = Math.abs(ang - 38) <= 9;
+      var obs = r3.observer;
+      var deedT = (state.t * 0.95) % 5.95;
+
+      var actKey = 'r3:' + act + ':' + aligned + ':' + Math.floor(state.t / 6);
+      if (actKey !== state.curSegKey) {
+        state.curSegKey = actKey;
+        if (state.playing && soundEnabled && ensureAudio()) {
+          var bus = freshBus(0.82);
+          if (bus && KRef.SND) {
+            var now0 = ac.currentTime + 0.04;
+            if (act === 2 && window.DEEDS.blackmail && window.DEEDS.blackmail.sound) {
+              window.DEEDS.blackmail.sound(ac, bus, now0, obs, 'R', KRef);
+            } else {
+              if (window.DEEDS.seduction && window.DEEDS.seduction.sound) window.DEEDS.seduction.sound(ac, bus, now0, 'R', 'B', KRef);
+              if (aligned) {
+                // Mirror glass-harmonic witness chime
+                KRef.SND.pluck(ac, bus, now0 + 0.25, 76, 0.24, 1.8, -0.5);
+                KRef.SND.pluck(ac, bus, now0 + 0.42, 83, 0.20, 1.8, 0.5);
+              }
+            }
+          }
+        }
+      }
+
+      if (act === 2) {
+        // Act III: Downstream Blackmail consequence powered by mirror witness
+        renderDeedToCtx(g, window.DEEDS.blackmail, deedT, { deed: 'blackmail', A: obs, V: 'R' }, { body: { R: [], B: [], I: [], O: ['coins'] } }, false, LAY);
+        drawHudBanner(
+          g,
+          'REEL III · ACT III (18–24s) · DOWNSTREAM EPISTEMIC CONSEQUENCE (01-BLACKMAIL.JS)',
+          WHO[obs] + ' Blackmails Widow Roessler Using the Reflected Deed IX Secret!',
+          'know[' + obs + '] ∋ IX · SEDUCTION → LICENSES I · BLACKMAIL',
+          '#8ce0a4'
+        );
+        updateMetaBadge('SCION #4 & #17 · MIRROR-LICENSED BLACKMAIL', 'Because the 38° bedroom mirror reflected IX · Seduction around the masonry jamb into the stairwell, ' + WHO[obs] + ' acquires the secret required to blackmail Widow Roessler.', { R: ['coins'], B: [], I: [], O: ['coins'] });
+        document.getElementById('activeSegmentBadge').textContent = 'Reel III · Act III: Mirror-Licensed Blackmail (' + obs + '→R)';
+        return;
+      }
+
+      // Render engraved boarding-house cutaway from TRANS[0] onto offHouse (at t=0.95 before crop closes!)
+      var qH = offHouse.getContext('2d');
+      var dummyLedger = state.r1.runA;
+      if (window.TRANS && window.TRANS[0] && dummyLedger) {
+        resetCtx(qH);
+        try { window.TRANS[0].draw(qH, 0.92, { film: [0, 9], ledger: dummyLedger, k: 0, still: still, DEEDS: window.DEEDS, CONSEQS: window.CONSEQS, MEMORIES: window.MEMORIES }, KRef); } catch (e) {}
+      } else {
+        qH.fillStyle = '#efe3c5';
+        qH.fillRect(0, 0, W, H);
+      }
+
+      // Render live 09-seduction.js onto offA and live 11-snooping.js onto offSnooping
+      renderDeedToCtx(offA.getContext('2d'), window.DEEDS.seduction, deedT, { deed: 'seduction', A: 'R', V: 'B' }, { body: { R: [], B: [], I: [], O: [] } }, false, LAY);
+      renderDeedToCtx(offSnooping.getContext('2d'), window.DEEDS.snooping, deedT, { deed: 'snooping', A: obs, V: 'R' }, { body: { R: [], B: [], I: [], O: [] } }, false, LAY_B);
+
+      resetCtx(g);
+      g.drawImage(offHouse, 0, 0);
+      // Darken architectural plate slightly so optical ray-tracing gleams
+      g.fillStyle = 'rgba(14, 11, 9, 0.34)';
+      g.fillRect(0, 0, W, H);
+
+      // Left inset: Stairwell Keyhole Observer (11-snooping.js)
+      var sx = 96, sy = 430, sw = 600, sh = 338;
+      g.drawImage(offSnooping, sx, sy, sw, sh);
+      g.strokeStyle = aligned ? '#8ce0a4' : '#efe6d3';
+      g.lineWidth = 4;
+      g.strokeRect(sx, sy, sw, sh);
+      g.fillStyle = 'rgba(12,10,9,0.85)';
+      g.fillRect(sx, sy - 38, sw, 38);
+      g.fillStyle = '#efe6d3';
+      g.font = '700 18px SFMono-Regular, Menlo, monospace';
+      g.textAlign = 'left';
+      g.fillText('STAIRWELL KEYHOLE · 11-snooping.js (' + WHO[obs] + ')', sx + 12, sy - 12);
+
+      // Upper-Right inset: Bedroom Seduction (09-seduction.js)
+      var bx = 980, by = 185, bw = 640, bh = 360;
+      g.drawImage(offA, bx, by, bw, bh);
+      g.strokeStyle = '#e87a56';
+      g.lineWidth = 4;
+      g.strokeRect(bx, by, bw, bh);
+      g.fillStyle = 'rgba(12,10,9,0.85)';
+      g.fillRect(bx, by - 38, bw, 38);
+      g.fillStyle = '#ffb08e';
+      g.fillText('UPSTAIRS BEDROOM · 09-seduction.js (Roessler → Belindo)', bx + 12, by - 12);
+
+      // Masonry party wall obstacle between stairwell & bedroom
+      g.fillStyle = '#261c15';
+      g.strokeStyle = '#efe6d3';
+      g.lineWidth = 3;
+      g.fillRect(805, 190, 56, 430);
+      g.strokeRect(805, 190, 56, 430);
+      g.save();
+      g.translate(833, 405);
+      g.rotate(-Math.PI / 2);
+      g.fillStyle = '#cbbfa9';
+      g.font = '700 16px SFMono-Regular, Menlo, monospace';
+      g.textAlign = 'center';
+      g.fillText('POCHÉ PARTY WALL (BLOCKS DIRECT SIGHT)', 0, 5);
+      g.restore();
+
+      // Rotating Oval Bedroom Mirror at (1725, 675)
+      var mx = 1715, my = 690;
+      var radAng = (-ang * Math.PI) / 180;
+      g.save();
+      g.translate(mx, my);
+      g.rotate(radAng);
+      g.fillStyle = aligned ? '#d8f0ff' : '#586674';
+      g.strokeStyle = aligned ? '#ffd27a' : '#b8ad9c';
+      g.lineWidth = 6;
+      g.beginPath();
+      g.ellipse(0, 0, 38, 128, 0, 0, Math.PI * 2);
+      g.fill();
+      g.stroke();
+      // Live horizontally-flipped reflection of 09-seduction.js inside the oval mirror!
+      g.save();
+      g.clip();
+      g.scale(-1, 1);
+      g.drawImage(offA, 420, 180, 1080, 720, -90, -125, 180, 250);
+      g.restore();
+      g.restore();
+
+      g.fillStyle = '#ffd27a';
+      g.font = '700 18px SFMono-Regular, Menlo, monospace';
+      g.textAlign = 'center';
+      g.fillText('WALL MIRROR θ = ' + Math.round(ang) + '°', mx - 20, my + 165);
+
+      // Blocked direct ray (Keyhole -> Party Wall)
+      var eyeX = sx + sw - 18, eyeY = sy + 160;
+      g.save();
+      g.strokeStyle = 'rgba(255, 105, 90, 0.85)';
+      g.lineWidth = 3;
+      g.setLineDash([12, 8]);
+      g.beginPath();
+      g.moveTo(eyeX, eyeY);
+      g.lineTo(805, 390);
+      g.stroke();
+      g.setLineDash([]);
+      g.fillStyle = '#ff695a';
+      g.beginPath();
+      g.arc(805, 390, 9, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+
+      // Specular Mirror Sightline Cone (Bedroom -> Mirror -> Below Doorway Transom -> Keyhole!)
+      var sedSrcX = bx + bw * 0.55, sedSrcY = by + bh * 0.65;
+      g.save();
+      g.strokeStyle = aligned ? '#ffd27a' : 'rgba(255, 210, 122, 0.28)';
+      g.lineWidth = aligned ? 4.5 : 2;
+      if (!aligned) g.setLineDash([8, 8]);
+      g.beginPath();
+      g.moveTo(sedSrcX, sedSrcY);
+      g.lineTo(mx - 14, my);
+      if (aligned) {
+        g.lineTo(eyeX, eyeY + 46);
+      } else {
+        var missY = eyeY + 260 - (ang - 38) * 9;
+        g.lineTo(940, missY);
+      }
+      g.stroke();
+
+      if (aligned) {
+        var gradCone = g.createLinearGradient(mx, my, eyeX, eyeY + 46);
+        gradCone.addColorStop(0, 'rgba(255, 224, 130, 0.30)');
+        gradCone.addColorStop(1, 'rgba(140, 224, 164, 0.18)');
+        g.fillStyle = gradCone;
+        g.beginPath();
+        g.moveTo(mx - 10, my - 45);
+        g.lineTo(mx - 10, my + 45);
+        g.lineTo(eyeX, eyeY + 66);
+        g.lineTo(eyeX, eyeY + 24);
+        g.closePath();
+        g.fill();
+      }
+      g.restore();
+
+      drawHudBanner(
+        g,
+        'REEL III · SCION #4 RÉCITS D’ELLIS ISLAND & #17 99 WAYS · ÉNIGMATIKA NO. 3 PHANTOM TOPOGRAPHY',
+        aligned
+          ? ('Angled Mirror (θ=' + Math.round(ang) + '°) Reflects IX · Seduction Around the Wall to ' + WHO[obs] + '!')
+          : ('Masonry Partition Blocks Sightline (θ=' + Math.round(ang) + '° · Corridor Witness Remains Ignorant)'),
+        aligned ? ('✓ MIRROR WITNESS: know[' + obs + '] += IX') : '✗ 0 CORRIDOR WITNESSES',
+        aligned ? '#8ce0a4' : '#ffb08e'
+      );
+
+      document.getElementById('activeSegmentBadge').textContent = 'Reel III · ' + (aligned ? 'Mirror Witness Active (θ=' + Math.round(ang) + '°)' : 'Blocked Masonry Sightline');
+    }
+
+    /* ── 10. REEL IV: THE FOUR DOORWAYS & CASE D FINALE ── */
+    function renderReel4Frame() {
+      var r4 = state.r4;
+      var act = r4.lockAct >= 0 ? r4.lockAct : (Math.floor(state.t / 8) % 4);
+      var local = r4.lockAct >= 0 ? (state.t % 8) : (state.t - act * 8);
+      var deedT = (local * 0.9) % 5.95;
+
+      var actKey = 'r4:' + act + ':' + r4.saltedSlot + ':' + Math.floor(state.t / 4);
+      if (actKey !== state.curSegKey) {
+        state.curSegKey = actKey;
+        if (state.playing && soundEnabled && ensureAudio()) {
+          var bus = freshBus(0.86);
+          if (bus && KRef.SND) {
+            var t0 = ac.currentTime + 0.04;
+            if (act === 0) {
+              // Boarding house brass doorbell ring + footsteps
+              for (var b = 0; b < 6; b++) KRef.SND.grain(ac, bus, t0 + 0.2 + b * 0.09, { f: 1320 + (b % 2) * 180, d: 0.08, a: 0.14, type: 'triangle' });
+              KRef.SND.say(ac, bus, 'B', t0 + 0.9, 'step', 0.8, 0.3);
+              KRef.SND.say(ac, bus, 'R', t0 + 1.4, 'step', 0.7, -0.2);
+            } else if (act === 1) {
+              if (window.DEEDS.incitement && window.DEEDS.incitement.sound) window.DEEDS.incitement.sound(ac, bus, t0, 'I', 'R', KRef);
+            } else if (act === 2) {
+              if (window.DEEDS.slander && window.DEEDS.slander.sound) window.DEEDS.slander.sound(ac, bus, t0, 'O', 'R', KRef);
+            } else if (act === 3) {
+              // Urgent knocks + doorbell + rising Doppler fire-brigade siren!
+              KRef.SND.thump(ac, bus, t0 + 0.15, 1.1, 48, -0.3);
+              KRef.SND.thump(ac, bus, t0 + 0.42, 1.2, 46, -0.3);
+              for (var r = 0; r < 8; r++) KRef.SND.grain(ac, bus, t0 + 0.8 + r * 0.07, { f: 1480 + (r % 2) * 240, d: 0.06, a: 0.16, type: 'sawtooth' });
+              for (var sr = 0; sr < 18; sr++) {
+                var fSir = 520 + 240 * Math.sin(sr * 0.55);
+                KRef.SND.grain(ac, bus, t0 + 1.1 + sr * 0.14, { f: fSir, glide: 0.18, d: 0.18, a: 0.08, pan: Math.sin(sr * 0.4) * 0.6, type: 'triangle' });
+              }
+            }
+          }
+        }
+      }
+
+      resetCtx(g);
+      g.fillStyle = '#0c0a09';
+      g.fillRect(0, 0, W, H);
+
+      // Underlying PAE-04 1920x1080 procedural deed rig per doorway!
+      if (act === 0) {
+        renderDeedToCtx(offA.getContext('2d'), window.DEEDS.blackmail, deedT, { deed: 'blackmail', A: 'R', V: 'B' }, { body: { R: ['coins'], B: [], I: [], O: [] } }, false, LAY);
+        g.globalAlpha = 0.55;
+        g.drawImage(offA, 0, 0);
+        g.globalAlpha = 1;
+      } else if (act === 1) {
+        renderDeedToCtx(offA.getContext('2d'), window.DEEDS.incitement, deedT, { deed: 'incitement', A: 'I', V: 'R' }, { body: { R: [], B: [], I: [], O: [] } }, false, LAY);
+        renderDeedToCtx(offB.getContext('2d'), window.DEEDS.snooping, deedT, { deed: 'snooping', A: 'B', V: 'O' }, { body: { R: [], B: [], I: [], O: [] } }, false, LAY_B);
+        var morph = 0.5 - 0.5 * Math.cos((local / 8) * Math.PI * 2);
+        g.globalAlpha = 0.72;
+        g.drawImage(offA, 0, 0);
+        g.globalAlpha = 0.58 * morph;
+        g.drawImage(offB, 0, 0);
+        g.globalAlpha = 1;
+      } else if (act === 2) {
+        renderDeedToCtx(offA.getContext('2d'), window.DEEDS.slander, deedT, { deed: 'slander', A: 'O', V: 'R' }, { body: { R: ['blot', 'tag'], B: [], I: [], O: [] } }, false, LAY);
+        g.globalAlpha = 0.52;
+        g.drawImage(offA, 0, 0);
+        g.globalAlpha = 1;
+      } else {
+        renderDeedToCtx(offA.getContext('2d'), window.DEEDS.strangling, deedT, { deed: 'strangling', A: 'B', V: 'I' }, { body: { R: [], B: [], I: ['cinched'], O: [] } }, false, LAY);
+        g.globalAlpha = 0.48;
+        g.drawImage(offA, 0, 0);
+        g.globalAlpha = 1;
+      }
+
+      // Identical Recurring Threshold / Arched Doorway Geometry (x = 760..1160) across all 4 fades!
+      var shakeX = act === 3 ? Math.sin(state.t * 42) * 5 * Math.max(0, Math.sin(local * 2.5)) : 0;
+      g.save();
+      g.translate(shakeX, 0);
+      g.strokeStyle = act === 3 ? '#ff6f52' : '#efe3c5';
+      g.lineWidth = 6;
+      g.beginPath();
+      g.moveTo(740, 940);
+      g.lineTo(740, 390);
+      g.arc(960, 390, 220, Math.PI, 0);
+      g.lineTo(1180, 940);
+      g.stroke();
+
+      // Inner door panel + brass bell pull
+      var doorOpen = act === 0 ? 0.18 : (act === 1 ? 0.42 : (act === 2 ? 0.28 : 0.06));
+      g.fillStyle = 'rgba(20, 16, 13, 0.82)';
+      g.fillRect(760, 390, 400 * (1 - doorOpen), 548);
+      g.strokeStyle = 'rgba(239, 227, 197, 0.55)';
+      g.lineWidth = 3;
+      g.strokeRect(760, 390, 400 * (1 - doorOpen), 548);
+
+      // Oscillating doorbell
+      var bellSwing = Math.sin(state.t * (act === 3 ? 28 : 14)) * (act === 0 || act === 3 ? 0.35 : 0.05);
+      g.save();
+      g.translate(1235, 455);
+      g.rotate(bellSwing);
+      g.fillStyle = '#e0ac48';
+      g.beginPath();
+      g.arc(0, 0, 24, Math.PI, 0);
+      g.lineTo(30, 32);
+      g.lineTo(-30, 32);
+      g.closePath();
+      g.fill();
+      g.restore();
+
+      if (act === 0 || act === 3) {
+        for (var ring = 1; ring <= 3; ring++) {
+          var rr = ((state.t * 90 + ring * 28) % 95);
+          g.strokeStyle = 'rgba(255, 200, 110, ' + (1 - rr / 95) * 0.7 + ')';
+          g.lineWidth = 2.5;
+          g.beginPath();
+          g.arc(1235, 465, 24 + rr, -0.9, 0.9);
+          g.stroke();
+        }
+      }
+      g.restore();
+
+      // Act-specific foreground cinema elements
+      if (act === 2) {
+        // Case D Interactive Plastic-Covered Copybook Overlay!
+        var salted = r4.saltedSlot;
+        var baseFilm = '1542444230416';
+        var runAuth = runChronologySafe(baseFilm, [0, 1, 2, 11, 3, 4, 5, 6, 7, 8, 9, 10], { stagedSuicideKnifing: true, saltedIndexSlot: null });
+        var runSalt = runChronologySafe(baseFilm, [0, 1, 2, 11, 3, 4, 5, 6, 7, 8, 9, 10], { stagedSuicideKnifing: true, saltedIndexSlot: salted < 0 ? null : salted });
+        var polAuth = runAuth.ledger.policies ? runAuth.ledger.policies.widowLifeStaticStatus : 'VOID';
+        var polSalt = runSalt.ledger.policies ? runSalt.ledger.policies.widowLifeStaticStatus : 'PAYS';
+
+        g.fillStyle = 'rgba(244, 236, 218, 0.94)';
+        g.fillRect(560, 210, 800, 660);
+        g.strokeStyle = '#a3321f';
+        g.lineWidth = 4;
+        g.strokeRect(560, 210, 800, 660);
+
+        g.fillStyle = '#1b1714';
+        g.textAlign = 'center';
+        g.font = '700 28px Georgia, serif';
+        g.fillText('PLASTIC-COVERED COPYBOOK · CASE D COMPLICITY AUDIT', 960, 262);
+
+        for (var d = 0; d < 12; d++) {
+          var col = d < 6 ? 0 : 1, row = d % 6;
+          var cx = 600 + col * 380, cy = 315 + row * 72;
+          var isSalted = d === salted;
+          g.fillStyle = isSalted ? 'rgba(184, 50, 36, 0.22)' : 'rgba(255,255,255,0.65)';
+          g.fillRect(cx, cy, 340, 56);
+          g.strokeStyle = isSalted ? '#b83224' : 'rgba(27,23,20,0.25)';
+          g.lineWidth = isSalted ? 3 : 1.5;
+          g.strokeRect(cx, cy, 340, 56);
+
+          g.textAlign = 'left';
+          g.fillStyle = isSalted ? '#9e2115' : '#1b1714';
+          g.font = (isSalted ? '700 ' : '600 ') + '18px SFMono-Regular, Menlo, monospace';
+          g.fillText(ROMAN[d] + ' · ' + DEED_NAMES[d].slice(0, 18), cx + 14, cy + 34);
+          if (isSalted) {
+            g.strokeStyle = '#9e2115';
+            g.lineWidth = 3;
+            g.beginPath();
+            g.moveTo(cx + 10, cy + 28);
+            g.lineTo(cx + 330, cy + 28);
+            g.stroke();
+          }
+        }
+
+        g.fillStyle = '#1b1714';
+        g.textAlign = 'center';
+        g.font = '700 22px SFMono-Regular, Menlo, monospace';
+        g.fillText(
+          'AUTHENTIC POLICY: ' + polAuth + '   →   READER CASE D VERDICT: ' + polSalt +
+          (polAuth !== polSalt ? ' (20M FRANCS FLIPPED!)' : ''),
+          960, 818
+        );
+      } else if (act === 3) {
+        // Rotating crimson & amber fire-brigade emergency beams sweeping Waldemar's study!
+        var sweep = Math.sin(state.t * 4.2);
+        var beamGrad = g.createLinearGradient(0, 0, W, H);
+        beamGrad.addColorStop(0, 'rgba(235, 45, 30, ' + (0.26 + 0.2 * Math.max(0, sweep)) + ')');
+        beamGrad.addColorStop(0.5, 'rgba(255, 160, 40, 0.14)');
+        beamGrad.addColorStop(1, 'rgba(220, 30, 20, ' + (0.26 + 0.2 * Math.max(0, -sweep)) + ')');
+        g.fillStyle = beamGrad;
+        g.fillRect(0, 0, W, H);
+
+        for (var em = 0; em < 110; em++) {
+          var life = (state.t * 0.55 + KRef.hash(em * 2.3)) % 1;
+          g.fillStyle = 'rgba(255,' + ((120 + KRef.hash(em) * 100) | 0) + ',45,' + (1 - life) + ')';
+          g.fillRect(KRef.hash(em * 4.1) * W + Math.sin(state.t * 3 + em) * 20, H - life * 820, 5, 5);
+        }
+      }
+
+      var titles = [
+        'Doorway I · Insurer Skiller Rings at Widow Roessler’s Burned Boarding House',
+        'Doorway II · Analyst Waldemar Morphs into the Threshold Visitor (Detective = Suspect)',
+        'Doorway III · Rival Programmer Salts the Copybook · Le Lionnais Case D (Reader = Culprit)',
+        'Doorway IV · Waldemar’s Own Doorbell Rings as Fire-Brigade Sirens Approach'
+      ];
+      drawHudBanner(
+        g,
+        'REEL IV · SCION #8 MONSIEUR RIPOIS & #19 BANG BANG · THRESHOLD FADE ' + (act + 1) + ' OF 4',
+        titles[act],
+        act === 3 ? '🔥 SECOND HOUSE IGNITES' : 'DISSOLVING DOORWAY',
+        act === 3 ? '#ff7b6b' : '#ffb08e'
+      );
+
+      document.getElementById('activeSegmentBadge').textContent = 'Reel IV · ' + titles[act];
+    }
+
+    /* ── 11. SIDEBAR METADATA & CAST MARKS UPDATER ── */
+    function updateMetaBadge(title, bodyHtml, bodyMarks) {
+      var tEl = document.getElementById('scionBadgeTitle');
+      var bEl = document.getElementById('scionBadgeBody');
+      if (tEl) tEl.textContent = title;
+      if (bEl) bEl.textContent = bodyHtml;
+
+      var strip = document.getElementById('castMarksStrip');
+      if (!strip) return;
+      var marks = bodyMarks || { R: [], B: [], I: [], O: [] };
+      strip.innerHTML = IDS.map(function (id) {
+        var m = marks[id] || [];
+        return '<div style="padding:4px 6px;background:var(--surface);border:1px solid var(--rule);">' +
+          '<span style="display:inline-block;width:8px;height:8px;background:' + COL[id] + ';margin-right:4px;"></span>' +
+          '<b>' + SHORT[id] + '</b>: <span style="color:var(--muted);">' + (m.length ? m.join(', ') : 'unmarked') + '</span></div>';
+      }).join('');
+    }
+
+    /* ── 12. CONTROLS & EVENT WIRING ── */
+    function setReel(reelId) {
+      state.reel = reelId;
+      state.t = 0;
+      state.curSegKey = '';
+      if (reelId === 'reel1') state.dur = state.r1.segs.reduce(function (s, x) { return s + x.dur; }, 0) || 60;
+      else if (reelId === 'reel2') state.dur = 36;
+      else if (reelId === 'reel3') state.dur = 24;
+      else state.dur = 32;
+
+      document.querySelectorAll('.reel-tab').forEach(function (tab) {
+        var on = tab.getAttribute('data-reel') === reelId;
+        tab.classList.toggle('active', on);
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      ['reel1', 'reel2', 'reel3', 'reel4'].forEach(function (r) {
+        var pane = document.getElementById('pane_' + r);
+        if (pane) pane.style.display = r === reelId ? 'block' : 'none';
+      });
+    }
+
+    function populateReel2Selects() {
+      var dA = document.getElementById('r2DeedA'), dB = document.getElementById('r2DeedB');
+      var pA = document.getElementById('r2PairA'), pB = document.getElementById('r2PairB');
+      if (!dA || !dB || !pA || !pB) return;
+      var dHtml = DEED_NAMES.map(function (nm, idx) {
+        return '<option value="' + idx + '">' + ROMAN[idx] + ' · ' + nm + '</option>';
+      }).join('');
+      var pHtml = PAIRS.map(function (pr, idx) {
+        return '<option value="' + idx + '">' + SHORT[pr[0]] + ' (' + pr[0] + ') → ' + SHORT[pr[1]] + ' (' + pr[1] + ')</option>';
+      }).join('');
+      dA.innerHTML = dHtml; dB.innerHTML = dHtml;
+      pA.innerHTML = pHtml; pB.innerHTML = pHtml;
+      syncReel2Controls();
+
+      [dA, dB, pA, pB].forEach(function (el) {
+        el.addEventListener('change', function () {
+          state.r2.deedA = Number(dA.value);
+          state.r2.deedB = Number(dB.value);
+          state.r2.pairA = Number(pA.value);
+          state.r2.pairB = Number(pB.value);
+          state.curSegKey = '';
+        });
+      });
+    }
+
+    function syncReel2Controls() {
+      var dA = document.getElementById('r2DeedA'), dB = document.getElementById('r2DeedB');
+      var pA = document.getElementById('r2PairA'), pB = document.getElementById('r2PairB');
+      if (dA) dA.value = String(state.r2.deedA);
+      if (dB) dB.value = String(state.r2.deedB);
+      if (pA) pA.value = String(state.r2.pairA);
+      if (pB) pB.value = String(state.r2.pairB);
+      document.querySelectorAll('[data-r2-ch]').forEach(function (b) {
+        b.classList.toggle('active', Number(b.getAttribute('data-r2-ch')) === state.r2.chapter);
+      });
+    }
+
+    function startWithSound() {
+      soundEnabled = ensureAudio();
+      updateSoundBtn();
+      state.playing = true;
+      state.curSegKey = '';
+      document.getElementById('playPauseBtn').textContent = '⏸ PAUSE';
+      document.getElementById('tapOverlay').classList.add('hidden');
+    }
+
+    document.getElementById('tapOverlay').addEventListener('click', startWithSound);
+    document.getElementById('tapOverlay').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startWithSound(); }
+    });
+
+    document.getElementById('playPauseBtn').addEventListener('click', function () {
+      document.getElementById('tapOverlay').classList.add('hidden');
+      state.playing = !state.playing;
+      document.getElementById('playPauseBtn').textContent = state.playing ? '⏸ PAUSE' : '▶ PLAY';
+      if (!state.playing) freshBus(0);
+      else state.curSegKey = '';
+    });
+
+    document.getElementById('restartBtn').addEventListener('click', function () {
+      state.t = 0;
+      state.curSegKey = '';
+    });
+
+    document.getElementById('prevBeatBtn').addEventListener('click', function () {
+      if (state.reel === 'reel1') {
+        var cur = segAtReel1(state.t);
+        var idx = Math.max(0, state.r1.segs.indexOf(cur) - 1);
+        state.t = state.r1.segs[idx].t0;
+      } else {
+        state.t = Math.max(0, state.t - 8);
+      }
+      state.curSegKey = '';
+    });
+
+    document.getElementById('nextBeatBtn').addEventListener('click', function () {
+      if (state.reel === 'reel1') {
+        var cur = segAtReel1(state.t);
+        var idx = Math.min(state.r1.segs.length - 1, state.r1.segs.indexOf(cur) + 1);
+        state.t = state.r1.segs[idx].t0;
+      } else {
+        state.t = (state.t + 8) % state.dur;
+      }
+      state.curSegKey = '';
+    });
+
+    document.getElementById('soundBtn').addEventListener('click', function () {
+      if (!soundEnabled) {
+        soundEnabled = ensureAudio();
+        state.curSegKey = '';
+      } else {
+        soundEnabled = false;
+        if (segBus) { try { segBus.disconnect(); } catch (e) {} }
+      }
+      updateSoundBtn();
+    });
+
+    document.getElementById('leversBtn').addEventListener('click', function () {
+      state.useLevers = !state.useLevers;
+      var btn = document.getElementById('leversBtn');
+      btn.textContent = 'LEVERS: ' + (state.useLevers ? 'ON' : 'OFF');
+      btn.classList.toggle('active', state.useLevers);
+      btn.setAttribute('aria-pressed', state.useLevers ? 'true' : 'false');
+    });
+
+    document.getElementById('fullscreenBtn').addEventListener('click', function () {
+      var vp = document.getElementById('stageViewport');
+      if (!document.fullscreenElement && vp.requestFullscreen) {
+        vp.requestFullscreen().catch(function () {});
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen().catch(function () {});
+      }
+    });
+
+    document.getElementById('reelScrubber').addEventListener('input', function (e) {
+      state.t = (Number(e.target.value) / 1000) * state.dur;
+      state.curSegKey = '';
+    });
+
+    document.querySelectorAll('.reel-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        setReel(tab.getAttribute('data-reel'));
+      });
+    });
+
+    // Reel I preset & pace handlers
+    document.querySelectorAll('[data-r1-cut]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-r1-cut');
+        var p = REEL1_PRESETS[key];
+        if (!p) return;
+        state.r1.cut = key;
+        state.r1.n = p.n;
+        state.r1.order = p.order.slice();
+        state.r1.stagedSuicide = p.stagedSuicide;
+        state.r1.abSplit = p.abSplit;
+        document.querySelectorAll('[data-r1-cut]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        buildReel1();
+        if (key === 'absplit') seekToStep(6);
+        else if (key === 'suicide') seekToStep(3);
+        else state.t = 0;
+      });
+    });
+
+    document.querySelectorAll('[data-r1-pace]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.r1.pace = btn.getAttribute('data-r1-pace');
+        document.querySelectorAll('[data-r1-pace]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        buildReel1();
+      });
+    });
+
+    document.getElementById('r1CueBugBtn').addEventListener('click', function () {
+      seekToStep(6);
+    });
+
+    document.getElementById('r1SuicideRuleBtn').addEventListener('click', function () {
+      state.r1.stagedSuicide = !state.r1.stagedSuicide;
+      buildReel1();
+    });
+
+    // Reel II handlers
+    document.querySelectorAll('[data-r2-ch]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = Number(btn.getAttribute('data-r2-ch'));
+        state.r2.chapter = idx;
+        var ch = REEL2_CHAPTERS[idx];
+        state.r2.deedA = ch.deedA; state.r2.pairA = ch.pairA;
+        state.r2.deedB = ch.deedB; state.r2.pairB = ch.pairB;
+        state.t = idx * 9;
+        state.curSegKey = '';
+        syncReel2Controls();
+      });
+    });
+
+    document.getElementById('r2AlphaSlider').addEventListener('input', function (e) {
+      state.r2.autoAlpha = false;
+      state.r2.manualAlpha = Number(e.target.value) / 100;
+      document.getElementById('r2AutoBtn').classList.remove('active');
+      document.getElementById('r2AutoBtn').textContent = 'Auto-Breathe Dissolve: OFF';
+    });
+
+    document.getElementById('r2AutoBtn').addEventListener('click', function () {
+      state.r2.autoAlpha = !state.r2.autoAlpha;
+      var btn = document.getElementById('r2AutoBtn');
+      btn.classList.toggle('active', state.r2.autoAlpha);
+      btn.textContent = 'Auto-Breathe Dissolve: ' + (state.r2.autoAlpha ? 'ON' : 'OFF');
+    });
+
+    document.getElementById('r2Hold50Btn').addEventListener('click', function () {
+      state.r2.autoAlpha = false;
+      state.r2.manualAlpha = 0.5;
+      document.getElementById('r2AlphaSlider').value = '50';
+      document.getElementById('r2AutoBtn').classList.remove('active');
+      document.getElementById('r2AutoBtn').textContent = 'Auto-Breathe Dissolve: OFF';
+    });
+
+    // Reel III handlers
+    document.querySelectorAll('[data-r3-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.r3.mode = btn.getAttribute('data-r3-mode');
+        document.querySelectorAll('[data-r3-mode]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        if (state.r3.mode === 'blocked') state.r3.angle = 8;
+        else if (state.r3.mode === 'mirror') state.r3.angle = 38;
+        document.getElementById('r3AngleSlider').value = String(state.r3.angle);
+        document.getElementById('r3AngleReadout').textContent = state.r3.angle + '°';
+        state.curSegKey = '';
+      });
+    });
+
+    document.getElementById('r3AngleSlider').addEventListener('input', function (e) {
+      state.r3.mode = 'mirror';
+      state.r3.angle = Number(e.target.value);
+      var ok = Math.abs(state.r3.angle - 38) <= 9;
+      document.getElementById('r3AngleReadout').textContent = state.r3.angle + '° ' + (ok ? '(Specular Lock!)' : '(Misses Keyhole)');
+    });
+
+    document.querySelectorAll('[data-r3-obs]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.r3.observer = btn.getAttribute('data-r3-obs');
+        document.querySelectorAll('[data-r3-obs]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        state.curSegKey = '';
+      });
+    });
+
+    // Reel IV handlers
+    document.querySelectorAll('[data-r4-act]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var a = Number(btn.getAttribute('data-r4-act'));
+        state.r4.lockAct = a;
+        if (a >= 0) state.t = a * 8;
+        document.querySelectorAll('[data-r4-act]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        state.curSegKey = '';
+      });
+    });
+
+    document.getElementById('r4SaltSelect').addEventListener('change', function (e) {
+      state.r4.saltedSlot = Number(e.target.value);
+      state.r4.lockAct = 2;
+      state.t = 16;
+      state.curSegKey = '';
+    });
+
+    /* ── 13. URL HASH DEEP-LINKING & MAIN 60FPS LOOP ── */
+    function formatClock(sec) {
+      var m = Math.floor(sec / 60);
+      var s = sec - m * 60;
+      return String(m).padStart(2, '0') + ':' + s.toFixed(1).padStart(4, '0');
+    }
+
+    function applyInitialHash() {
+      var h = (location.hash || '').toLowerCase();
+      if (h.indexOf('reel-2') !== -1 || h.indexOf('reel2') !== -1) setReel('reel2');
+      else if (h.indexOf('reel-3') !== -1 || h.indexOf('reel3') !== -1) setReel('reel3');
+      else if (h.indexOf('reel-4') !== -1 || h.indexOf('reel4') !== -1) setReel('reel4');
+      else setReel('reel1');
+    }
+    window.addEventListener('hashchange', applyInitialHash);
+
+    function frame(now) {
+      var dt = Math.min(0.08, (now - state.lastNow) / 1000);
+      state.lastNow = now;
+
+      if (state.playing) {
+        state.t += dt;
+        if (state.t >= state.dur) state.t = 0;
+      }
+
+      if (state.reel === 'reel1') renderReel1Frame();
+      else if (state.reel === 'reel2') renderReel2Frame();
+      else if (state.reel === 'reel3') renderReel3Frame();
+      else renderReel4Frame();
+
+      var scrub = document.getElementById('reelScrubber');
+      if (scrub && state.dur > 0) scrub.value = String(Math.round((state.t / state.dur) * 1000));
+      var tc = document.getElementById('timecodeReadout');
+      if (tc) tc.textContent = formatClock(state.t) + ' / ' + formatClock(state.dur);
+
+      requestAnimationFrame(frame);
+    }
+
+    populateReel2Selects();
+    buildReel1();
+    applyInitialHash();
+    // Auto-run silent visual animation immediately so viewer sees moving 1920x1080 animation even before clicking for sound!
+    state.playing = true;
+    document.getElementById('playPauseBtn').textContent = '⏸ PAUSE';
+    requestAnimationFrame(frame);
+  })();
+  </script>
+</body>
+</html>

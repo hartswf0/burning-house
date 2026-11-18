@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Actuarial &amp; Combinatorial Sieve Analysis (PAE-04: The Burning of the Abominable House) — burning-house</title>
+  <meta name="description" content="Primary Wave 1–4 specialist audit note (dh2027-abominable-house/working/policy.md)." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Specialist Audits &amp; Wave Logs</div>
+        <div class="rail-stats">
+          <span>6,551 words</span>
+          <span>· ~28 min read</span>
+          <span>· 24 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#1-corpus-pin-cast-index-bijection-and-forensic-implementation-notes">1. Corpus Pin, Cast-Index Bijection, and Forensic Implementation Notes</a></li>
+<li class="toc-item lvl-3"><a href="#11-pinned-local-file-hashes-sha-256">1.1 Pinned Local File Hashes (SHA-256)</a></li>
+<li class="toc-item lvl-3"><a href="#12-cast-order-ordered-pair-bijection-policieshtml-vs-ledgerjs-film-bank">1.2 Cast-Order &amp; Ordered-Pair Bijection (policies.html vs. ledger.js / Film Bank)</a></li>
+<li class="toc-item lvl-3"><a href="#13-two-forensic-implementation-findings-in-policieshtml">1.3 Two Forensic Implementation Findings in policies.html</a></li>
+<li class="toc-item lvl-2"><a href="#2-named-presets-sequential-sieve-f-1-q-0">2. Named Presets &amp; Sequential Sieve (f = 1, q = 0)</a></li>
+<li class="toc-item lvl-3"><a href="#21-all-named-presets-across-all-four-policies">2.1 All Named Presets Across All Four Policies</a></li>
+<li class="toc-item lvl-3"><a href="#22-sequential-5-rule-sieve-progression-numbershtml-order">2.2 Sequential 5-Rule Sieve Progression (numbers.html Order)</a></li>
+<li class="toc-item lvl-2"><a href="#3-complete-1-rule-ablations-w08-all-25-32-film-subsets">3. Complete 1-Rule Ablations (w[0..8]) &amp; All 25 = 32 FILM Subsets</a></li>
+<li class="toc-item lvl-3"><a href="#31-leave-one-in-ablations-from-baseline-wi-0-all-other-wj-1">3.1 Leave-One-In Ablations from Baseline (w[i] = 0, all other wj = 1)</a></li>
+<li class="toc-item lvl-3"><a href="#32-single-rule-toggle-ablations-around-film-wi-1---filmi-leave-one-out-f">3.2 Single-Rule Toggle Ablations Around FILM (w[i] = 1 - FILM[i]) &amp; Leave-One-Out from all 0s</a></li>
+<li class="toc-item lvl-3"><a href="#33-complete-enumeration-of-all-25-32-binary-subsets-of-film-w0-w1-w5-w7">3.3 Complete Enumeration of All 25 = 32 Binary Subsets of FILM ({w[0], w[1], w[5], w[7], w[8]})</a></li>
+<li class="toc-item lvl-2"><a href="#4-clique-factorization-exact-cancellation-proof-and-coupling-breaks">4. Clique Factorization, Exact Cancellation Proof, and Coupling Breaks</a></li>
+<li class="toc-item lvl-3"><a href="#41-proof-of-independent-clique-cancellation-117-1452-125">4.1 Proof of Independent Clique Cancellation (117, 1,452, 12^5)</a></li>
+<li class="toc-item lvl-3"><a href="#42-exact-coupling-break-counterexamples-inside-policieshtml">4.2 Exact Coupling-Break Counterexamples Inside policies.html</a></li>
+<li class="toc-item lvl-2"><a href="#5-proof-of-the-waldemar-rule-5-w8-non-monotonic-sign-flip">5. Proof of the Waldemar Rule 5 (w[8]) Non-Monotonic Sign-Flip</a></li>
+<li class="toc-item lvl-3"><a href="#algebraic-mechanism-inclusionexclusion-vs-asymmetric-victim-collision">Algebraic Mechanism (Inclusion–Exclusion vs. Asymmetric Victim Collision)</a></li>
+<li class="toc-item lvl-2"><a href="#6-exact-closed-form-sensitivity-formulas-f-q-ars04">6. Exact Closed-Form Sensitivity Formulas (f, q, ars[0..4])</a></li>
+<li class="toc-item lvl-3"><a href="#fatality-sensitivity-sweep-q-0">Fatality Sensitivity Sweep (q = 0)</a></li>
+<li class="toc-item lvl-2"><a href="#7-cross-sieve-comparison-non-commuting-denominators-film-vs-ledger-ok">7. Cross-Sieve Comparison: Non-Commuting Denominators (FILM vs. LEDGER_OK)</a></li>
+<li class="toc-item lvl-3"><a href="#71-closed-form-algebraic-proof-of-3316025558016-numbershtml">7.1 Closed-Form Algebraic Proof of 3,316,025,558,016 (numbers.html)</a></li>
+<li class="toc-item lvl-3"><a href="#72-exact-venn-partition-opposite-sign-payout-shift-across-sieves">7.2 Exact Venn Partition &amp; Opposite-Sign Payout Shift Across Sieves</a></li>
+<li class="toc-item lvl-2"><a href="#8-mutation-operator-invert-goal-skillers-actuarial-incentive-competing-e">8. Mutation Operator invert_goal: Skiller’s Actuarial Incentive &amp; Competing Explanation</a></li>
+<li class="toc-item lvl-3"><a href="#81-quantifying-insurer-liability-the-skiller-noise-paradox">8.1 Quantifying Insurer Liability &amp; the Skiller Noise Paradox</a></li>
+<li class="toc-item lvl-3"><a href="#82-strongest-competing-explanation-discriminating-check">8.2 Strongest Competing Explanation &amp; Discriminating Check</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Specialist Audits &amp; Wave Logs · dh2027-abominable-house/working/policy.md</div>
+        <h1 class="doc-title">Actuarial &amp; Combinatorial Sieve Analysis (PAE-04: The Burning of the Abominable House)</h1>
+        <p class="doc-subtitle">Primary Wave 1–4 specialist audit note (dh2027-abominable-house/working/policy.md).</p>
+        <div class="doc-byline">
+          <span>6,551 words · ~28 min read · 24 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/working/policy.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/working/policy.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="actuarial-combinatorial-sieve-analysis-pae-04-the-burning-of-the-abomina">Actuarial &amp; Combinatorial Sieve Analysis (<code>PAE-04</code>: <em>The Burning of the Abominable House</em>)</h1>
+<p><strong>Specialist:</strong> <code>policy-sieve</code> (Wave 1 Actuarial &amp; Combinatorial Sieve Analyst)<br />
+<strong>Companion Machine-Readable Dataset:</strong> <code>/Users/gaia/burning house/dh2027-abominable-house/working/policy-ablations.json</code><br />
+<strong>Runtime Verified:</strong> Node <code>v23.6.0</code> (exact <code>BigInt</code> rational arithmetic + dynamic programming cross-checked against native VM execution of <code>policies.html</code> and <code>ledger.js</code>; zero floating-point discrepancies <span class="md-math">&gt; 10<sup>-12</sup></span> on probabilities).</p>
+<hr />
+<h2 id="1-corpus-pin-cast-index-bijection-and-forensic-implementation-notes">1. Corpus Pin, Cast-Index Bijection, and Forensic Implementation Notes<a class="h-anchor" href="#1-corpus-pin-cast-index-bijection-and-forensic-implementation-notes" aria-label="Link to section">#</a></h2>
+<h3 id="11-pinned-local-file-hashes-sha-256">1.1 Pinned Local File Hashes (<code>SHA-256</code>)<a class="h-anchor" href="#11-pinned-local-file-hashes-sha-256" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">SHA-256</th>
+<th style="text-align: left;">Role in Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>paeleo/abominable-house/live/policies.html</code></td>
+<td style="text-align: left;"><code>9f0cbd3960c7fcd544884c256e0c81cadc2d8332d240ea9351b081dc59910ee9</code></td>
+<td style="text-align: left;">4-group factored policy counter (<code>//CORE</code>), 9 rule weights <code>w[0..8]</code>, <code>FILM</code> &amp; <code>WIDE</code> presets, 4 policies <code>payouts[0..3]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>paeleo/abominable-house/live/ledger.js</code></td>
+<td style="text-align: left;"><code>af09d91bf71d124468d0f732f267854232a0341244f793d3f3bcdf66d07ade31</code></td>
+<td style="text-align: left;">Sequential 12-deed physical, room/light/trace, mortality, and restraint (<code>impossible</code>) state machine</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>paeleo/abominable-house/live/numbers.html</code></td>
+<td style="text-align: left;"><code>61c93c6b77322fb989c6d17767bcad7d7cf37b983c3c6253aecef5238ecb762e</code></td>
+<td style="text-align: left;">Sequential 5-rule sieve (<code>D.rules</code>) and <code>LEDGER</code> consistency summary (<code>3,316,025,558,016</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>paeleo/abominable-house/live/story.js</code></td>
+<td style="text-align: left;"><code>e340c0bbc83579baa632503fa0fb746122b920546ff59cbf8a9a94b9a4edc842</code></td>
+<td style="text-align: left;">Soft believability scorer (<code>STORY.score</code>) cross-checked on named Film Bank exhibits</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>paeleo/abominable-house/whole-house.html</code></td>
+<td style="text-align: left;"><code>cfdcf0fc0a0e9afe0cb7d24fcb2ae27c0fb58f1716669032c394902ce0d44ae7</code></td>
+<td style="text-align: left;">Project-wide architecture &amp; side-by-side rule-set inventory</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12-cast-order-ordered-pair-bijection-policieshtml-vs-ledgerjs-film-bank">1.2 Cast-Order &amp; Ordered-Pair Bijection (<code>policies.html</code> vs. <code>ledger.js</code> / Film Bank)<a class="h-anchor" href="#12-cast-order-ordered-pair-bijection-policieshtml-vs-ledgerjs-film-bank" aria-label="Link to section">#</a></h3>
+<p><code>policies.html</code> orders the four tenants <code>TS = ['R','O','I','B']</code> (<code>0: Widow Roessler, 1: Ogiva, 2: Inigo, 3: Belindo Kid</code>), whereas <code>ledger.js</code>, <code>film.html</code>, <code>player.html</code>, and <code>array.html</code> order them <code>IDS = ['R','B','I','O']</code>. Consequently, base-12 Film Bank digits and <code>policies.html</code> pair indices differ by a non-trivial permutation (only <code>RI = 1</code>, <code>IR = 6</code>, and <code>IO</code> / <code>IB</code> swap):</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Ordered Pair (<code>A -&gt; V</code>)</th>
+<th style="text-align: center;">Code</th>
+<th style="text-align: center;">Film/Deed Bank Digit (<code>ledger.js</code> <code>0..11</code> / base-12)</th>
+<th style="text-align: center;"><code>policies.html</code> Pair Index (<code>0..11</code>)</th>
+<th style="text-align: left;">Contractual Role in <code>policies.html</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Roessler <span class="md-math"> → </span> Belindo</td>
+<td style="text-align: center;"><code>RB</code></td>
+<td style="text-align: center;"><code>0</code> (<code>0</code>)</td>
+<td style="text-align: center;"><code>2</code> (<code>WB</code>)</td>
+<td style="text-align: left;">Voids Belindo Tour (<code>INC</code>; plus <code>SLA</code>, <code>BLK</code>, <code>DRG</code> if <code>broad=true</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Roessler <span class="md-math"> → </span> Inigo</td>
+<td style="text-align: center;"><code>RI</code></td>
+<td style="text-align: center;"><code>1</code> (<code>1</code>)</td>
+<td style="text-align: center;"><code>1</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">Roessler <span class="md-math"> → </span> Ogiva</td>
+<td style="text-align: center;"><code>RO</code></td>
+<td style="text-align: center;"><code>2</code> (<code>2</code>)</td>
+<td style="text-align: center;"><code>0</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">Belindo <span class="md-math"> → </span> Roessler</td>
+<td style="text-align: center;"><code>BR</code></td>
+<td style="text-align: center;"><code>3</code> (<code>3</code>)</td>
+<td style="text-align: center;"><code>9</code></td>
+<td style="text-align: left;">Excluded at <code>KNF</code> by <code>w[7]=0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Belindo <span class="md-math"> → </span> Inigo</td>
+<td style="text-align: center;"><code>BI</code></td>
+<td style="text-align: center;"><code>4</code> (<code>4</code>)</td>
+<td style="text-align: center;"><code>11</code></td>
+<td style="text-align: left;">Excluded at <code>KNF</code> by <code>w[7]=0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Belindo <span class="md-math"> → </span> Ogiva</td>
+<td style="text-align: center;"><code>BO</code></td>
+<td style="text-align: center;"><code>5</code> (<code>5</code>)</td>
+<td style="text-align: center;"><code>10</code></td>
+<td style="text-align: left;">Excluded at <code>KNF</code> by <code>w[7]=0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Inigo <span class="md-math"> → </span> Roessler</td>
+<td style="text-align: center;"><code>IR</code></td>
+<td style="text-align: center;"><code>6</code> (<code>6</code>)</td>
+<td style="text-align: center;"><code>6</code></td>
+<td style="text-align: left;">Non-voiding Deed <code>IV</code> substitute in <code>3397918153736</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Inigo <span class="md-math"> → </span> Belindo</td>
+<td style="text-align: center;"><code>IB</code></td>
+<td style="text-align: center;"><code>7</code> (<code>7</code>)</td>
+<td style="text-align: center;"><code>8</code></td>
+<td style="text-align: left;">Excluded at <code>STR</code> by <code>w[0]=0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Inigo <span class="md-math"> → </span> Ogiva</td>
+<td style="text-align: center;"><code>IO</code></td>
+<td style="text-align: center;"><code>8</code> (<code>8</code>)</td>
+<td style="text-align: center;"><code>7</code></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ogiva <span class="md-math"> → </span> Roessler</td>
+<td style="text-align: center;"><code>OR</code></td>
+<td style="text-align: center;"><code>9</code> (<code>9</code>)</td>
+<td style="text-align: center;"><code>3</code> (<code>OW</code>)</td>
+<td style="text-align: left;"><strong>Voids Widow Life</strong> (<code>KNF</code> or <code>STR</code>, scaled by fatality <code>f</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ogiva <span class="md-math"> → </span> Belindo</td>
+<td style="text-align: center;"><code>OB</code></td>
+<td style="text-align: center;"><code>10</code> (<code>A</code>)</td>
+<td style="text-align: center;"><code>5</code></td>
+<td style="text-align: left;">Excluded at <code>STR</code> by <code>w[0]=0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ogiva <span class="md-math"> → </span> Inigo</td>
+<td style="text-align: center;"><code>OI</code></td>
+<td style="text-align: center;"><code>11</code> (<code>B</code>)</td>
+<td style="text-align: center;"><code>4</code></td>
+<td style="text-align: left;">Deed <code>IX</code> tie-breaking edit in <code>1541585260625</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="13-two-forensic-implementation-findings-in-policieshtml">1.3 Two Forensic Implementation Findings in <code>policies.html</code><a class="h-anchor" href="#13-two-forensic-implementation-findings-in-policieshtml" aria-label="Link to section">#</a></h3>
+<ol>
+<li><strong>Stateful Arson-Prior Mutation Across UI Preset Buttons (<code>75.0%</code> vs. <code>80.0%</code>):</strong>
+   - On initial page load (<code>policies.html</code> line 252), state initializes to <code>st = { w: [0,0,1,1,1,0,1,0,0], f: 1, ars: [1,1,1,1,1], q: 0, broad: false }</code>, giving <strong>five</strong> equal arsonist weights (including Skiller <code>ars[4] = 1</code>), so Inigo Fire (<code>[0]</code>) and Ogiva Wigs (<code>[2]</code>) each display <strong><code>4/5 = 80.0%</code></strong>.
+   - Clicking <code>#preBase</code> (<em>&ldquo;No rules (baseline)&rdquo;</em>, line 273) sets <code>st.w = [1..1]</code> <strong>and</strong> mutates <code>st.ars = [1,1,1,1,0]</code> (zeroing Skiller&rsquo;s arson weight), so Fire and Wigs drop to <strong><code>3/4 = 75.0%</code></strong>.
+   - Clicking <code>#preNarr</code> (<em>&ldquo;The film&rsquo;s five rules&rdquo;</em>, line 271) or <code>#preWide</code> (<em>&ldquo;The story&rsquo;s wider rules&rdquo;</em>, line 272) thereafter mutates <strong>only</strong> <code>st.w</code>, retaining whichever <code>st.ars</code> vector was active prior to the click (<code>80.0%</code> on fresh load vs. <code>75.0%</code> after visiting Baseline; cf. <code>whole-house.html</code> lines 193, 195: <em>&ldquo;75.0% · 80.0% with Skiller&rdquo;</em>). All tables below and <code>policy-ablations.json</code> report <strong>both</strong> <code>ars = [1,1,1,1,0]</code> (4-tenant prior) and <code>ars = [1,1,1,1,1]</code> (5-way prior with Skiller).</li>
+<li><strong>IEEE-754 Summation Rounding Drift on <code>WIDE</code> (<code>...140</code> vs. Exact <code>...141</code>):</strong>
+   - For <code>#preWide</code> (<code>WIDE = [0, 0, 0.2, 0, 0.2, 0, 0.1, 0, 0.5] = [0, 0, 1/5, 0, 1/5, 0, 1/10, 0, 1/2]</code>), exact <code>BigInt</code> rational enumeration yields:</li>
+</ol>
+<div class="md-math-block">Z(WIDE) = \frac{10,234,807,000,704}{5} = 2,046,961,400,140.8 \quad (nearest integer:  2,046,961,400,141).</div>
+<ul>
+<li>Because <code>0.2</code> and <code>0.1</code> are non-terminating binary floats and <code>compute()</code> accumulates <code>ZA</code> sequentially across <span class="md-math">12<sup>5</sup> = 248,832</span> loop iterations, <code>policies.html</code> computes <code>r.Z = 2046961400140.4253</code> (drift <span class="md-math">-0.3747</span> across the <code>.5</code> midpoint), causing <code>Math.round(r.Z)</code> on line 304 to render <strong><code>2,046,961,400,140</code></strong>. All normalized policy shares on <code>WIDE</code> remain accurate to <span class="md-math">&lt; 2  ×  10<sup>-16</sup></span>.</li>
+</ul>
+<hr />
+<h2 id="2-named-presets-sequential-sieve-f-1-q-0">2. Named Presets &amp; Sequential Sieve (<code>f = 1, q = 0</code>)<a class="h-anchor" href="#2-named-presets-sequential-sieve-f-1-q-0" aria-label="Link to section">#</a></h2>
+<h3 id="21-all-named-presets-across-all-four-policies">2.1 All Named Presets Across All Four Policies<a class="h-anchor" href="#21-all-named-presets-across-all-four-policies" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Preset (<code>w[0..8]</code>)</th>
+<th style="text-align: left;">Exact Weighted Count <code>Z</code> (and Share of <span class="md-math">12<sup>12</sup></span>)</th>
+<th style="text-align: center;"><code>[0]</code> Inigo: Fire (<code>4-ten</code> / <code>5-way</code>)</th>
+<th style="text-align: center;"><code>[1]</code> Widow: Life (Exact Fraction &amp; <code>%</code>)</th>
+<th style="text-align: center;"><code>[2]</code> Ogiva: Wigs (<code>4-ten</code> / <code>5-way</code>)</th>
+<th style="text-align: center;"><code>[3]</code> Belindo: Tour (<code>broad=false</code>)</th>
+<th style="text-align: center;"><code>[3]</code> Belindo: Tour (<code>broad=true</code>)</th>
+<th style="text-align: center;">4-Policy Liability Sum (<code>4-ten, narrow</code> / <code>broad</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Baseline (<code>#preBase</code>)</strong> <code>[1,1,1,1,1,1,1,1,1]</code></td>
+<td style="text-align: left;"><code>8,916,100,448,256</code> (<code>1/1</code> = <code>100.0000%</code>)</td>
+<td style="text-align: center;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+<td style="text-align: center;"><strong><code>121/144</code></strong> (<code>84.0278%</code>) <code>7,492,001,071,104</code></td>
+<td style="text-align: center;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+<td style="text-align: center;"><strong><code>11/12</code></strong> (<code>91.6667%</code>) <code>8,173,092,077,568</code></td>
+<td style="text-align: center;"><strong><code>14641/20736</code></strong> (<code>70.6067%</code>) <code>6,295,361,998,848</code></td>
+<td style="text-align: center;"><code>469/144</code> (<code>3.2569</code>) / <code>63169/20736</code> (<code>3.0463</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Film&rsquo;s 5 Rules (<code>#preNarr</code>, <code>FILM</code>)</strong> <code>[0,0,1,1,1,0,1,0,0]</code></td>
+<td style="text-align: left;"><code>2,663,172,255,744</code> (<code>11011/36864</code> = <code>29.8692%</code>)</td>
+<td style="text-align: center;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+<td style="text-align: center;"><strong><code>50/63</code></strong> (<code>79.3651%</code>) <code>2,113,628,774,400</code></td>
+<td style="text-align: center;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+<td style="text-align: center;"><strong><code>11/12</code></strong> (<code>91.6667%</code>) <code>2,441,241,234,432</code></td>
+<td style="text-align: center;"><strong><code>605/864</code></strong> (<code>70.0231%</code>) <code>1,864,836,419,328</code></td>
+<td style="text-align: center;"><code>809/252</code> (<code>3.2103</code>) / <code>18107/6048</code> (<code>2.9939</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Story&rsquo;s Wider Rules (<code>#preWide</code>, <code>WIDE</code>)</strong> <code>[0,0,.2,0,.2,0,.1,0,.5]</code></td>
+<td style="text-align: left;"><code>10234807000704/5</code> = <code>2,046,961,400,140.8</code> (<code>36561239/159252480</code> = <code>22.9580%</code>)</td>
+<td style="text-align: center;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+<td style="text-align: center;"><strong><code>125399/158475</code></strong> (<code>79.1286%</code>)</td>
+<td style="text-align: center;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+<td style="text-align: center;"><strong><code>5795/6339</code></strong> (<code>91.4182%</code>)</td>
+<td style="text-align: center;"><strong><code>318725/456408</code></strong> (<code>69.8334%</code>)</td>
+<td style="text-align: center;"><code>1015973/316950</code> (<code>3.2055</code>) / <code>34112153/11410200</code> (<code>2.9896</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>All 9 Hard Rules (<code>all 0s</code>)</strong> <code>[0,0,0,0,0,0,0,0,0]</code></td>
+<td style="text-align: left;"><code>1,699,032,360,960</code> (<code>126445/663552</code> = <code>19.0558%</code>)</td>
+<td style="text-align: center;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+<td style="text-align: center;"><strong><code>271/342</code></strong> (<code>79.2398%</code>) <code>1,346,308,654,080</code></td>
+<td style="text-align: center;"><code>3/4</code> (<code>75.0%</code>) / <code>4/5</code> (<code>80.0%</code>)</td>
+<td style="text-align: center;"><strong><code>11/12</code></strong> (<code>91.6667%</code>) <code>1,557,446,330,880</code></td>
+<td style="text-align: center;"><strong><code>605/864</code></strong> (<code>70.0231%</code>) <code>1,189,715,999,280</code></td>
+<td style="text-align: center;"><code>2195/684</code> (<code>3.2091</code>) / <code>49127/16416</code> (<code>2.9926</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-sequential-5-rule-sieve-progression-numbershtml-order">2.2 Sequential 5-Rule Sieve Progression (<code>numbers.html</code> Order)<a class="h-anchor" href="#22-sequential-5-rule-sieve-progression-numbershtml-order" aria-label="Link to section">#</a></h3>
+<p>In <code>numbers.html</code> (<code>D.rules</code>), the five <code>FILM</code> rules are applied sequentially in the order <code>w[7] -&gt; w[0] -&gt; w[1] -&gt; w[5] -&gt; w[8]</code>:</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Step</th>
+<th style="text-align: left;">Rule Added (<code>w[i] = 0</code>)</th>
+<th style="text-align: right;">Surviving Stories <code>Z</code></th>
+<th style="text-align: right;">Stories Removed at Step</th>
+<th style="text-align: center;">Share of <span class="md-math">12<sup>12</sup></span></th>
+<th style="text-align: center;"><code>[1]</code> Widow Life (<code>f=1, q=0</code>)</th>
+<th style="text-align: center;"><code>[3]</code> Tour (<code>narrow</code> / <code>broad</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>0</code></td>
+<td style="text-align: left;"><em>(Unfiltered <span class="md-math">12<sup>12</sup></span>)</em></td>
+<td style="text-align: right;"><code>8,916,100,448,256</code></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: center;"><code>1/1</code> (<code>100.0000%</code>)</td>
+<td style="text-align: center;"><code>121/144</code> (<code>84.0278%</code>)</td>
+<td style="text-align: center;"><code>11/12</code> / <code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>1</code></td>
+<td style="text-align: left;"><code>+ w[7]</code>: Belindo does not use a knife</td>
+<td style="text-align: right;"><code>6,687,075,336,192</code></td>
+<td style="text-align: right;"><code>-2,229,025,112,064</code></td>
+<td style="text-align: center;"><code>3/4</code> (<code>75.0000%</code>)</td>
+<td style="text-align: center;"><code>22/27</code> (<code>81.4815%</code>)</td>
+<td style="text-align: center;"><code>11/12</code> / <code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>2</code></td>
+<td style="text-align: left;"><code>+ w[0]</code>: Nobody strangles Belindo</td>
+<td style="text-align: right;"><code>5,015,306,502,144</code></td>
+<td style="text-align: right;"><code>-1,671,768,834,048</code></td>
+<td style="text-align: center;"><code>9/16</code> (<code>56.2500%</code>)</td>
+<td style="text-align: center;"><code>64/81</code> (<code>79.0123%</code>)</td>
+<td style="text-align: center;"><code>11/12</code> / <code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>3</code></td>
+<td style="text-align: left;"><code>+ w[1]</code>: Belindo tied only after gun on him</td>
+<td style="text-align: right;"><code>4,074,936,532,992</code></td>
+<td style="text-align: right;"><code>-940,369,969,152</code></td>
+<td style="text-align: center;"><code>117/256</code> (<code>45.7031%</code>)</td>
+<td style="text-align: center;"><code>64/81</code> (<code>79.0123%</code>)</td>
+<td style="text-align: center;"><code>11/12</code> / <code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>4</code></td>
+<td style="text-align: left;"><code>+ w[5]</code>: No blackmail/snooping by slanderer on victim</td>
+<td style="text-align: right;"><code>3,424,078,614,528</code></td>
+<td style="text-align: right;"><code>-650,857,918,464</code></td>
+<td style="text-align: center;"><code>1573/4096</code> (<code>38.4033%</code>)</td>
+<td style="text-align: center;"><code>64/81</code> (<code>79.0123%</code>)</td>
+<td style="text-align: center;"><code>11/12</code> / <code>605/864</code> (<code>70.0231%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>5</code></td>
+<td style="text-align: left;"><code>+ w[8]</code>: Nobody strangled was also knifed (<code>FILM</code>)</td>
+<td style="text-align: right;"><code>2,663,172,255,744</code></td>
+<td style="text-align: right;"><code>-760,906,358,784</code></td>
+<td style="text-align: center;"><code>11011/36864</code> (<code>29.8692%</code>)</td>
+<td style="text-align: center;"><strong><code>50/63</code> (<code>79.3651%</code>)</strong></td>
+<td style="text-align: center;"><code>11/12</code> / <code>605/864</code> (<code>70.0231%</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-complete-1-rule-ablations-w08-all-25-32-film-subsets">3. Complete 1-Rule Ablations (<code>w[0..8]</code>) &amp; All <span class="md-math">2<sup>5</sup> = 32</span> <code>FILM</code> Subsets<a class="h-anchor" href="#3-complete-1-rule-ablations-w08-all-25-32-film-subsets" aria-label="Link to section">#</a></h2>
+<h3 id="31-leave-one-in-ablations-from-baseline-wi-0-all-other-wj-1">3.1 Leave-One-In Ablations from Baseline (<code>w[i] = 0</code>, all other <span class="md-math">w<sub>j</sub> = 1</span>)<a class="h-anchor" href="#31-leave-one-in-ablations-from-baseline-wi-0-all-other-wj-1" aria-label="Link to section">#</a></h3>
+<p><em>(Inigo Fire <code>[0]</code> and Ogiva Wigs <code>[2]</code> remain invariant at <code>3/4 = 75.0%</code> (<code>ars=[1,1,1,1,0]</code>) or <code>4/5 = 80.0%</code> (<code>ars=[1,1,1,1,1]</code>) across all deed-rule vectors <code>w</code>.)</em></p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Rule</th>
+<th style="text-align: left;">UI Description (<code>policies.html</code>)</th>
+<th style="text-align: center;">Clique</th>
+<th style="text-align: center;">In <code>FILM</code>?</th>
+<th style="text-align: right;">Admissible <code>Z</code></th>
+<th style="text-align: center;">Share of <span class="md-math">12<sup>12</sup></span></th>
+<th style="text-align: center;"><code>[1]</code> Widow Life (<code>Δ</code> vs. <code>121/144</code>)</th>
+<th style="text-align: center;"><code>[3]</code> Tour Narrow</th>
+<th style="text-align: center;"><code>[3]</code> Tour Broad (<code>Δ</code> vs. <code>14641/20736</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>w[0]</code></td>
+<td style="text-align: left;">Belindo is strangled</td>
+<td style="text-align: center;"><code>A</code></td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: right;"><code>6,687,075,336,192</code></td>
+<td style="text-align: center;"><code>3/4</code> (<code>75.00%</code>)</td>
+<td style="text-align: center;"><strong><code>22/27</code></strong> (<code>81.4815%</code>, <code>-2.5463 pp</code>)</td>
+<td style="text-align: center;"><code>11/12</code></td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>0</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>w[1]</code></td>
+<td style="text-align: left;">Belindo tied with no gun threat on him</td>
+<td style="text-align: center;"><code>A</code></td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: right;"><code>7,244,331,614,208</code></td>
+<td style="text-align: center;"><code>13/16</code> (<code>81.25%</code>)</td>
+<td style="text-align: center;"><code>121/144</code> (<code>84.0278%</code>, <code>0</code>)</td>
+<td style="text-align: center;"><code>11/12</code></td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>0</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>w[2]</code></td>
+<td style="text-align: left;">Gun threat on pair already knifed/strangled</td>
+<td style="text-align: center;"><code>A</code></td>
+<td style="text-align: center;">No</td>
+<td style="text-align: right;"><code>7,492,001,071,104</code></td>
+<td style="text-align: center;"><code>121/144</code> (<code>84.03%</code>)</td>
+<td style="text-align: center;"><strong><code>37/44</code></strong> (<code>84.0909%</code>, <strong><code>+0.0631 pp</code></strong>)</td>
+<td style="text-align: center;"><code>11/12</code></td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>0</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>w[3]</code></td>
+<td style="text-align: left;">Seduction and assault by the same pair</td>
+<td style="text-align: center;"><code>B</code></td>
+<td style="text-align: center;">No</td>
+<td style="text-align: right;"><code>8,173,092,077,568</code></td>
+<td style="text-align: center;"><code>11/12</code> (<code>91.67%</code>)</td>
+<td style="text-align: center;"><code>121/144</code> (<code>84.0278%</code>, <code>0</code>)</td>
+<td style="text-align: center;"><code>11/12</code></td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>0</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>w[4]</code></td>
+<td style="text-align: left;">Prostitution after seduction/assault, same pair</td>
+<td style="text-align: center;"><code>B</code></td>
+<td style="text-align: center;">No</td>
+<td style="text-align: right;"><code>7,492,001,071,104</code></td>
+<td style="text-align: center;"><code>121/144</code> (<code>84.03%</code>)</td>
+<td style="text-align: center;"><code>121/144</code> (<code>84.0278%</code>, <code>0</code>)</td>
+<td style="text-align: center;"><code>11/12</code></td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>0</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>w[5]</code></td>
+<td style="text-align: left;">Slanderer also snoops/blackmails same person</td>
+<td style="text-align: center;"><code>C</code></td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: right;"><code>7,492,001,071,104</code></td>
+<td style="text-align: center;"><code>121/144</code> (<code>84.03%</code>)</td>
+<td style="text-align: center;"><code>121/144</code> (<code>84.0278%</code>, <code>0</code>)</td>
+<td style="text-align: center;"><code>11/12</code></td>
+<td style="text-align: center;"><strong><code>605/864</code></strong> (<code>70.0231%</code>, <code>-0.5835 pp</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>w[6]</code></td>
+<td style="text-align: left;">One victim knifed, strangled and incited</td>
+<td style="text-align: center;"><code>A</code></td>
+<td style="text-align: center;">No</td>
+<td style="text-align: right;"><code>8,358,844,170,240</code></td>
+<td style="text-align: center;"><code>15/16</code> (<code>93.75%</code>)</td>
+<td style="text-align: center;"><strong><code>151/180</code></strong> (<code>83.8889%</code>, <code>-0.1389 pp</code>)</td>
+<td style="text-align: center;"><code>11/12</code></td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>0</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>w[7]</code></td>
+<td style="text-align: left;">Belindo uses a knife</td>
+<td style="text-align: center;"><code>A</code></td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: right;"><code>6,687,075,336,192</code></td>
+<td style="text-align: center;"><code>3/4</code> (<code>75.00%</code>)</td>
+<td style="text-align: center;"><strong><code>22/27</code></strong> (<code>81.4815%</code>, <code>-2.5463 pp</code>)</td>
+<td style="text-align: center;"><code>11/12</code></td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>0</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>w[8]</code></td>
+<td style="text-align: left;">One victim both strangled and knifed</td>
+<td style="text-align: center;"><code>A</code></td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: right;"><code>6,687,075,336,192</code></td>
+<td style="text-align: center;"><code>3/4</code> (<code>75.00%</code>)</td>
+<td style="text-align: center;"><strong><code>5/6</code></strong> (<code>83.3333%</code>, <code>-0.6944 pp</code>)</td>
+<td style="text-align: center;"><code>11/12</code></td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>0</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-single-rule-toggle-ablations-around-film-wi-1---filmi-leave-one-out-f">3.2 Single-Rule Toggle Ablations Around <code>FILM</code> (<code>w[i] = 1 - FILM[i]</code>) &amp; Leave-One-Out from <code>all 0s</code><a class="h-anchor" href="#32-single-rule-toggle-ablations-around-film-wi-1---filmi-leave-one-out-f" aria-label="Link to section">#</a></h3>
+<p>Toggling each <span class="md-math">i \in \{0..8\}</span> from <code>FILM</code> tests <strong>leave-one-out</strong> on the 5 active <code>FILM</code> rules (<span class="md-math">0  →  1</span>) and <strong>add-one-in</strong> on the 4 inactive rules (<span class="md-math">1  →  0</span>), which is the exact operation <code>policies.html</code> lines 298–299 runs to draw the black sensitivity brackets (<code>[64/81, 22/27]</code> on Widow Life; <code>[605/864, 14641/20736]</code> on Broad Tour):</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Rule</th>
+<th style="text-align: left;">Toggle Around <code>FILM</code> (<code>[0,0,1,1,1,0,1,0,0]</code>)</th>
+<th style="text-align: right;"><code>Z</code> (Toggle from <code>FILM</code>)</th>
+<th style="text-align: center;"><code>[1]</code> Widow Life (<code>Δ</code> vs. <code>50/63</code>)</th>
+<th style="text-align: center;"><code>[3]</code> Tour (<code>narrow</code> / <code>broad</code>)</th>
+<th style="text-align: left;">Leave-One-Out from <code>all 0s</code> (<code>Z</code> / Widow / TourN)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>w[0]</code></td>
+<td style="text-align: left;"><strong>Drop <code>w[0]</code></strong> (<code>0 -&gt; 1</code>)</td>
+<td style="text-align: right;"><code>3,424,078,614,528</code> (<code>1573/4096</code>)</td>
+<td style="text-align: center;"><strong><code>65/81</code></strong> (<code>80.2469%</code>, <code>+0.8818 pp</code>)</td>
+<td style="text-align: center;"><code>11/12</code> / <code>605/864</code></td>
+<td style="text-align: left;"><code>2,175,953,725,440</code> / <code>117/146</code> (<code>80.1370%</code>) / <code>11/12</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>w[1]</code></td>
+<td style="text-align: left;"><strong>Drop <code>w[1]</code></strong> (<code>0 -&gt; 1</code>)</td>
+<td style="text-align: right;"><code>3,277,750,468,608</code> (<code>847/2304</code>)</td>
+<td style="text-align: center;"><code>50/63</code> (<code>79.3651%</code>, <code>0</code>)</td>
+<td style="text-align: center;"><code>11/12</code> / <code>605/864</code></td>
+<td style="text-align: left;"><code>2,086,530,969,600</code> / <code>50/63</code> (<code>79.3651%</code>) / <code>11/12</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>w[2]</code></td>
+<td style="text-align: left;">Add <code>w[2]</code> (<code>1 -&gt; 0</code>)</td>
+<td style="text-align: right;"><code>2,224,187,817,984</code> (<code>2299/9216</code>)</td>
+<td style="text-align: center;"><strong><code>271/342</code></strong> (<code>79.2398%</code>, <code>-0.1253 pp</code>)</td>
+<td style="text-align: center;"><code>11/12</code> / <code>605/864</code></td>
+<td style="text-align: left;"><code>2,034,367,695,360</code> / <code>50/63</code> (<code>79.3651%</code>) / <code>11/12</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>w[3]</code></td>
+<td style="text-align: left;">Add <code>w[3]</code> (<code>1 -&gt; 0</code>)</td>
+<td style="text-align: right;"><code>2,441,241,234,432</code> (<code>121121/442368</code>)</td>
+<td style="text-align: center;"><code>50/63</code> (<code>79.3651%</code>, <code>0</code>)</td>
+<td style="text-align: center;"><code>11/12</code> / <code>605/864</code></td>
+<td style="text-align: left;"><code>1,868,935,597,056</code> / <code>271/342</code> (<code>79.2398%</code>) / <code>11/12</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>w[4]</code></td>
+<td style="text-align: left;">Add <code>w[4]</code> (<code>1 -&gt; 0</code>)</td>
+<td style="text-align: right;"><code>2,237,804,464,896</code> (<code>1332331/5308416</code>)</td>
+<td style="text-align: center;"><code>50/63</code> (<code>79.3651%</code>, <code>0</code>)</td>
+<td style="text-align: center;"><code>11/12</code> / <code>605/864</code></td>
+<td style="text-align: left;"><code>2,038,838,833,152</code> / <code>271/342</code> (<code>79.2398%</code>) / <code>11/12</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>w[5]</code></td>
+<td style="text-align: left;"><strong>Drop <code>w[5]</code></strong> (<code>0 -&gt; 1</code>)</td>
+<td style="text-align: right;"><code>3,169,395,081,216</code> (<code>91/256</code>)</td>
+<td style="text-align: center;"><code>50/63</code> (<code>79.3651%</code>, <code>0</code>)</td>
+<td style="text-align: center;"><code>11/12</code> / <strong><code>14641/20736</code></strong></td>
+<td style="text-align: left;"><code>2,021,988,925,440</code> / <code>271/342</code> (<code>79.2398%</code>) / <code>11/12</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>w[6]</code></td>
+<td style="text-align: left;">Add <code>w[6]</code> (<code>1 -&gt; 0</code>, subsumed by <code>w[8]=0</code>)</td>
+<td style="text-align: right;"><code>2,663,172,255,744</code> (<code>11011/36864</code>)</td>
+<td style="text-align: center;"><code>50/63</code> (<code>79.3651%</code>, <code>0</code>)</td>
+<td style="text-align: center;"><code>11/12</code> / <code>605/864</code></td>
+<td style="text-align: left;"><code>1,699,032,360,960</code> / <code>271/342</code> (<code>79.2398%</code>) / <code>11/12</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>w[7]</code></td>
+<td style="text-align: left;"><strong>Drop <code>w[7]</code></strong> (<code>0 -&gt; 1</code>) <em>(upper bracket)</em></td>
+<td style="text-align: right;"><code>3,424,078,614,528</code> (<code>1573/4096</code>)</td>
+<td style="text-align: center;"><strong><code>22/27</code></strong> (<code>81.4815%</code>, <code>+2.1164 pp</code>)</td>
+<td style="text-align: center;"><code>11/12</code> / <code>605/864</code></td>
+<td style="text-align: left;"><code>2,190,857,518,080</code> / <code>359/441</code> (<code>81.4059%</code>) / <code>11/12</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>w[8]</code></td>
+<td style="text-align: left;"><strong>Drop <code>w[8]</code></strong> (<code>0 -&gt; 1</code>) <em>(lower bracket)</em></td>
+<td style="text-align: right;"><code>3,424,078,614,528</code> (<code>1573/4096</code>)</td>
+<td style="text-align: center;"><strong><code>64/81</code></strong> (<code>79.0123%</code>, <strong><code>-0.3527 pp</code></strong>)</td>
+<td style="text-align: center;"><code>11/12</code> / <code>605/864</code></td>
+<td style="text-align: left;"><code>2,079,079,073,280</code> / <code>2645/3348</code> (<code>79.0024%</code>) / <strong><code>763/837</code></strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Perpetrator–Victim Duality Breaking (<code>65/81</code> vs. <code>66/81 = 22/27</code>):</strong> Alone, <code>w[0]=0</code> (<em>Belindo not strangled</em>, a <strong>victim</strong> restriction) and <code>w[7]=0</code> (<em>Belindo does not knife</em>, a <strong>perpetrator</strong> restriction) are perfectly dual (<code>Z = 3/4</code>, Widow Life <code>= 22/27</code>). Dropping either one from <code>FILM</code> leaves the exact same scenario count <code>Z = 3,424,078,614,528</code> (<span class="md-math">Z<sub>KS</sub> = 81</span>), yet <strong>different Widow payouts</strong> (<code>65/81</code> when dropping <code>w[0]</code> vs. <code>66/81 = 22/27</code> when dropping <code>w[7]</code>). Because <code>w[8]=0</code> (<code>VIC[k] != VIC[s]</code>) couples <strong>victims</strong> rather than perpetrators, keeping <code>w[7]=0</code> (<code>PER[k] != B</code>) skews <code>KNF</code> victims toward Belindo (<code>3/9</code> on <code>B</code>, <code>2/9</code> each on <code>R, O, I</code>), leaving <code>s = OW</code> (<code>VIC[s] = R</code>) <span class="md-math">9 - 2 = 7</span> non-colliding <code>KNF</code> choices plus <span class="md-math">9</span> <code>STR</code> choices when <code>k = OW</code> (<span class="md-math">16/81</span> void <span class="md-math">\implies 65/81</span> pay). Keeping <code>w[0]=0</code> (<code>VIC[s] != B</code>) keeps <code>STR</code> symmetric over <code>{R, O, I}</code> (<code>3/9</code> each), giving <span class="md-math">9 + 6 = 15/81</span> void <span class="md-math">\implies 66/81 = 22/27</span> pay.</p>
+</blockquote>
+<h3 id="33-complete-enumeration-of-all-25-32-binary-subsets-of-film-w0-w1-w5-w7">3.3 Complete Enumeration of All <span class="md-math">2<sup>5</sup> = 32</span> Binary Subsets of <code>FILM</code> (<code>{w[0], w[1], w[5], w[7], w[8]}</code>)<a class="h-anchor" href="#33-complete-enumeration-of-all-25-32-binary-subsets-of-film-w0-w1-w5-w7" aria-label="Link to section">#</a></h3>
+<p>With <span class="md-math">w<sub>2</sub> = w<sub>3</sub> = w<sub>4</sub> = w<sub>6</sub> = 1</span>, every subset factors cleanly as <span class="md-math">Z = Z<sub>KS</sub>(w<sub>0</sub>, w<sub>7</sub>, w<sub>8</sub>)  ×  Z<sub>GT</sub>(w<sub>1</sub>)  ×  Z<sub>C</sub>(w<sub>5</sub>)  ×  12<sup>5</sup></span> (where <span class="md-math">12<sup>5</sup> = 248,832</span>, Narrow Tour is identically <code>11/12</code>, and Fire/Wigs equal <code>3/4</code> under 4-tenant arson or <code>4/5</code> with Skiller):</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">ID</th>
+<th style="text-align: center;">Mask (<code>w8 w7 w5 w1 w0</code>)</th>
+<th style="text-align: left;">Active Rules (<code>= 0</code>)</th>
+<th style="text-align: right;">Admissible Scenarios <code>Z</code></th>
+<th style="text-align: center;">Share of <span class="md-math">12<sup>12</sup></span></th>
+<th style="text-align: center;">Factored Cliques <code>Z_KS × Z_GT × Z_C</code></th>
+<th style="text-align: center;"><code>[1]</code> Widow Life (<code>f=1, q=0</code>)</th>
+<th style="text-align: center;"><code>[3]</code> Broad Tour (<code>f=1, q=0</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><code>0</code></td>
+<td style="text-align: center;"><code>00000</code></td>
+<td style="text-align: left;"><code>[]</code> <em>(Baseline)</em></td>
+<td style="text-align: right;"><code>8,916,100,448,256</code></td>
+<td style="text-align: center;"><code>1/1</code> (<code>100.0000%</code>)</td>
+<td style="text-align: center;"><code>144 × 144 × 1728</code></td>
+<td style="text-align: center;"><code>121/144</code> (<code>84.0278%</code>)</td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>1</code></td>
+<td style="text-align: center;"><code>00001</code></td>
+<td style="text-align: left;"><code>[w0]</code></td>
+<td style="text-align: right;"><code>6,687,075,336,192</code></td>
+<td style="text-align: center;"><code>3/4</code> (<code>75.0000%</code>)</td>
+<td style="text-align: center;"><code>108 × 144 × 1728</code></td>
+<td style="text-align: center;"><code>22/27</code> (<code>81.4815%</code>)</td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>2</code></td>
+<td style="text-align: center;"><code>00010</code></td>
+<td style="text-align: left;"><code>[w1]</code></td>
+<td style="text-align: right;"><code>7,244,331,614,208</code></td>
+<td style="text-align: center;"><code>13/16</code> (<code>81.2500%</code>)</td>
+<td style="text-align: center;"><code>144 × 117 × 1728</code></td>
+<td style="text-align: center;"><code>121/144</code> (<code>84.0278%</code>)</td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>3</code></td>
+<td style="text-align: center;"><code>00011</code></td>
+<td style="text-align: left;"><code>[w0, w1]</code></td>
+<td style="text-align: right;"><code>5,433,248,710,656</code></td>
+<td style="text-align: center;"><code>39/64</code> (<code>60.9375%</code>)</td>
+<td style="text-align: center;"><code>108 × 117 × 1728</code></td>
+<td style="text-align: center;"><code>22/27</code> (<code>81.4815%</code>)</td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>4</code></td>
+<td style="text-align: center;"><code>00100</code></td>
+<td style="text-align: left;"><code>[w5]</code></td>
+<td style="text-align: right;"><code>7,492,001,071,104</code></td>
+<td style="text-align: center;"><code>121/144</code> (<code>84.0278%</code>)</td>
+<td style="text-align: center;"><code>144 × 144 × 1452</code></td>
+<td style="text-align: center;"><code>121/144</code> (<code>84.0278%</code>)</td>
+<td style="text-align: center;"><code>605/864</code> (<code>70.0231%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>5</code></td>
+<td style="text-align: center;"><code>00101</code></td>
+<td style="text-align: left;"><code>[w0, w5]</code></td>
+<td style="text-align: right;"><code>5,619,000,803,328</code></td>
+<td style="text-align: center;"><code>121/192</code> (<code>63.0208%</code>)</td>
+<td style="text-align: center;"><code>108 × 144 × 1452</code></td>
+<td style="text-align: center;"><code>22/27</code> (<code>81.4815%</code>)</td>
+<td style="text-align: center;"><code>605/864</code> (<code>70.0231%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>6</code></td>
+<td style="text-align: center;"><code>00110</code></td>
+<td style="text-align: left;"><code>[w1, w5]</code></td>
+<td style="text-align: right;"><code>6,087,250,870,272</code></td>
+<td style="text-align: center;"><code>1573/2304</code> (<code>68.2726%</code>)</td>
+<td style="text-align: center;"><code>144 × 117 × 1452</code></td>
+<td style="text-align: center;"><code>121/144</code> (<code>84.0278%</code>)</td>
+<td style="text-align: center;"><code>605/864</code> (<code>70.0231%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>7</code></td>
+<td style="text-align: center;"><code>00111</code></td>
+<td style="text-align: left;"><code>[w0, w1, w5]</code></td>
+<td style="text-align: right;"><code>4,565,438,152,704</code></td>
+<td style="text-align: center;"><code>1573/3072</code> (<code>51.2044%</code>)</td>
+<td style="text-align: center;"><code>108 × 117 × 1452</code></td>
+<td style="text-align: center;"><code>22/27</code> (<code>81.4815%</code>)</td>
+<td style="text-align: center;"><code>605/864</code> (<code>70.0231%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>8</code></td>
+<td style="text-align: center;"><code>01000</code></td>
+<td style="text-align: left;"><code>[w7]</code> <em>(Seq. 1)</em></td>
+<td style="text-align: right;"><code>6,687,075,336,192</code></td>
+<td style="text-align: center;"><code>3/4</code> (<code>75.0000%</code>)</td>
+<td style="text-align: center;"><code>108 × 144 × 1728</code></td>
+<td style="text-align: center;"><code>22/27</code> (<code>81.4815%</code>)</td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>9</code></td>
+<td style="text-align: center;"><code>01001</code></td>
+<td style="text-align: left;"><code>[w0, w7]</code> <em>(Seq. 2)</em></td>
+<td style="text-align: right;"><code>5,015,306,502,144</code></td>
+<td style="text-align: center;"><code>9/16</code> (<code>56.2500%</code>)</td>
+<td style="text-align: center;"><code>81 × 144 × 1728</code></td>
+<td style="text-align: center;"><strong><code>64/81</code> (<code>79.0123%</code>)</strong></td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>10</code></td>
+<td style="text-align: center;"><code>01010</code></td>
+<td style="text-align: left;"><code>[w1, w7]</code></td>
+<td style="text-align: right;"><code>5,433,248,710,656</code></td>
+<td style="text-align: center;"><code>39/64</code> (<code>60.9375%</code>)</td>
+<td style="text-align: center;"><code>108 × 117 × 1728</code></td>
+<td style="text-align: center;"><code>22/27</code> (<code>81.4815%</code>)</td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>11</code></td>
+<td style="text-align: center;"><code>01011</code></td>
+<td style="text-align: left;"><code>[w0, w1, w7]</code> <em>(Seq. 3)</em></td>
+<td style="text-align: right;"><code>4,074,936,532,992</code></td>
+<td style="text-align: center;"><code>117/256</code> (<code>45.7031%</code>)</td>
+<td style="text-align: center;"><code>81 × 117 × 1728</code></td>
+<td style="text-align: center;"><code>64/81</code> (<code>79.0123%</code>)</td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>12</code></td>
+<td style="text-align: center;"><code>01100</code></td>
+<td style="text-align: left;"><code>[w5, w7]</code></td>
+<td style="text-align: right;"><code>5,619,000,803,328</code></td>
+<td style="text-align: center;"><code>121/192</code> (<code>63.0208%</code>)</td>
+<td style="text-align: center;"><code>108 × 144 × 1452</code></td>
+<td style="text-align: center;"><code>22/27</code> (<code>81.4815%</code>)</td>
+<td style="text-align: center;"><code>605/864</code> (<code>70.0231%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>13</code></td>
+<td style="text-align: center;"><code>01101</code></td>
+<td style="text-align: left;"><code>[w0, w5, w7]</code> <em>(Insurer Min)</em></td>
+<td style="text-align: right;"><code>4,214,250,602,496</code></td>
+<td style="text-align: center;"><code>121/256</code> (<code>47.2656%</code>)</td>
+<td style="text-align: center;"><strong><code>81 × 144 × 1452</code></strong></td>
+<td style="text-align: center;"><strong><code>64/81</code> (<code>79.0123%</code>)</strong></td>
+<td style="text-align: center;"><strong><code>605/864</code> (<code>70.0231%</code>)</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>14</code></td>
+<td style="text-align: center;"><code>01110</code></td>
+<td style="text-align: left;"><code>[w1, w5, w7]</code></td>
+<td style="text-align: right;"><code>4,565,438,152,704</code></td>
+<td style="text-align: center;"><code>1573/3072</code> (<code>51.2044%</code>)</td>
+<td style="text-align: center;"><code>108 × 117 × 1452</code></td>
+<td style="text-align: center;"><code>22/27</code> (<code>81.4815%</code>)</td>
+<td style="text-align: center;"><code>605/864</code> (<code>70.0231%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>15</code></td>
+<td style="text-align: center;"><code>01111</code></td>
+<td style="text-align: left;"><code>[w0, w1, w5, w7]</code> <em>(Seq. 4)</em></td>
+<td style="text-align: right;"><code>3,424,078,614,528</code></td>
+<td style="text-align: center;"><code>1573/4096</code> (<code>38.4033%</code>)</td>
+<td style="text-align: center;"><code>81 × 117 × 1452</code></td>
+<td style="text-align: center;"><strong><code>64/81</code> (<code>79.0123%</code>)</strong></td>
+<td style="text-align: center;"><code>605/864</code> (<code>70.0231%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>16</code></td>
+<td style="text-align: center;"><code>10000</code></td>
+<td style="text-align: left;"><code>[w8]</code></td>
+<td style="text-align: right;"><code>6,687,075,336,192</code></td>
+<td style="text-align: center;"><code>3/4</code> (<code>75.0000%</code>)</td>
+<td style="text-align: center;"><code>108 × 144 × 1728</code></td>
+<td style="text-align: center;"><strong><code>5/6</code> (<code>83.3333%</code>)</strong></td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>17</code></td>
+<td style="text-align: center;"><code>10001</code></td>
+<td style="text-align: left;"><code>[w0, w8]</code></td>
+<td style="text-align: right;"><code>5,015,306,502,144</code></td>
+<td style="text-align: center;"><code>9/16</code> (<code>56.2500%</code>)</td>
+<td style="text-align: center;"><code>81 × 144 × 1728</code></td>
+<td style="text-align: center;"><code>22/27</code> (<code>81.4815%</code>)</td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>18</code></td>
+<td style="text-align: center;"><code>10010</code></td>
+<td style="text-align: left;"><code>[w1, w8]</code></td>
+<td style="text-align: right;"><code>5,433,248,710,656</code></td>
+<td style="text-align: center;"><code>39/64</code> (<code>60.9375%</code>)</td>
+<td style="text-align: center;"><code>108 × 117 × 1728</code></td>
+<td style="text-align: center;"><code>5/6</code> (<code>83.3333%</code>)</td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>19</code></td>
+<td style="text-align: center;"><code>10011</code></td>
+<td style="text-align: left;"><code>[w0, w1, w8]</code></td>
+<td style="text-align: right;"><code>4,074,936,532,992</code></td>
+<td style="text-align: center;"><code>117/256</code> (<code>45.7031%</code>)</td>
+<td style="text-align: center;"><code>81 × 117 × 1728</code></td>
+<td style="text-align: center;"><code>22/27</code> (<code>81.4815%</code>)</td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>20</code></td>
+<td style="text-align: center;"><code>10100</code></td>
+<td style="text-align: left;"><code>[w5, w8]</code></td>
+<td style="text-align: right;"><code>5,619,000,803,328</code></td>
+<td style="text-align: center;"><code>121/192</code> (<code>63.0208%</code>)</td>
+<td style="text-align: center;"><code>108 × 144 × 1452</code></td>
+<td style="text-align: center;"><code>5/6</code> (<code>83.3333%</code>)</td>
+<td style="text-align: center;"><code>605/864</code> (<code>70.0231%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>21</code></td>
+<td style="text-align: center;"><code>10101</code></td>
+<td style="text-align: left;"><code>[w0, w5, w8]</code></td>
+<td style="text-align: right;"><code>4,214,250,602,496</code></td>
+<td style="text-align: center;"><code>121/256</code> (<code>47.2656%</code>)</td>
+<td style="text-align: center;"><code>81 × 144 × 1452</code></td>
+<td style="text-align: center;"><code>22/27</code> (<code>81.4815%</code>)</td>
+<td style="text-align: center;"><code>605/864</code> (<code>70.0231%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>22</code></td>
+<td style="text-align: center;"><code>10110</code></td>
+<td style="text-align: left;"><code>[w1, w5, w8]</code></td>
+<td style="text-align: right;"><code>4,565,438,152,704</code></td>
+<td style="text-align: center;"><code>1573/3072</code> (<code>51.2044%</code>)</td>
+<td style="text-align: center;"><code>108 × 117 × 1452</code></td>
+<td style="text-align: center;"><code>5/6</code> (<code>83.3333%</code>)</td>
+<td style="text-align: center;"><code>605/864</code> (<code>70.0231%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>23</code></td>
+<td style="text-align: center;"><code>10111</code></td>
+<td style="text-align: left;"><code>[w0, w1, w5, w8]</code></td>
+<td style="text-align: right;"><code>3,424,078,614,528</code></td>
+<td style="text-align: center;"><code>1573/4096</code> (<code>38.4033%</code>)</td>
+<td style="text-align: center;"><code>81 × 117 × 1452</code></td>
+<td style="text-align: center;"><code>22/27</code> (<code>81.4815%</code>)</td>
+<td style="text-align: center;"><code>605/864</code> (<code>70.0231%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>24</code></td>
+<td style="text-align: center;"><code>11000</code></td>
+<td style="text-align: left;"><code>[w7, w8]</code></td>
+<td style="text-align: right;"><code>5,015,306,502,144</code></td>
+<td style="text-align: center;"><code>9/16</code> (<code>56.2500%</code>)</td>
+<td style="text-align: center;"><code>81 × 144 × 1728</code></td>
+<td style="text-align: center;"><strong><code>65/81</code> (<code>80.2469%</code>)</strong></td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>25</code></td>
+<td style="text-align: center;"><code>11001</code></td>
+<td style="text-align: left;"><code>[w0, w7, w8]</code></td>
+<td style="text-align: right;"><code>3,900,793,946,112</code></td>
+<td style="text-align: center;"><code>7/16</code> (<code>43.7500%</code>)</td>
+<td style="text-align: center;"><code>63 × 144 × 1728</code></td>
+<td style="text-align: center;"><strong><code>50/63</code> (<code>79.3651%</code>)</strong></td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>26</code></td>
+<td style="text-align: center;"><code>11010</code></td>
+<td style="text-align: left;"><code>[w1, w7, w8]</code></td>
+<td style="text-align: right;"><code>4,074,936,532,992</code></td>
+<td style="text-align: center;"><code>117/256</code> (<code>45.7031%</code>)</td>
+<td style="text-align: center;"><code>81 × 117 × 1728</code></td>
+<td style="text-align: center;"><code>65/81</code> (<code>80.2469%</code>)</td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>27</code></td>
+<td style="text-align: center;"><code>11011</code></td>
+<td style="text-align: left;"><code>[w0, w1, w7, w8]</code></td>
+<td style="text-align: right;"><code>3,169,395,081,216</code></td>
+<td style="text-align: center;"><code>91/256</code> (<code>35.5469%</code>)</td>
+<td style="text-align: center;"><code>63 × 117 × 1728</code></td>
+<td style="text-align: center;"><code>50/63</code> (<code>79.3651%</code>)</td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>28</code></td>
+<td style="text-align: center;"><code>11100</code></td>
+<td style="text-align: left;"><code>[w5, w7, w8]</code></td>
+<td style="text-align: right;"><code>4,214,250,602,496</code></td>
+<td style="text-align: center;"><code>121/256</code> (<code>47.2656%</code>)</td>
+<td style="text-align: center;"><code>81 × 144 × 1452</code></td>
+<td style="text-align: center;"><code>65/81</code> (<code>80.2469%</code>)</td>
+<td style="text-align: center;"><code>605/864</code> (<code>70.0231%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>29</code></td>
+<td style="text-align: center;"><code>11101</code></td>
+<td style="text-align: left;"><code>[w0, w5, w7, w8]</code></td>
+<td style="text-align: right;"><code>3,277,750,468,608</code></td>
+<td style="text-align: center;"><code>847/2304</code> (<code>36.7622%</code>)</td>
+<td style="text-align: center;"><code>63 × 144 × 1452</code></td>
+<td style="text-align: center;"><code>50/63</code> (<code>79.3651%</code>)</td>
+<td style="text-align: center;"><code>605/864</code> (<code>70.0231%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>30</code></td>
+<td style="text-align: center;"><code>11110</code></td>
+<td style="text-align: left;"><code>[w1, w5, w7, w8]</code></td>
+<td style="text-align: right;"><code>3,424,078,614,528</code></td>
+<td style="text-align: center;"><code>1573/4096</code> (<code>38.4033%</code>)</td>
+<td style="text-align: center;"><code>81 × 117 × 1452</code></td>
+<td style="text-align: center;"><code>65/81</code> (<code>80.2469%</code>)</td>
+<td style="text-align: center;"><code>605/864</code> (<code>70.0231%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>31</code></td>
+<td style="text-align: center;"><code>11111</code></td>
+<td style="text-align: left;"><code>[w0, w1, w5, w7, w8]</code> (<code>FILM</code>)</td>
+<td style="text-align: right;"><code>2,663,172,255,744</code></td>
+<td style="text-align: center;"><code>11011/36864</code> (<code>29.8692%</code>)</td>
+<td style="text-align: center;"><code>63 × 117 × 1452</code></td>
+<td style="text-align: center;"><strong><code>50/63</code> (<code>79.3651%</code>)</strong></td>
+<td style="text-align: center;"><strong><code>605/864</code> (<code>70.0231%</code>)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-clique-factorization-exact-cancellation-proof-and-coupling-breaks">4. Clique Factorization, Exact Cancellation Proof, and Coupling Breaks<a class="h-anchor" href="#4-clique-factorization-exact-cancellation-proof-and-coupling-breaks" aria-label="Link to section">#</a></h2>
+<h3 id="41-proof-of-independent-clique-cancellation-117-1452-125">4.1 Proof of Independent Clique Cancellation (<code>117</code>, <code>1,452</code>, <code>12^5</code>)<a class="h-anchor" href="#41-proof-of-independent-clique-cancellation-117-1452-125" aria-label="Link to section">#</a></h3>
+<p>Across all nine rules <span class="md-math">w = (w<sub>0</sub>, \dots, w<sub>8</sub>)</span> in <code>policies.html</code>, the scenario weight <span class="md-math">W(\mathbf{d}; w)</span> over <span class="md-math">\Omega = \{0,\dots,11\}<sup>12</sup></span> factors strictly into four disjoint deed cliques:</p>
+<div class="md-math-block">W(\mathbf{d}; w) = w<sub>A</sub>(d<sub>INC</sub>, d<sub>KNF</sub>, d<sub>GUN</sub>, d<sub>TIE</sub>, d<sub>STR</sub>)  ·  w<sub>B</sub>(d<sub>PRO</sub>, d<sub>ASL</sub>, d<sub>SED</sub>)  ·  w<sub>C</sub>(d<sub>BLK</sub>, d<sub>SLA</sub>, d<sub>SNO</sub>)  ·  \underbrace{w<sub>D</sub>(d<sub>DRG</sub>)}<sub>\equiv 1</sub>.</div>
+<p>Whenever <span class="md-math">w<sub>2</sub> = 1</span> (no <code>GUN</code> coupling to <code>KNF</code>/<code>STR</code>) and <span class="md-math">w<sub>6</sub> = 1</span> (no <code>INC</code> coupling to <code>KNF</code>/<code>STR</code>)—which holds across Baseline, <code>FILM</code>, and all 32 subsets in §3.3—<span class="md-math">w<sub>A</sub></span> splits further into three independent sub-cliques:</p>
+<div class="md-math-block">w<sub>A</sub>(i, k, g, t, s) = \underbrace{1}<sub>INC  (12)</sub>  ·  w<sub>KS</sub>(k, s; w<sub>0</sub>, w<sub>7</sub>, w<sub>8</sub>)  ·  w<sub>GT</sub>(g, t; w<sub>1</sub>).</div>
+<p>Under <code>FILM</code> (<code>[0,0,1,1,1,0,1,0,0]</code>):
+1. <strong><code>{KNF, STR}</code> (<code>w[0]=w[7]=w[8]=0</code>):</strong> <span class="md-math">9  ×  9 = 81</span> pairs survive Belindo&rsquo;s exclusions (<code>PER[k] != B</code>, <code>VIC[s] != B</code>), minus <span class="md-math">3  ×  (2  ×  3) = 18</span> shared-victim pairs on <code>{R, O, I}</code> (<code>VIC[k] = VIC[s]</code>), leaving <strong><span class="md-math">Z<sub>KS</sub> = 63</span></strong> (of which <span class="md-math">6</span> have <code>k = OW</code>, <span class="md-math">7</span> have <code>s = OW</code>, <span class="md-math">0</span> have both <span class="md-math">\implies 50</span> pay).
+2. <strong><code>{GUN, TIE}</code> (<code>w[1]=0</code>):</strong> <span class="md-math">12  ×  12 = 144</span> pairs minus <span class="md-math">9  ×  3 = 27</span> pairs with <code>VIC[g] != B</code> and <code>VIC[t] = B</code>, leaving <strong><span class="md-math">Z<sub>GT</sub> = 117</span></strong>.
+3. <strong><code>{BLK, SLA, SNO}</code> (<code>w[5]=0</code>):</strong> <span class="md-math">12</span> choices for <code>SLA</code> <span class="md-math"> ×  11</span> (<code>BLK != SLA</code>) <span class="md-math"> ×  11</span> (<code>SNO != SLA</code>) = <strong><span class="md-math">Z<sub>C</sub> = 1,452</span></strong>.
+4. <strong>Five unconstrained slots <code>{DRG, INC, PRO, ASL, SED}</code>:</strong> <span class="md-math">12  ×  12  ×  12<sup>3</sup> = \mathbf{12<sup>5</sup> = 248,832}</span>.</p>
+<p>Multiplying gives <span class="md-math">Z(FILM) = 63  ×  117  ×  1,452  ×  12<sup>5</sup> = 10,702,692  ×  248,832 = \mathbf{2,663,172,255,744}</span>, and paying scenarios for Widow Life equal <span class="md-math">50  ×  117  ×  1,452  ×  12<sup>5</sup> = \mathbf{2,113,628,774,400}</span>.</p>
+<p><strong>Cancellation Lemma:</strong> Let <span class="md-math">\Omega = \Omega<sub>1</sub>  ×  \Omega<sub>2</sub></span> carry product weight <span class="md-math">W(x<sub>1</sub>, x<sub>2</sub>) = W<sub>1</sub>(x<sub>1</sub>) W<sub>2</sub>(x<sub>2</sub>)</span> with <span class="md-math">Z<sub>2</sub> = \sum<sub>x<sub>2</sub> \in \Omega<sub>2</sub></sub> W<sub>2</sub>(x<sub>2</sub>) &gt; 0</span>. For any clause indicator <span class="md-math">\Phi(x<sub>1</sub>)</span> depending solely on <span class="md-math">\Omega<sub>1</sub></span>:</p>
+<div class="md-math-block">\mathbb{E}<sub>W</sub>[\Phi] = \frac{\sum<sub>x<sub>1</sub> \in \Omega<sub>1</sub></sub> \sum<sub>x<sub>2</sub> \in \Omega<sub>2</sub></sub> \Phi(x<sub>1</sub>) W<sub>1</sub>(x<sub>1</sub>) W<sub>2</sub>(x<sub>2</sub>)}{\sum<sub>x<sub>1</sub> \in \Omega<sub>1</sub></sub> \sum<sub>x<sub>2</sub> \in \Omega<sub>2</sub></sub> W<sub>1</sub>(x<sub>1</sub>) W<sub>2</sub>(x<sub>2</sub>)} = \frac{ ≤ ft(\sum<sub>x<sub>1</sub></sub> \Phi(x<sub>1</sub>) W<sub>1</sub>(x<sub>1</sub>)\right) \cancel{Z<sub>2</sub>}}{ ≤ ft(\sum<sub>x<sub>1</sub></sub> W<sub>1</sub>(x<sub>1</sub>)\right) \cancel{Z<sub>2</sub>}} = \mathbb{E}<sub>W<sub>1</sub></sub>[\Phi].</div>
+<ul>
+<li>For <strong>Widow Life</strong>, <span class="md-math">\Phi<sub>Widow</sub>(k, s)</span> depends only on <code>{KNF, STR}</code>, so <span class="md-math">Z<sub>GT</sub> = 117</span>, <span class="md-math">Z<sub>C</sub> = 1,452</span>, and <span class="md-math">12<sup>5</sup> = 248,832</span> cancel identically: <span class="md-math">\frac{2,113,628,774,400}{2,663,172,255,744} = \frac{50}{63}</span>.</li>
+<li>For <strong>Belindo Broad Tour</strong>, $\Phi_{\text{Tour,broad}}(i, b, sl, drg) = 1 - \mathbf{1}[i \neq WB]\mathbf{1}[b \neq WB \land sl \neq WB]\mathbf{1}[drg \neq WB]$ touches Group C (<code>BLK, SLA</code>), so $Z_{KS} = 63$ and $Z_{GT} = 117$ cancel while <strong><code>w[5]=0</code> (<code>1,452</code> vs <code>1,728</code>) does NOT cancel</strong>: forbidding <code>SLA = BLK</code> eliminates the <span class="md-math">12  ×  11 / 1,728  →  0</span> overlap where the widow both blackmails and slanders Belindo (<code>b = sl = WB</code>), raising <span class="md-math">p<sub>C</sub></span> from <span class="md-math">23/144</span> (<code>15.9722%</code>) to <span class="md-math">242/1,452 = 1/6</span> (<code>16.6667%</code>) and lowering Broad Tour payout from <span class="md-math">14,641/20,736</span> (<code>70.6067%</code>) to <span class="md-math">\frac{11}{12}  ·  \frac{5}{6}  ·  \frac{11}{12} = \frac{605}{864}</span> (<code>70.0231%</code>).</li>
+</ul>
+<h3 id="42-exact-coupling-break-counterexamples-inside-policieshtml">4.2 Exact Coupling-Break Counterexamples Inside <code>policies.html</code><a class="h-anchor" href="#42-exact-coupling-break-counterexamples-inside-policieshtml" aria-label="Link to section">#</a></h3>
+<p>Clique cancellation fails the instant a bridge rule in Group A (<code>w[2] &lt; 1</code> or <code>w[6] &lt; 1</code>) connects sub-cliques:
+1. <strong><code>w[2]=0</code> bridges <code>{GUN, TIE}</code> (<code>w[1]</code>) into <code>{KNF, STR}</code>:</strong> Setting <span class="md-math">w<sub>2</sub> = 0</span> alone (<code>g != k &amp;&amp; g != s</code>) rewards identical-pair attacks <span class="md-math">k = s</span> (<span class="md-math">11</span> legal gun choices vs. <span class="md-math">10</span> when <span class="md-math">k \neq s</span>), raising the <code>OW = OW</code> double-attack weight and nudging Widow Life <strong>up</strong> from <span class="md-math">121/144</span> (<code>84.0278%</code>) to <strong><code>37/44</code> (<code>84.0909%</code>)</strong>. Adding <span class="md-math">w<sub>1</sub> = 0</span> (<em>Belindo tied only after gun</em>) on top of <span class="md-math">w<sub>2</sub> = 0</span> <strong>now moves Widow Life</strong> down to <strong><code>1,321/1,573</code> (<code>83.9797%</code>)</strong>, because <code>{GUN, TIE}</code> gives weight <span class="md-math">12</span> when <code>VIC[g] = B</code> vs. <span class="md-math">9</span> when <code>VIC[g] != B</code>, penalizing <code>OW</code> (<code>VIC = R != B</code>) relative to attacks on Belindo!
+2. <strong><code>w[6]&lt;1</code> bridges <code>INC</code> into <code>{KNF, STR}</code>:</strong> When <span class="md-math">w<sub>0</sub> = 0</span> and <span class="md-math">w<sub>6</sub> = 0</span> (<span class="md-math">w<sub>8</sub> = 1</span>), shared victims <code>VIC[k] = VIC[s]</code> occur only on <code>{R, O, I}</code> (never <code>B</code>), so penalizing <code>VIC[i] = VIC[k] = VIC[s]</code> pushes <code>INC</code> mass <strong>onto <code>VIC[i] = B</code></strong> (including <code>R -&gt; B</code>), lowering Narrow Belindo Tour from <code>11/12</code> (<code>91.6667%</code>) to <strong><code>41/45</code> (<code>91.1111%</code>)</strong> (and to <strong><code>5,795/6,339</code> (<code>91.4182%</code>)</strong> in <code>WIDE</code>, where <span class="md-math">w<sub>8</sub> = 0.5 &gt; 0</span> and <span class="md-math">w<sub>6</sub> = 0.1 &lt; 1</span>).</p>
+<hr />
+<h2 id="5-proof-of-the-waldemar-rule-5-w8-non-monotonic-sign-flip">5. Proof of the Waldemar <code>Rule 5</code> (<code>w[8]</code>) Non-Monotonic Sign-Flip<a class="h-anchor" href="#5-proof-of-the-waldemar-rule-5-w8-non-monotonic-sign-flip" aria-label="Link to section">#</a></h2>
+<p>In Calvino&rsquo;s story, Waldemar initially forbids stabbing and strangling the same victim (<code>w[8] = 0</code>), then reconsiders (<code>w[8]: 0 -&gt; 1</code>) upon realizing a murderer could knife an already-strangled corpse to stage a cover-up. Across the 32 <code>FILM</code> subsets (§3.3), imposing <code>w[8] = 0</code> exhibits a <strong>four-regime phase transition</strong> governed strictly by the two Belindo rules <code>(w[0], w[7])</code> (invariant across all 4 settings of <code>(w[1], w[5])</code>):</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Belindo Regime <code>(w[0], w[7])</code></th>
+<th style="text-align: center;">Widow Life with <code>w[8] = 1</code> (Shared Victim Allowed)</th>
+<th style="text-align: center;">Widow Life with <code>w[8] = 0</code> (Shared Victim Forbidden)</th>
+<th style="text-align: center;">Exact Shift <span class="md-math">\Delta \operatorname{Pay}<sub>1</sub> = \operatorname{Pay}<sub>1</sub>(w<sub>8</sub>=0) - \operatorname{Pay}<sub>1</sub>(w<sub>8</sub>=1)</span></th>
+<th style="text-align: left;">Direction of Imposing <code>w[8] = 0</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Neither (<code>w0=1, w7=1</code>)</strong></td>
+<td style="text-align: center;"><code>121/144</code> (<code>84.0278%</code>)</td>
+<td style="text-align: center;"><code>5/6 = 90/108</code> (<code>83.3333%</code>)</td>
+<td style="text-align: center;"><strong><code>-1/144</code></strong> (<code>-0.6944 pp</code>)</td>
+<td style="text-align: left;"><strong>Lowers payout</strong> (helps insurer)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Knife rule only (<code>w0=1, w7=0</code>)</strong></td>
+<td style="text-align: center;"><code>22/27 = 66/81</code> (<code>81.4815%</code>)</td>
+<td style="text-align: center;"><code>65/81</code> (<code>80.2469%</code>)</td>
+<td style="text-align: center;"><strong><code>-1/81</code></strong> (<code>-1.2346 pp</code>)</td>
+<td style="text-align: left;"><strong>Lowers payout further</strong> (helps insurer)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Strangle rule only (<code>w0=0, w7=1</code>)</strong></td>
+<td style="text-align: center;"><code>22/27 = 66/81</code> (<code>81.4815%</code>)</td>
+<td style="text-align: center;"><code>22/27 = 66/81</code> (<code>81.4815%</code>)</td>
+<td style="text-align: center;"><strong><code>0/1</code></strong> (<code>0.0000 pp</code>)</td>
+<td style="text-align: left;"><strong>Exact zero</strong> (neutral)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Both Belindo rules (<code>w0=0, w7=0</code>)</strong></td>
+<td style="text-align: center;"><code>64/81</code> (<code>79.0123%</code>)</td>
+<td style="text-align: center;"><code>50/63</code> (<code>79.3651%</code>)</td>
+<td style="text-align: center;"><strong><code>+2/567</code></strong> (<code>+0.3527 pp</code>)</td>
+<td style="text-align: left;"><strong>SIGN FLIP: Raises payout</strong> (hurts insurer!)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="algebraic-mechanism-inclusionexclusion-vs-asymmetric-victim-collision">Algebraic Mechanism (Inclusion–Exclusion vs. Asymmetric Victim Collision)<a class="h-anchor" href="#algebraic-mechanism-inclusionexclusion-vs-asymmetric-victim-collision" aria-label="Link to section">#</a></h3>
+<p>By inclusion–exclusion at fatality <span class="md-math">f = 1</span>, <span class="md-math">\operatorname{void}<sub>2</sub> = P(k = OW) + P(s = OW) - P(k = OW \land s = OW)</span>:
+1. <strong>Unconstrained (<code>w0=1, w7=1</code>):</strong> Victim symmetry keeps both marginals fixed at <span class="md-math">P(k = OW) = P(s = OW) = \frac{9}{108} = \frac{1}{12}</span> when conditioning on <code>VIC[k] != VIC[s]</code>, so the marginal sum stays <span class="md-math">\frac{1}{12} + \frac{1}{12} = \frac{1}{6}</span>, while the double-attack overlap drops from <span class="md-math">\frac{1}{144}</span> to <span class="md-math">0</span>. Losing the overlap increases voiding from <span class="md-math">\frac{23}{144}</span> to <span class="md-math">\frac{24}{144} = \frac{1}{6}</span>, cutting Widow payout by <strong><span class="md-math">-\frac{1}{144}</span></strong>.
+2. <strong>Both Belindo rules active (<code>w0=0, w7=0</code>):</strong> Before imposing <code>w[8]=0</code>, <code>KNF</code> lands on victims <code>(R, O, I, B)</code> with probabilities <span class="md-math">(\frac{2}{9}, \frac{2}{9}, \frac{2}{9}, \frac{3}{9})</span>, whereas <code>STR</code> lands on <code>(R, O, I, B)</code> with probabilities <span class="md-math">(\frac{3}{9}, \frac{3}{9}, \frac{3}{9}, 0)</span>. Overall non-collision probability is <span class="md-math">1 - 3(\frac{2}{9})(\frac{3}{9}) - (\frac{3}{9})(0) = \frac{7}{9}</span> (<span class="md-math">63/81</span> pairs).
+   - Conditioning on <code>VIC[k] != VIC[s]</code> <strong>penalizes <code>k = OW</code> (<code>VIC[k] = R</code>)</strong>: <code>R</code> collides with <span class="md-math">\frac{3}{9}</span> of <code>STR</code> pairs (retaining only <span class="md-math">\frac{6}{9} &lt; \frac{7}{9}</span>), so <span class="md-math">P(k = OW)</span> <strong>shrinks</strong> from <span class="md-math">\frac{1}{9} = \frac{7}{63}</span> down to <strong><span class="md-math">\frac{6}{63}</span></strong>.
+   - Meanwhile, <code>s = OW</code> (<code>VIC[s] = R</code>) collides with <span class="md-math">\frac{2}{9}</span> of <code>KNF</code> pairs (retaining <span class="md-math">\frac{7}{9}</span>, matching the population average because <code>VIC[k]=B</code> never collides!), so <span class="md-math">P(s = OW)</span> remains <strong><span class="md-math">\frac{7}{63}</span></strong>.
+   - Conditioning therefore shrinks the marginal sum <span class="md-math">P(k=OW) + P(s=OW)</span> by <span class="md-math">-\frac{1}{63} = -\frac{9}{567}</span>, <strong>outweighing</strong> the <span class="md-math">+\frac{1}{81} = +\frac{7}{567}</span> loss of the double-attack overlap by net <span class="md-math">-\frac{2}{567}</span> voiding (<strong><span class="md-math">+\frac{2}{567}</span> payout</strong>).
+   - <strong>For arbitrary fatality <span class="md-math">f \in (0, 1]</span> and planted prior <span class="md-math">q \in [0, 1)</span>:</strong></p>
+<div class="md-math-block">\operatorname{Pay}<sub>1</sub>(FILM, f, q) - \operatorname{Pay}<sub>1</sub>(4-rules, f, q) = (1 - q) ≤ ft(\frac{2f}{9} - \frac{f<sup>2</sup>}{81} - \frac{13f}{63}\right) = (1 - q)\frac{f(9 - 7f)}{567} &gt; 0.</div>
+<pre><code> Hence the sign-flip holds strictly for **every** positive fatality rate <span class="md-math">f \in (0, 1]</span>.
+</code></pre>
+<hr />
+<h2 id="6-exact-closed-form-sensitivity-formulas-f-q-ars04">6. Exact Closed-Form Sensitivity Formulas (<code>f</code>, <code>q</code>, <code>ars[0..4]</code>)<a class="h-anchor" href="#6-exact-closed-form-sensitivity-formulas-f-q-ars04" aria-label="Link to section">#</a></h2>
+<p>Let <span class="md-math">\mathbf{a} = (a<sub>0</sub>, a<sub>1</sub>, a<sub>2</sub>, a<sub>3</sub>, a<sub>4</sub>)  ≥  0</span> denote the arsonist weights for <code>(Roessler, Ogiva, Inigo, Belindo, Skiller)</code> with <span class="md-math">S = \sum<sub>j=0</sub><sup>4</sup> a<sub>j</sub></span> and normalized prior <span class="md-math">\pi<sub>j</sub> = a<sub>j</sub> / S</span> (<span class="md-math">\pi<sub>j</sub> = 1/5</span> if <span class="md-math">S = 0</span>). Let <span class="md-math">p<sub>1</sub>(w)</span> and <span class="md-math">p<sub>2</sub>(w)</span> denote the <code>wA</code>-weighted probabilities that <strong>exactly one</strong> or <strong>both</strong> of <code>{KNF, STR}</code> equal <code>OW</code> (<code>Ogiva -&gt; Roessler</code>). Then for all <span class="md-math">f, q \in [0, 1]</span>:</p>
+<ol>
+<li><strong>Planted-Index Mixture Operator (All 4 Policies):</strong></li>
+</ol>
+<div class="md-math-block">\operatorname{Pay}<sub>m</sub>(w, f, q, \mathbf{a}) = q + (1 - q)\bigl(1 - \operatorname{Void}<sub>m</sub>(w, f, \mathbf{a})\bigr) = 1 - (1 - q)\operatorname{Void}<sub>m</sub>(w, f, \mathbf{a}).</div>
+<ol start="2">
+<li><strong><code>[0]</code> Inigo Fire &amp; <code>[2]</code> Ogiva Wigs:</strong></li>
+</ol>
+<div class="md-math-block">\operatorname{Pay}<sub>0</sub>(q, \mathbf{a}) = 1 - (1 - q)\frac{a<sub>2</sub>}{a<sub>0</sub> + a<sub>1</sub> + a<sub>2</sub> + a<sub>3</sub> + a<sub>4</sub>}, \qquad \operatorname{Pay}<sub>2</sub>(q, \mathbf{a}) = 1 - (1 - q)\frac{a<sub>1</sub>}{a<sub>0</sub> + a<sub>1</sub> + a<sub>2</sub> + a<sub>3</sub> + a<sub>4</sub>}.</div>
+<ol start="3">
+<li><strong><code>[1]</code> Widow Roessler Life (Quadratic in <span class="md-math">f</span> when <span class="md-math">w<sub>8</sub> &gt; 0</span>; Strictly Linear in <span class="md-math">f</span> when <span class="md-math">w<sub>8</sub> = 0</span>):</strong></li>
+</ol>
+<div class="md-math-block">\operatorname{Pay}<sub>1</sub>(w, f, q) = 1 - (1 - q)\Bigl[\bigl(p<sub>1</sub>(w) + 2p<sub>2</sub>(w)\bigr)f - p<sub>2</sub>(w)f<sup>2</sup>\Bigr] = \begin{cases} q + (1 - q) ≤ ft(1 - \frac{f}{12}\right)<sup>2</sup> &amp; Baseline  (p<sub>1</sub> = \frac{11}{72},\; p<sub>2</sub> = \frac{1}{144}), \\[4pt] 1 - (1 - q)\frac{f}{6} &amp; Only  w<sub>8</sub> = 0 \; (p<sub>1</sub> = \frac{1}{6},\; p<sub>2</sub> = 0), \\[4pt] q + (1 - q) ≤ ft(1 - \frac{f}{9}\right)<sup>2</sup> &amp; 4-Rules without  w<sub>8</sub> \; (p<sub>1</sub> = \frac{16}{81},\; p<sub>2</sub> = \frac{1}{81}), \\[4pt] 1 - (1 - q)\frac{13}{63}f &amp; @@INLCODE1168@@ 5-Rules  (p<sub>1</sub> = \frac{13}{63},\; p<sub>2</sub> = 0), \\[4pt] 1 - (1 - q)\frac{68,043 f - 1,891 f<sup>2</sup>}{316,950} &amp; @@INLCODE1169@@  (p<sub>1</sub> = \frac{64,261}{316,950},\; p<sub>2</sub> = \frac{1,891}{316,950}), \\[4pt] 1 - (1 - q)\frac{8,357 f - 315 f<sup>2</sup>}{54,841} &amp; @@INLCODE1170@@ syntactic  (p<sub>1</sub> = \frac{7,727}{54,841},\; p<sub>2</sub> = \frac{315}{54,841}). \end{cases}</div>
+<ol start="4">
+<li><strong><code>[3]</code> Belindo Tour (<code>narrow</code> and <code>broad</code>):</strong></li>
+</ol>
+<div class="md-math-block">\operatorname{Pay}<sub>3</sub><sup>narrow</sup>(w, q) = 1 - (1 - q)p<sub>Inc</sub>(w) \stackrel{w<sub>6</sub>=1}{=} \frac{11 + q}{12}, \qquad \operatorname{Pay}<sub>3</sub><sup>broad</sup>(w, q) = q + (1 - q)\frac{11}{12}\bigl(1 - p<sub>Inc</sub>(w)\bigr)\bigl(1 - p<sub>C</sub>(w)\bigr).</div>
+<h3 id="fatality-sensitivity-sweep-q-0">Fatality Sensitivity Sweep (<code>q = 0</code>)<a class="h-anchor" href="#fatality-sensitivity-sweep-q-0" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Fatality <code>f</code></th>
+<th style="text-align: center;">Baseline <code>1 - (24f - f^2)/144</code></th>
+<th style="text-align: center;">4-Rules (No <code>w[8]</code>) <code>1 - (18f - f^2)/81</code></th>
+<th style="text-align: center;"><code>FILM</code> 5-Rules <code>1 - 13f/63</code></th>
+<th style="text-align: center;"><code>WIDE</code> <code>1 - (68043f - 1891f^2)/316950</code></th>
+<th style="text-align: center;">Waldemar Flip <code>FILM - 4-Rules</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>0</code></td>
+<td style="text-align: center;"><code>1/1</code> (<code>100.0000%</code>)</td>
+<td style="text-align: center;"><code>1/1</code> (<code>100.0000%</code>)</td>
+<td style="text-align: center;"><code>1/1</code> (<code>100.0000%</code>)</td>
+<td style="text-align: center;"><code>1/1</code> (<code>100.0000%</code>)</td>
+<td style="text-align: center;"><code>0</code> (<code>0.0000 pp</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>1/4</code></td>
+<td style="text-align: center;"><code>2209/2304</code> (<code>95.8767%</code>)</td>
+<td style="text-align: center;"><code>1225/1296</code> (<code>94.5216%</code>)</td>
+<td style="text-align: center;"><code>239/252</code> (<code>94.8413%</code>)</td>
+<td style="text-align: center;"><code>4800919/5071200</code> (<code>94.6703%</code>)</td>
+<td style="text-align: center;"><code>+29/9072</code> (<code>+0.3197 pp</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>1/2</code></td>
+<td style="text-align: center;"><code>529/576</code> (<code>91.8403%</code>)</td>
+<td style="text-align: center;"><code>289/324</code> (<code>89.1975%</code>)</td>
+<td style="text-align: center;"><code>113/126</code> (<code>89.6825%</code>)</td>
+<td style="text-align: center;"><code>226721/253560</code> (<code>89.4151%</code>)</td>
+<td style="text-align: center;"><code>+11/2268</code> (<code>+0.4850 pp</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>3/4</code></td>
+<td style="text-align: center;"><code>225/256</code> (<code>87.8906%</code>)</td>
+<td style="text-align: center;"><code>121/144</code> (<code>84.0278%</code>)</td>
+<td style="text-align: center;"><code>71/84</code> (<code>84.5238%</code>)</td>
+<td style="text-align: center;"><code>1423901/1690400</code> (<code>84.2346%</code>)</td>
+<td style="text-align: center;"><code>+5/1008</code> (<code>+0.4960 pp</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>1</code></td>
+<td style="text-align: center;"><code>121/144</code> (<code>84.0278%</code>)</td>
+<td style="text-align: center;"><code>64/81</code> (<code>79.0123%</code>)</td>
+<td style="text-align: center;"><code>50/63</code> (<code>79.3651%</code>)</td>
+<td style="text-align: center;"><code>125399/158475</code> (<code>79.1286%</code>)</td>
+<td style="text-align: center;"><code>+2/567</code> (<code>+0.3527 pp</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="7-cross-sieve-comparison-non-commuting-denominators-film-vs-ledger-ok">7. Cross-Sieve Comparison: Non-Commuting Denominators (<code>FILM</code> vs. <code>LEDGER_OK</code>)<a class="h-anchor" href="#7-cross-sieve-comparison-non-commuting-denominators-film-vs-ledger-ok" aria-label="Link to section">#</a></h2>
+<h3 id="71-closed-form-algebraic-proof-of-3316025558016-numbershtml">7.1 Closed-Form Algebraic Proof of <code>3,316,025,558,016</code> (<code>numbers.html</code>)<a class="h-anchor" href="#71-closed-form-algebraic-proof-of-3316025558016-numbershtml" aria-label="Link to section">#</a></h3>
+<p>In <code>ledger.js</code>, <code>LEDGER.run(film).states[12].impossible.length === 0</code> (<code>LEDGER_OK</code>) requires that no dead tenant acts or is acted upon, and that the victim of Deed <code>VII</code> (<code>tying</code>, <code>k=6</code>, setting <code>tiedUntil[V] = 9</code>) does not <strong>act</strong> (<code>e.A === tiedV</code>) at Deed <code>VIII</code> (<code>k=7</code>) or Deed <code>IX</code> (<code>k=8</code>). Exact 4-deed prefix enumeration (<code>k=0..3</code>, <span class="md-math">12<sup>4</sup> = 20,736</span> beginnings) plus state-compressed dynamic programming over <code>k=4..11</code> reproduces <code>numbers.html</code> to the last digit and yields a complete closed-form derivation:</p>
+<ol>
+<li><strong>Deeds <code>I–III</code> (<code>1,728</code> openings):</strong> Deed <code>III</code> (<code>incitement</code>) kills <code>V</code> iff prior load <code>fear + 0.6*grudge + 0.4*debt &gt; 1.5</code>. Even when the same victim suffers both Deed <code>I</code> (<code>blackmail</code>) and Deed <code>II</code> (<code>drugging</code>), maximal loads are <code>O: 1.522 &gt; 1.5</code>, <code>R: 1.466</code>, <code>B: 1.086</code>, <code>I: 0.758</code>. Thus <strong>only Ogiva can die at Deed <code>III</code></strong>, in exactly <span class="md-math">3  ×  3  ×  3 = \mathbf{27}</span> three-deed prefixes.</li>
+<li><strong>Deed <code>IV</code> (<code>knifing</code>, <code>20,736</code> four-deed prefixes):</strong>
+   - Each of the <span class="md-math">27</span> <code>O</code>-dead openings rejects the <span class="md-math">6</span> Deed <code>IV</code> pairs involving <code>O</code> (<span class="md-math">27  ×  6 = \mathbf{162}</span> impossible prefixes <span class="md-math">\implies 20,736 - 162 = \mathbf{20,574}</span> valid prefixes) and admits <span class="md-math">6</span> pairs among <code>{R, B, I}</code> (<span class="md-math">\mathbf{162}</span> valid prefixes with <code>O</code> dead; none kill a second tenant at <code>IV</code> because only <code>O</code> was drugged at <code>II</code> or greyed/drowsy at <code>III</code>).
+   - Deed <code>IV</code> kills a living non-Belindo target (<code>V != 'B'</code>) iff <code>'drowsy'</code> is in <code>body[V]</code> from Deed <code>II</code> (<code>drugging</code>, <span class="md-math">1/4</span>) <strong>or</strong> Deed <code>III</code> (<code>incitement</code>, which also pushes <code>'drowsy'</code>, <span class="md-math">1/4</span>), giving <span class="md-math">1 - (3/4)<sup>2</sup> = 7/16</span> of <span class="md-math">1,728 = 756</span> openings for <code>R</code> and <code>I</code> (<span class="md-math">756  ×  3 = \mathbf{2,268}</span> fatal knifings each of <code>R</code> and <code>I</code>) and <span class="md-math">(756 - 27)  ×  3 = \mathbf{2,187}</span> fatal knifings of <code>O</code>.
+   - Total valid 4-deed prefixes with <strong>1 early death</strong>: <span class="md-math">N<sub>1</sub> = 162 + 2,268 + 2,268 + 2,187 = \mathbf{6,885}</span>.
+   - Total valid 4-deed prefixes with <strong>0 early deaths</strong>: <span class="md-math">N<sub>0</sub> = 20,574 - 6,885 = \mathbf{13,689}</span>.</li>
+<li><strong>Deeds <code>V–XII</code> (<code>324:1</code> Continuation Survivorship Ratio):</strong>
+   - If <strong>0 tenants died by <code>IV</code></strong> (<code>alive = 1111</code>), Deeds <code>V, VI, VII, X, XI, XII</code> each admit <span class="md-math">12</span> pairs and Deeds <code>VIII, IX</code> each admit <span class="md-math">12 - 3 = 9</span> pairs (<code>A != tiedV</code>): <span class="md-math">12<sup>6</sup>  ×  9<sup>2</sup> = \mathbf{241,864,704}</span> continuations per prefix.
+   - If <strong>1 tenant died by <code>IV</code></strong> (always leaving <code>B</code> plus 2 others alive), Deeds <code>V, VI, VII, X, XI, XII</code> admit <span class="md-math">3  ×  2 = 6</span> pairs and Deeds <code>VIII, IX</code> admit <span class="md-math">6 - 2 = 4</span> pairs: <span class="md-math">6<sup>6</sup>  ×  4<sup>2</sup> = \mathbf{746,496}</span> continuations per prefix (a <strong><code>324:1</code> survivorship penalty</strong> against early deaths!).
+   - <strong>Exact Total &amp; Death Partition (<code>numbers.html</code> verified):</strong></li>
+</ol>
+<div class="md-math-block">|LEDGER<sub>OK</sub>| = 13,689  ×  241,864,704 + 6,885  ×  746,496 = 3,310,885,933,056 + 5,139,624,960 = \mathbf{3,316,025,558,016} = \frac{54,841}{147,456}  ·  12<sup>12</sup>\; (37.1914\%).</div>
+<pre><code> - `0 deaths`: <span class="md-math">13,689  ×  12<sup>5</sup>  ×  9<sup>2</sup>  ×  3 = \mathbf{827,721,483,264}</span> (`13,689 / 54,841 = 24.9613%`)
+ - `1 death`: <span class="md-math">13,689  ×  12<sup>5</sup>  ×  9<sup>2</sup>  ×  9 + 6,885  ×  6<sup>5</sup>  ×  4<sup>2</sup>  ×  2 = \mathbf{2,484,877,658,112}</span> (`123,286 / 164,523 = 74.9354%`)
+ - `2 deaths`: <span class="md-math">6,885  ×  6<sup>5</sup>  ×  4<sup>2</sup>  ×  4 = \mathbf{3,426,416,640}</span> (`170 / 164,523 = 0.1033%`)
+</code></pre>
+<h3 id="72-exact-venn-partition-opposite-sign-payout-shift-across-sieves">7.2 Exact Venn Partition &amp; Opposite-Sign Payout Shift Across Sieves<a class="h-anchor" href="#72-exact-venn-partition-opposite-sign-payout-shift-across-sieves" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Population / Sieve Regime</th>
+<th style="text-align: right;">Exact Scenario Count <code>Z</code></th>
+<th style="text-align: center;">Share of <span class="md-math">12<sup>12</sup></span> (Reduced Fraction &amp; <code>%</code>)</th>
+<th style="text-align: center;"><code>[1]</code> Widow Life — Syntactic Clause (<code>O-&gt;R</code> at <code>KNF</code>/<code>STR</code>, <code>f=1</code>)</th>
+<th style="text-align: center;"><code>[1]</code> Widow Life — Actual <code>ledger.js</code> Mortality by <code>O</code></th>
+<th style="text-align: center;"><code>[3]</code> Belindo Tour (<code>narrow</code>)</th>
+<th style="text-align: center;"><code>[3]</code> Belindo Tour (<code>broad</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Raw Space (<code>12^12</code>)</strong></td>
+<td style="text-align: right;"><code>8,916,100,448,256</code></td>
+<td style="text-align: center;"><code>1/1</code> (<code>100.0000%</code>)</td>
+<td style="text-align: center;"><strong><code>121/144</code> (<code>84.0278%</code>)</strong></td>
+<td style="text-align: center;"><em>(ill-posed on dead-actor paths)</em></td>
+<td style="text-align: center;"><code>11/12</code> (<code>91.6667%</code>)</td>
+<td style="text-align: center;"><code>14641/20736</code> (<code>70.6067%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>FILM</code> 5-Rules (<code>policies.html</code>)</strong></td>
+<td style="text-align: right;"><code>2,663,172,255,744</code></td>
+<td style="text-align: center;"><code>11011/36864</code> (<code>29.8692%</code>)</td>
+<td style="text-align: center;"><strong><code>50/63</code> (<code>79.3651%</code>)</strong> <em>(−4.66 pp)</em></td>
+<td style="text-align: center;"><em>(ill-posed on dead-actor paths)</em></td>
+<td style="text-align: center;"><code>11/12</code> (<code>91.6667%</code>)</td>
+<td style="text-align: center;"><code>605/864</code> (<code>70.0231%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>LEDGER_OK</code> (<code>impossible.length === 0</code>)</strong></td>
+<td style="text-align: right;"><code>3,316,025,558,016</code></td>
+<td style="text-align: center;"><code>54841/147456</code> (<code>37.1914%</code>)</td>
+<td style="text-align: center;"><strong><code>46799/54841</code> (<code>85.3358%</code>)</strong> <em>(</em><em>+1.31 pp</em><em>)</em></td>
+<td style="text-align: center;"><strong><code>50264/54841</code> (<code>91.6541%</code>)</strong> <em>(</em><em>+7.63 pp</em><em>)</em></td>
+<td style="text-align: center;"><strong><code>49221/54841</code> (<code>89.7522%</code>)</strong></td>
+<td style="text-align: center;"><strong><code>2000417/2961414</code> (<code>67.5494%</code>)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>LEDGER_OK ∩ FILM</code> (Both Sieves)</strong></td>
+<td style="text-align: right;"><strong><code>1,105,927,357,284</code></strong></td>
+<td style="text-align: center;"><code>276481839321 / 2229025112064</code> (<code>12.4037%</code>)</td>
+<td style="text-align: center;"><strong><code>930649088 / 1137785347</code> (<code>81.7948%</code>)</strong></td>
+<td style="text-align: center;"><strong><code>1010919278 / 1137785347</code> (<code>88.8497%</code>)</strong></td>
+<td style="text-align: center;"><strong><code>3082904425 / 3413356041</code> (<code>90.3189%</code>)</strong></td>
+<td style="text-align: center;"><strong><code>20843480960 / 30720204369</code> (<code>67.8494%</code>)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>FILM \ LEDGER_OK</code> <em>(incl. <code>1541585241617</code>)</em></td>
+<td style="text-align: right;"><code>1,557,244,898,460</code></td>
+<td style="text-align: center;"><code>17.4655%</code> (<code>58.4733%</code> of <code>FILM</code>!)</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEDGER_OK \ FILM</code></td>
+<td style="text-align: right;"><code>2,210,098,200,732</code></td>
+<td style="text-align: center;"><code>24.7877%</code> (<code>66.6490%</code> of <code>LEDGER_OK</code>)</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEDGER_OK ∪ FILM</code></td>
+<td style="text-align: right;"><code>4,873,270,456,476</code></td>
+<td style="text-align: center;"><code>54.6570%</code></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why <code>LEDGER_OK</code> and <code>FILM</code> Push Widow Life in Opposite Directions:</strong>
+1. <strong><code>58.47%</code> of <code>FILM</code> histories violate <code>ledger.js</code> consistency</strong> (<code>1,557,244,898,460</code> of <code>2,663,172,255,744</code>), including PAE-04&rsquo;s own published <em>&ldquo;most likely story&rdquo;</em> <code>1541585241617</code> (which sits in <code>FILM \ LEDGER_OK</code> due to <code>tied</code> Roessler acting at <code>IX</code>, while its <code>IX</code> recast <code>1541585260625</code> and both Deed <code>IV</code> recasts <code>3399208098824</code> and <code>3397918153736</code> sit in <code>LEDGER_OK ∩ FILM</code>). Moreover, in <code>1541585241617</code> and <code>1541585260625</code>, <code>policies.html</code> voids Widow Life (<code>O-&gt;R</code> at <code>IV</code>, <code>f=1</code>) even though <strong>Roessler survives the entire film in <code>ledger.js</code></strong>!
+2. <strong>Opposite-Sign Actuarial Movement (<code>79.37%</code> vs. <code>85.34%</code> / <code>91.65%</code>):</strong> Whereas <code>FILM</code> <strong>lowers</strong> Widow Life by <code>-4.66 pp</code> (restricting Belindo pushes mass onto <code>Ogiva -&gt; Roessler</code>), <code>LEDGER_OK</code> <strong>raises</strong> Widow Life by <strong><code>+1.31 pp</code> syntactically (<code>85.34%</code>)</strong> and <strong><code>+7.63 pp</code> under actual ledger mortality (<code>91.65%</code>)</strong>! Because fatal Deed <code>IV</code> knifings of Roessler (<code>756</code> prefixes) suffer the <strong><code>324:1</code> continuation penalty</strong> across Deeds <code>V–XII</code>, <code>LEDGER_OK</code> purges early fatal attacks on Roessler (<code>fatal KNF = O-&gt;R</code> survives in only <span class="md-math">756  ×  746,496 = \mathbf{564,350,976} / 3,316,025,558,016 = 28 / 164,523 = \mathbf{0.0170\%}</span> of <code>LEDGER_OK</code> histories, whereas <code>non-fatal KNF = O-&gt;R</code> accounts for <span class="md-math">945  ×  241,864,704 = \mathbf{228,562,145,280} / 3,316,025,558,016 = 3,780 / 54,841 = \mathbf{6.8927\%}</span>, and <code>fatal STR = O-&gt;R</code> at <code>XII</code> accounts for <span class="md-math">\mathbf{276,189,336,576} / 3,316,025,558,016 = 13,703 / 164,523 = \mathbf{8.3289\%}</span>).
+3. <strong>Why <code>LEDGER_OK</code> Moves Narrow Belindo Tour (<code>91.67% -&gt; 89.75%</code>):</strong> In <code>ledger.js</code>, Deed <code>III</code> (<code>incitement</code>) adds <code>'drowsy'</code> to its victim. When <code>INC = R-&gt;B</code>, <code>'drowsy'</code> lands on <strong>Belindo</strong>—who <strong>cannot die</strong> when knifed at Deed <code>IV</code>—sparing <code>R, I, O</code> from <code>'drowsy'</code> and avoiding the <code>324:1</code> Deed <code>IV</code> mortality penalty! Thus <code>R-&gt;B</code> enjoys higher continuation survivorship, inflating <code>pInc</code> from <code>1/12</code> (<code>8.3333%</code>) to <code>5,620 / 54,841</code> (<code>10.2478%</code>) and cutting Belindo&rsquo;s Narrow Tour payout to <code>49,221 / 54,841</code> (<code>89.7522%</code>).</p>
+<hr />
+<h2 id="8-mutation-operator-invert-goal-skillers-actuarial-incentive-competing-e">8. Mutation Operator <code>invert_goal</code>: Skiller&rsquo;s Actuarial Incentive &amp; Competing Explanation<a class="h-anchor" href="#8-mutation-operator-invert-goal-skillers-actuarial-incentive-competing-e" aria-label="Link to section">#</a></h2>
+<h3 id="81-quantifying-insurer-liability-the-skiller-noise-paradox">8.1 Quantifying Insurer Liability &amp; the Skiller Noise Paradox<a class="h-anchor" href="#81-quantifying-insurer-liability-the-skiller-noise-paradox" aria-label="Link to section">#</a></h3>
+<p>Applying <code>invert_goal</code> reverses perspective from detective truth-seeking to <strong>minimizing total expected insurer payout</strong> <span class="md-math">\mathcal{L} = \sum<sub>m=0</sub><sup>3</sup> \operatorname{Pay}<sub>m</sub></span>:
+1. <strong>Which Rules Save the Insurer Money (vs. Actuarial Theatre)?</strong>
+   - <strong>High-yield exclusions (<code>w[0]</code>, <code>w[7]</code>):</strong> Each Belindo exclusion alone discards <code>25.00%</code> of <span class="md-math">12<sup>12</sup></span> and saves <strong><code>11/432 = 2.5463 pp</code></strong> on Widow Life; together (<code>[w0, w7]</code>) they save <strong><code>65/1296 = 5.0154 pp</code></strong> (<code>121/144 -&gt; 64/81</code>, <code>84.0278% -&gt; 79.0123%</code>).
+   - <strong>Secondary broad-clause exclusion (<code>w[5]</code>):</strong> Discards <code>15.97%</code> of <span class="md-math">12<sup>12</sup></span>, saves <code>0 pp</code> on Widow Life and Narrow Tour, and saves <strong><code>121/20,736 = 0.5835 pp</code></strong> on Broad Tour.
+   - <strong>Pure actuarial theatre (<code>w[1]</code>, <code>w[3]</code>, <code>w[4]</code>):</strong> Together discard trillions of histories (<code>w[1]</code> alone discards <code>1.672 trillion = 18.75%</code>) while saving <strong><code>0/1 = 0.0000 pp</code></strong> across all four policies!
+   - <strong>Counterproductive exclusions (<code>w[2]</code> alone; <code>w[8]</code> atop <code>[w0, w7]</code>):</strong> Adding <code>w[2]=0</code> alone <em>costs</em> the insurer <code>+1/1584 = +0.0631 pp</code>, and adding <code>w[8]=0</code> atop <code>[w0, w7]</code> <em>costs</em> the insurer <code>+2/567 = +0.3527 pp</code>. Conversely, <strong>when Waldemar relaxes <code>w[8]</code> from <code>0</code> to <code>1</code></strong> to accommodate a staged stabbing-after-strangling, his &ldquo;detective insight&rdquo; <strong>inadvertently saves his insurer employer <code>2/567 = 0.3527 pp</code></strong> (<code>50/63 -&gt; 64/81</code>), achieving the global insurer minimum across all 32 <code>FILM</code> subsets at <strong><code>[w0, w5, w7]</code> (<code>subset 13</code>: Widow <code>64/81 = 79.0123%</code>, Broad Tour <code>605/864 = 70.0231%</code>, total savings <code>43/768 = 5.5990 pp</code> of unit face value)</strong>!
+2. <strong>The Skiller Noise &amp; Arson Paradox (<code>q</code> and <code>ars[4]</code>):</strong>
+   - Because <span class="md-math">\frac{\partial \operatorname{Pay}<sub>m</sub>}{\partial q} = +\operatorname{Void}<sub>m</sub>  ≥  0</span>, <strong>raising planted-list suspicion <span class="md-math">q</span> monotonically hurts the insurer</strong> (moving 4-policy narrow payout from <code>809/252 = 3.2103</code> at <span class="md-math">q = 0</span> to <code>4.0000</code> at <span class="md-math">q = 1</span>): under the burden-of-proof clause (<code>policies.html</code> Note 6), a planted index proves no exclusion, forcing all four policies to pay <code>100%</code>.
+   - Similarly, on Fire + Wigs (<span class="md-math">\operatorname{Pay}<sub>0</sub> + \operatorname{Pay}<sub>2</sub> = 2 - (1-q)\frac{a<sub>1</sub> + a<sub>2</sub>}{S}</span>), <strong>adding Skiller as an arson suspect (<code>a_4 &gt; 0</code>) hurts the insurer</strong>: Fire + Wigs rises from <code>1.50</code> (<code>4-tenant uniform</code>) to <code>1.60</code> (<code>5-way with Skiller</code>) to <strong><code>2.00</code> (<code>100%</code> on both)</strong> if Skiller himself lit the fire (<code>ars = [0,0,0,0,1]</code>), whereas concentrating suspicion on <code>{Ogiva, Inigo}</code> (<code>ars = [0,1,1,0,0]</code>) drives Fire + Wigs to its mathematical floor of <strong><code>1.00</code></strong>.
+   - <strong>Actuarial Synthesis of Calvino&rsquo;s Ending:</strong> Skiller <em>cannot</em> profit by discrediting the copybook (<span class="md-math">q  →  1</span>) or exposing his own arson (<span class="md-math">a<sub>4</sub>  →  1</span>), <em>nor</em> by letting a programmer filter via physical world-state survival (<code>LEDGER_OK</code>, which lifts Widow Life to <code>85.34%</code> / <code>91.65%</code>). Skiller profits <strong>only</strong> if a second programmer treats the index as genuine (<span class="md-math">q = 0</span>), overlooks Skiller&rsquo;s arson (<span class="md-math">a<sub>4</sub> = 0</span>), and enforces subjective character constraints on Belindo (<code>w[0]=w[7]=0</code>) under a syntactic sieve!</p>
+<h3 id="82-strongest-competing-explanation-discriminating-check">8.2 Strongest Competing Explanation &amp; Discriminating Check<a class="h-anchor" href="#82-strongest-competing-explanation-discriminating-check" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Competing Explanation (Uniform Support Renormalization &amp; Index-Order Artifact, Not Targeted Manipulation):</strong><br />
+  A methodological critic can argue that neither <code>FILM</code>&lsquo;s downward shift (<code>84.03% -&gt; 79.37%</code>) nor <code>LEDGER_OK</code>&lsquo;s upward shift (<code>84.03% -&gt; 85.34%</code>) encodes targeted bias toward or away from <code>Ogiva -&gt; Roessler</code>. First, under <code>[w0, w7]</code>, <strong>every</strong> surviving pair in <span class="md-math">\{KNF, STR\}</span> sees its joint mass renormalize uniformly from <span class="md-math">1/144</span> to <span class="md-math">1/81</span>; <code>Inigo -&gt; Roessler</code> and <code>Roessler -&gt; Ogiva</code> rise by the exact same factor (<code>23/144 -&gt; 13/63</code> under <code>FILM</code>) as <code>Ogiva -&gt; Roessler</code>. What converts symmetric support shrinkage into insurer profit is solely the <strong>asymmetric contractual predicate</strong> (<code>isVoid</code> testing <code>OW</code> alone). Second, in Calvino&rsquo;s 1973 text the surviving copybook index is <strong>alphabetical</strong> rather than chronological; <code>LEDGER_OK</code>&lsquo;s <code>324:1</code> survivorship penalty against fatal Deed <code>IV</code> knifings—and its <code>89.75%</code> drop on Belindo&rsquo;s Tour via <code>'drowsy'</code> propagation from Deed <code>III</code> to Deed <code>IV</code>—is an emergent artifact of <code>ledger.js</code> equating alphabetical slot order (<code>I..XII</code>) with physical time!</li>
+<li><strong>Discriminating Check:</strong> Permuting chronological order across the <span class="md-math">12! = 479,001,600</span> deed orderings leaves <code>policies.html</code>&lsquo;s <code>w[0], w[5], w[7], w[8]</code> counts and Widow Life (<code>50/63 = 79.3651%</code>) <strong>strictly invariant</strong> (only <code>w[1]</code> references order: gun before tying), whereas <code>LEDGER_OK</code>&lsquo;s denominator and Widow Life share vary strongly with where <code>knifing</code>, <code>strangling</code>, and <code>tying</code> sit in the 12-step timeline (placing <code>knifing</code> at slot <code>XI</code> and <code>strangling</code> at <code>XII</code> eliminates 7 of the 8 post-knifing survival steps, collapsing the <code>324:1</code> penalty to <code>2:1</code>). Thus PAE-04&rsquo;s fixed index-order playback must be interpreted as an explicit <strong>artistic and procedural convention</strong> of the Film Bank rather than a reconstruction of chronological crime time in Calvino&rsquo;s story.</li>
+</ul>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-work-literary.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">Literary &amp; Oulipo Philology Dossier: PAE-04 (The Burning of the Abominable House)</div></a><a class="pager-card" href="./dh2027-work-proposal-v1.html"><div class="pager-dir">Next Document →</div><div class="pager-title">The Flour Sack and the Sieve: Reading Calvino through an Editable Film</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

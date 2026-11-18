@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Independent Cold Verification Report — François Le Lionnais, the Oulipopo, and Calvino’s Burned House — burning-house</title>
+  <meta name="description" content="Web reading edition of oulipopo-burned-house/verification-report.md." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">Papers &amp; Specifications</div>
+        <div class="rail-stats">
+          <span>2,930 words</span>
+          <span>· ~13 min read</span>
+          <span>· 9 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#1-executive-summary-deliverable-manifest">1. Executive Summary &amp; Deliverable Manifest</a></li>
+<li class="toc-item lvl-2"><a href="#2-gate-1-computational-combinatorial-audit-reorder-lab">2. Gate 1 — Computational &amp; Combinatorial Audit (@reorder-lab)</a></li>
+<li class="toc-item lvl-3"><a href="#21-execution-equivalence-checks">2.1 Execution &amp; Equivalence Checks</a></li>
+<li class="toc-item lvl-3"><a href="#22-independent-verification-of-combinatorial-scales-precision-claims">2.2 Independent Verification of Combinatorial Scales &amp; Precision Claims</a></li>
+<li class="toc-item lvl-3"><a href="#23-screened-cut-1541585241617-hamming-1-sphere-chronology-reorder-episte">2.3 Screened Cut #1541585241617, Hamming-1 Sphere, Chronology Reorder &amp; Epistemic Toggles</a></li>
+<li class="toc-item lvl-2"><a href="#3-gate-2-archival-scholarly-audit-archivist">3. Gate 2 — Archival &amp; Scholarly Audit (@archivist)</a></li>
+<li class="toc-item lvl-2"><a href="#4-gate-3-scion-compiler-repository-audit-scion-compiler">4. Gate 3 — SCION Compiler &amp; Repository Audit (@scion-compiler)</a></li>
+<li class="toc-item lvl-2"><a href="#5-gate-4-interactive-exhibition-workbench-19201080-scion-screening-audit">5. Gate 4 — Interactive Exhibition, Workbench &amp; 1920×1080 SCION Screening Audit (@cinema-bench)</a></li>
+<li class="toc-item lvl-2"><a href="#6-repair-rounds-workspace-non-mutation-log">6. Repair Rounds &amp; Workspace Non-Mutation Log</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">Papers &amp; Specifications · oulipopo-burned-house/verification-report.md</div>
+        <h1 class="doc-title">Independent Cold Verification Report — François Le Lionnais, the Oulipopo, and Calvino’s Burned House</h1>
+        <p class="doc-subtitle">Web reading edition of oulipopo-burned-house/verification-report.md.</p>
+        <div class="doc-byline">
+          <span>2,930 words · ~13 min read · 9 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../oulipopo-burned-house/verification-report.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      
+
+      <div class="md-prose">
+        <h1 id="independent-cold-verification-report-françois-le-lionnais-the-oulipopo-a">Independent Cold Verification Report — <em>François Le Lionnais, the Oulipopo, and Calvino’s Burned House</em></h1>
+<p><strong>Verifier:</strong> <code>@verifier</code> (Independent Swarm Auditor)<br />
+<strong>Target Directory:</strong> <code>/Users/gaia/burning house/oulipopo-burned-house/</code><br />
+<strong>Audit Date:</strong> 2026-11-14<br />
+<strong>Final Verdict:</strong> <strong><code>[PASS]</code> — <code>0</code> Open Defects Across All 4 Author Deliverables (13/13 Deliverable Files + This Report)</strong></p>
+<hr />
+<h2 id="1-executive-summary-deliverable-manifest">1. Executive Summary &amp; Deliverable Manifest<a class="h-anchor" href="#1-executive-summary-deliverable-manifest" aria-label="Link to section">#</a></h2>
+<p>Every claim, formula, executable script, JSON dataset, XML/POML prompt specification, repository line citation, archival shelfmark, and interactive UI workbench in <code>/Users/gaia/burning house/oulipopo-burned-house/</code> was subjected to independent cold verification against:
+1. Primary and archival PDFs in <code>/Users/gaia/burning house/ESSAY-TRACES/</code> (<code>Costagliola_dAbele_Calvino_Archival.pdf</code>, <code>AlbaniCalvinoConferenceInglese (1).pdf</code>, <code>Duncan_2012_Calvino_Llull_Lucretius.pdf</code>, and <code>Fournel_Calvino_2003_NMR_OULIPO.pdf</code>);
+2. Existing production engines in <code>/Users/gaia/burning house/paeleo/abominable-house/live/</code> (<code>story.js</code>, <code>ledger.js</code>, <code>array.html</code>, <code>numbers.html</code>);
+3. Independent Node.js (<code>BigInt</code>, CommonJS, <code>vm</code>, headless DOM + Canvas 2D) and Python (<code>xml.etree.ElementTree</code>) verification harnesses executed strictly from scratch space without mutating any author or repository file.</p>
+<p>Four adversarial audit and spot-check rounds (<code>#11</code>, <code>#15</code>, <code>#21</code>, and <code>#28</code>) surfaced <strong>18 concrete defects and precision nuances</strong> across the four workstreams (archival folio inventories, scholar attributions, <code>SELEC2</code> line attributions, floating-point vs. <code>BigInt</code> precision wording, Italian vs. French edition arithmetic-slip labels, <code>APL</code> language attribution, score disambiguation, offline JS/HTML fallback parity, and <code>screening.html</code> <code>.believ</code> score readout + static pre-JS badge parity). Every item was repaired by its owning author (<code>@archivist</code>, <code>@reorder-lab</code>, <code>@scion-compiler</code>, <code>@cinema-bench</code>) and passed cold re-verification with <strong><code>0</code> remaining defects</strong>.</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Deliverable File</th>
+<th style="text-align: left;">Owner</th>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Cold Verification Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>reorder-engine.js</code></td>
+<td style="text-align: left;"><code>@reorder-lab</code></td>
+<td style="text-align: left;">Isomorphic (Node + <code>window.ReorderEngine</code>) casting × chronology × epistemic engine</td>
+<td style="text-align: left;"><strong>PASS (<code>0</code> defects)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>verify-counts.cjs</code></td>
+<td style="text-align: left;"><code>@reorder-lab</code></td>
+<td style="text-align: left;">Exhaustive <code>BigInt</code> &amp; combinatorial proof script (<code>node verify-counts.cjs</code> exits <code>0</code> in ~3.4s)</td>
+<td style="text-align: left;"><strong>PASS (<code>0</code> defects)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>audit-results.json</code></td>
+<td style="text-align: left;"><code>@reorder-lab</code></td>
+<td style="text-align: left;">Deterministic machine-readable verification artifact regenerated by <code>verify-counts.cjs</code></td>
+<td style="text-align: left;"><strong>PASS (<code>0</code> defects)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>essay.md</code></td>
+<td style="text-align: left;"><code>@archivist</code></td>
+<td style="text-align: left;">Scholarly monograph (<em>Le Lionnais, Oulipopo, and Calvino’s Burned House</em>, 388 lines, 2 Mermaid diagrams)</td>
+<td style="text-align: left;"><strong>PASS (<code>0</code> defects)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>timeline-archive.json</code></td>
+<td style="text-align: left;"><code>@archivist</code></td>
+<td style="text-align: left;">Structured archival dataset (25 timeline events, 8 Arsenal folio groups, 8 open questions, 12 primary sources)</td>
+<td style="text-align: left;"><strong>PASS (<code>0</code> defects)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SCION_Oulipopo_Burned_House.md</code></td>
+<td style="text-align: left;"><code>@scion-compiler</code></td>
+<td style="text-align: left;">10-section <code>system-instruction-compiler</code> (#26) specification (<code>COMPILE</code> / <code>RUN</code> / <code>COMPILE+RUN</code>)</td>
+<td style="text-align: left;"><strong>PASS (<code>0</code> defects)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SCION_Oulipopo_Burned_House.poml</code></td>
+<td style="text-align: left;"><code>@scion-compiler</code></td>
+<td style="text-align: left;">Well-formed XML/POML prompt specification mirroring all 10 compiler sections</td>
+<td style="text-align: left;"><strong>PASS (<code>0</code> defects)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>repo-bibliographic-audit.md</code></td>
+<td style="text-align: left;"><code>@scion-compiler</code></td>
+<td style="text-align: left;">Line-cited bibliographic &amp; architectural audit across the repository (<code>46/46</code> exact <code>file:///</code> citations)</td>
+<td style="text-align: left;"><strong>PASS (<code>0</code> defects)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>screening.html</code></td>
+<td style="text-align: left;"><code>@cinema-bench</code></td>
+<td style="text-align: left;">Full-screen 1920×1080 Oulipo SCION Screening Room driving 30 real PAE-04 animation &amp; <code>K.SND</code> WebAudio modules across Reels I–IV</td>
+<td style="text-align: left;"><strong>PASS (<code>0</code> defects)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>index.html</code></td>
+<td style="text-align: left;"><code>@cinema-bench</code></td>
+<td style="text-align: left;">Standalone offline-capable interactive exhibition, live 1920×1080 PAE-04 stage &amp; 3-workbench suite</td>
+<td style="text-align: left;"><strong>PASS (<code>0</code> defects)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mental-film.css</code></td>
+<td style="text-align: left;"><code>@cinema-bench</code></td>
+<td style="text-align: left;">Exhibition stylesheet implementing all 4 plates (<code>Paper</code>, <code>Notebook</code>, <code>Ochre</code>, <code>Night</code>) &amp; PAE-04 tenant palette</td>
+<td style="text-align: left;"><strong>PASS (<code>0</code> defects)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mental-film.js</code></td>
+<td style="text-align: left;"><code>@cinema-bench</code></td>
+<td style="text-align: left;">Interactive controller driving real 1920×1080 PAE-04 rigs + <code>K.SND</code> audio across Workbenches I–III with schematic/JSON <code>file://</code> fallbacks</td>
+<td style="text-align: left;"><strong>PASS (<code>0</code> defects)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>essay-reader.html</code></td>
+<td style="text-align: left;"><code>@cinema-bench</code></td>
+<td style="text-align: left;">Companion reading room with Screening Room links, TOC/anchorage, and byte-for-byte offline fallback snapshot of <code>essay.md</code></td>
+<td style="text-align: left;"><strong>PASS (<code>0</code> defects)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-gate-1-computational-combinatorial-audit-reorder-lab">2. Gate 1 — Computational &amp; Combinatorial Audit (<code>@reorder-lab</code>)<a class="h-anchor" href="#2-gate-1-computational-combinatorial-audit-reorder-lab" aria-label="Link to section">#</a></h2>
+<h3 id="21-execution-equivalence-checks">2.1 Execution &amp; Equivalence Checks<a class="h-anchor" href="#21-execution-equivalence-checks" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Direct CLI Execution:</strong> <code>node "/Users/gaia/burning house/oulipopo-burned-house/verify-counts.cjs"</code> completed in <code>3,410 ms</code> with exit code <strong><code>0</code></strong>, regenerating <code>audit-results.json</code> deterministically (<code>deepStrictEqual</code> across pre- and post-run payloads modulo timestamp/elapsed metadata).</li>
+<li><strong>Syntax &amp; Browser Isomorphism:</strong> <code>node --check</code> passed on both <code>reorder-engine.js</code> and <code>verify-counts.cjs</code>. Executing <code>reorder-engine.js</code> inside an isolated <code>vm</code> context (<code>{ window: {} }</code>) attached <code>window.ReorderEngine</code> cleanly with zero Node globals required.</li>
+<li><strong>Canonical Engine Parity:</strong> Across <code>1,000</code> seeded random castings (<code>0 .. 12^{12}-1</code>) evaluated in default alphabetical deed order <code>[0..11]</code>, <code>ReorderEngine.scoreFilm()</code> matched <code>/Users/gaia/burning house/paeleo/abominable-house/live/ledger.js</code> and <code>story.js</code> on every contradiction record, believability score (<code>|Δ| &lt; 10^{-12}</code>), and insurance-policy payout status (<code>0</code> discrepancies).</li>
+</ul>
+<h3 id="22-independent-verification-of-combinatorial-scales-precision-claims">2.2 Independent Verification of Combinatorial Scales &amp; Precision Claims<a class="h-anchor" href="#22-independent-verification-of-combinatorial-scales-precision-claims" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Quantity / Specimen</th>
+<th style="text-align: left;">Verified Value</th>
+<th style="text-align: left;">Independent Audit Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Raw castings (<span class="md-math">12<sup>12</sup></span>)</strong></td>
+<td style="text-align: left;"><strong><code>8,916,100,448,256</code></strong></td>
+<td style="text-align: left;">Exact <code>12n ** 12n</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Calvino’s 1973 Italian slip</strong></td>
+<td style="text-align: left;"><code>8,874,296,672,256</code></td>
+<td style="text-align: left;"><em>Romanzi e racconti III</em>, p. 319; Tim Parks trans. (1995), Cape p. 157 / Pantheon p. 177 (<span class="md-math">\Delta = -41,803,776,000</span>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>1977/1981 French variant</strong></td>
+<td style="text-align: left;"><code>8,874,296,662,256</code></td>
+<td style="text-align: left;"><em>Atlas de littérature potentielle</em> (1981), p. 321; Motte trans. in <em>New Media Reader</em> (2003), p. 184.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Deed chronologies (<span class="md-math">12!</span>)</strong></td>
+<td style="text-align: left;"><strong><code>479,001,600</code></strong></td>
+<td style="text-align: left;">Exact permutation group <span class="md-math">|S<sub>12</sub>|</span>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Joint <code>Casting × Chronology</code> (<span class="md-math">12!  ×  12<sup>12</sup></span>)</strong></td>
+<td style="text-align: left;"><strong><code>4,270,826,380,475,341,209,600</code></strong></td>
+<td style="text-align: left;">Prime factorization <span class="md-math">2<sup>34</sup>  ×  3<sup>17</sup>  ×  5<sup>2</sup>  ×  7  ×  11 = 2<sup>34</sup>  ×  248,594,813,775</span> (38-bit odd significand). Exceeds <code>Number.MAX_SAFE_INTEGER</code> (<span class="md-math">2<sup>53</sup>-1</span>), collapsing JS <code>Number</code> decimal display to <code>4.270826380475341e+21</code>; IEEE-754 <code>float32</code> (<code>Math.fround</code>) rounds to <code>4,270,826,295,555,247,833,088</code>; legacy rounded figure <code>4,270,826,339,814,998,016,000</code> documented separately.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>PAE-04</code> static 5-rule survivors</strong></td>
+<td style="text-align: left;"><strong><code>2,663,172,255,744</code></strong></td>
+<td style="text-align: left;">Product of independent subgroup counts <span class="md-math">59,520  ×  1,620  ×  2,304  ×  12</span> (<span class="md-math">29.87\%</span> of <span class="md-math">12<sup>12</sup></span>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Degree-balanced <span class="md-math">3 ×  3</span> castings</strong></td>
+<td style="text-align: left;"><strong><code>5,112,676,800</code></strong></td>
+<td style="text-align: left;">Sum of multinomial weights across all <strong><code>138</code></strong> zero-diagonal <span class="md-math">4 ×  4</span> non-negative integer matrices with row/column sums equal to <span class="md-math">3</span> (<code>numbers.html</code> definition; repeated pairs allowed).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Calvino’s 4-class aesthetic symmetry</strong></td>
+<td style="text-align: left;"><strong><code>746,496</code></strong></td>
+<td style="text-align: left;">Sight-verified against <em>Prose and Anticombinatorics</em> (<em>NMR</em>, pp. 185–186): <span class="md-math">32</span> non-reciprocal 3-doer/3-victim subsets per class (<span class="md-math">8</span> directed <span class="md-math">3</span>-cycles + <span class="md-math">24</span> spanning <span class="md-math">3</span>-paths) <span class="md-math">\implies 576</span> ordered 4-class decompositions of <span class="md-math">DK<sub>4</sub>  ×  (3!)<sup>4</sup> = 576  ×  1,296 = 746,496</span>. Zero-contradiction survivors under alphabetical chronology: <strong><code>307,584</code></strong> (<code>PAE-04</code> classes) / <strong><code>311,040</code></strong> (alt Will/Secret classes). Also verified graph-theoretic proof that 3 classes of 4 deeds yield <code>0</code> valid decompositions (<span class="md-math">6</span> directed <span class="md-math">4</span>-cycles, <span class="md-math">0</span> edge-disjoint triples).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="23-screened-cut-1541585241617-hamming-1-sphere-chronology-reorder-episte">2.3 Screened Cut <code>#1541585241617</code>, Hamming-1 Sphere, Chronology Reorder &amp; Epistemic Toggles<a class="h-anchor" href="#23-screened-cut-1541585241617-hamming-1-sphere-chronology-reorder-episte" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Screened Cut <code>#1541585241617</code></strong> (base-12 <code>20A929940A95</code>, digits <code>[2,0,10,9,2,9,9,4,0,10,9,5]</code>): Under alphabetical order <code>[0..11]</code>, scores <strong><code>0.5963497467016876</code></strong> (<code>~0.596</code>) with <strong><code>1</code> ledger contradiction</strong> at step <code>8</code> (<code>IX Seduction: R→B</code>) because Widow Roessler (<code>R</code>) was tied by Ogiva at step <code>6</code> (<code>VII Tying: O→R</code>).</li>
+<li><strong>Hamming-1 Casting Sphere (<code>132</code> single-deed neighbors):</strong> Exactly <strong><code>28</code> of <code>132</code></strong> score higher than <code>#1541585241617</code>, <strong><code>15</code> of <code>132</code></strong> achieve <code>0</code> contradictions, and <strong><code>#1541584246289</code></strong> (changing Deed VII from <code>O→R</code> to <code>B→O</code>) is the unique maximum, scoring <strong><code>0.7913949997237961</code></strong> (<code>~0.791</code>) with <strong><code>0</code> contradictions</strong>.</li>
+<li><strong>Chronology Reorder Proof on <code>#1541585241617</code>:</strong> Replaying <code>#1541585241617</code> with <code>IX Seduction</code> ordered before <code>VII Tying</code> (<code>[0,1,2,3,4,5,8,6,7,9,10,11]</code>, as well as direct swap <code>[0,1,2,3,4,5,8,7,6,9,10,11]</code>) genuinely clears the bound-actor contradiction in <code>reorder-engine.js</code> (<strong><code>0</code> contradictions</strong>, score <strong><code>0.7621149564869892</code></strong>). Across all <code>66</code> two-deed swaps (<code>11</code> adjacent), <strong><code>8/66</code></strong> (<code>2/11</code> adjacent) clear the contradiction.</li>
+<li><strong>Epistemic Rule Toggles &amp; <code>SELEC1</code>/<code>SELEC2</code> Audit:</strong></li>
+<li><code>stagedSuicideKnifing</code>: On Waldemar specimens <code>#1542444230416</code> (<code>XII: B→I</code>, <code>IV: O→I</code>) and <code>#1542444209687</code> (<code>XII: O→I</code>, <code>IV: O→I</code>) with <code>XII</code> ordered before <code>IV</code>, toggling <code>stagedSuicideKnifing: true</code> converts <code>1</code> dead-victim contradiction (<code>0.5720</code>) into <code>0</code> contradictions (<code>0.7662</code>) with <code>fabricatedEvidence = [{ victim: 'I', stagedAs: 'suicide' }]</code>, while properly keeping reverse order (<code>IV</code> before <code>XII</code>) as a <code>DeadVictim</code> error.</li>
+<li><code>deedIXMirror</code> &amp; <code>saltedIndexSlot</code>: Verified optical stairwell-to-bedroom mirror observation (<code>Ogiva</code> observing <code>IX Seduction</code> on reordered <code>#1541585241617</code>) and copybook salting (<code>slot 3</code> flips Widow Life <code>VOID → PAYS</code>; <code>slots 6, 8</code> clear the contradiction).</li>
+<li><code>SELEC1</code> &amp; <code>SELEC2</code> Specimens: All 3 <code>SELEC1</code> scenarios (autocrimes) and all 3 <code>SELEC2</code> scenarios (post-mortem actions including Scenario 1 Arno poisoned at line 1 acting at lines 8, 10, 11 and Scenario 2 Baby cut-throat at line 4 acting at lines 6, 10, 11 <code>BABY POSIONS [sic] ARNO</code>) match <em>NMR</em> pp. 186–187 verbatim, with zero unverified <code>APL</code> attribution.</li>
+</ul>
+<hr />
+<h2 id="3-gate-2-archival-scholarly-audit-archivist">3. Gate 2 — Archival &amp; Scholarly Audit (<code>@archivist</code>)<a class="h-anchor" href="#3-gate-2-archival-scholarly-audit-archivist" aria-label="Link to section">#</a></h2>
+<p>Cross-checked <code>essay.md</code> and <code>timeline-archive.json</code> line-by-line against all four PDFs in <code>/Users/gaia/burning house/ESSAY-TRACES/</code>:
+- <strong>BnF Bibliothèque de l’Arsenal Shelfmarks (<code>Costagliola_dAbele_Calvino_Archival.pdf</code>, pp. 78–83; BnF finding aid <code>ark:/12148/cc98168h/ca19869274</code> &amp; <code>archives-oulipo.fr/serie/a19894686</code>):</strong> Verified <code>Fonds Oulipo, Don Paul Braffort, 1, Chemise Italo Calvino</code>:
+  - <code>ff. 53–61</code> (9 folios): unpublished continuation of Calvino’s literal French self-translation <em>L’incendie de la maison maudite</em> after paragraph 7;
+  - <code>ff. 62–63</code> (2 folios): combinatorial working notes and Calvino’s 26 October 1981 autograph letter to Paul Braffort;
+  - <code>ff. 64–77</code> (14 folios: 4 autograph [<code>ff. 64, 68, 76, 77</code>] + 10 hand-corrected typescript [<code>ff. 65–67, 69–75</code>]): composite draft of <em>&ldquo;Prose et anticombinatoire&rdquo;</em> / <em>&ldquo;L’ordre dans le crime&rdquo;</em> breaking off on <code>f. 77</code> before the <code>SELEC1</code>/<code>SELEC2</code> listings;
+  - <code>ff. 78–82</code> (5 folios): copies of the letter and notes, grouped with photographs and a 1982 event programme (<code>archives-oulipo.fr/serie/a19894686</code>);
+  - <code>ff. 83–84</code> (2 folios): two typescripts recording the Beaubourg machine results (<code>SELEC1</code> and <code>SELEC2</code> scenarios matching <em>Atlas</em> pp. 329–330).
+- <strong>Companion Holdings, Oulipo Minutes, Beaubourg Programme &amp; Scholar Attributions:</strong> Verified BILIPO <code>Fonds Michel Lebrun</code> (<code>LEB31</code> Oulipopo, <code>LEB15</code> correspondence), BnF / Former Raymond Queneau Archive (Aguttes sale 15 Nov 2018, lot 187, box <code>9/1</code>: Queneau’s Oulipo dossier containing the corrected material under François Le Lionnais’s <em>&ldquo;Les structures du roman policier&rdquo;</em>), Oulipo minutes (<code>11 Sept 1962</code>, <code>79th meeting 1967</code>, <code>25 Nov 1971</code>, <code>8 Nov 1972</code>, <code>14 Feb 1973</code>, <code>6 June 1973</code>), Le Lionnais in <em>Subsidia Pataphysica</em> no. 15 (Feb 1972, pp. 16–18) and nos. 24–25 (Oct 1974), the 15 June 1977 Centre Pompidou programme (<em>Écrivains, ordinateurs, algorithmes</em>, naming <strong>Christian Cavadia</strong> of A.R.T.A. and <strong>Blaise Gautier</strong> of <em>La Revue parlée</em>, alongside Jean-Luc Gautier and Paul Fournel), <strong>Eleni Kosma</strong> (Case B cover vs. text split), <strong>Dennis Duncan</strong> (<em>Comparative Literature</em> 64.1, 2012, pp. 93–109 on Llull/Lucretius, and <em>The Oulipo and Modern Thought</em>, Oxford UP, 2019 on Case B author/Wodehouse-editor culprits and early-1970 composition date), <strong>Riccardo Stracuzzi</strong> (<em>Edinburgh Journal of Gadda Studies</em> no. 1, placing Gadda’s <em>Pasticciaccio</em> in Case C), Susie Cronin (<em>The Italianist</em> 37.1, 2017, pp. 69–85), Paolo Albani (<em>Calvino Oulipiano: Rules and Inventions</em>, trans. Claire Kolb, pp. 49–56, including <code>OuSin</code>/<code>OuSem</code> and <em>Atlas</em> title note p. 52 n. 14), and Guido Crepax (<em>Linus</em> no. 352, July 1994).
+- <strong>Trilingual 12-Deed Collation:</strong> Verified exact Italian infinitives (<em>RR III</em>, p. 319), French infinitives (<em>Atlas</em>, pp. 320–321), and Tim Parks’s 1995 English headings (<em>Numbers in the Dark</em>, Cape p. 157 / Pantheon p. 177), preserving the alphabetical shift (<code>Minacciare</code> #6 / <code>Legare</code> #7 vs. English <code>Threatening</code> VI / <code>Tying</code> VII before <code>Seduction</code> IX and <code>Strangling</code> XII).
+- <strong>Open Archival Questions Discipline:</strong> Confirmed all genuinely unsettled questions—(1) Le Lionnais’s unprinted full <em>Qui est le coupable?</em> master chart, (2) Michel Lebrun’s 1972–73 arborescent mystery manuscript fate, (3) physical sight-collation of <em>Playboy Italia</em> II.2–3 (Feb–Mar 1973, pp. 47–48, 58–60 vs. pp. 46–49), (4) exact BnF Arsenal shelfmark for the Jan 1977 Skyvington correspondence, (5) full text of Braffort’s 1981 post-<em>Atlas</em> letter, and (6) 1975–77 Orsay hardware and programming language for <code>SELEC1</code>/<code>SELEC2</code> (distinguished from 1980s ALAMO <code>APL</code>)—are explicitly badged <strong><code>[OPEN / UNVERIFIED]</code></strong> in both <code>essay.md</code> and <code>timeline-archive.json</code>.
+- <strong>Mermaid &amp; JSON Validation:</strong> Both Mermaid diagrams in <code>essay.md</code> use supported <code>flowchart</code> headers, balanced quoted node labels, and zero HTML tags; <code>timeline-archive.json</code> parses cleanly via <code>JSON.parse</code>.</p>
+<hr />
+<h2 id="4-gate-3-scion-compiler-repository-audit-scion-compiler">4. Gate 3 — SCION Compiler &amp; Repository Audit (<code>@scion-compiler</code>)<a class="h-anchor" href="#4-gate-3-scion-compiler-repository-audit-scion-compiler" aria-label="Link to section">#</a></h2>
+<ul>
+<li><strong>XML Well-Formedness:</strong> <code>SCION_Oulipopo_Burned_House.poml</code> parsed cleanly via Python <code>xml.etree.ElementTree.parse</code> (<code>root.tag === 'poml'</code>, UTF-8 declaration valid, all entities escaped).</li>
+<li><strong>10-Section <code>system-instruction-compiler</code> (#26) Contract:</strong> Verified all 10 required sections (<code>1 · Role and Inputs</code>, <code>2 · Source Diagnosis</code>, <code>3 · Lineage Genome</code>, <code>4 · Theory and Olog</code>, <code>5 · State, Concurrency, and Failure</code>, <code>6 · Swarm and Handoffs</code>, <code>7 · Proof and Fixtures</code>, <code>8 · Independent Review</code>, <code>9 · Repair and Recursion</code>, <code>10 · Deliverable and Stop</code>) across both <code>SCION_Oulipopo_Burned_House.md</code> and <code>SCION_Oulipopo_Burned_House.poml</code>, including 5 positive regression fixtures (<code>FX-01..FX-05</code>), 5 deterministic counterexamples (<code>CX-01..CX-05</code>), bounded <code>ttl = 2</code> recursion, and full lineage grounding (<code>#1, #4, #8, #16, #17, #21, #22, #24, #25, #26</code>).</li>
+<li><strong>Repository Line-Citation Audit:</strong> Automated parser extracted all <strong><code>46</code></strong> <code>file:///</code> links with <code>#L&lt;start&gt;-L&lt;end&gt;</code> anchors in <code>repo-bibliographic-audit.md</code>; <strong><code>46/46</code> (<code>100%</code>)</strong> resolved to existing repository files within valid line bounds and accurately reflected the cited source lines.</li>
+</ul>
+<hr />
+<h2 id="5-gate-4-interactive-exhibition-workbench-19201080-scion-screening-audit">5. Gate 4 — Interactive Exhibition, Workbench &amp; 1920×1080 SCION Screening Audit (<code>@cinema-bench</code>)<a class="h-anchor" href="#5-gate-4-interactive-exhibition-workbench-19201080-scion-screening-audit" aria-label="Link to section">#</a></h2>
+<ul>
+<li><strong>Syntax, Asset &amp; Link Hygiene:</strong></li>
+<li><code>node --check</code> passed on <code>mental-film.js</code>, and <code>vm.Script</code> compiled every inline <code>&lt;script&gt;</code> block in <code>screening.html</code>, <code>index.html</code>, and <code>essay-reader.html</code> with <code>0</code> errors.</li>
+<li><strong><code>0</code> external CDN dependencies</strong> (<code>https://</code> scripts, stylesheets, fonts, or <code>@import</code> rules) across <code>screening.html</code>, <code>index.html</code>, <code>essay-reader.html</code>, and <code>mental-film.css</code>.</li>
+<li><strong><code>100%</code> of relative links and section/reel hash anchors</strong> (<code>./screening.html</code>, <code>./screening.html#reel-1..#reel-4</code>, <code>./essay-reader.html#...</code>, <code>./index.html</code>, <code>./essay.md</code>, <code>./mental-film.css</code>, <code>./mental-film.js</code>, <code>./reorder-engine.js</code>, and all 30 <code>../paeleo/abominable-house/live/...</code> scripts) resolved to existing files and valid targets.</li>
+<li><strong>Byte-for-Byte Offline Reader Parity:</strong> <code>&lt;script type="text/plain" id="essayFallbackMarkdown"&gt;</code> inside <code>essay-reader.html</code> matched <code>essay.md</code> strictly byte-for-byte (<code>76,060</code> UTF-8 bytes, <code>0</code> diffs).</li>
+<li><strong>Visual Plates &amp; Tenant Palette (<code>mental-film.css</code> &amp; <code>screening.html</code>):</strong> Confirmed all four exhibition plate themes—<code>Paper</code> (<code>#fdf8f2</code>), <code>Notebook</code> (<code>#f4f2ea</code>), <code>Ochre</code> (<code>#d78410</code>), and <code>Night</code> (<code>#13120f</code>)—switch <code>html[data-plate]</code> cleanly across <code>screening.html</code>, <code>index.html</code>, and <code>essay-reader.html</code> alongside the canonical <code>PAE-04</code> tenant palette (<code>Roessler #6e3a33</code>, <code>Belindo #2a2622</code>, <code>Inigo #c9b089</code>, <code>Ogiva #7a3b8f</code>).</li>
+<li><strong>Full-Screen 1920×1080 Oulipo SCION Screening Room (<code>screening.html</code>):</strong> Executed in a headless <code>vm</code> with full Canvas 2D, <code>DOMMatrix</code>/<code>DOMPoint</code>/<code>Path2D</code>, and WebAudio <code>AudioContext</code> instrumentation wrapping every <code>DEEDS</code>, <code>CONSEQS</code>, <code>MEMORIES</code>, and <code>TRANS</code> method (<code>30/30 PAE-04 Modules</code> loaded, <strong><code>0</code> runtime exceptions</strong>, <strong><code>527,040</code> Canvas 2D draw operations</strong>, <strong><code>28,521</code> WebAudio <code>K.SND</code> graph/grain operations</strong>):</li>
+<li><strong>Reel I (<em>La Machine à tuer le temps — Reorder in Crime</em>)</strong>: Verified full 12-deed reordered cut across arbitrary <span class="md-math">\pi \in S<sub>12</sub></span> (<code>trans/00.js</code> opening cutaway, chapter cards, <code>DEEDS</code>, <code>CONSEQS</code>, <code>MEMORIES</code>, <code>trans/12.js</code> 9-room pullout, and arson finale) passing reordered <code>ReorderEngine</code> <code>body</code> marks into <code>carry</code> (<code>49,794</code> draw ops, <code>8,602</code> audio ops). Confirmed exact <code>#r1ScoreVal</code> / <code>#r1ContraVal</code> / <code>#r1PolicyVal</code> readouts across all 6 presets (<code>screened</code>: <code>0.596</code>, <code>1</code>, <code>VOID</code>; <code>chronofix</code>: <code>0.762</code>, <code>0</code>, <code>VOID</code>; <code>absplit</code> side-by-side 1920×1080 A/B comparison: <code>0.596 vs 0.762</code>, <code>1 vs 0</code>, <code>VOID</code>; <code>suicide</code>: <code>0.766</code>, <code>0</code>, <code>PAYS</code>; <code>castfix</code>: <code>0.791</code>, <code>0</code>, <code>VOID</code>; <code>calvinosym</code>: <code>0.525</code>, <code>0</code>, <code>PAYS</code>).</li>
+<li><strong>Reel II (<em>&ldquo;A Mental Film Packed with Fades and Metamorphoses&rdquo;</em>)</strong>: Verified dual offscreen 1920×1080 <code>DEEDS</code> rigs (<code>offA</code>, <code>offB</code>) composited via optical cross-dissolve (<code>α = 0.50 · "PERHAPS" SUPERPOSITION</code> hold + 4 scripted chapters + arbitrary cast/deed selectors) and dual-bus <code>K.SND</code> audio (<code>319,778</code> draw ops, <code>11,255</code> audio ops).</li>
+<li><strong>Reel III (<em>Deed IX Mirror &amp; Énigmatika Cutaway</em>)</strong>: Verified live <code>09-seduction.js</code> inside <code>trans/00.js</code> engraved boarding-house section + <code>11-snooping.js</code> keyhole observer + angled mirror specular lock (<code>38° ± 9°</code>) + <code>01-blackmail.js</code> consequence (<code>138,891</code> draw ops, <code>7,040</code> audio ops).</li>
+<li><strong>Reel IV (<em>The Four Doorways &amp; Case D Finale</em>)</strong>: Verified 4 threshold replays, Case D copybook salting selector, trembling door, and fire-brigade beams + Doppler sirens (<code>18,577</code> draw ops, <code>1,624</code> audio ops).</li>
+<li><strong>Interactive Exhibition Workbenches (<code>index.html</code> + <code>mental-film.js</code>):</strong></li>
+<li><strong>Live 1920×1080 PAE-04 Stage + Graceful Schematic Fallback:</strong> Verified <code>index.html</code> with all 28 real PAE-04 scripts (<code>295,230</code> Canvas 2D draw ops, <code>7,831</code> <code>K.SND</code> WebAudio ops across <code>#wb1Canvas</code>, <code>#mirrorCanvas</code>, <code>#seductionCanvas</code>, and <code>#doorwayCanvas</code>, including <code>#wb1RigModeBtn</code>, <code>#wb1LeversBtn</code>, and <code>#wb1SoundBtn</code>) AND verified offline fallback when <code>../paeleo/</code> scripts are absent (<code>738</code> schematic draw ops, score <code>0.596</code>, <code>0</code> uncaught errors).</li>
+<li><strong>Workbench I (<em>Reorder in Crime</em>):</strong> Verified all 6 presets (<code>screened</code> → <code>0.596</code>, <code>1</code> contra, <code>VOID</code>; <code>chronofix</code> → <code>0.762</code>, <code>0</code> contra; <code>castfix</code> → <code>0.791</code>, <code>0</code> contra; <code>calvinosym</code> → <code>0.525</code>, <code>0</code> contra, <code>PAYS</code>; <code>selec2</code> → <code>0.142</code>, <code>9</code> Orsay state violations; <code>suicide</code> → <code>0.766</code>, <code>0</code> contra, <code>PAYS</code>), deed-chronology reordering controls, casting pair selectors, Hamming-1 neighbor drawer, copybook salting slot selector, and <strong>Staged-Suicide (<code>stagedSuicideKnifing</code>) toggle</strong>.</li>
+<li><strong>Workbench II (<em>Waldemar’s Mental Film</em>):</strong> Verified live <code>09-seduction.js</code> compositing and interactive state transitions across <strong>Deed IX Mirror Dissolve</strong> (theatrical room + <em>Énigmatika</em> no. 3 architectural plan), <strong>Seduction Metamorphosis</strong> (dual-rig optical dissolve + Guido Crepax <em>Linus</em> no. 352 4-panel strip), and <strong>Four Doorways / Case D</strong>.</li>
+<li><strong>Workbench III (<em>Oulipopo × Arsenal</em>):</strong> Verified interactive <strong>Le Lionnais <code>A–D</code> × 10-cause / Jacques Dubois matrix</strong>, <strong>Tree (<code>12^{12}</code>) vs. Sieve (<code>746,496</code>)</strong> visualizer, and <strong>Arsenal Dossier + Chronology</strong> in both offline fallback mode and live <code>timeline-archive.json</code> hydration (<code>all: 25</code>, <code>oulipopo: 9</code>, <code>calvino: 7</code>, <code>archive: 6</code>, <code>reception: 3</code>; <code>VERIFIED: 19</code>, <code>OPEN: 6</code>).</li>
+</ul>
+<hr />
+<h2 id="6-repair-rounds-workspace-non-mutation-log">6. Repair Rounds &amp; Workspace Non-Mutation Log<a class="h-anchor" href="#6-repair-rounds-workspace-non-mutation-log" aria-label="Link to section">#</a></h2>
+<ol>
+<li><strong>Round 1 (<code>#11</code> → fixed in <code>#13</code>, <code>#14</code>):</strong> Resolved 5 archival precision items in <code>essay.md</code> and <code>timeline-archive.json</code> (verbatim Italian/French/Parks 12-deed lists; explicit <code>A–D</code> character profiles and <code>!!!!</code> / <code>!!!!!!!!</code> exclamation quote from <em>NMR</em> p. 186; <code>SELEC2</code> Scenario 2 lines 10–11 <code>BABY STRANGLES DANI</code> and <code>BABY POSIONS [sic] ARNO</code>; Albani <code>OuSin</code>/<code>OuSem</code> &amp; Duncan <em>Comparative Literature</em> 64.1:93–109 citations; Arsenal <code>ff. 62–63</code>, <code>ff. 78–82</code>, <code>ff. 83–84</code> breakdown) and synced <code>essay-reader.html</code>.</li>
+<li><strong>Round 2 (<code>#15</code> → fixed in <code>#16</code>, <code>#17</code>, <code>#18</code>, <code>#19</code>):</strong> Resolved <code>SELEC2</code> Scenario 1 line 5 attribution in <code>essay.md</code> (<code>CLEM EXTORTS A CONFESSION FROM BABY</code>, Arno acting post-mortem at lines 8/10/11), replaced imprecise IEEE-754 64-bit rounding language with exact <code>2^{34} × 248,594,813,775</code> / <code>MAX_SAFE_INTEGER</code> / <code>float32</code> (<code>4,270,826,295,555,247,833,088</code>) explanations across <code>essay.md</code>, <code>SCION</code> (<code>.md</code>/<code>.poml</code>), and <code>verify-counts.cjs</code>/<code>audit-results.json</code>, distinguished <code>#1541584246289</code> (<code>0.791</code>) from chronology reorder (<code>0.762</code>), corrected 1973 Italian vs. 1977/1981 French arithmetic-slip key labels, removed <code>APL</code> from <code>SELEC1</code>/<code>SELEC2</code> comments in <code>reorder-engine.js</code>, and re-synced <code>essay-reader.html</code> byte-for-byte with <code>essay.md</code>.</li>
+<li><strong>Round 3 (<code>#21</code> → fixed in <code>#22</code>, <code>#23</code>):</strong> Verified <code>0</code> occurrences of erroneous scholar first names across the entire deliverable directory, confirmed <strong>Eleni Kosma</strong>, <strong>Dennis Duncan</strong> (<em>The Oulipo and Modern Thought</em>, Oxford UP, 2019), and <strong>Riccardo Stracuzzi</strong> (<em>Edinburgh Journal of Gadda Studies</em> no. 1) in Case B / Case C, added <strong>Christian Cavadia</strong> (A.R.T.A.) and <strong>Blaise Gautier</strong> (<em>La Revue parlée</em>) for the 15 June 1977 Beaubourg session, aligned BnF Arsenal <code>Don Paul Braffort, 1</code> <code>ff. 78–82</code> (copies of letter/notes, photos, 1982 programme) vs. <code>ff. 83–84</code> (two typescripts of Beaubourg machine results) and Queneau Aguttes lot 187 box <code>9/1</code> (<em>&ldquo;Les structures du roman policier&rdquo;</em>), and verified parity across <code>essay.md</code>, <code>timeline-archive.json</code>, <code>mental-film.js</code>, and <code>essay-reader.html</code>.</li>
+<li><strong>Round 4 (<code>#28</code> → fixed in <code>#29</code>):</strong> Audited the 1920×1080 Oulipo SCION Screening Room (<code>screening.html</code>) and live <code>PAE-04</code> rig + <code>K.SND</code> WebAudio upgrade across <code>index.html</code>, <code>mental-film.js</code>, <code>mental-film.css</code>, and <code>essay-reader.html</code>; identified and verified <code>@cinema-bench</code>’s fix for <code>screening.html</code> <code>renderReel1UI()</code> reading <code>.believ</code> on <code>ReorderEngine.scoreFilm(...)</code> (<code>0.596</code>, <code>0.762</code>, <code>0.596 vs 0.762</code>, <code>0.766</code>, <code>0.791</code>, <code>0.525</code> instead of <code>0.000</code>) and static pre-JS markup alignment (<code>30/30 PAE-04 Modules</code>, <code>VOID</code> policy badge).</li>
+<li><strong>Workspace Non-Mutation Guarantee:</strong> Confirmed zero author files were edited by <code>@verifier</code>, zero temporary files were left in <code>/Users/gaia/burning house/</code>, and zero existing <code>PAE-04</code> or <code>ESSAY-TRACES</code> repository files outside <code>/Users/gaia/burning house/oulipopo-burned-house/</code> were touched by this swarm.</li>
+</ol>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./oulipopo-burned-houserepo-bibliographic-audit.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">Repository Bibliographic, Archival, and Quantitative Audit (PAE-04 · The Burning of the Abominable House)</div></a><a class="pager-card" href="./pae04-scion-run.html"><div class="pager-dir">Next Document →</div><div class="pager-title">SCION v3.0 Execution — PAE-04 &amp; The DH2025 Spine</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

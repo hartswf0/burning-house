@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Two-Layer Generative AI Disclosure &amp; Provenance Ledger — burning-house</title>
+  <meta name="description" content="Separates Layer A (upstream PAE-03/PAE-04 studio build + 17 critic rounds) from Layer B (Wave 0–4 paper swarm + human verification)." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Galway Portfolio &amp; Evidence</div>
+        <div class="rail-stats">
+          <span>2,612 words</span>
+          <span>· ~11 min read</span>
+          <span>· 9 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#1-three-layer-separation-of-ai-involvement-vs-deterministic-execution">1. Three-Layer Separation of AI Involvement vs. Deterministic Execution</a></li>
+<li class="toc-item lvl-2"><a href="#2-layer-a-detail-upstream-scion-studio-process-independent-critic-rounds">2. Layer A Detail: Upstream SCION Studio Process &amp; Independent Critic Rounds</a></li>
+<li class="toc-item lvl-2"><a href="#3-layer-b-detail-cryptographic-proof-of-zero-llm-runtime-determinism">3. Layer B Detail: Cryptographic Proof of Zero-LLM Runtime Determinism</a></li>
+<li class="toc-item lvl-2"><a href="#4-layer-c-detail-dh2027-multi-agent-research-verification-open-peer-revi">4. Layer C Detail: DH2027 Multi-Agent Research, Verification, &amp; Open Peer Review Governance</a></li>
+<li class="toc-item lvl-2"><a href="#5-ready-to-paste-verbatim-conftool-generative-ai-disclosure-blocks">5. Ready-to-Paste Verbatim ConfTool Generative AI Disclosure Blocks</a></li>
+<li class="toc-item lvl-3"><a href="#51-for-short-paper-beam-2-papermd-the-widows-policy-and-the-wrestlers-kn">5.1 For Short Paper — Beam 2 (paper.md: The Widow’s Policy and the Wrestler’s Knife: Executable Constraint Entanglement in Calvino’s “Abominable House”)</a></li>
+<li class="toc-item lvl-3"><a href="#52-for-long-paper-beam-3-long-papermd-reading-over-the-machines-shoulder">5.2 For Long Paper — Beam 3 (long-paper.md: Reading Over the Machine’s Shoulder: Editable Flour-Sack Cinema, Anticombinatorial Sieves, and the Limits of Cognitive Storytelling in Calvino’s “Abominable House”)</a></li>
+<li class="toc-item lvl-3"><a href="#53-for-short-paper-beam-1-proposalmd-the-flour-sack-and-the-sieve-readin">5.3 For Short Paper — Beam 1 (proposal.md: The Flour Sack and the Sieve: Reading Calvino through an Editable Film)</a></li>
+<li class="toc-item lvl-3"><a href="#54-for-poster-live-demonstration-poster-demomd-playing-the-charred-copyb">5.4 For Poster / Live Demonstration (poster-demo.md: Playing the Charred Copybook: Live Flour-Sack Editing and Anticombinatorial Policy Pricing in Calvino’s “Abominable House”)</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Galway Portfolio &amp; Evidence · dh2027-abominable-house/ai-use.md</div>
+        <h1 class="doc-title">Two-Layer Generative AI Disclosure &amp; Provenance Ledger</h1>
+        <p class="doc-subtitle">Separates Layer A (upstream PAE-03/PAE-04 studio build + 17 critic rounds) from Layer B (Wave 0–4 paper swarm + human verification).</p>
+        <div class="doc-byline">
+          <span>2,612 words · ~11 min read · 9 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/ai-use.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/ai-use.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="generative-ai-provenance-verification-architecture-and-conftool-disclosu">Generative AI Provenance, Verification Architecture, and ConfTool Disclosure Dossier (<code>ai-use.md</code>)</h1>
+<p><strong>Project:</strong> <em>The Burning of the Abominable House (<code>PAE-04</code>)</em> — ADHO DH2027 Submission Package (University of Galway, June 28 – July 3, 2027)<br />
+<strong>Author:</strong> Watson Hartsoe · Georgia Institute of Technology<br />
+<strong>Track Designation:</strong> Digital Art(s) Track<br />
+<strong>Compliance Basis:</strong> Official ADHO DH2027 Call for Proposals (<code>https://dh2027.adho.org/call-for-proposals/</code>) and DH2027 FAQ (<code>https://dh2027.adho.org/dh-2027-faq/</code>), under which <strong>(1)</strong> a transparent <strong>Generative AI Disclosure Statement is mandatory and excluded from proposal word limits</strong>, and <strong>(2)</strong> ADHO DH2027 conducts <strong>Open Peer Review</strong> (author identities, affiliations, and repository links are visible to reviewers by default; see §4.5).</p>
+<hr />
+<h2 id="1-three-layer-separation-of-ai-involvement-vs-deterministic-execution">1. Three-Layer Separation of AI Involvement vs. Deterministic Execution<a class="h-anchor" href="#1-three-layer-separation-of-ai-involvement-vs-deterministic-execution" aria-label="Link to section">#</a></h2>
+<p>Because <em>PAE-04</em> both <strong>studies</strong> algorithmic narrative generation (Italo Calvino and Paul Braffort&rsquo;s 1972–1981 cybernetic anticombinatorics) and <strong>uses</strong> agentic software engineering in its studio construction and manuscript verification, reviewers deserve an exact architectural boundary separating <strong>(A) upstream studio code authoring</strong>, <strong>(B) zero-LLM browser runtime execution</strong>, and <strong>(C) DH2027 research, reproduction, drafting, and adversarial auditing</strong>.</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Layer</th>
+<th style="text-align: left;">System / Artifact Scope</th>
+<th style="text-align: left;">Generative AI / Agent Role</th>
+<th style="text-align: left;">Deterministic / Non-AI Guarantee &amp; Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Layer A: Upstream Artwork Studio Build</strong> (<code>PAE-03</code> <em>Flour Tower</em> &amp; <code>PAE-04</code> <em>Abominable House</em>, Oct.–Nov. 2026)</td>
+<td style="text-align: left;"><code>41</code> procedural Canvas 2D &amp; WebAudio animation modules (<code>12</code> <code>deeds/*.js</code>, <code>12</code> <code>conseq/*.js</code>, <code>4</code> <code>memory/*.js</code>, <code>13</code> <code>trans/*.js</code>), <code>9</code> state/scoring/utility JS modules, and HTML case-file surfaces (<code>film.html</code>, <code>player.html</code>, <code>numbers.html</code>, <code>policies.html</code>, <code>array.html</code>, <code>guide.html</code>).</td>
+<td style="text-align: left;">Compiled from the author&rsquo;s <strong>SCION</strong> studio prompt specifications (<code>54</code> animation-lineage operator briefs; Claude-assisted code/drafting sessions) under a strict <strong>builder <span class="md-math">\neq</span> critic</strong> rule: builder agents could not self-certify visual passes (<code>17</code> logged independent critic rounds in <code>paeleo/flour-tower/critic/</code>).</td>
+<td style="text-align: left;">Pinned and cryptographically hashed across <code>hartswf0/bolas</code> (<code>2f3a56e20b4ecfdaa5f7522d7741729cec9ac5ee</code> / <code>main</code> <code>d57bb5972afc6c4bf82d156f58581501b6cb511d</code>) and <code>hartswf0/burning-house</code> (<code>7d180ad6fb0d6e1924bdc232cab19d49a64ae159</code>). Host branch protection blocked unreviewed agent self-merges (<code>paper.html</code> Record E).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Layer B: Live Browser Runtime</strong> (<code>paeleo/abominable-house/live/</code>)</td>
+<td style="text-align: left;">Every frame rendered on Canvas 2D, every WebAudio pitch/envelope, every <code>ledger.js</code> state transition, every <code>story.js</code> / <code>agents.js</code> / <code>crossed.js</code> score, and every <code>policies.html</code> exact count and rational payout.</td>
+<td style="text-align: left;"><strong>NONE (<code>0</code> runtime LLM calls, <code>0</code> neural weights, <code>0</code> external API requests).</strong></td>
+<td style="text-align: left;"><code>100%</code> deterministic client-side JavaScript (<code>BigInt</code>, IEEE-754 Float64, Park–Miller <code>MINSTD</code> <code>seed = 1</code> where seeded search is invoked, polar/bezier geometry, explicit utility equations, and fixed template tables). Identical SHA-256 digests verified across all <code>50</code> <code>.js</code> modules and <code>policies.html</code> <code>//CORE</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Layer C: DH2027 Research, Verification, &amp; Manuscript Swarm</strong> (<code>dh2027-abominable-house/</code> in <code>burning-house</code>, Nov. 2026)</td>
+<td style="text-align: left;">Archival collation, standalone <code>Node.js</code> reproduction harnesses (<code>dh2027-abominable-house/reproduce.cjs</code>, <code>dh2027-abominable-house/check-pae04.cjs</code>, <code>dh2027-abominable-house/reproduce-deed-iv.cjs</code>), Crossref/DataCite/PDF citation audit (<code>sources.md</code>), multi-beam manuscript drafting (<code>long-paper.md</code>, <code>paper.md</code>, <code>proposal.md</code>, <code>poster-demo.md</code>), and cold peer review.</td>
+<td style="text-align: left;">Multi-wave specialist swarm (<code>cinema-eye</code>, <code>replay-lab</code>, <code>policy-sieve</code>, <code>historian</code>, <code>dh-comparator</code>) gated by independent adversarial auditor <code>verifier</code> (<code>working/wave1-audit.md</code>, <code>working/wave2-audit.md</code>) plus three isolated fresh-context cold critics (<code>critic-arts</code>, <code>critic-literary</code>, <code>critic-method</code>).</td>
+<td style="text-align: left;">Every integer, fraction, SHA-256 hash, DOM/Canvas state, and citation locator was independently recomputed via <code>Node v23.6.0</code> (<code>Exit 0</code>) and verified against primary sources before inclusion; Watson Hartsoe retains full scholarly and editorial responsibility.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-layer-a-detail-upstream-scion-studio-process-independent-critic-rounds">2. Layer A Detail: Upstream SCION Studio Process &amp; Independent Critic Rounds<a class="h-anchor" href="#2-layer-a-detail-upstream-scion-studio-process-independent-critic-rounds" aria-label="Link to section">#</a></h2>
+<ol>
+<li><strong>Terminological Disambiguation (<code>Claim C12</code>):</strong>
+   - The author&rsquo;s <strong>SCION</strong> prompt compiler (<code>https://hartswf0.github.io/bolas/paeleo/scion/</code>, <code>54</code> structured operator prompts organizing small builder-and-critic agent studios around specific animation lineages) takes its name as an explicit conceptual analogy to Anthropic&rsquo;s 13 October 2026 engineering report on <em>Scion</em> (<code>https://www.anthropic.com/research/redesigning-source-control</code>), which examined how source-control review queues saturate when daily merges scale from ~2,500 to &gt;30,000. <em>PAE-04</em> does <strong>not</strong> use Anthropic&rsquo;s internal <em>Scion</em> software, which is proprietary and unpublished.</li>
+<li><strong>Exact Audit of the <code>17</code> Logged Independent Critic Rounds (<code>Claim C09</code>):</strong>
+   - On the six-method <em>Flour Tower</em> pilot (<code>paeleo/flour-tower/</code>) that established <em>PAE-04</em>&lsquo;s procedural flour-sack rig and verification discipline, builder agents were barred from awarding their own visual acceptance pass; a separate fresh-context critic agent inspected rendered frames against the brief.
+   - Early project prose (<code>bolas</code> commit <code>2f3a56e20b4e</code> <code>paper.html</code> L226) casually multiplied <code>6 films × 3 rounds = 18</code>. Direct repository audit of <code>/paeleo/flour-tower/critic/</code> verified exactly <strong><code>17</code> logged critic round files</strong> (<code>Claim C09</code>, corrected in <code>burning-house</code> <code>7d180ad6fb</code>):<ul>
+<li><code>critic/02/round1.md</code>, <code>round2.md</code>, <code>round3.md</code> (<code>3</code> rounds)</li>
+<li><code>critic/06/round1.md</code>, <code>round2.md</code>, <code>round3.md</code> (<code>3</code> rounds)</li>
+<li><code>critic/07/round1.md</code>, <code>round2.md</code> (<code>2</code> rounds — passed on Round 2)</li>
+<li><code>critic/08/round1.md</code>, <code>round2.md</code>, <code>round3.md</code> (<code>3</code> rounds)</li>
+<li><code>critic/14/round1.md</code>, <code>round2.md</code>, <code>round3.md</code> (<code>3</code> rounds)</li>
+<li><code>critic/41/round1.md</code>, <code>round2.md</code>, <code>round3.md</code> (<code>3</code> rounds)</li>
+<li><strong>Verified Total:</strong> <span class="md-math">3 + 3 + 2 + 3 + 3 + 3 = \mathbf{17}</span> <strong>critic round files</strong>.</li>
+<li>Across those <code>17</code> rounds, fresh critics caught five recurring failure modes that builders&rsquo; own automated geometric self-checks had erroneously passed: <em>(i)</em> delayed causal contact, <em>(ii)</em> upward tosses where gravity drops were specified, <em>(iii)</em> retreating braces, <em>(iv)</em> top-heavy sack inversions, and <em>(v)</em> proxy assertions measuring coordinates unconnected to visual legibility (<code>paper.html</code> Record E).</li>
+</ul>
+</li>
+<li><strong>Scale-Up to <code>PAE-04</code> (<code>96</code> Role Configurations Across <code>48</code> Character-Deed Rigs / <code>144</code> Ordered-Pair Shots, <code>Claim C07</code>):</strong>
+   - <em>PAE-04</em> scaled that studio contract across <code>12</code> explicit SCION animation lineages in <code>paeleo/abominable-house/live/deeds/*.js</code>—<code>01-blackmail.js</code> (<code>SCION-2</code>: Lotte Reiniger articulated shadow theater), <code>02-drugging.js</code> (<code>SCION 41</code>: secondary dynamics damped-spring inertia and restraint), <code>03-incitement.js</code> (<code>SCION 5</code>: Yuri Norstein atmospheric multiplane glass planes), <code>04-knifing.js</code> (<code>SCION 7</code>: Peter Foldès drawn contour metamorphosis), <code>05-prostitution.js</code> (<code>SCION 48</code>: explicit refusal state machines <code>DOER/VICTIM/HATCH</code>), <code>06-gun.js</code> (<code>SCION 33</code>: FABRIK and analytic inverse kinematics, contact, and reach), <code>07-tying.js</code> (<code>SCION-8</code>: Ivan Sutherland <em>Sketchpad</em> constraint relaxation), <code>08-assault.js</code> (<code>SCION 45</code>: alpha occlusion compositing <code>destination-out</code> holdout curtain), <code>09-seduction.js</code> (<code>SCION-6</code>: John Whitney <em>Harmonic Motion Orchestra</em> polar roses), <code>10-slander.js</code> (<code>SCION-TERRY-GILLIAM</code>: Terry Gilliam scissor-cut paper card metamorphosis), <code>11-snooping.js</code> (<code>SCION 39</code>: multiview drawing substitution <code>F/Q/P/K</code> turn atlas), and <code>12-strangling.js</code> (<code>SCION 34</code>: as-rigid-as-possible <code>ARAP</code> triangulated cloth-mesh deformation)—composing <strong><code>96</code> role-parameterized single-sack configurations across <code>48</code> character-deed rigs</strong> (<code>12 deeds × 4 sacks × 2 roles</code>) into <strong><code>144</code> playable ordered-pair cells</strong> (<code>12 deeds × 12 non-self pairs</code>) plus consequences, memory flashes, and transitions (<code>41</code> animation modules total).</li>
+</ol>
+<hr />
+<h2 id="3-layer-b-detail-cryptographic-proof-of-zero-llm-runtime-determinism">3. Layer B Detail: Cryptographic Proof of Zero-LLM Runtime Determinism<a class="h-anchor" href="#3-layer-b-detail-cryptographic-proof-of-zero-llm-runtime-determinism" aria-label="Link to section">#</a></h2>
+<p>A frequent hazard in Digital Humanities reviews of computational narratives is conflating <strong>AI-named cognitive models</strong> with <strong>live LLM text generation</strong>. In <em>PAE-04</em>, every module in <code>paeleo/abominable-house/live/</code> is pure, offline-capable, deterministic ES5/ES6 JavaScript with <strong>zero network fetches to language/image models</strong>, verified directly against pinned source lines (<code>live/*.js</code>):</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Runtime Module</th>
+<th style="text-align: left;">Verified SHA-256 (<code>bolas</code> &amp; <code>burning-house</code>)</th>
+<th style="text-align: left;">Theoretical Lineage Modeled</th>
+<th style="text-align: left;">Exact Deterministic Mechanism (Zero Runtime AI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>live/ledger.js</code></td>
+<td style="text-align: left;"><code>af09d91bf71d124468d0f732f267854232a0341244f793d3f3bcdf66d07ade31</code></td>
+<td style="text-align: left;">Knowles &amp; Tenney (1967); Barthes (1972); Goodman, Tenenbaum, &amp; Gerstenberg (2015) <code>PLoT</code></td>
+<td style="text-align: left;">Finite-state transition table (<code>alive</code>, <code>body</code>, <code>tiedUntil</code>, <code>loc</code>, <code>traces</code>, <code>know</code>), 15-archetype myth rules, and closed-form strength/harm conditioning.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/story.js</code></td>
+<td style="text-align: left;"><code>e340c0bbc83579baa632503fa0fb746122b920546ff59cbf8a9a94b9a4edc842</code></td>
+<td style="text-align: left;">Kurosawa (1982, 183) protective lies; Pianzola et al. (2025) <code>LEGOS</code>; Kocsis &amp; Szepesvári (2006) UCT</td>
+<td style="text-align: left;">9-rule geometric-mean cast plausibility (<code>CAST</code>, <code>MOTIVE</code>, <code>TARGET</code>, <code>STORY.rate</code>, <code>STORY.score</code> over <code>revenge</code>, <code>greed</code>, <code>lust</code>, <code>despair</code>, <code>cover</code>, <code>cruelty</code>), UCT Monte Carlo tree search <code>STORY.mcts</code> (<span class="md-math">c = 0.35</span>, Park–Miller <code>MINSTD</code> <code>rs = (rs * 16807) % 2147483647</code>, default <code>seed = 1</code>), <code>STORY.legos</code> YAML export, and <code>STORY.lies</code> protective-lie breaking.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/agents.js</code></td>
+<td style="text-align: left;"><code>8f476b139dc06b0d1e82659e6f9ea4bff60e0e6b0d56e1fb508a34307d285807</code></td>
+<td style="text-align: left;">Hartsoe (2024, <em>Growing Entanglements</em>) <code>PIE</code> (Obeyesekere 1992 practical vs. Sahlins 1995 / Barthes 1972 symbolic); Bratman (1987) / Rao &amp; Georgeff (1995) BDI; Park et al. (2023) stream</td>
+<td style="text-align: left;">Deterministic <code>PIE</code> utility blend (<code>P</code> Practical vs. Symbolic, <code>I</code> Individual vs. Collective belief, <code>E</code> Entropy <span class="md-math">\tau = 0.08 + 1.6 E</span> in <span class="md-math">p<sub>i</sub> \propto U<sub>i</sub><sup>1/\tau</sup></span>), symbolic <code>recency + importance + relevance</code> memory/reflection stream (<strong>no LLM prompts or embeddings</strong>), and Park–Miller <code>MINSTD</code> (<code>seed = 1</code>) rollout <code>AGENTS.generate</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/crossed.js</code></td>
+<td style="text-align: left;"><code>31d01cadb96f15d2b4e3edd775fdfa751c7e7cc7ba46e4af67c9351211795456</code></td>
+<td style="text-align: left;">Chandra et al. (2024) &amp; Baker, Saxe, &amp; Tenenbaum (2009) Bayesian ToM watcher; Calvino (1977 [1973]) <em>Castle of Crossed Destinies</em></td>
+<td style="text-align: left;">12-pair Bayesian Theory-of-Mind watcher <code>CROSSED.audience</code> (base-12 capped <code>surprise &lt;= 1.5</code>, summed KL-divergence <code>twist</code> in bits, binary Shannon entropy <code>Hb(pd)</code> <code>suspense</code>, and <code>irony</code>), width-14 beam search <code>CROSSED.author</code> (Park–Miller <code>MINSTD</code> <code>seed = 1</code>), 4-strand consistency <code>CROSSED.strands</code>, and <strong>PRNG-free exhaustive enumeration</strong> <code>CROSSED.openings</code> (<code>1,728</code> 3-deed openings <span class="md-math"> → </span> <code>589</code> <code>signature()</code> classes).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/atlas.js</code> + <code>atlasdata.js</code></td>
+<td style="text-align: left;"><code>f06f388f...</code> / <code>126fdf51...</code></td>
+<td style="text-align: left;">Calvino (1988) <em>Six Memos</em>; Mouret &amp; Clune (2015) <code>MAP-Elites</code> illumination</td>
+<td style="text-align: left;">Precomputed static <code>91/125</code>-cell <code>5 × 5 × 5</code> <em>Six Memos</em> <code>MAP-Elites</code> behavioral archive (<code>43,000</code> evaluations binned over <code>Exactitude × Multiplicity × Visibility</code>, <code>ex</code>/<code>mu</code>/<code>vi</code>) paired with a <code>6,030</code>-film <code>MAP</code> scatter corpus.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/policies.html</code> (<code>//CORE</code> L177–238)</td>
+<td style="text-align: left;"><code>2684d528ff3ee1ee2984788c782ca4411dbc4f43664577808f15ab9e91d59c0f</code></td>
+<td style="text-align: left;">Calvino (1995 [1973]; 2003 [1981]); Oulipo (1981); Braffort (1997)</td>
+<td style="text-align: left;">Exact 3-clique factorized combinatorics (<code>{IV, XII}</code> <code>144</code>, <code>{VI, VII}</code> <code>144</code>, <code>{I, V, XI}</code> <code>1,728</code>, plus <code>12^5</code> free slots) computing closed-form policy expectations and planted-index interpolation <span class="md-math">\mathrm{Pay}<sub>q</sub> = q + (1-q)(1-v)</span> in <span class="md-math">&lt;5 ms</span>.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-layer-c-detail-dh2027-multi-agent-research-verification-open-peer-revi">4. Layer C Detail: DH2027 Multi-Agent Research, Verification, &amp; Open Peer Review Governance<a class="h-anchor" href="#4-layer-c-detail-dh2027-multi-agent-research-verification-open-peer-revi" aria-label="Link to section">#</a></h2>
+<p>To prepare and stress-test the DH2027 submission portfolio without inheriting unverified claims from earlier working drafts (<code>paper.html</code> draft 0.2, <code>Anticombinatory Forensic Report (1).pdf</code>, <code>Abominable_House_Submission_Draft.md</code>), this research package enforced five verification and governance gates:</p>
+<ol>
+<li><strong>Standalone Programmatic Reproduction (<code>Node v23.6.0</code>, Zero External Dependencies, Read-Only by Default):</strong>
+   - <code>dh2027-abominable-house/reproduce.cjs</code> (<code>73,627</code> B, SHA-256 <code>2a04da30c11c4451c220a3f67f6b22f0416bce93429c2279bb9e720327b6f1cf</code>, strictly read-only by default unless <code>--write-json &lt;path&gt;</code> is passed), <code>dh2027-abominable-house/check-pae04.cjs</code> (<code>9,067</code> B, SHA-256 <code>697923770252fa737919f2f8faf51f50527c7273886ae5a56dfe0148bf3e4ecc</code>), and <code>dh2027-abominable-house/reproduce-deed-iv.cjs</code> (<code>3,171</code> B, SHA-256 <code>24748ccaea5ca82967aefe7297f8419959057e12d653564629cfc7c60a5f0094</code>)—housed in the <code>dh2027-abominable-house/</code> verification archive of <code>burning-house</code> (<code>Hartsoe 2026a</code>), distinct from the read-only upstream <code>paeleo/</code> artwork tree—execute the pinned <code>paeleo/abominable-house/live/</code> modules inside <code>node:vm</code> alongside independent <code>BigInt</code> dynamic-programming and rational-arithmetic verifiers (<code>gcd</code>-reduced exact fractions).
+   - Every count in the manuscripts—including <span class="md-math">12<sup>12</sup> = 8{,}916{,}100{,}448{,}256</span>, <code>FILM = 2,663,172,255,744</code>, <code>LEDGER_OK = 3,316,025,558,016</code>, <code>|FILM ∩ LEDGER_OK| = 1,105,927,357,284</code>, the <code>78,022,624,680</code> false-void gap, <code>Widow: life</code> shifts (<code>121/144 -&gt; 64/81 -&gt; 50/63</code> and Waldemar&rsquo;s <code>+2/567</code> sign reversal), the 132-neighbor Hamming-1 sphere around <code>#1541585241617</code>, and the Deed IV flip <code>#3399208098824 -&gt; #3397918153736</code>—is asserted programmatically (<code>Exit 0</code>).</li>
+<li><strong>Primary-Source Bibliographic Purge (<code>sources.md</code> §0):</strong>
+   - Earlier exploratory notes contained twelve bibliographic and provenance corruptions—such as appending a non-existent second author to sole-authored Pierazzo (2025, 1014–15), misattributing Susie Cronin&rsquo;s (2017) <em>Italianist</em> article (<code>doi:10.1080/02614340.2016.1258866</code>), conflating Sybille Krämer (2023) on 2D flattening with Thomas and Johnston (1981, 24–27) on flour sacks, misdating Karin Kukkonen&rsquo;s (2020) <em>Probability Designs</em>, conflating Kurosawa&rsquo;s 1982 memoir <em>Something Like an Autobiography</em> with his 1950 film <em>Rashomon</em>, and misassigning Hartsoe&rsquo;s (2024) <code>PIE</code> utility model (<code>live/agents.js</code>) to Chandra et al. (2024) (<code>live/crossed.js</code>) (see <code>sources.md</code> §0).
+   - Every citation in <code>sources.md</code> and across all manuscript beams was verified against live Crossref/DataCite JSON records and primary PDFs (<code>BoA_DH2025.pdf</code> <code>doi:10.5281/zenodo.19494802</code>, <code>genesis-2993.pdf</code>, <code>AlbaniCalvinoConferenceInglese (1).pdf</code>, <em>New Media Reader</em> pp. 182–87, Duncan 2012, and <code>paulbraffort.net</code>).</li>
+<li><strong>Adversarial Peer-Bounce &amp; Cold-Review Gates (<code>verifier</code> + Wave 3 Critics):</strong>
+   - Wave 1 and Wave 2 specialist outputs were audited by a dedicated read-only <code>verifier</code> agent (<code>working/wave1-audit.md</code>, <code>working/wave2-audit.md</code>) and <code>working/check-all-manuscripts.cjs</code> before entering three isolated fresh-context cold peer reviews (<code>reviews/critic-arts.md</code>, <code>reviews/critic-literary.md</code>, <code>reviews/critic-method.md</code>), whose technical, visual, and philological critiques were resolved in Wave 4.</li>
+<li><strong>Human Scholarly Authority &amp; Open Empirical Limits:</strong>
+   - Watson Hartsoe conceived the artistic/critical architecture, authored the repository implementations and research framing, governed all branch merges, and assumes sole scholarly and editorial responsibility for all submitted texts.
+   - Known boundaries are disclosed explicitly rather than overstated: <em>(a)</em> <code>VTX-0.1</code> has <strong><code>0</code> collected human viewer ballots</strong> (<code>Claim C13</code>), so all believability and watcher figures are reported strictly as properties of explicit formal models, never as empirical human reception; <em>(b)</em> physical pagination/typography of the Feb.–Mar. 1973 Italian <em>Playboy</em> print issue remains flagged (<code>Claim C14</code>, collated via Barenghi 1994, Parks 1995, Braffort 1997, and Albani ca. 2024); and <em>(c)</em> the upstream search seed that selected gallery specimen <code>#1541585241617</code> was unlogged prior to repository freeze.</li>
+<li><strong>ADHO DH2027 Open Peer Review Policy &amp; Optional Double-Blind Redaction Protocol:</strong>
+   - Per the official <strong>ADHO DH2027 Call for Proposals</strong> (<code>https://dh2027.adho.org/call-for-proposals/</code>) and <strong>DH2027 FAQ</strong> (<code>https://dh2027.adho.org/dh-2027-faq/</code>), ADHO DH2027 conducts <strong>Open Peer Review</strong>: author names, institutional affiliations, prior project citations, and live software/archive URLs are disclosed to reviewers (and reviewers are invited to sign their reviews). Accordingly, <code>paper.md</code>, <code>long-paper.md</code>, <code>proposal.md</code>, and <code>poster-demo.md</code> intentionally retain the author&rsquo;s byline (<code>Watson Hartsoe · Georgia Institute of Technology</code>), software/thesis citations (<code>Hartsoe 2024, 2026a, 2026b, 2026c</code>), and pinned GitHub / GitHub Pages URLs so reviewers can directly inspect the live executable edition.
+   - If any secondary track, workshop, or journal adaptation requires double-blind anonymization, execute three mechanical substitutions prior to PDF export: <em>(i)</em> replace the byline with <code>Anonymous Author(s)</code> (<code>[Institution Redacted for Review]</code>); <em>(ii)</em> replace <code>Hartsoe (2024, 2026a, 2026b, 2026c)</code> in-text and in <code>## References</code> with <code>[Author 2024, 2026a, 2026b, 2026c — anonymized archive]</code>; and <em>(iii)</em> mirror <code>paeleo/abominable-house/live/</code> and <code>dh2027-abominable-house/reproduce.cjs</code> via an anonymous OSF / Anonymous GitHub link.</li>
+</ol>
+<hr />
+<h2 id="5-ready-to-paste-verbatim-conftool-generative-ai-disclosure-blocks">5. Ready-to-Paste Verbatim ConfTool Generative AI Disclosure Blocks<a class="h-anchor" href="#5-ready-to-paste-verbatim-conftool-generative-ai-disclosure-blocks" aria-label="Link to section">#</a></h2>
+<p><em>(Per the ADHO DH2027 Call for Proposals, each block below matches its corresponding manuscript&rsquo;s <code>## Generative AI Disclosure</code> section word-for-word and is excluded from the proposal word count.)</em></p>
+<h3 id="51-for-short-paper-beam-2-papermd-the-widows-policy-and-the-wrestlers-kn">5.1 For Short Paper — Beam 2 (<code>paper.md</code>: <em>The Widow&rsquo;s Policy and the Wrestler&rsquo;s Knife: Executable Constraint Entanglement in Calvino&rsquo;s &ldquo;Abominable House&rdquo;</em>)<a class="h-anchor" href="#51-for-short-paper-beam-2-papermd-the-widows-policy-and-the-wrestlers-kn" aria-label="Link to section">#</a></h3>
+<blockquote>
+<p><em>PAE-04</em>&lsquo;s forty-one procedural Canvas 2D and WebAudio animation modules (<code>deeds/*.js</code>, <code>conseq/*.js</code>, <code>memory/*.js</code>, <code>trans/*.js</code>) were authored from compiled SCION studio specifications audited across <code>17</code> logged independent critic rounds (<code>flour-tower/critic/</code>) in which builder agents could not self-certify passes; at browser runtime, <em>PAE-04</em> executes strictly deterministic JavaScript state, rational-fraction, and utility calculations (<code>ledger.js</code>, <code>story.js</code>, <code>agents.js</code>, <code>crossed.js</code>, <code>policies.html</code>) with zero runtime LLM or external API calls (Hartsoe 2026a, 2026b). For this DH2027 Short Paper, multi-agent research and verification tools assisted with archival collation, Node.js reproduction (<code>dh2027-abominable-house/reproduce.cjs</code>, <code>dh2027-abominable-house/check-pae04.cjs</code>), manuscript drafting, and adversarial fact/citation auditing. Every numerical count, rational fraction, code state, visual frame, and bibliographic record was programmatically and manually verified against primary sources, and the author assumes full scholarly and editorial responsibility for the submission.</p>
+</blockquote>
+<h3 id="52-for-long-paper-beam-3-long-papermd-reading-over-the-machines-shoulder">5.2 For Long Paper — Beam 3 (<code>long-paper.md</code>: <em>Reading Over the Machine&rsquo;s Shoulder: Editable Flour-Sack Cinema, Anticombinatorial Sieves, and the Limits of Cognitive Storytelling in Calvino&rsquo;s &ldquo;Abominable House&rdquo;</em>)<a class="h-anchor" href="#52-for-long-paper-beam-3-long-papermd-reading-over-the-machines-shoulder" aria-label="Link to section">#</a></h3>
+<blockquote>
+<p>Upstream studio development of <em>PAE-04</em>&lsquo;s procedural Canvas 2D and WebAudio modules (<code>deeds/*.js</code>, <code>conseq/*.js</code>, <code>memory/*.js</code>, <code>trans/*.js</code>) used compiled multi-agent SCION specifications (Claude-assisted builder/critic workflows) governed by independent visual critic gates (<code>17</code> logged critic round files in <code>paeleo/flour-tower/critic/</code> where builders could not award their own pass). At browser runtime, all <code>50</code> JavaScript modules and <code>policies.html</code> execute <code>100%</code> deterministic client-side state transitions, <code>BigInt</code>/rational combinatorics, explicit utility equations, and fixed template strings with zero runtime LLM or external API calls. During preparation of this DH2027 Long Paper, multi-agent research and verification workflows assisted with archival cross-checking, standalone <code>Node.js</code> reproduction (<code>reproduce.cjs</code>, <code>check-pae04.cjs</code>), manuscript drafting, and isolated adversarial review. All mathematical results, code states, visual exhibits, and Crossref/DataCite/PDF citations were independently verified against primary sources, and the human author takes full scholarly and editorial responsibility for the work.</p>
+</blockquote>
+<h3 id="53-for-short-paper-beam-1-proposalmd-the-flour-sack-and-the-sieve-readin">5.3 For Short Paper — Beam 1 (<code>proposal.md</code>: <em>The Flour Sack and the Sieve: Reading Calvino through an Editable Film</em>)<a class="h-anchor" href="#53-for-short-paper-beam-1-proposalmd-the-flour-sack-and-the-sieve-readin" aria-label="Link to section">#</a></h3>
+<blockquote>
+<p><em>PAE-04</em>&lsquo;s forty-one procedural Canvas 2D and WebAudio animation modules (<code>deeds/*.js</code>, <code>conseq/*.js</code>, <code>memory/*.js</code>, <code>trans/*.js</code>) were authored from compiled SCION studio specifications audited across <code>17</code> logged independent critic rounds (<code>flour-tower/critic/</code>) in which builder agents could not self-certify passes; at browser runtime, <em>PAE-04</em> executes strictly deterministic JavaScript state, rational-fraction, and utility calculations (<code>ledger.js</code>, <code>story.js</code>, <code>agents.js</code>, <code>crossed.js</code>, <code>policies.html</code>) with zero runtime LLM or external API calls (Hartsoe 2026a, 2026b). For this DH2027 Short Paper, multi-agent research and verification tools assisted with archival collation, Node.js reproduction (<code>reproduce.cjs</code>, <code>check-pae04.cjs</code>, <code>reproduce-deed-iv.cjs</code>), manuscript revision, and isolated fresh-context peer review. Every numerical count, rational fraction, code state, visual frame, and bibliographic record was programmatically and manually verified against primary sources by the author, who assumes full scholarly and editorial responsibility for the submission.</p>
+</blockquote>
+<h3 id="54-for-poster-live-demonstration-poster-demomd-playing-the-charred-copyb">5.4 For Poster / Live Demonstration (<code>poster-demo.md</code>: <em>Playing the Charred Copybook: Live Flour-Sack Editing and Anticombinatorial Policy Pricing in Calvino&rsquo;s &ldquo;Abominable House&rdquo;</em>)<a class="h-anchor" href="#54-for-poster-live-demonstration-poster-demomd-playing-the-charred-copyb" aria-label="Link to section">#</a></h3>
+<blockquote>
+<p><em>PAE-04</em>&lsquo;s procedural Canvas 2D/WebAudio modules were built from compiled SCION studio specifications audited across <code>17</code> independent critic rounds (<code>flour-tower/critic/</code>), while the live Galway browser demonstration (<code>film.html</code>, <code>player.html</code>, <code>policies.html</code>) runs strictly deterministic offline JavaScript with zero runtime LLM or API calls. AI research and verification agents assisted in executing <code>Node.js</code> reproduction checks (<code>reproduce.cjs</code>) and drafting this abstract; all numbers, code states, and citations were verified against pinned primary sources by the author, who assumes full responsibility for the submission.</p>
+</blockquote>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-against-rearview-mirror.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">Comparative Audit — Against the Rearview Mirror vs. Burning House &amp; DH2027</div></a><a class="pager-card" href="./dh2027-author-handoff.html"><div class="pager-dir">Next Document →</div><div class="pager-title">ConfTool Upload Guide, Filing Options &amp; Galway Presentation Blueprint</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formal Methods: State Machine, Factored Sieve &amp; PIE/MCTS Audits — burning-house</title>
+  <meta name="description" content="Mathematical specification of Π1–Π4, base-12 address bijections, exact factored group counters, and 1,000,000 PIE rollouts." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Galway Portfolio &amp; Evidence</div>
+        <div class="rail-stats">
+          <span>2,390 words</span>
+          <span>· ~10 min read</span>
+          <span>· 11 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#1-overview-controlled-replay-as-digital-humanities-method">1. Overview: Controlled Replay as Digital Humanities Method</a></li>
+<li class="toc-item lvl-3"><a href="#reproduction-command">Reproduction Command</a></li>
+<li class="toc-item lvl-3"><a href="#pinned-runtime-sha-256-manifest">Pinned Runtime SHA-256 Manifest</a></li>
+<li class="toc-item lvl-2"><a href="#2-formal-state-space-indexing-cast-order-bijection">2. Formal State-Space Indexing &amp; Cast-Order Bijection</a></li>
+<li class="toc-item lvl-3"><a href="#the-cast-order-involution-pi">The Cast-Order Involution (\pi)</a></li>
+<li class="toc-item lvl-2"><a href="#3-exact-combinatorial-denominators-dynamic-programming-derivations">3. Exact Combinatorial Denominators &amp; Dynamic Programming Derivations</a></li>
+<li class="toc-item lvl-2"><a href="#4-formal-specification-of-the-runtime-sub-models">4. Formal Specification of the Runtime Sub-Models</a></li>
+<li class="toc-item lvl-3"><a href="#41-causal-ledger-house-of-dust-frames-epistemic-propagation-ledgerjs">4.1 Causal Ledger, House of Dust Frames &amp; Epistemic Propagation (ledger.js)</a></li>
+<li class="toc-item lvl-3"><a href="#42-cognitive-semiotic-narrative-scoring-engines-ledgerjs-storyjs-agentsj">4.2 Cognitive, Semiotic &amp; Narrative Scoring Engines (ledger.js, story.js, agents.js, crossed.js)</a></li>
+<li class="toc-item lvl-2"><a href="#5-three-beam-controlled-counterfactual-design">5. Three-Beam Controlled Counterfactual Design</a></li>
+<li class="toc-item lvl-2"><a href="#6-methodological-scope-limitations">6. Methodological Scope &amp; Limitations</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Galway Portfolio &amp; Evidence · dh2027-abominable-house/method.md</div>
+        <h1 class="doc-title">Formal Methods: State Machine, Factored Sieve &amp; PIE/MCTS Audits</h1>
+        <p class="doc-subtitle">Mathematical specification of Π1–Π4, base-12 address bijections, exact factored group counters, and 1,000,000 PIE rollouts.</p>
+        <div class="doc-byline">
+          <span>2,390 words · ~10 min read · 11 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/method.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/method.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="methodological-computational-specification-methodmd">Methodological &amp; Computational Specification (<code>method.md</code>)</h1>
+<h2 id="1-overview-controlled-replay-as-digital-humanities-method">1. Overview: Controlled Replay as Digital Humanities Method<a class="h-anchor" href="#1-overview-controlled-replay-as-digital-humanities-method" aria-label="Link to section">#</a></h2>
+<p>To analyze Watson Hartsoe&rsquo;s PAE-04 (<em>The Burning of the Abominable House</em>, after Italo Calvino&rsquo;s 1973 <em>&ldquo;L&rsquo;incendio della casa abominevole&rdquo;</em>) without conflating authorial prose, browser UI affordances, and actual state-machine execution, our method combines <strong>exact combinatorial enumeration</strong> with <strong>single-variable counterfactual replay</strong> in an isolated Node.js virtual machine (<code>node:vm</code>). Rather than sampling loosely or treating generative scores as opaque black boxes, every quantitative and interpretive claim in this study is tied to:</p>
+<ol>
+<li><strong>Pinned Source Provenance:</strong> Read-only execution against the exact browser runtime modules in <code>paeleo/abominable-house/live/</code> (<code>kit.js</code>, <code>ledger.js</code>, <code>story.js</code>, <code>agents.js</code>, <code>crossed.js</code>, <code>policies.html</code>, <code>player.html</code>, <code>numbers.html</code>, <code>atlas.js</code>, <code>atlasdata.js</code>) and the companion frame-expanded engine in <code>lab7/by-what-light/film-src/engine.js</code>, verified by SHA-256 digests.</li>
+<li><strong>Deterministic Single-Script Reproduction:</strong> A standalone CommonJS verification suite (<code>dh2027-abominable-house/reproduce.cjs</code>, <code>73,627</code> B) that runs <strong>100% read-only</strong> by default, embeds the canonical <code>&lt;proof_case id="deed-iv-and-the-widow"&gt;</code> assertions (<code>121/144</code>, <code>50/63</code>, <code>3399208098824</code> vs <code>3397918153736</code>), and extends them to recompute all population denominators, all <code>1,728</code> three-deed openings, the complete <code>132</code>-neighbor Hamming-1 sphere around the screened cut (<code>1541585241617</code>), and the bedroom optical-darkness intervention (optionally serializing full machine-readable output via <code>--write-json working/replay-metrics.json</code>).</li>
+</ol>
+<h3 id="reproduction-command">Reproduction Command<a class="h-anchor" href="#reproduction-command" aria-label="Link to section">#</a></h3>
+<p>From the workspace root (<code>/Users/gaia/burning house</code>):</p>
+<div class="md-code-wrap"><div class="md-code-bar"><span>bash</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code># 100% read-only verification (writes zero files on disk):
+node dh2027-abominable-house/reproduce.cjs paeleo/abominable-house/live
+
+# Optional regeneration of structured JSON metrics:
+node dh2027-abominable-house/reproduce.cjs paeleo/abominable-house/live --write-json dh2027-abominable-house/working/replay-metrics.json</code></pre></div>
+<ul>
+<li><strong>Verified Environment:</strong> Node.js <code>v23.6.0</code> (<code>darwin-arm64</code>), zero external npm dependencies (<code>node:assert/strict</code>, <code>node:crypto</code>, <code>node:fs</code>, <code>node:path</code>, <code>node:vm</code>).</li>
+<li><strong>Runtime:</strong> ~9 seconds wall-clock for all exact BigInt dynamic programs, 1,728-opening continuations, and 132-neighbor multi-model evaluations; exits <code>0</code> iff all structural assertions pass.</li>
+</ul>
+<h3 id="pinned-runtime-sha-256-manifest">Pinned Runtime SHA-256 Manifest<a class="h-anchor" href="#pinned-runtime-sha-256-manifest" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Module / File</th>
+<th>Role in Runtime</th>
+<th>SHA-256 Digest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>paeleo/abominable-house/live/ledger.js</code></td>
+<td>Deterministic 12-deed causal ledger, PLoT, Barthes, House of Dust frames</td>
+<td><code>af09d91bf71d124468d0f732f267854232a0341244f793d3f3bcdf66d07ade31</code></td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/live/story.js</code></td>
+<td>LEGOS motives/targets, Calvino soft laws, MCTS, Kurosawa <code>lies</code></td>
+<td><code>e340c0bbc83579baa632503fa0fb746122b920546ff59cbf8a9a94b9a4edc842</code></td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/live/agents.js</code></td>
+<td>PIE utility, BDI plans, Park et al. memory stream &amp; reflection</td>
+<td><code>8f476b139dc06b0d1e82659e6f9ea4bff60e0e6b0d56e1fb508a34307d285807</code></td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/live/crossed.js</code></td>
+<td>Inverse-planning <code>audience</code>, I²P <code>author</code>, Castle <code>strands</code>, <code>openings</code></td>
+<td><code>31d01cadb96f15d2b4e3edd775fdfa751c7e7cc7ba46e4af67c9351211795456</code></td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/live/kit.js</code></td>
+<td>Canvas proportions &amp; granular sound engine (<code>K</code>)</td>
+<td><code>32485768b649cccea9d441d16762a50405f9120456762b46480ead04930dd4b5</code></td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/live/policies.html</code></td>
+<td>Factored 3-group insurance sieve (<code>//CORE..//UI</code> SHA-256: <code>2684d528ff...</code>)</td>
+<td><code>9f0cbd3960c7fcd544884c256e0c81cadc2d8332d240ea9351b081dc59910ee9</code></td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/live/player.html</code></td>
+<td>Base-12 film address encoder/decoder (<code>enc</code>, <code>dec</code>, lines 89–90)</td>
+<td><code>6c53bf235062d22f1661eb0251c762f9ff54dbd4d23853c2aa699eb709b24140</code></td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/live/numbers.html</code></td>
+<td>Quantitative essay &amp; precomputed <code>const D</code> archive summary</td>
+<td><code>61c93c6b77322fb989c6d17767bcad7d7cf37b983c3c6253aecef5238ecb762e</code></td>
+</tr>
+<tr>
+<td><code>paeleo/abominable-house/live/atlasdata.js</code></td>
+<td>6,030-story evaluation corpus + 91/125 Six Memos MAP-Elites grid</td>
+<td><code>126fdf51af242f997ba190da542c13d1e347e5695de1d8dd99ea3072f580fc37</code></td>
+</tr>
+<tr>
+<td><code>lab7/by-what-light/film-src/engine.js</code></td>
+<td>25-digit frame-expanded state-space DP (<code>By What Light</code>)</td>
+<td><code>599cc3b2542e20eee6bf5ac1898d8f2c23376c11d10ec6c2182b02c20b2aa8f6</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-formal-state-space-indexing-cast-order-bijection">2. Formal State-Space Indexing &amp; Cast-Order Bijection<a class="h-anchor" href="#2-formal-state-space-indexing-cast-order-bijection" aria-label="Link to section">#</a></h2>
+<p>A film (or insurance scenario) assigns an ordered pair of distinct tenants <span class="md-math">(A<sub>k</sub>, V<sub>k</sub>) \in \mathcal{P}</span> (<span class="md-math">|\mathcal{P}| = 4  ×  3 = 12</span>) to each of the 12 deeds in fixed copybook alphabetical order (<code>ledger.js</code> line 3):</p>
+<div class="md-math-block">ORDER = (blackmail<sub>0</sub>,\ drugging<sub>1</sub>,\ incitement<sub>2</sub>,\ knifing<sub>3</sub>,\ prostitution<sub>4</sub>,\ gun<sub>5</sub>,\ tying<sub>6</sub>,\ assault<sub>7</sub>,\ seduction<sub>8</sub>,\ slander<sub>9</sub>,\ snooping<sub>10</sub>,\ strangling<sub>11</sub>).</div>
+<p>Given a digit vector <span class="md-math">d = (d<sub>0</sub>, d<sub>1</sub>, \dots, d<sub>11</sub>) \in \{0,\dots,11\}<sup>12</sup></span>, <code>player.html</code> (<code>lines 89–90</code>) defines the big-endian base-12 bijection onto <span class="md-math">\{0, \dots, 12<sup>12</sup>-1\}</span>:</p>
+<div class="md-math-block">\operatorname{enc}(d) = \sum<sub>k=0</sub><sup>11</sup> d<sub>k</sub> \, 12<sup>11-k</sup>, \qquad d<sub>k</sub> =  ≤ ft\lfloor \frac{n}{12<sup>11-k</sup>} \right\rfloor \bmod 12.</div>
+<p>Because <span class="md-math">12<sup>12</sup> = 8,916,100,448,256 &lt; 2<sup>53</sup>-1 = 9,007,199,254,740,991</span>, IEEE-754 double-precision integers represent every address without rounding loss.</p>
+<h3 id="the-cast-order-involution-pi">The Cast-Order Involution (<span class="md-math">\pi</span>)<a class="h-anchor" href="#the-cast-order-involution-pi" aria-label="Link to section">#</a></h3>
+<p>Cross-module verification requires applying an explicit coordinate bijection because PAE-04 uses <strong>two different cast orderings</strong> when enumerating <span class="md-math">\mathcal{P} = \{(a,b) : a \neq b\}</span>:
+- <strong>Ledger / Film Bank Coordinates (<code>IDS = ['R','B','I','O']</code>):</strong> <code>0:RB, 1:RI, 2:RO, 3:BR, 4:BI, 5:BO, 6:IR, 7:IB, 8:IO, 9:OR, 10:OB, 11:OI</code>.
+- <strong>Policy Sieve &amp; <em>By What Light</em> Coordinates (<code>TS = ['R','O','I','B']</code>):</strong> <code>0:RO, 1:RI, 2:RB, 3:OR, 4:OI, 5:OB, 6:IR, 7:IO, 8:IB, 9:BR, 10:BO, 11:BI</code>.</p>
+<p>Transposing <code>B</code> and <code>O</code> induces the self-inverse digit permutation <span class="md-math">\pi = [2, 1, 0, 9, 11, 10, 6, 8, 7, 3, 5, 4]</span> (<span class="md-math">\pi(\pi(d)) = d</span>). For any film <span class="md-math">d</span> in <code>LEDGER</code> coordinates, its <code>policies.html</code> digit vector is <span class="md-math">p<sub>k</sub> = \pi(d<sub>k</sub>)</span>:
+- Screened cut <code>1541585241617</code> (<code>20A929940A95_{12}</code> in <code>LEDGER</code>) maps to <code>150933512062</code> (<code>0253033B253A_{12}</code> in <code>policies.html</code>).
+- Widow recast <code>3399208098824</code> vs <code>3397918153736</code> (<code>46A957AB8548_{12}</code> vs <code>46A657AB8548_{12}</code>) maps to <code>8572068656491</code> vs <code>8573358601579</code> (<code>B653A8547AB7_{12}</code> vs <code>B656A8547AB7_{12}</code>).</p>
+<hr />
+<h2 id="3-exact-combinatorial-denominators-dynamic-programming-derivations">3. Exact Combinatorial Denominators &amp; Dynamic Programming Derivations<a class="h-anchor" href="#3-exact-combinatorial-denominators-dynamic-programming-derivations" aria-label="Link to section">#</a></h2>
+<p>Because PAE-04 juxtaposes Oulipian anticombinatorics across objective, subjective, aesthetic, prefix, and frame-expanded regimes, every denominator must be stated alongside the exact state projection that produces it:</p>
+<ol>
+<li><strong>Unconstrained Copybook Space (<span class="md-math">12<sup>12</sup> = 8,916,100,448,256</span>):</strong> All ordered-pair assignments over 12 deeds.</li>
+<li><strong>Subjective <code>FILM</code> Sieve (<span class="md-math">2,663,172,255,744 = 29.869\%</span> of <span class="md-math">12<sup>12</sup></span>):</strong>
+   <code>policies.html</code> (<code>lines 186–215</code>) factors the 12 deeds into four independent blocks under <code>FILM = [0,0,1,1,1,0,1,0,0]</code>:
+   - Group A (<code>INC, KNF, GUN, TIE, STR</code>): <span class="md-math">12<sub>INC</sub>  ×  63<sub>(KNF,STR)</sub>  ×  117<sub>(GUN,TIE)</sub> = 88,452</span>, enforcing <code>PER(KNF) != B</code>, <code>VIC(STR) != B</code>, <code>VIC(STR) != VIC(KNF)</code>, and <code>VIC(TIE) = B =&gt; VIC(GUN) = B</code>.
+   - Group B (<code>PRO, ASL, SED</code>): <span class="md-math">12<sup>3</sup> = 1,728</span>.
+   - Group C (<code>BLK, SLA, SNO</code>): <span class="md-math">12<sub>SLA</sub>  ×  11<sub>BLK\neqSLA</sub>  ×  11<sub>SNO\neqSLA</sub> = 1,452</span>.
+   - Free (<code>DRG</code>): <span class="md-math">12</span>.
+   - Product: <span class="md-math">63  ×  117  ×  1452  ×  12<sup>5</sup> = 2,663,172,255,744</span>. Under <code>f = 1, q = 0, ars = [1,1,1,1,0], broad = false</code>, Widow Roessler&rsquo;s life-policy payout share shifts from <span class="md-math">(11/12)<sup>2</sup> = \mathbf{121/144}  ≈  84.028\%</span> (unconstrained) to <span class="md-math">\mathbf{50/63}  ≈  79.365\%</span> (<code>13/63</code> of the <code>63</code> admissible <code>(KNF, STR)</code> pairs assign <code>O-&gt;R</code> at <code>KNF</code> (<code>7</code> pairs) or <code>STR</code> (<code>6</code> pairs), which are mutually exclusive under <code>r8</code>).</li>
+<li><strong>Objective <code>LEDGER</code>-Consistent Space (<span class="md-math">3,316,025,558,016 = 37.191\%</span> of <span class="md-math">12<sup>12</sup></span>):</strong>
+   A film is ledger-consistent iff <code>states[12].impossible.length === 0</code> (no dead actor/victim at lines 70, and no tied actor during the next two deeds at line 72). Because continuous affect (<code>fear, grudge, debt</code>) governs lethality only at Deed III (<code>incitement</code>, line 78) and <code>'drowsy'</code> governs lethality at Deed IV (<code>knifing</code>, line 77), exact enumeration executes all <span class="md-math">12<sup>4</sup> = 20,736</span> four-deed prefixes in full (<code>20,574</code> consistent; <code>162</code> rejected at IV due to the exact <span class="md-math">3<sup>3</sup> = 27</span> <code>*-&gt;O, *-&gt;O, *-&gt;O</code> openings where Ogiva&rsquo;s despair load reaches <span class="md-math">1.522 &gt; 1.5</span> at III) and compresses steps <code>V..XII</code> (<code>k = 4..11</code>) via BigInt dynamic programming over <code>(aliveMask, tiedTenant)</code> (<code>[4,4,13,13,13,13,13,28]</code> states), partitioning strictly into <code>827,721,483,264</code> zero-death (<code>24.96%</code>), <code>2,484,877,658,112</code> one-death (<code>74.94%</code>), and <code>3,426,416,640</code> two-death (<code>0.10%</code>) stories (<code>0</code> Belindo deaths across all <span class="md-math">12<sup>12</sup></span>).</li>
+<li><strong>Joint <code>FILM</code> <span class="md-math">\cap</span> <code>LEDGER</code>-Consistent Space (<span class="md-math">1,105,927,357,284 = 12.404\%</span> of <span class="md-math">12<sup>12</sup></span>):</strong>
+   Tracking <code>(aliveMask, d0_BLK, knfVictim, knfIsOR, tiedTenant)</code> across our exact DP yields <code>1,105,927,357,284</code> stories satisfying <em>both</em> the 5 narrative <code>FILM</code> rules and zero ledger contradictions. On this intersection, <code>policies.html</code> (<code>f=1</code>) voids Widow Life on <code>201,336,443,748</code> stories (<code>81.795%</code> pay), whereas Ogiva actually kills the Widow in <code>ledger.js</code> on <code>123,313,819,068</code> stories (<code>88.850%</code> pay), quantifying an exact <strong><code>78,022,624,680</code>-story false-void gap</strong> (<code>38.75%</code> of <code>FILM ∩ LEDGER</code> voids).</li>
+<li><strong>Aesthetic Symmetry Space (<span class="md-math">5,112,676,800 = 0.0573\%</span> of <span class="md-math">12<sup>12</sup></span>):</strong>
+   Enumerating all <span class="md-math">4 ×  4</span> non-negative integer matrices <span class="md-math">M</span> with <span class="md-math">M<sub>ii</sub> = 0</span> and <span class="md-math">\sum<sub>j</sub> M<sub>ij</sub> = \sum<sub>i</sub> M<sub>ij</sub> = 3</span> yields <code>138</code> valid interaction tables; summing multinomial permutations <span class="md-math">\sum<sub>M</sub> 12! / \prod<sub>i,j</sub> M<sub>ij</sub>!</span> gives <code>5,112,676,800</code>.</li>
+<li><strong>Three-Deed Opening Quotient (<code>1,728</code> prefixes <span class="md-math"> → </span> <code>589</code> houses):</strong>
+   <code>CROSSED.openings({P:.5,I:.5,E:.4})</code> groups all <span class="md-math">12<sup>3</sup> = 1,728</span> openings (<code>0</code> rejected at <span class="md-math">k &lt; 3</span>) by <code>signature(st, mind)</code> (<code>alive</code>, sorted <code>body</code> tags, dominant Barthes <code>myth</code>, and BDI <code>intent</code>), omitting <code>know</code>, <code>loc</code>, <code>traces</code>, continuous <code>mind</code>, <code>belief</code>, and <code>stream</code>. In <code>325 / 352</code> non-singleton groups (<code>92.3%</code>), omitted epistemic/affective state causes members of the same &ldquo;house&rdquo; to diverge under deterministic greedy continuation.</li>
+<li><strong><em>By What Light</em> Frame-Expanded Space (<span class="md-math">3,790,040,669,283,834,371,506,176</span> of <span class="md-math">1152<sup>12</sup></span>):</strong>
+   <code>lab7/by-what-light/film-src/engine.js</code> treats room (<code>6</code>), light (<code>4</code>), and witness bitmask (<code>4</code>) as per-beat choices (<span class="md-math">1152<sup>12</sup>  ≈  5.46  ×  10<sup>36</sup></span> raw) and counts valid trajectories by exact packed-state DP over <code>(alive[4], tied[4], fire[1], acted[4], grudge[16])</code> under unconditional <code>KNIFING</code>/<code>STRANGLING</code> mortality, permanent <code>TYING</code>, and an epistemic retaliation rule (<code>s.acted &gt;&gt; a &amp; 1 =&gt; s.g &amp; bit(a,b)</code>).</li>
+</ol>
+<hr />
+<h2 id="4-formal-specification-of-the-runtime-sub-models">4. Formal Specification of the Runtime Sub-Models<a class="h-anchor" href="#4-formal-specification-of-the-runtime-sub-models" aria-label="Link to section">#</a></h2>
+<h3 id="41-causal-ledger-house-of-dust-frames-epistemic-propagation-ledgerjs">4.1 Causal Ledger, House of Dust Frames &amp; Epistemic Propagation (<code>ledger.js</code>)<a class="h-anchor" href="#41-causal-ledger-house-of-dust-frames-epistemic-propagation-ledgerjs" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Conditional Lethality (<code>lines 75–79</code>):</strong></li>
+<li><code>knifing</code> (<span class="md-math">k=3</span>): fatal iff <span class="md-math">V \neq B</span> and <span class="md-math">priorBody(V) \cap \{rope, emptied, torn, drowsy\} \neq \emptyset</span> (at <span class="md-math">k=3</span>, reachable solely via <code>'drowsy'</code> from <code>drugging</code> <span class="md-math">k=1</span> or <code>incitement</code> <span class="md-math">k=2</span>).</li>
+<li><code>incitement</code> (<span class="md-math">k=2</span>): fatal iff <span class="md-math">\sum<sub>o \neq V</sub> (fear<sub>V,o</sub> + 0.6\,grudge<sub>V,o</sub> + 0.4\,debt<sub>V,o</sub>) &gt; 1.5</span> (satisfied solely for <span class="md-math">V = O</span> after I+II on <code>O</code>).</li>
+<li><code>strangling</code> (<span class="md-math">k=11</span>): refused when <span class="md-math">V = B</span>; otherwise unconditionally fatal.</li>
+<li><strong>Spatial &amp; Optical Frame (<code>lines 59–64, 87–91</code>):</strong>
+  Each deed <span class="md-math">k</span> moves <span class="md-math">A</span> and <span class="md-math">V</span> from their prior rooms (<code>HOME = {R:'parlour', B:'cellar', I:'attic', O:'bedroom'}</code>) to deterministic room <span class="md-math">SITE[deed<sub>k</sub>]</span> with illumination</li>
+</ul>
+<div class="md-math-block">\operatorname{lightAt}(site, k) = \min\!\big(3,\ BASE[site] + \mathbb{I}[k  ≥  8] + \mathbb{I}[k  ≥  10]\big),</div>
+<p>where $\text{BASE} = {\text{parlour}:2,\ \text{kitchen}:1,\ \text{stairwell}:0,\ \text{cellar}:0,\ \text{bedroom}:1,\ \text{attic}:1}$.
+- <strong>Four Knowledge Channels &amp; the Line-90 Trace Shortcut (<code>lines 84–90</code>):</strong>
+  1. <em>Participation / Public Slander (<code>line 84</code>):</em> <span class="md-math">A, V</span> (or all 4 tenants if <code>slander</code>) append <span class="md-math">k</span> to <code>st.know</code>.
+  2. <em>Snooping (<code>line 85</code>):</em> At <span class="md-math">k=10</span>, <span class="md-math">A</span> copies every index in <code>st.know[V]</code>.
+  3. <em>Lit Witnessing (<code>lines 88–89</code>):</em> If <span class="md-math">light  ≥  1</span>, every living bystander <span class="md-math">o \notin \{A,V\}</span> with <span class="md-math">loc[o] = site</span> appends <span class="md-math">k</span> to <code>st.know[o]</code>.
+  4. <em>Lit Trace Discovery (<code>line 90</code>):</em> If <span class="md-math">light  ≥  1</span>, for every un-faded trace <code>{k: tr.k, mat}</code> in <code>st.traces[site]</code> (<code>flower</code> and <code>keyhole</code> fade after 2 steps), living <span class="md-math">s<sub>2</sub> \in \{A, V\}</span> appends <code>tr.k</code> directly to <code>st.know[s2]</code>. Because <code>st.know</code> stores bare deed indices without provenance, <code>LEDGER.memories</code> and <code>snooping</code> treat trace discovery as full knowledge of <code>L.ev[tr.k].A</code> and <code>V</code>, whereas synchronous observers (<code>PLoT</code> at <code>ledger.js:95</code> and <code>Park</code> stream at <code>agents.js:40</code>) check only the current step index <span class="md-math">k</span> and silently skip <code>tr.k</code>.</p>
+<h3 id="42-cognitive-semiotic-narrative-scoring-engines-ledgerjs-storyjs-agentsj">4.2 Cognitive, Semiotic &amp; Narrative Scoring Engines (<code>ledger.js</code>, <code>story.js</code>, <code>agents.js</code>, <code>crossed.js</code>)<a class="h-anchor" href="#42-cognitive-semiotic-narrative-scoring-engines-ledgerjs-storyjs-agentsj" aria-label="Link to section">#</a></h3>
+<ol>
+<li><strong>PLoT Tug-of-War Beliefs (<code>ledger.js</code> lines 23–29):</strong> Every tenant <span class="md-math">o</span> who knows current deed <span class="md-math">k</span> updates Gaussian-approximated strength <span class="md-math">(\mu, v)</span> and Kalman-filtered harm <span class="md-math">(\mu<sub>h</sub>, v<sub>h</sub>)</span> with observation <span class="md-math">y = \mathbb{I}[\negrefused]</span> and <span class="md-math">p = \sigma(\mu<sub>A</sub> - \mu<sub>V</sub>)</span>:</li>
+</ol>
+<div class="md-math-block">\mu<sub>A</sub>  ≤ ftarrow \mu<sub>A</sub> + 0.9\,v<sub>A</sub>(y - p), \qquad \mu<sub>V</sub>  ≤ ftarrow \mu<sub>V</sub> - 0.9\,v<sub>V</sub>(y - p), \qquad \mu<sub>h,A</sub>  ≤ ftarrow \mu<sub>h,A</sub> + \frac{v<sub>h,A</sub>}{v<sub>h,A</sub>+0.3}\big(h<sub>obs</sub> - \mu<sub>h,A</sub>\big).</div>
+<ol start="2">
+<li><strong>Barthes Mythologies &amp; Animation Levers (<code>ledger.js</code> lines 31–46, 96–97):</strong> Each deed convexly mixes role shifts <code>SHIFT[deed]</code> into 15-archetype vectors (<code>alpha = 0.35</code>, or <code>0.80</code> into <code>CORPSE</code> on death, plus <code>0.50</code> into <code>GHOST</code> on post-mortem contradiction), driving 7 continuous animation/sound levers (<code>loom</code>, <code>weight</code>, <code>tempo</code>, <code>halo</code>, <code>shadow</code>, <code>shrink</code>, <code>grey</code>).</li>
+<li><strong>LEGOS / Calvino Story Believability (<code>story.js</code> lines 24–58):</strong> Scores each event <span class="md-math">r<sub>k</sub> = \operatorname{clip}<sub>[0,1]</sub>(s<sub>k</sub>)</span> from trait <code>MOTIVE[d][A]</code>, <code>TARGET[d][V]</code>, mortality/rope penalties (<span class="md-math"> ×  0.02, 0.03, 0.05</span>), physical overpowering <span class="md-math">\sigma(1.4(b<sub>A</sub> - b<sub>V</sub>) + 1.6\,\mathbb{I}[weak])</span>, Calvino flow-chart multipliers, affect (<code>grudge, fear, guilt, desire</code>), and <code>PREDATOR</code> myth. Whole-film believability is the geometric mean <span class="md-math">B(f) = \exp\!\big(\frac{1}{12}\sum<sub>k=0</sub><sup>11</sup> \ln \max(10<sup>-4</sup>, r<sub>k</sub>)\big)</span>, tiered into <code>PREPOSTEROUS</code> (<span class="md-math"> ≤  .05</span>), <code>POSSIBLE</code> (<span class="md-math"> ≤  .30</span>), <code>PLAUSIBLE</code> (<span class="md-math"> ≤  .70</span>), <code>PROBABLE</code> (<span class="md-math"> ≤  .95</span>), and <code>CERTAIN</code> (<span class="md-math">&gt;.95</span>).</li>
+<li><strong>PIE Utility, BDI Commitment &amp; Park Memory Stream (<code>agents.js</code> lines 15–54):</strong> Under dials <span class="md-math">(P, I, E)</span>, practical utility <span class="md-math">P<sub>util</sub></span> (blending house-mean and own PLoT beliefs via <span class="md-math">I</span>) and symbolic Barthes utility <span class="md-math">S<sub>util</sub></span> combine with BDI plan commitment <span class="md-math">C \in \{0.3, 0.4, 1, 2.2\}</span>:</li>
+</ol>
+<div class="md-math-block">U(s  →  v \mid k) = \max(10<sup>-4</sup>, P<sub>util</sub>)<sup>P</sup>  ·  \max(10<sup>-4</sup>, S<sub>util</sub>)<sup>1-P</sup>  ·  C  ·  legalityPenalties, \qquad P<sub>PIE</sub>(i \mid k) \propto U<sub>i</sub><sup>1/\tau</sup>,\ \tau = 0.08 + 1.6\,E.</div>
+<p>Known deeds enter <code>mind.stream[s]</code>; whenever accumulated importance <code>mind.acc[s] &gt;= 14</code> for a living sack, <code>reflect()</code> resets <code>acc[s] = 0</code>, writes up to two reflections, and commits a BDI <code>intent[s]</code> (<code>hostile</code>, <code>win</code>, or <code>amend</code>) toward the most salient alter.
+5. <strong>Inverse-Planning Audience, Castle Strands, Six Memos &amp; Kurosawa Lies (<code>crossed.js</code>, <code>atlas.js</code>, <code>story.js</code>):</strong>
+   - <code>CROSSED.audience</code> maintains per-sack Bayesian posteriors over 10 BDI hypotheses (<code>null</code> + <span class="md-math">3 kinds  ×  3 targets</span>, prior <code>.2</code> on <code>null</code>, drift <span class="md-math">\varepsilon = 0.06</span>, <code>AUD_PIE = {P:.5,I:.5,E:.3}</code>), measuring per-deed <code>surprise</code> <span class="md-math">= \min(1.5, -\log<sub>12</sub> \hat{p}<sub>i</sub>)</span>, <code>twist</code> <span class="md-math">= \sum<sub>s</sub> D<sub>KL</sub>(q<sub>s</sub>&#x27; \parallel q<sub>s</sub>)</span>, <code>suspense</code> <span class="md-math">= H<sub>2</sub>(p<sub>next lethal kills</sub>)</span>, and dramatic <code>irony</code> <span class="md-math">= P<sub>aud</sub>(A hostile to V) · (1 - clip<sub>[0,1]</sub>(belief<sub>V</sub>[A].harm))</span>.
+   - <code>CROSSED.strands</code> computes each tenant&rsquo;s participant geometric-mean believability (<code>holds</code> iff <span class="md-math">n&gt;0</span>, <span class="md-math">believ &gt; 0.30</span>, and <code>contra === 0</code>); <code>ATLAS.measure</code> pairs <code>exactitude</code> (<span class="md-math">\min<sub>s</sub> believ<sub>s</sub></span>) with <code>multiplicity</code> <span class="md-math">\exp(H(doer counts))</span> and <code>visibility</code> (share of deeds known to a third party at <span class="md-math">k=12</span>); <code>STORY.lies</code> identifies the first deed while alive that shatters each tenant&rsquo;s protective lie (<code>R: "Possession equals safety."</code>, <code>B: "Strength makes me safe."</code>, <code>I: "Nothing I do counts."</code>, <code>O: "Being looked at is being safe."</code>).</p>
+<hr />
+<h2 id="5-three-beam-controlled-counterfactual-design">5. Three-Beam Controlled Counterfactual Design<a class="h-anchor" href="#5-three-beam-controlled-counterfactual-design" aria-label="Link to section">#</a></h2>
+<p>To isolate causal mechanisms cleanly without confounding multiple edits, our study pairs three orthogonal single-intervention designs (<code>beam_width = 3</code>):</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Beam</th>
+<th>Target Baseline</th>
+<th>Controlled Single-Step Intervention</th>
+<th>Primary Analytical Payoff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Beam A (<code>mirror_axis</code>)</strong></td>
+<td>Screened cut <code>1541585241617</code> (<code>20A929940A95_{12}</code>)</td>
+<td>Exhaustive <strong><code>132</code>-neighbor Hamming-1 sweep</strong> (all <span class="md-math">12  ×  11</span> single-digit edits across <code>I..XII</code>), including all 12 branches at IX</td>
+<td>Maps the local topology around the curated cut: proves <strong>only <code>15/132</code> edits</strong> (<code>6</code> at VII, <code>9</code> at IX) clear <code>impossible</code> (all <code>15</code> preserving <code>FILM=1</code>), uncovers <strong><code>1541584246289</code> (<code>VII: B-&gt;O</code>, <code>believ=0.7914</code>)</strong> vs <strong><code>1541585260625</code> (<code>IX: O-&gt;I</code>, <code>believ=0.7885</code>, <code>4/4</code> strands)</strong>, and proves no Hamming-1 edit both clears <code>tied</code> and resolves the Widow Life false-void discrepancy.</td>
+</tr>
+<tr>
+<td><strong>Beam B (<code>deed-iv-and-the-widow</code>)</strong></td>
+<td>Consistent <code>FILM</code>-valid <code>3399208098824</code> (<code>46A957AB8548_{12}</code>)</td>
+<td>Single-digit perpetrator swap at <strong>Deed IV</strong> (<code>O-&gt;R</code> <span class="md-math"> → </span> <code>I-&gt;R</code> = <code>3397918153736</code>, <code>46A657AB8548_{12}</code>) with <code>'drowsy'</code> held fixed from II (<code>I-&gt;R</code>)</td>
+<td>Holds physical mortality (<code>alive.R = false</code> at IV) and consistency (<code>impossible = []</code>, <code>FILM = 1</code>) <strong>strictly constant</strong> while flipping Widow Life (<code>VOID -&gt; PAY</code>), kitchen witnessing (<code>['I'] -&gt; []</code>), <code>cup</code> trace discovery (<code>true -&gt; false</code>), story tier (<code>PLAUSIBLE -&gt; POSSIBLE</code>), and Inigo&rsquo;s Kurosawa lie-break (<code>k=11 -&gt; k=3</code>).</td>
+</tr>
+<tr>
+<td><strong>Beam C (<code>optical-darkness</code>)</strong></td>
+<td>Screened cut <code>1541585241617</code> (<code>20A929940A95_{12}</code>)</td>
+<td>Single-line environmental intervention in <code>ledger.js</code> (<code>lightAt('bedroom', 8): 2 -&gt; 0</code>) with all 12 deeds held fixed</td>
+<td>Isolates Knowles/Tenney optical framing from deed choice: suppresses Inigo&rsquo;s witnessing of IX (<code>stream: 7 -&gt; 3</code>), suppresses Roessler&rsquo;s <code>curtain</code> trace discovery of VIII (<code>7</code>), <strong>transitively blinds Ogiva to VIII during XI Snooping (<code>O-&gt;R</code>)</strong>, and demonstrates the <code>ledger.js:90</code> untyped-index epistemic shortcut vs <code>PLoT</code>/<code>Park</code> synchronous observers.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6-methodological-scope-limitations">6. Methodological Scope &amp; Limitations<a class="h-anchor" href="#6-methodological-scope-limitations" aria-label="Link to section">#</a></h2>
+<ol>
+<li><strong>Rule-Table Internalism:</strong> All <code>STORY</code>, <code>AGENTS</code>, and <code>CROSSED</code> quantities (<code>believ</code>, <code>surprise</code>, <code>twist</code>, <code>suspense</code>, <code>irony</code>) are deterministic functions of Hartsoe&rsquo;s hand-authored rule tables and priors, not empirical human-reader ratings (<code>numbers.html</code> line 160). We treat them as inspectable formal poetics (&ldquo;reading over the machine&rsquo;s shoulder&rdquo;), never as psychometric ground truth.</li>
+<li><strong>Modular Non-Isomorphism Across Pages:</strong> <code>policies.html</code> (order-free factored sieve with scalar lethality slider <code>f</code>), <code>live/ledger.js</code> (stateful 12-step room-and-light machine with conditional lethality), and <code>lab7/by-what-light</code> (25-digit frame-choice DP with retaliation gating) are deliberately distinct formalizations of Calvino&rsquo;s story. Cross-page comparisons are valid only when mediated through the explicit <span class="md-math">\pi</span> cast-order bijection and denominator table documented above.</li>
+<li><strong>Read-Only Non-Interference:</strong> <code>reproduce.cjs</code> executes source files in memory via <code>node:vm</code> without modifying <code>paeleo/</code> or <code>lab7/</code>, ensuring zero mutation of the archival object under study.</li>
+</ol>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-manifest.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">Repository Parity Audit, SHA-256 Hashes &amp; URL Discipline</div></a><a class="pager-card" href="./dh2027-oulipopo-mental-film.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Archival &amp; Media Dossier — Le Lionnais, Oulipopo, Braffort &amp; Waldemar&#x27;s Mental Film</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

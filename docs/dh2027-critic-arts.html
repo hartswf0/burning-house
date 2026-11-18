@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cold Peer Review — Digital Arts, Animation &amp; Interface Referee — burning-house</title>
+  <meta name="description" content="Independent ADHO rubric evaluation of flour-sack kinematics, WebAudio harmonic synthesis, figure legibility, and live kiosk design." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Specialist Audits &amp; Wave Logs</div>
+        <div class="rail-stats">
+          <span>2,926 words</span>
+          <span>· ~13 min read</span>
+          <span>· 13 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#0-wave-4-post-repair-sign-off-final-adho-discrete-scoring-select-top-k-2">0. Wave 4 Post-Repair Sign-Off, Final ADHO Discrete Scoring &amp; select_top_k = 2</a></li>
+<li class="toc-item lvl-3"><a href="#01-executive-sign-off-0-blockers-0-majors-remaining">0.1 Executive Sign-Off (0 Blockers, 0 Majors Remaining)</a></li>
+<li class="toc-item lvl-3"><a href="#02-final-wave-4-official-adho-discrete-scoring-matrix-0-3-6-8-10">0.2 Final Wave 4 Official ADHO Discrete Scoring Matrix ({0, 3, 6, 8, 10})</a></li>
+<li class="toc-item lvl-3"><a href="#03-select-top-k-2-rationale-calibration-notes">0.3 select_top_k = 2 Rationale &amp; Calibration Notes</a></li>
+<li class="toc-item lvl-3"><a href="#04-complete-wave-3-wave-4-defect-resolution-ledger-20-20-closed">0.4 Complete Wave 3 → Wave 4 Defect Resolution Ledger (20 / 20 Closed)</a></li>
+<li class="toc-item lvl-2"><a href="#historical-record-wave-3-cold-review-pre-repair-baseline">Historical Record: Wave 3 Cold Review (Pre-Repair Baseline)</a></li>
+<li class="toc-item lvl-3"><a href="#1-wave-3-executive-verdict-select-top-k-2-ranking">1. Wave 3 Executive Verdict &amp; select_top_k = 2 Ranking</a></li>
+<li class="toc-item lvl-3"><a href="#2-wave-3-official-adho-discrete-scoring-matrix-0-3-6-8-10-pre-repair">2. Wave 3 Official ADHO Discrete Scoring Matrix ({0, 3, 6, 8, 10} — Pre-Repair)</a></li>
+<li class="toc-item lvl-3"><a href="#3-wave-3-adversarial-visual-stagecraft-sonic-verification-audit">3. Wave 3 Adversarial Visual, Stagecraft &amp; Sonic Verification Audit</a></li>
+<li class="toc-item lvl-4"><a href="#31-module-architecture-disney-flour-sack-rig-thomas-johnston-1981-2427-a">3.1 Module Architecture, Disney Flour-Sack Rig (Thomas &amp; Johnston 1981: 24–27), and 96 / 144 Modularity</a></li>
+<li class="toc-item lvl-4"><a href="#32-5-of-7-active-deed-levers-filmhtml497504-vs-ledgerjs3946-vs-live-pane">3.2 5 of 7 Active Deed Levers (film.html:497–504 vs. ledger.js:39–46 vs. Live #panel)</a></li>
+<li class="toc-item lvl-4"><a href="#33-deed-iv-04-knifingjs-conseq04-knifingjs-memoryrjs-memoryojs">3.3 Deed IV (04-knifing.js, conseq/04-knifing.js, memory/R.js, memory/O.js)</a></li>
+<li class="toc-item lvl-4"><a href="#34-deed-vii-07-tyingjs-deed-viii-08-assaultjs-and-deed-ix-09-seductionjs">3.4 Deed VII (07-tying.js), Deed VIII (08-assault.js), and Deed IX (09-seduction.js)</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Specialist Audits &amp; Wave Logs · dh2027-abominable-house/reviews/critic-arts.md</div>
+        <h1 class="doc-title">Cold Peer Review — Digital Arts, Animation &amp; Interface Referee</h1>
+        <p class="doc-subtitle">Independent ADHO rubric evaluation of flour-sack kinematics, WebAudio harmonic synthesis, figure legibility, and live kiosk design.</p>
+        <div class="doc-byline">
+          <span>2,926 words · ~13 min read · 13 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/reviews/critic-arts.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/reviews/critic-arts.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="wave-4-post-repair-verification-wave-3-cold-review-digital-arts-animatio">Wave 4 Post-Repair Verification &amp; Wave 3 Cold Review — Digital Arts, Animation &amp; Media Archaeology (<code>critic-arts</code>)</h1>
+<p><strong>Conference &amp; Track:</strong> ADHO Digital Humanities 2027 (Galway) · Theme: <em>Creativity</em> · Track: <em>Digital Art(s)</em><br />
+<strong>Reviewer Persona:</strong> <code>critic-arts</code> (Digital Arts, Procedural Animation, WebAudio &amp; Media Archaeology)<br />
+<strong>Final Audit Scope (Wave 4 Frozen Suite):</strong> Full re-inspection of repaired <code>long-paper.md</code> + <code>long-paper.pdf</code> (8 pp.), <code>paper.md</code> + <code>paper.pdf</code> (4 pp.) + <code>ai-use.md</code>, <code>proposal.md</code> + <code>proposal.pdf</code> (3 pp.), <code>poster-demo.md</code> + <code>poster-demo.pdf</code> (3 pp.), all regenerated plates in <code>exhibit/</code>, and the rebuilt 597-line standalone <code>side-panel-guide.html</code>, cross-checked against read-only <code>/Users/gaia/burning house/paeleo/abominable-house/live/</code>.</p>
+<hr />
+<h2 id="0-wave-4-post-repair-sign-off-final-adho-discrete-scoring-select-top-k-2">0. Wave 4 Post-Repair Sign-Off, Final ADHO Discrete Scoring &amp; <code>select_top_k = 2</code><a class="h-anchor" href="#0-wave-4-post-repair-sign-off-final-adho-discrete-scoring-select-top-k-2" aria-label="Link to section">#</a></h2>
+<h3 id="01-executive-sign-off-0-blockers-0-majors-remaining">0.1 Executive Sign-Off (<code>0</code> Blockers, <code>0</code> Majors Remaining)<a class="h-anchor" href="#01-executive-sign-off-0-blockers-0-majors-remaining" aria-label="Link to section">#</a></h3>
+<p>Every single Wave 3 <code>BLOCKER</code> (<code>B1–B3</code>), <code>MAJOR</code> (<code>M1–M9</code>), and <code>MINOR</code> (<code>m1–m8</code>) defect raised by <code>critic-arts</code> has been <strong>verified resolved</strong> across the Markdown sources, regenerated <code>exhibit/</code> plates, rebuilt interactive <code>side-panel-guide.html</code>, and all <strong>18 rendered PDF pages</strong>:
+- <strong>Visual Plates &amp; Rendered PDFs (18/18 Pages Inspected):</strong> Zero raw TeX tokens, zero overlapping labels, zero decapitated crops, and comfortable word-count headroom across all four submissions (<code>long-paper.md</code>: <code>2,799w</code> official / <code>2,934w</code> inline; <code>paper.md</code>: <code>1,136w</code> / <code>1,209w</code>; <code>proposal.md</code>: <code>1,142w</code> / <code>1,208w</code>; <code>poster-demo.md</code>: <code>627w</code> / <code>659w</code>).
+  - <code>long-paper.pdf</code> (pp. 3–5) now opens its visual sequence with a crisp full-frame <code>&lt;canvas&gt;</code> artwork diptych (<strong>Figure 1</strong>, <code>deed-iv-a/b</code> Foldès knifing with <code>IDOL</code> <code>halo</code>, stacked coins, and <code>MEMORIES.R.flash</code> crimson grudge card), followed by the enlarged stage-only policy sieve (<strong>Figure 2</strong>, <code>2012×1523</code>) and four-projection architecture diagram (<strong>Figure 3</strong>, <code>2400×1580</code>).
+  - <code>proposal.pdf</code> (p. 2) restores the full <code>1920×1080</code> <code>16:9</code> Whitney frames (<code>fig1-a/b</code>), preserving the corded hanging lamp, all <strong>6 rotating harmonic phase-rings</strong>, <code>'gag'</code> + <code>3</code> <code>'coins'</code>, and matched <strong><code>2×</code> contrast-stretched right-wall insets</strong> that make <code>1A</code>&lsquo;s <code>rgba(120,220,150,0.06)</code> contradiction scanlines immediately legible in print.
+  - <code>poster-demo.pdf</code> (p. 2) replaces the colliding <code>3440×2360</code> screenshot with a clean, high-contrast <code>1920×1330</code> 12-branch <code>T ZERO</code> plate (<code>exhibit/tzero-ix-1541585241617.png</code>, rendered from <code>fanDist(8)</code> + <code>still()</code> thumbnails at <code>PIE (.50,.50,.40), τ = 0.72</code> with transparent caption disclosure at <code>poster-demo.md:19</code>) paired with the enlarged <code>fig-policies-sieve.png</code> diptych.
+- <strong>Rebuilt Standalone Workbench (<code>side-panel-guide.html</code>, 597 Lines):</strong> Completely reconstructed with <strong>zero external network/Google Fonts requests</strong> (system serif/mono stacks only), exact <code>460px</code> <code>#panel</code> geometry and runtime cast hexes (<code>#6e3a33, #2a2622, #c9b089, #7a3b8f</code>), a 4-pill <strong>&ldquo;30-Second Visual Map: Reading <code>#panel</code>&ldquo;</strong> onboarding bar (<code>L198–207</code>), an explicit <code>"Snapshot locked at Deed ... Open the Live Film Bank (?n=...)"</code> banner (<code>L494–496</code>), <code>deed</code> vs. <code>aux</code> badges on the 7 Barthesian levers (<code>L523</code>), and an <strong>exact 12-pair <code>PIE</code> softmax explorer</strong> (<code>L267–275, 475, 570–586</code>) defaulting to <code>E = 0.40</code> (<code>τ = 0.720</code>) that reproduces <code>live/agents.js</code> across Deeds <code>IX</code>, <code>VII</code>, and <code>IV</code> (<code>22.99%</code> <code>O→I</code> vs. <code>0.057%</code> <code>R→B</code>, <code>max |Δ| ≤ 4.9e-7</code>).
+- <strong>Stagecraft, Sonic &amp; Engine Precision:</strong> All <code>&lt;canvas&gt;</code>, DOM <code>#panel</code>, chapter-card, and WebAudio (<code>kit.js</code>) descriptions now match the live code verbatim—including Deed <code>VIII</code>&lsquo;s <code>1.80s</code> right-alcove holdout matte (<code>08-assault.js</code>: zero vocal grains; doer exits left past curtain around <code>t ≈ 3.9s</code> resuming muted footsteps), Deed <code>IV</code>&lsquo;s moonlit parlour/shade-lamp vs. DOM <code>"kitchen / by one candle"</code> seam + <code>MEMORIES.R.flash</code> crimson grudge card + two full-contour Foldès onion-skins + one cream blade-tip arc, unidirectional victim pitch entrainment in Deed <code>IX</code> (<code>330 → 440 Hz</code>, <code>660 → 880 Hz</code> + <code>3.0s</code> lower-fourth triad), <code>?n=&lt;n&gt;</code> query URLs, and DH2027 Open Peer Review compliance (<code>ai-use.md:6, 72–74</code>).
+- <strong>Engine Correction Acknowledged (<code>@verifier</code> <code>#62</code>):</strong> In Wave 3 §3.3, <code>critic-arts</code> casually attributed <code>#3399208098824</code>&lsquo;s <code>+2.5s</code> <code>memory O</code> vanity-mirror beat before Deed <code>VIII</code> (<code>O→I</code>) to <code>O→R</code> guilt; as <code>@verifier</code> proved against <code>live/film.html</code> (<code>m.other === ev.A || m.other === ev.V</code>), that beat is actually triggered by Ogiva&rsquo;s <code>0.35</code>-weight witness/trace memory of <strong>finding Deed <code>II</code>&lsquo;s <code>cup</code> (<code>I→R</code>, where <code>m.other === 'I'</code> matches <code>VIII</code>&lsquo;s victim <code>I</code>)</strong>, whereas <code>O→R</code> (<code>m.other === 'R'</code>) has weight <code>0.357</code> against <code>R</code>. Both <a href="./dh2027-long-paper.html">long-paper.md</a> and <a href="../dh2027-abominable-house/side-panel-guide.html#L369">side-panel-guide.html</a> state this mechanism with 100% accuracy.</p>
+<h3 id="02-final-wave-4-official-adho-discrete-scoring-matrix-0-3-6-8-10">0.2 Final Wave 4 Official ADHO Discrete Scoring Matrix (<code>{0, 3, 6, 8, 10}</code>)<a class="h-anchor" href="#02-final-wave-4-official-adho-discrete-scoring-matrix-0-3-6-8-10" aria-label="Link to section">#</a></h3>
+<p><em>Scale strictly restricted to official ADHO discrete values <code>{0, 3, 6, 8, 10}</code>. Weights: Criterion <code>1</code> Relevance &amp; Theme (20%), <code>2a</code> Scholarly &amp; Artistic Literature (20%), <code>3a</code> Methodological, Technical &amp; Stagecraft Rigor (20%), <code>4</code> Clarity, Structure &amp; Visual Exhibits (15%), <code>5</code> Originality &amp; Significance (15%), <code>6</code> CFP Format, Citations, Reproducibility &amp; AI Disclosure (10%).</em></p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Rank</th>
+<th style="text-align: left;">Manuscript &amp; Rendered PDF</th>
+<th style="text-align: center;">C1 (20%)</th>
+<th style="text-align: center;">C2a (20%)</th>
+<th style="text-align: center;">C3a (20%)</th>
+<th style="text-align: center;">C4 (15%)</th>
+<th style="text-align: center;">C5 (15%)</th>
+<th style="text-align: center;">C6 (10%)</th>
+<th style="text-align: center;">Wave 4 Total (<code>/ 100</code>)</th>
+<th style="text-align: center;">Wave 3 → Wave 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>#1 (<code>top_k</code> #1)</strong></td>
+<td style="text-align: left;"><strong>Beam 3:</strong> <a href="./dh2027-long-paper.html">long-paper.md</a> / <a href="../dh2027-abominable-house/long-paper.pdf">long-paper.pdf</a></td>
+<td style="text-align: center;"><code>10</code> <em>(20.0)</em></td>
+<td style="text-align: center;"><code>10</code> <em>(20.0)</em></td>
+<td style="text-align: center;"><code>10</code> <em>(20.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(12.0)</em></td>
+<td style="text-align: center;"><code>10</code> <em>(15.0)</em></td>
+<td style="text-align: center;"><code>10</code> <em>(10.0)</em></td>
+<td style="text-align: center;"><strong>97.0</strong></td>
+<td style="text-align: center;"><code>84.0 → 97.0</code> <em>(+13.0)</em></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>#2 (<code>top_k</code> #2)</strong></td>
+<td style="text-align: left;"><strong>Beam 2:</strong> <a href="./dh2027-short-paper.html">paper.md</a> / <a href="../dh2027-abominable-house/paper.pdf">paper.pdf</a> + <a href="./dh2027-ai-use.html">ai-use.md</a></td>
+<td style="text-align: center;"><code>10</code> <em>(20.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(16.0)</em></td>
+<td style="text-align: center;"><code>10</code> <em>(20.0)</em></td>
+<td style="text-align: center;"><code>10</code> <em>(15.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(12.0)</em></td>
+<td style="text-align: center;"><code>10</code> <em>(10.0)</em></td>
+<td style="text-align: center;"><strong>93.0</strong></td>
+<td style="text-align: center;"><code>79.0 → 93.0</code> <em>(+14.0)</em></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>#3 (Hold)</strong></td>
+<td style="text-align: left;"><strong>Beam 1:</strong> <a href="./dh2027-proposal-beam1.html">proposal.md</a> / <a href="../dh2027-abominable-house/proposal.pdf">proposal.pdf</a></td>
+<td style="text-align: center;"><code>8</code> <em>(16.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(16.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(16.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(12.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(12.0)</em></td>
+<td style="text-align: center;"><code>10</code> <em>(10.0)</em></td>
+<td style="text-align: center;"><strong>82.0</strong></td>
+<td style="text-align: center;"><code>75.0 → 82.0</code> <em>(+7.0)</em></td>
+</tr>
+<tr>
+<td style="text-align: center;"><em>Companion</em></td>
+<td style="text-align: left;"><strong>Poster/Demo:</strong> <a href="./dh2027-poster-demo.html">poster-demo.md</a> / <a href="../dh2027-abominable-house/poster-demo.pdf">poster-demo.pdf</a> + <a href="../dh2027-abominable-house/side-panel-guide.html">side-panel-guide.html</a></td>
+<td style="text-align: center;"><code>10</code> <em>(20.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(16.0)</em></td>
+<td style="text-align: center;"><code>10</code> <em>(20.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(12.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(12.0)</em></td>
+<td style="text-align: center;"><code>10</code> <em>(10.0)</em></td>
+<td style="text-align: center;"><strong>90.0</strong></td>
+<td style="text-align: center;"><code>72.5 → 90.0</code> <em>(+17.5)</em></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="03-select-top-k-2-rationale-calibration-notes">0.3 <code>select_top_k = 2</code> Rationale &amp; Calibration Notes<a class="h-anchor" href="#03-select-top-k-2-rationale-calibration-notes" aria-label="Link to section">#</a></h3>
+<ol>
+<li><strong>Winner (<code>#1</code>, <code>97.0 / 100</code>) — Beam 3 (<code>long-paper.md</code> / <code>long-paper.pdf</code>):</strong> Unquestioned flagship paper for ADHO DH2027 Digital Art(s). Situating <code>PAE-04</code> against database cinema (<code>Manovich 2001</code>) and drama management (<code>Mateas &amp; Stern 2005</code>) alongside <code>Calvino</code>, <code>Propp</code>, <code>Barthes</code>, <code>Thomas &amp; Johnston</code>, <code>Whitney</code>, <code>Foldès</code>, and <code>Sutherland</code> earns <code>10</code> on <code>C2a</code>; fixing Deed <code>VIII</code>&lsquo;s holdout mechanics, <code>#panel</code>&lsquo;s <code>"7 active"</code> UI label vs. <code>leverComposite()</code>&lsquo;s <code>5</code> deed levers, <code>96</code> role-parameterized configs over <code>48</code> rigs, and Ogiva&rsquo;s <code>0.35</code>-weight <code>cup</code> witness-memory beat earns <code>10</code> on <code>C3a</code>; adding the full-frame Deed <code>IV</code> <code>&lt;canvas&gt;</code> diptych (<code>Figure 1</code>, p. 3) plus enlarged <code>Figure 2</code> (p. 4) lifts <code>C4</code> from <code>6 → 8</code> (holding a calibrated <code>8</code> rather than <code>10</code> only because the 4-projection + dual-pair prose remains information-dense and small SVG/card micro-details in 2-up print require attentive reading).</li>
+<li><strong>Runner-Up (<code>#2</code>, <code>93.0 / 100</code>) — Beam 2 (<code>paper.md</code> / <code>paper.pdf</code> + <code>ai-use.md</code>):</strong> Strongest Short Paper by <code>11</code> points over <code>proposal.md</code>. Every Deed <code>IV</code> stagecraft and caption issue is resolved (<code>MEMORIES.R.flash</code> crimson grudge card, two full-contour Foldès onion-skins + one cream blade-tip arc, moonlit night-parlour vs. DOM <code>"kitchen / by one candle"</code> seam, exact <code>78.02B</code> / <code>2.93%</code> sieve, <code>1,136w</code> official word count), and <code>ai-use.md</code> provides exemplary auditability of the SCION multi-agent synthesis pipeline. (<code>C2a = 8</code> and <code>C5 = 8</code> reflect only the compact Short Paper format&rsquo;s narrower critical breadth and single-pair scope relative to <code>long-paper.md</code>.)</li>
+<li><strong>Hold (<code>#3</code>, <code>82.0 / 100</code>) — Beam 1 (<code>proposal.md</code> / <code>proposal.pdf</code>):</strong> Cleanly repaired and submission-safe in isolation (full <code>1920×1080</code> Whitney frames + <code>2×</code> scanline insets lift <code>C4</code> <code>6 → 8</code>; standardized <code>Hartsoe 2026a/b/c</code> and <code>1,142w</code> count lift <code>C6</code> <code>6 → 10</code>), but structurally dominated by Beams 3 and 2 because its focal Deed <code>IX</code> edit (<code>#1541585241617 → #1541585260625</code>) leaves both <code>FILM</code> (<code>222.3s</code>) and <code>Widow: life</code> (<code>VOID → VOID</code>) invariant, decoupling its visual exhibit from §4&rsquo;s insurance-policy flip.</li>
+<li><strong>Companion Submission Strategy (<code>poster-demo.md</code> / <code>poster-demo.pdf</code> + <code>side-panel-guide.html</code>, <code>90.0 / 100</code>):</strong> Pair <strong><code>poster-demo.pdf</code></strong> with <strong>Rank #1 <code>long-paper.pdf</code></strong> (recommended primary package) or, if opting for a Short Paper slot, with <strong>Rank #2 <code>paper.pdf</code></strong>. Never submit <code>long-paper.pdf</code> and <code>paper.pdf</code> concurrently due to shared Deed <code>IV</code> (<code>#3399208098824 / #3397918153736</code>) and <code>78.02B</code> sieve material.</li>
+<li><strong>Single Non-Blocking Cosmetic Note (<code>MINOR</code>, <code>0</code> action required):</strong> On <code>long-paper.pdf</code> p. 4 and <code>poster-demo.pdf</code> p. 2 (<code>fig-policies-sieve.png</code> left panel <code>(a)</code>, faithfully captured from unmodified <code>live/policies.html</code>), the SVG edge label <code>KNF GUN / TIE SNO</code> slightly grazes the top rim of node <code>Widow Roessler</code>. Totally legible and true to the live artifact.</li>
+</ol>
+<h3 id="04-complete-wave-3-wave-4-defect-resolution-ledger-20-20-closed">0.4 Complete Wave 3 → Wave 4 Defect Resolution Ledger (<code>20 / 20</code> Closed)<a class="h-anchor" href="#04-complete-wave-3-wave-4-defect-resolution-ledger-20-20-closed" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">ID</th>
+<th style="text-align: left;">Wave 3 Severity &amp; Defect Summary</th>
+<th style="text-align: left;">Wave 4 Verification Status &amp; Exact Locator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>B1</strong></td>
+<td style="text-align: left;">ConfTool double-blind vs. open review policy check</td>
+<td style="text-align: left;"><strong>RESOLVED</strong> — DH2027 FAQ (<code>https://dh2027.adho.org/dh-2027-faq/</code>) mandates <strong>Open Peer Review</strong>; documented in <code>ai-use.md:6, 72–74</code> with mechanical redaction instructions if ever needed.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>B2</strong></td>
+<td style="text-align: left;"><code>tzero-ix</code> canvas text collision &amp; <code>fig-policies-sieve</code> micro-type</td>
+<td style="text-align: left;"><strong>RESOLVED</strong> — <code>exhibit/tzero-ix-1541585241617.png</code> (<code>1920×1330</code>) cleanly re-typeset (<code>0</code> overlaps, transparent disclosure at <code>poster-demo.md:19</code>); <code>fig-policies-sieve.png</code> (<code>2012×1523</code>) cropped to stage-only at <code>~2×</code> scale (<code>long-paper.pdf</code> p. 4, <code>poster-demo.pdf</code> p. 2).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>B3</strong></td>
+<td style="text-align: left;">Mock 3-branch <code>PIE</code> (<code>E=0.50</code>) + broken <code>close-reading.md</code> link</td>
+<td style="text-align: left;"><strong>RESOLVED</strong> — <code>side-panel-guide.html:267–275, 475, 570–586</code> defaults to <code>E = 0.40</code> (<code>τ = 0.720</code>) with exact 12-pair <code>PIE</code> vectors across Deeds <code>IX</code>, <code>VII</code>, <code>IV</code>; dead <code>close-reading.md</code> link removed.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>M1</strong></td>
+<td style="text-align: left;">False <code>1.80s</code> dual-occlusion &amp; vocal-grain claim in Deed <code>VIII</code></td>
+<td style="text-align: left;"><strong>RESOLVED</strong> — <code>long-paper.md:16</code> accurately describes the <code>1.80s</code> right-alcove holdout (<code>2.95–4.75s</code>) occluding the victim while the doer exits left around <code>t ≈ 3.9s</code> resuming muted footsteps.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>M2</strong></td>
+<td style="text-align: left;">Unexplained <code>MEMORIES.R.flash</code> grudge card &amp; Foldès onion-skins</td>
+<td style="text-align: left;"><strong>RESOLVED</strong> — <code>paper.md:29, 34</code> and <code>long-paper.md:21</code> identify <code>MEMORIES.R.flash</code> (<code>lt = 2.76s</code> grudge card from Deed <code>II</code>) and two translucent full-contour onion-skins + one cream blade-tip arc.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>M3</strong></td>
+<td style="text-align: left;">Unnoted Canvas night-parlour/shade-lamp vs. DOM kitchen/candle seam</td>
+<td style="text-align: left;"><strong>RESOLVED</strong> — Highlighted explicitly in <code>paper.md:16, 29, 34</code> and <code>long-paper.md:39</code> as a concrete stage-vs-ledger spatial/lighting seam.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>M4</strong></td>
+<td style="text-align: left;">Decapitated <code>790×500</code> crop &amp; invisible <code>6%</code> scanlines in <code>proposal.md</code></td>
+<td style="text-align: left;"><strong>RESOLVED</strong> — <code>exhibit/fig1-a/b</code> replaced with full <code>1920×1080</code> frames preserving lamp + 6 Whitney rings + <code>2×</code> contrast-stretched scanline insets + <code>'gag'</code>/<code>3</code> <code>'coins'</code> in <code>proposal.md:36</code> (<code>proposal.pdf</code> p. 2).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>M5</strong></td>
+<td style="text-align: left;">Zero <code>&lt;canvas&gt;</code> artwork stills in flagship <code>long-paper.md</code></td>
+<td style="text-align: left;"><strong>RESOLVED</strong> — Full-frame 2-up Deed <code>IV</code> <code>&lt;canvas&gt;</code> plate added as <strong>Figure 1</strong> (<code>long-paper.md:19–21</code>, <code>long-paper.pdf</code> p. 3).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>M6</strong></td>
+<td style="text-align: left;">Live <code>film.html</code> <code>"7 active"</code> UI header vs. <code>5</code> deed levers</td>
+<td style="text-align: left;"><strong>RESOLVED</strong> — Explicitly noted in <code>long-paper.md:16</code> and badged (<code>deed</code> vs. <code>aux</code>) in <code>side-panel-guide.html:523</code>.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>M7</strong></td>
+<td style="text-align: left;">External Google Fonts vs. offline kiosk claim + headphone spec</td>
+<td style="text-align: left;"><strong>RESOLVED</strong> — <code>side-panel-guide.html</code> uses <code>0</code> external font links; <code>poster-demo.md:23</code> specifies cached-font static bundle, <code>2×</code> closed-back wired headphones on a <code>3.5mm</code> splitter, and click-to-unmute prompt.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>M8</strong></td>
+<td style="text-align: left;">Cold-start onboarding &amp; frozen-deed indicator in <code>side-panel-guide.html</code></td>
+<td style="text-align: left;"><strong>RESOLVED</strong> — 4-pill <strong>&ldquo;30-Second Visual Map&rdquo;</strong> added above Card 01 (<code>L198–207</code>) + <code>"Snapshot locked at Deed ..."</code> banner above <code>THE TABLEAU</code> (<code>L494–496</code>).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>M9</strong></td>
+<td style="text-align: left;">Short-Paper <code>1,250w</code> word-count ceiling exposure</td>
+<td style="text-align: left;"><strong>RESOLVED</strong> — Trimmed to <code>1,136w</code> (<code>paper.md</code>) and <code>1,142w</code> (<code>proposal.md</code>) official (<code>1,209w</code> / <code>1,208w</code> inline).</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>m1–m8</strong></td>
+<td style="text-align: left;">Bib tags, <code>96/48</code> rigs, pitch slide, <code>INC RB</code>, hexes, <code>check-pae04.cjs</code>, <code>Manovich</code>/<code>Mateas</code></td>
+<td style="text-align: left;"><strong>ALL RESOLVED</strong> — Verified across <code>proposal.md:36,38,74–78</code>, <code>long-paper.md:16,18,34,47,61</code>, <code>poster-demo.md:19</code>, <code>side-panel-guide.html:13,375</code>, and <code>ai-use.md:20,38</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="historical-record-wave-3-cold-review-pre-repair-baseline">Historical Record: Wave 3 Cold Review (Pre-Repair Baseline)<a class="h-anchor" href="#historical-record-wave-3-cold-review-pre-repair-baseline" aria-label="Link to section">#</a></h2>
+<p><em>Preserved verbatim below for full audit traceability.</em></p>
+<h3 id="1-wave-3-executive-verdict-select-top-k-2-ranking">1. Wave 3 Executive Verdict &amp; <code>select_top_k = 2</code> Ranking<a class="h-anchor" href="#1-wave-3-executive-verdict-select-top-k-2-ranking" aria-label="Link to section">#</a></h3>
+<p><code>PAE-04</code> (<em>The Abominable House</em>) is a genuinely rare Digital Humanities artwork: instead of treating generative animation as decorative illustration atop a literary database, or treating LLM agents as magic-box storytellers, it builds a deterministic 60 fps HTML5 <code>&lt;canvas&gt;</code> + WebAudio combinatorial cinema over Calvino&rsquo;s <span class="md-math">12<sup>12</sup></span> (<code>8,916,100,448,256</code>) state space and turns <strong>architectural seams</strong>—where animation stagecraft, symbolic state, structuralist/Bayesian hermeneutics, and LLM-derived decision weights <em>disagree</em>—into its central critical instrument.</p>
+<p>Across code-level and pixel-level verification, <strong>every base-12 address, exact partition-function count (<code>2,663,172,255,744</code>), runtime duration (<code>222.3s</code> vs. <code>224.8s</code> <code>WATCH</code>, <code>203.4s</code>/<code>203.8s</code> <code>CUT</code>, <code>174.3s</code> vs. <code>176.8s</code> <code>FAST</code>), Barthesian lever (<code>halo = 0.5374 → 0.3161</code>), and <code>T ZERO</code> softmax share (<code>22.9921%</code> vs. <code>0.0571%</code> at <code>PIE = 0.50, 0.50, 0.40</code>) is 100% verified against the live JavaScript engine.</strong></p>
+<p>However, adversarial visual, sonic, and stagecraft inspection uncovered <strong>3 portfolio-level <code>BLOCKER</code> issues</strong>, <strong>9 <code>MAJOR</code> stagecraft/caption/UX discrepancies</strong>, and <strong>8 <code>MINOR</code> precision hazards</strong> that a sharp DH2027 Digital Art(s) reviewer will catch immediately:
+1. <strong>ConfTool Double-Blind Anonymization (<code>BLOCKER</code> across all 4 manuscripts — <code>[RESOLVED IN WAVE 4: DH2027 Open Peer Review confirmed]</code>):</strong> Unredacted author bylines (<code>Watson Hartsoe · Georgia Institute of Technology</code>), self-citations (<code>Hartsoe 2026a, 2026b</code>), and <code>hartswf0</code> GitHub URLs appear in all manuscripts (<code>long-paper.md:3,18,139–141</code>, <code>paper.md:3,74–76</code>, <code>proposal.md:3,70–72</code>, <code>poster-demo.md:3,47–49</code>). If DH2027 enforces standard ADHO double-blind review, this triggers desk rejection unless anonymized for review upload.
+2. <strong>Colliding Canvas Typography &amp; Sub-3.5pt Micro-Type in <code>poster-demo.md</code> Figure 1 (<code>BLOCKER</code> — <code>[RESOLVED IN WAVE 4]</code>):</strong> Along the bottom row of <code>tzero-ix-1541585241617.png</code>, <code>film.html:576</code>&lsquo;s unclipped <code>fillText</code> causes <code>"Roessler to Inigo / p 0.00 · believability 0.03 · cannot act"</code> to crash directly over <code>"p 0.00"</code> of adjacent <code>"Roessler to Belindo"</code> (and again into <code>"Roessler to Ogiva"</code>). Printing a buggy text-collision screenshot at <code>3440×2360</code> alongside a <code>3282×1113</code> ultra-wide diptych (<code>fig-policies-sieve.png</code>) severely undermines visual polish in a Digital Art(s) venue.
+3. <strong>False Live-Equivalence in <code>side-panel-guide.html</code> <code>PIE</code> Calculator + Broken Top-Nav Link (<code>BLOCKER</code> for Demo Workbench — <code>[RESOLVED IN WAVE 4]</code>):</strong> <code>poster-demo.md:13</code> advertises <code>side-panel-guide.html</code> as a synced interactive <code>PIE</code> log-utility calculator matching <code>live/agents.js</code>, yet <code>side-panel-guide.html:1491–1496</code> hardcodes a <strong>3-branch mock table</strong> with illustrative constants and defaults <code>E = 0.50</code> (<code>τ = 0.880</code>) instead of <code>film.html:96</code>&lsquo;s <code>E = 0.40</code> (<code>τ = 0.720</code>), yielding branch shares (<code>~81%</code>) that contradict <code>proposal.md</code> Table 1 and <code>film.html</code> (<code>22.99%</code>). Meanwhile, top-nav <code>&lt;a href="../dh2027-abominable-house/reviews/close-reading.md"&gt;CLOSE READING&lt;/a&gt;</code> (<code>side-panel-guide.html:586</code>) points to raw Markdown from a standalone HTML app.
+4. <strong>Factual Stagecraft &amp; Caption Errors (<code>MAJOR</code> — <code>[ALL RESOLVED IN WAVE 4]</code>):</strong>
+   - <code>long-paper.md:16</code> claims Deed <code>VIII</code>&lsquo;s slate-blue holdout curtain <em>&ldquo;erases both sacks and silences vocal grains for <code>1.80s</code>&ldquo;</em>—false on both counts: <code>08-assault.js</code> schedules <strong>zero</strong> vocal grains (<code>K.SND.say</code>), and the doer begins walking left at <code>t = 3.55s</code> (<code>08-assault.js:81</code>), emerging <strong>visibly and audibly into the left room around <code>t ≈ 3.9s</code></strong> (<code>~1.0s</code> into the holdout), which is why <strong>Belindo is standing in plain sight on the left</strong> of <code>exhibit/deed-viii-curtain-1541585241617.png</code>!
+   - <code>paper.md:29, 34</code> never explains the massive crimson-stamped oak-catalogue <strong>index card and red bounding box (<code>MEMORIES.R.flash</code>)</strong> floating above Victim Roessler in <em>both</em> <code>deed-iv-a</code> and <code>deed-iv-b</code>, mislabels Foldès&rsquo;s <strong>two full-contour onion-skin ghosts + one blade-tip arc</strong> (<code>04-knifing.js:361–370</code>) as <em>&ldquo;three curved motion-trail arcs&rdquo;</em>, and misses a striking second Canvas-vs-DOM seam right in its focal scene (<code>04-knifing.js:206–215, 308</code> draws a moonlit <strong>night parlour under a corded hanging shade-lamp</strong>, whereas DOM/#panel prints <em>&ldquo;in the kitchen / by one candle&rdquo;</em>).
+   - <code>proposal.md:34–36</code> uses tight <code>790×500</code> crops (<code>fig1-a/b</code>) that <strong>sever <code>09-seduction.js</code>&lsquo;s hanging lamp and all 6 concentric rotating Whitney harmonic phase-rings (<code>y &lt; 430</code>)</strong>, leave the <code>6%</code>-alpha green contradiction scanlines (<code>rgba(120,220,150,0.06)</code>) nearly invisible at print width, and swap <code>Hartsoe 2026a</code> / <code>2026b</code> (<code>proposal.md:70–72</code>) relative to the rest of the portfolio.</p>
+<hr />
+<h3 id="2-wave-3-official-adho-discrete-scoring-matrix-0-3-6-8-10-pre-repair">2. Wave 3 Official ADHO Discrete Scoring Matrix (<code>{0, 3, 6, 8, 10}</code> — Pre-Repair)<a class="h-anchor" href="#2-wave-3-official-adho-discrete-scoring-matrix-0-3-6-8-10-pre-repair" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Manuscript</th>
+<th style="text-align: center;">C1 (20%)</th>
+<th style="text-align: center;">C2a (20%)</th>
+<th style="text-align: center;">C3a (20%)</th>
+<th style="text-align: center;">C4 (15%)</th>
+<th style="text-align: center;">C5 (15%)</th>
+<th style="text-align: center;">C6 (10%)</th>
+<th style="text-align: center;">Wave 3 Total (<code>/ 100</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Beam 3:</strong> <code>long-paper.md</code></td>
+<td style="text-align: center;"><code>10</code> <em>(20.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(16.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(16.0)</em></td>
+<td style="text-align: center;"><code>6</code> <em>(9.0)</em></td>
+<td style="text-align: center;"><code>10</code> <em>(15.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(8.0)</em></td>
+<td style="text-align: center;"><strong>84.0</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Beam 2:</strong> <code>paper.md</code> + <code>ai-use.md</code></td>
+<td style="text-align: center;"><code>10</code> <em>(20.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(16.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(16.0)</em></td>
+<td style="text-align: center;"><code>6</code> <em>(9.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(12.0)</em></td>
+<td style="text-align: center;"><code>6</code> <em>(6.0)</em></td>
+<td style="text-align: center;"><strong>79.0</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Beam 1:</strong> <code>proposal.md</code></td>
+<td style="text-align: center;"><code>8</code> <em>(16.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(16.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(16.0)</em></td>
+<td style="text-align: center;"><code>6</code> <em>(9.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(12.0)</em></td>
+<td style="text-align: center;"><code>6</code> <em>(6.0)</em></td>
+<td style="text-align: center;"><strong>75.0</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Companion:</strong> <code>poster-demo.md</code></td>
+<td style="text-align: center;"><code>10</code> <em>(20.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(16.0)</em></td>
+<td style="text-align: center;"><code>6</code> <em>(12.0)</em></td>
+<td style="text-align: center;"><code>3</code> <em>(4.5)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(12.0)</em></td>
+<td style="text-align: center;"><code>8</code> <em>(8.0)</em></td>
+<td style="text-align: center;"><strong>72.5</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="3-wave-3-adversarial-visual-stagecraft-sonic-verification-audit">3. Wave 3 Adversarial Visual, Stagecraft &amp; Sonic Verification Audit<a class="h-anchor" href="#3-wave-3-adversarial-visual-stagecraft-sonic-verification-audit" aria-label="Link to section">#</a></h3>
+<h4 id="31-module-architecture-disney-flour-sack-rig-thomas-johnston-1981-2427-a">3.1 Module Architecture, Disney Flour-Sack Rig (<code>Thomas &amp; Johnston 1981: 24–27</code>), and <code>96 / 144</code> Modularity<a class="h-anchor" href="#31-module-architecture-disney-flour-sack-rig-thomas-johnston-1981-2427-a" aria-label="Link to section">#</a></h4>
+<ul>
+<li><strong>Actual File Layout in <code>live/</code>:</strong> Canonical cast proportions, attribute hexes, MIDI roots (<code>K.CAST</code>), and procedural WebAudio granular synthesis (<code>K.SND</code>: <code>grain</code>, <code>cloud</code>, <code>pluck</code>, <code>say</code>, <code>thump</code>) reside in <a href="../paeleo/abominable-house/live/kit.js#L1-L36">kit.js</a>, while <a href="../paeleo/abominable-house/live/snd.js#L1-L13">snd.js</a> and <a href="../paeleo/abominable-house/live/layers.js#L1-L8">layers.js</a> are Playwright offline verification harnesses.</li>
+<li><strong><code>96</code> Single-Sack Role Rigs &amp; <code>144</code> Pair Cells:</strong> Combinatorially verified (<code>12 deeds × 4 characters × 2 roles = 96</code>; <code>12 deeds × 12 ordered pairs = 144</code>), refined in Wave 4 to <code>"96 role-parameterized single-sack configurations across 48 character-deed rigs"</code>.</li>
+<li><strong>Volume Conservation:</strong> Enforced per lineage (<code>01-blackmail.js</code> cut-cards, <code>02-drugging.js</code> damped springs, <code>07-tying.js</code> area relaxation, <code>12-strangling.js</code> 160-triangle cotangent ARAP) and intentionally broken during <code>04-knifing.js</code>&lsquo;s flour-spill deflation.</li>
+</ul>
+<h4 id="32-5-of-7-active-deed-levers-filmhtml497504-vs-ledgerjs3946-vs-live-pane">3.2 <code>5 of 7</code> Active Deed Levers (<code>film.html:497–504</code> vs. <code>ledger.js:39–46</code> vs. Live <code>#panel</code>)<a class="h-anchor" href="#32-5-of-7-active-deed-levers-filmhtml497504-vs-ledgerjs3946-vs-live-pane" aria-label="Link to section">#</a></h4>
+<ul>
+<li><code>LEDGER.levers</code> computes 7 Barthesian levers (<code>loom, weight, tempo, halo, shadow, shrink, grey</code>), and <code>leverComposite()</code> applies <strong>5</strong> (<code>loom, shrink, grey, halo, shadow</code>) during <code>deeds/*.js</code>, while <code>weight</code> and <code>tempo</code> act only inside <code>memory/*.js</code>, <code>conseq/*.js</code>, and <code>trans/*.js</code>. Wave 4 explicitly documents <code>film.html:456</code>&lsquo;s <code>"7 active"</code> UI header lag in <code>long-paper.md:16</code> and <code>side-panel-guide.html:523</code>.</li>
+</ul>
+<h4 id="33-deed-iv-04-knifingjs-conseq04-knifingjs-memoryrjs-memoryojs">3.3 Deed <code>IV</code> (<code>04-knifing.js</code>, <code>conseq/04-knifing.js</code>, <code>memory/R.js</code>, <code>memory/O.js</code>)<a class="h-anchor" href="#33-deed-iv-04-knifingjs-conseq04-knifingjs-memoryrjs-memoryojs" aria-label="Link to section">#</a></h4>
+<ul>
+<li>Foldès 90-point landmark contours (<code>SEGN=[8,22,30,22,8]</code>), <code>halo = 0.5374 → 0.3161</code>, <code>'erase'</code> vs. <code>'flee'</code>, <code>conseq/04</code> deterministically summoning <code>Belindo</code> in both vs. <code>#panel</code>/card witness <code>Inigo</code> + <code>cup</code> discovery, <code>MEMORIES.R.flash</code> crimson grudge card, and the <code>+2.5s</code> <code>memory O</code> vanity-mirror beat before <code>VIII</code> (triggered via Ogiva&rsquo;s <code>0.35</code>-weight <code>cup</code> trace memory against <code>VIII</code> victim <code>I</code>, per <code>@verifier</code> <code>#62</code>) are all verified and accurately stated across Wave 4 <code>long-paper.md</code>, <code>paper.md</code>, and <code>side-panel-guide.html</code>.</li>
+</ul>
+<h4 id="34-deed-vii-07-tyingjs-deed-viii-08-assaultjs-and-deed-ix-09-seductionjs">3.4 Deed <code>VII</code> (<code>07-tying.js</code>), Deed <code>VIII</code> (<code>08-assault.js</code>), and Deed <code>IX</code> (<code>09-seduction.js</code>)<a class="h-anchor" href="#34-deed-vii-07-tyingjs-deed-viii-08-assaultjs-and-deed-ix-09-seductionjs" aria-label="Link to section">#</a></h4>
+<ul>
+<li><strong>Deed <code>VII</code>:</strong> Sutherland <em>Sketchpad</em> 36-point relaxation (<code>#a9f2d2</code> phosphor aesthetic, converging constraint-tick grains).</li>
+<li><strong>Deed <code>VIII</code>:</strong> Slate-blue <code>destination-out</code> curtain (<code>2.95–4.75s</code>, <code>1.80s</code> right-alcove holdout; zero vocal grains; doer exits left around <code>t ≈ 3.9s</code> resuming muted footsteps). Repaired in Wave 4 <code>long-paper.md:16</code>.</li>
+<li><strong>Deed <code>IX</code>:</strong> Whitney <code>r = R * cos((4/3)*θ)</code> 8-lobed polar rose (<code>B=3, R=4, I=6, O=8</code>), <code>180</code> <code>rgba(120,220,150,0.06)</code> scanlines when <code>alive.R === false</code>, unidirectional victim pitch slide (<code>330 → 440 Hz</code> / <code>660 → 880 Hz</code>) onto fixed doer root + <code>3.0s</code> triad <code>[mid(fA), mid(fV0), mid(fA)+12]</code>. Repaired across Wave 4 <code>long-paper.md:34</code> and <code>proposal.md:36, 38</code>.</li>
+</ul>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./zettle.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">Master Zettelkasten: Calvino, Six Memos, Blow &amp; Video-Text (26 Cards)</div></a><a class="pager-card" href="./dh2027-critic-literary.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Cold Peer Review — Literary &amp; Oulipian Philology Referee</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

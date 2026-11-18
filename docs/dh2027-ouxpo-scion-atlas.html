@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ouxpo × SCION Atlas (1960–Present) — ALAMO Rimbaudelaires, Visual Constraints &amp; 13 SCION Prompts — burning-house</title>
+  <meta name="description" content="Technical dissection of ALAMO&#x27;s Rimbaudelaires, Oubapo/Oupeinpo/Oucipo/Ou&#x27;inpo constraints, and 13 executable XML SCION system instructions." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Galway Portfolio &amp; Evidence</div>
+        <div class="rail-stats">
+          <span>7,157 words</span>
+          <span>· ~31 min read</span>
+          <span>· 16 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#1-how-alamos-les-rimbaudelaires-19811985-worked-and-why-it-succeeded-whe">1. How ALAMO’s Les Rimbaudelaires (1981–1985) Worked — and Why It Succeeded Where SELEC2 (1977) Stalled</a></li>
+<li class="toc-item lvl-2"><a href="#2-visual-computational-constraint-paradigms-oubapo-oupeinpo-oucipo-ouinp">2. Visual &amp; Computational Constraint Paradigms: Oubapo, Oupeinpo, Oucipo &amp; Ou’inpo</a></li>
+<li class="toc-item lvl-2"><a href="#3-chronological-atlas-thirteen-executable-scion-prompts-1960present">3. Chronological Atlas &amp; Thirteen Executable SCION Prompts (1960–Present)</a></li>
+<li class="toc-item lvl-3"><a href="#31-1960-oulipo-ouvroir-de-littérature-potentielle-literature">3.1 1960 · Oulipo (Ouvroir de Littérature Potentielle) — Literature</a></li>
+<li class="toc-item lvl-3"><a href="#32-1973-oulipopo-ouvroir-de-littérature-policière-potentielle-detective">3.2 1973 · Oulipopo (Ouvroir de Littérature Policière Potentielle) — Detective Fiction</a></li>
+<li class="toc-item lvl-3"><a href="#33-1974-oucipo-ouvroir-de-cinématographie-potentielle-animated-exercises">3.3 1974 · Oucipo (Ouvroir de Cinématographie Potentielle (+ Animated Exercises in Style)) — Cinema &amp; Procedural Animation</a></li>
+<li class="toc-item lvl-3"><a href="#34-1980-oupeinpo-ouvroir-de-peinture-potentielle-painting-visual-plastic">3.4 1980 · Oupeinpo (Ouvroir de Peinture Potentielle) — Painting &amp; Visual Plasticity</a></li>
+<li class="toc-item lvl-3"><a href="#35-1981-alamo-atelier-de-littérature-assistée-par-la-mathématique-et-les">3.5 1981 · ALAMO (Atelier de Littérature Assistée par la Mathématique et les Ordinateurs) — Computing &amp; Combinatorial Literature</a></li>
+<li class="toc-item lvl-3"><a href="#36-1990-oucuipo-ouvroir-de-cuisine-potentielle-cuisine-gastronomy">3.6 1990 · Oucuipo (Ouvroir de Cuisine Potentielle) — Cuisine &amp; Gastronomy</a></li>
+<li class="toc-item lvl-3"><a href="#37-1991-outrapo-ouvroir-de-tragico-comédie-potentielle-tragicomedy-theat">3.7 1991 · Outrapo (Ouvroir de Tragico-comédie Potentielle) — Tragicomedy, Theater &amp; Stage Blocking</a></li>
+<li class="toc-item lvl-3"><a href="#38-1992-oubapo-ouvroir-de-bande-dessinée-potentielle-comics-sequential-a">3.8 1992 · Oubapo (Ouvroir de Bande Dessinée Potentielle) — Comics &amp; Sequential Art</a></li>
+<li class="toc-item lvl-3"><a href="#39-1993-ouhispo-ouvroir-dhistoire-potentielle-history-stemmatics-counter">3.9 1993 · Ouhispo (Ouvroir d’Histoire Potentielle) — History, Stemmatics &amp; Counterfactual Archives</a></li>
+<li class="toc-item lvl-3"><a href="#310-1995-ouphopo-ouvroir-de-photographie-potentielle-photography-optical">3.10 1995 · Ouphopo (Ouvroir de Photographie Potentielle) — Photography &amp; Optical Sampling</a></li>
+<li class="toc-item lvl-3"><a href="#311-1997-oumupo-ouvroir-de-musique-potentielle-music-algorithmic-harmony">3.11 1997 · Oumupo (Ouvroir de Musique Potentielle) — Music &amp; Algorithmic Harmony</a></li>
+<li class="toc-item lvl-3"><a href="#312-1997-ouinpo-ouvroir-dinformatique-potentielle-informatics-software-a">3.12 1997 · Ou’inpo (Ouvroir d’Informatique Potentielle) — Informatics, Software Architecture &amp; Constrained Code</a></li>
+<li class="toc-item lvl-3"><a href="#313-20002002-outypopo-ouarchpo-ougrapo-ouvroirs-de-typographie-darchitec">3.13 2000–2002 · Outypopo · Ouarchpo · Ougrapo (Ouvroirs de Typographie, d’Architecture &amp; de Graphisme Potentiels) — Typography, Spatial Architecture &amp; Graphic Systems</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Galway Portfolio &amp; Evidence · dh2027-abominable-house/ouxpo-scion-atlas.md</div>
+        <h1 class="doc-title">Ouxpo × SCION Atlas (1960–Present) — ALAMO Rimbaudelaires, Visual Constraints &amp; 13 SCION Prompts</h1>
+        <p class="doc-subtitle">Technical dissection of ALAMO&#x27;s Rimbaudelaires, Oubapo/Oupeinpo/Oucipo/Ou&#x27;inpo constraints, and 13 executable XML SCION system instructions.</p>
+        <div class="doc-byline">
+          <span>7,157 words · ~31 min read · 16 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/ouxpo-scion-atlas.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/ouxpo-scion-atlas.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="ouxpo-scion-atlas-1960present-alamos-rimbaudelaires-visual-constraints-t">Ouxpo × SCION Atlas (1960–Present): ALAMO&rsquo;s <em>Rimbaudelaires</em>, Visual Constraints &amp; Thirteen Executable SCION Prompts</h1>
+<aside class="md-alert alert-important"><span class="md-alert-title">IMPORTANT</span><p><strong>Interactive Single-Page Workbench:</strong> Open <a href="../dh2027-abominable-house/ouxpo-scion-atlas.html">ouxpo-scion-atlas.html</a> for the live slot-clickable <strong>ALAMO <em>Rimbaudelaires</em> Quatrain Simulator</strong>, Wave I–III filtering, Workshop Deck view, one-click <code>Copy SCION XML</code>, and the 13-prompt XML bundle download.</p></aside>
+<h2 id="1-how-alamos-les-rimbaudelaires-19811985-worked-and-why-it-succeeded-whe">1. How ALAMO&rsquo;s <em>Les Rimbaudelaires</em> (1981–1985) Worked — and Why It Succeeded Where <em>SELEC2</em> (1977) Stalled<a class="h-anchor" href="#1-how-alamos-les-rimbaudelaires-19811985-worked-and-why-it-succeeded-whe" aria-label="Link to section">#</a></h2>
+<p>Founded in July 1981 by <strong>Paul Braffort</strong> and <strong>Jacques Roubaud</strong>, <strong>ALAMO</strong> (<em>Atelier de Littérature Assistée par la Mathématique et les Ordinateurs</em>) exhibited <em>Les Rimbaudelaires</em> under Jacques Roubaud&rsquo;s entry <strong>« Prothèse »</strong> in Jean-François Lyotard&rsquo;s 1985 Centre Pompidou exhibition <em>Les Immatériaux</em>. Its deterministic four-pass architecture operates as follows:</p>
+<ol>
+<li><strong>Syntactic Mould Extraction (<em>Moule syntaxique</em>):</strong> Strip Arthur Rimbaud&rsquo;s 1870 sonnet <em>&ldquo;Le Dormeur du val&rdquo;</em> (<code>ABAB CDCD EEF GGF</code> alexandrines) of all open-class <em>mots-pleins</em> (nouns, lexical verbs, adjectives, <code>-ment</code> adverbs) while freezing every closed-class <em>mot-outil</em> (determiners, prepositions, pronouns, conjunctions, auxiliaries) and caesura boundary.</li>
+<li><strong>Typed Donor Lexicon (<em>Dictionnaire Baudelaire</em>):</strong> Index open-class lexemes from Charles Baudelaire&rsquo;s <em>Les Fleurs du mal</em> by <code>(POS, gender, number, base_syllables, onset_class ∈ {Consonant, Vowel}, rhyme_phoneme_suffix)</code>.</li>
+<li><strong>Prosodic &amp; Morphosyntactic Propagation:</strong> Enforce classical <code>6 + 6 = 12</code>-syllable alexandrine scansion across French <em>e caduc</em> (a word-final mute <code>-e</code> counts as <code>+1σ</code> before a consonant, elides to <code>0σ</code> before a vowel—as in <code>cha-ro-gn(e)‿al-tiè-[re]</code> matching <code>mon-ta-gne fiè-[re]</code> = <code>4σ</code>—and vanishes at hemistich/line end), ban vocalic hiatus, lock alternating M/F rhymes, and propagate head-noun gender/number agreement.</li>
+<li><strong>Why <em>Rimbaudelaires</em> Succeeded Where <em>L&rsquo;Ordre dans le crime</em> (<code>SELEC2</code>, 1977) Stalled:</strong> Once rhyme classes and head genders are fixed, prosodic validity in <em>Rimbaudelaires</em> factors <strong>locally by hemistich</strong> (substituting a noun in Quatrain 1 cannot &ldquo;kill&rdquo; a verb in Tercet 2). In Calvino and Braffort&rsquo;s 1977 murder-mystery tables, <code>DANI POISONS ARNO</code> at slot 1 mutates world state (<code>alive.ARNO = false</code>), invalidating <code>CLEM BLACKMAILS ARNO</code> at slot 5. <em>PAE-04</em> unites both: <code>policies.html</code> uses ALAMO-style exact clique factorization (<span class="md-math">63  ×  117  ×  1{,}452  ×  12<sup>5</sup></span>) while <code>ledger.js</code> supplies the 28-state Markovian memory that broke <code>SELEC2</code>.</li>
+</ol>
+<h2 id="2-visual-computational-constraint-paradigms-oubapo-oupeinpo-oucipo-ouinp">2. Visual &amp; Computational Constraint Paradigms: Oubapo, Oupeinpo, Oucipo &amp; Ou&rsquo;inpo<a class="h-anchor" href="#2-visual-computational-constraint-paradigms-oubapo-oupeinpo-oucipo-ouinp" aria-label="Link to section">#</a></h2>
+<ul>
+<li><strong>Oubapo (1992, L&rsquo;Association / Thierry Groensteen&rsquo;s <em>Oupus 1</em> taxonomy):</strong> Splits sequential-art rules into <em>generative</em> constraints—<strong>iconic iteration</strong> (Lewis Trondheim&rsquo;s <em>Psychanalyse</em>, repeating one photocopied panel with shifting dialogue), <strong>plurilectural &amp; foldable grids</strong> (Étienne Lécroart&rsquo;s <em>Cercle vicieux</em> &amp; <em>Contes et décomptes</em>, reading across rows, columns, palindromes, and physical <em>pliage</em> folds), and <strong>99 stylistic variations</strong> (Matt Madden&rsquo;s <em>99 Ways to Tell a Story</em>)—versus <em>transformative</em> constraints (iconic reduction, substitution, intercalation). In <em>PAE-04</em>, <code>player.html</code>&lsquo;s <code>12 × 12</code> (<code>144</code>-cell) Deed Bank is an executable Oubapo tabular strip.</li>
+<li><strong>Oupeinpo (1980, François Le Lionnais &amp; Thieri Foulc):</strong> Applies <strong>pictorial/chromatic lipograms</strong> (banning a primary hue or anatomical feature), <strong>anagrammatic tile dissections</strong> (rearranging congruent polygons into a second valid scene), and <strong>subtractive masks</strong>. In <em>PAE-04</em>, all <code>96</code> flour-sack rigs obey an anatomical lipogram (zero faces or hands) and a 4-swatch costume restriction, while Deed <code>VIII</code> uses a Canvas <code>destination-out</code> holdout curtain.</li>
+<li><strong>Oucipo (1974, Le Lionnais) &amp; Animated <em>Exercises in Style</em> (<em>PAE-03</em>):</strong> Combines mathematical frame-count montage (Fibonacci shot lengths, <em>La Machine à tuer le temps</em>) with animated stylistic variations on a fixed chronicle—realized directly in upstream <strong>PAE-03 (<em>The Flour Tower</em>)</strong>, where six isolated SCION swarms animated one invariant <code>32s</code> (<code>768</code>-frame) 10-beat score across Reiniger cutouts, Whitney harmonics, Foldès metamorphosis, Sutherland Sketchpad constraints, pose-to-pose pencil, and soft-body physics.</li>
+<li><strong>Ou&rsquo;inpo (1997, <em>Ouvroir d&rsquo;Informatique Potentielle</em>):</strong> Moves formal constraints into <strong>source code and runtime architecture</strong>—AST keyword lipograms, bijective <code>BigInt</code> URL-to-world unranking (<code>film.html?n=&lt;n&gt;</code>), zero runtime LLM black boxes, and self-measuring geometric traces (<code>window.PAE_TRACE</code>).</li>
+</ul>
+<h2 id="3-chronological-atlas-thirteen-executable-scion-prompts-1960present">3. Chronological Atlas &amp; Thirteen Executable SCION Prompts (1960–Present)<a class="h-anchor" href="#3-chronological-atlas-thirteen-executable-scion-prompts-1960present" aria-label="Link to section">#</a></h2>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th style="text-align: left;">Year</th>
+<th style="text-align: left;">Workshop</th>
+<th style="text-align: left;">Wave</th>
+<th style="text-align: left;">Domain</th>
+<th style="text-align: left;">Signature Constraint Paradigm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;"><strong>1960</strong></td>
+<td style="text-align: left;"><strong>Oulipo</strong> (<em>Ouvroir de Littérature Potentielle</em>)</td>
+<td style="text-align: left;">Wave I · Le Lionnais Era</td>
+<td style="text-align: left;">Literature</td>
+<td style="text-align: left;">Queneau, Cent mille milliards de poèmes (1961, 10¹⁴ sonnets) &amp; Exercices de style (1947); Perec, La Disparition (1969, e-lipogram) &amp; La Vie mode d’emploi (1978, 10×10 Graeco-Latin bi-square + knight’s tour + clinamen).</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;"><strong>1973</strong></td>
+<td style="text-align: left;"><strong>Oulipopo</strong> (<em>Ouvroir de Littérature Policière Potentielle</em>)</td>
+<td style="text-align: left;">Wave I · Le Lionnais Era</td>
+<td style="text-align: left;">Detective Fiction</td>
+<td style="text-align: left;">Le Lionnais, &ldquo;Qui est le coupable?&rdquo; (Cases A–D, 1972/1973) &amp; &ldquo;Une nouvelle policière en arbre&rdquo; (1967); Énigmatika no. 3 Atlas des plans de romans policiers (&ldquo;topography of phantom places&rdquo;); Calvino, &ldquo;L’incendio della casa abominevole&rdquo; (Feb–Mar 1973).</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;"><strong>1974</strong></td>
+<td style="text-align: left;"><strong>Oucipo</strong> (<em>Ouvroir de Cinématographie Potentielle (+ Animated Exercises in Style)</em>)</td>
+<td style="text-align: left;">Wave I · Le Lionnais Era</td>
+<td style="text-align: left;">Cinema &amp; Procedural Animation</td>
+<td style="text-align: left;">La Machine à tuer le temps (collective constrained screenplay); Fibonacci frame-count montage; Grant Orchard / Studio AKA’s A Morning Stroll &amp; PAE-03 The Flour Tower (6 formal animation lineages executing one fixed 32s / 768-frame score).</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;"><strong>1980</strong></td>
+<td style="text-align: left;"><strong>Oupeinpo</strong> (<em>Ouvroir de Peinture Potentielle</em>)</td>
+<td style="text-align: left;">Wave I · Le Lionnais Era</td>
+<td style="text-align: left;">Painting &amp; Visual Plasticity</td>
+<td style="text-align: left;">Anagrammatic tile paintings (rearranging congruent polygons into a second valid figure); chromatic lipograms (canvases banning one primary pigment or hue sector); Carelman &amp; Foulc’s Joconde tangential/subtractive transformations.</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;"><strong>1981</strong></td>
+<td style="text-align: left;"><strong>ALAMO</strong> (<em>Atelier de Littérature Assistée par la Mathématique et les Ordinateurs</em>)</td>
+<td style="text-align: left;">Wave I · Le Lionnais Era</td>
+<td style="text-align: left;">Computing &amp; Combinatorial Literature</td>
+<td style="text-align: left;">Les Rimbaudelaires (1983/1985, exhibited at Lyotard’s Les Immatériaux under &ldquo;Prothèse&rdquo;: Rimbaud’s Le Dormeur du val syntax + Baudelaire’s vocabulary); Litanie; L’Amour de l’Amour; APL/Lisp/microcomputer centon generators.</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;"><strong>1990</strong></td>
+<td style="text-align: left;"><strong>Oucuipo</strong> (<em>Ouvroir de Cuisine Potentielle</em>)</td>
+<td style="text-align: left;">Wave II · Independent Boom</td>
+<td style="text-align: left;">Cuisine &amp; Gastronomy</td>
+<td style="text-align: left;">Lipogrammatic banquets (omitting salt, butter, heat, or ingredients containing the letter &ldquo;r&rdquo; across every course); palindromic 7-course tasting menus; monochromatic dinners; S+7 Escoffier transformations.</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: left;"><strong>1991</strong></td>
+<td style="text-align: left;"><strong>Outrapo</strong> (<em>Ouvroir de Tragico-comédie Potentielle</em>)</td>
+<td style="text-align: left;">Wave II · Independent Boom</td>
+<td style="text-align: left;">Tragicomedy, Theater &amp; Stage Blocking</td>
+<td style="text-align: left;">Reversible plays (identical blocking/lines read forward as comedy and backward as tragedy); mid-scene role-swap relays; stage lipograms (one quadrant or doorway untouchable); lipogrammatic gesture scores.</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: left;"><strong>1992</strong></td>
+<td style="text-align: left;"><strong>Oubapo</strong> (<em>Ouvroir de Bande Dessinée Potentielle</em>)</td>
+<td style="text-align: left;">Wave II · Independent Boom</td>
+<td style="text-align: left;">Comics &amp; Sequential Art</td>
+<td style="text-align: left;">Oupus 1–6 (L’Association, 1997–2015); Trondheim’s Psychanalyse (single repeated panel) &amp; La Mouche; Lécroart’s Cercle vicieux &amp; Contes et décomptes (multi-directional grids, palindromes, physical page-folds); Madden’s 99 Ways to Tell a Story (2005).</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: left;"><strong>1993</strong></td>
+<td style="text-align: left;"><strong>Ouhispo</strong> (<em>Ouvroir d’Histoire Potentielle</em>)</td>
+<td style="text-align: left;">Wave II · Independent Boom</td>
+<td style="text-align: left;">History, Stemmatics &amp; Counterfactual Archives</td>
+<td style="text-align: left;">Treaty and chronicle rewrites under N+7 lexical shifts; isomorphic historical grafts (mapping the causal graph of one revolution onto the actors of another); constrained archival witness stemmata.</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: left;"><strong>1995</strong></td>
+<td style="text-align: left;"><strong>Ouphopo</strong> (<em>Ouvroir de Photographie Potentielle</em>)</td>
+<td style="text-align: left;">Wave II · Independent Boom</td>
+<td style="text-align: left;">Photography &amp; Optical Sampling</td>
+<td style="text-align: left;">Chronometric transect walks (1 shutter release every 60 seconds along an exact compass bearing regardless of subject); mathematical multi-exposure ratios; contact-sheet Knight’s-Tour sequencing; Antonioni Blow-Up crop lattices.</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: left;"><strong>1997</strong></td>
+<td style="text-align: left;"><strong>Oumupo</strong> (<em>Ouvroir de Musique Potentielle</em>)</td>
+<td style="text-align: left;">Wave II · Independent Boom</td>
+<td style="text-align: left;">Music &amp; Algorithmic Harmony</td>
+<td style="text-align: left;">Combinatorial albums whose tracks share modular pivot chords/cadences so all N! shuffle orders link seamlessly; Tom Johnson’s Narayana’s Cows &amp; Rational Melodies; Whitney differential harmonic pitch-visual roses.</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: left;"><strong>1997</strong></td>
+<td style="text-align: left;"><strong>Ou&rsquo;inpo</strong> (<em>Ouvroir d&rsquo;Informatique Potentielle</em>)</td>
+<td style="text-align: left;">Wave II · Independent Boom</td>
+<td style="text-align: left;">Informatics, Software Architecture &amp; Constrained Code</td>
+<td style="text-align: left;">Bilingual/polyglot source files reading simultaneously as valid executable code and constrained French/English prose; palindromic &amp; quine state machines; lipogrammatic source ASTs (banning loops, mutation, or specific keywords); zero-black-box self-verifying artifacts.</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: left;"><strong>2000–2002</strong></td>
+<td style="text-align: left;"><strong>Outypopo · Ouarchpo · Ougrapo</strong> (<em>Ouvroirs de Typographie, d’Architecture &amp; de Graphisme Potentiels</em>)</td>
+<td style="text-align: left;">Wave III · Design &amp; Systems</td>
+<td style="text-align: left;">Typography, Spatial Architecture &amp; Graphic Systems</td>
+<td style="text-align: left;">Ouarchpo buildings laid out so a closed Knight’s Tour visits every room once without crossing its own path; Ougrapo poster suites generated strictly from 5 fixed geometric primitives; Outypopo variable-glyph lipograms &amp; grid-locked baseline systems.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="31-1960-oulipo-ouvroir-de-littérature-potentielle-literature">3.1 1960 · Oulipo (<em>Ouvroir de Littérature Potentielle</em>) — Literature<a class="h-anchor" href="#31-1960-oulipo-ouvroir-de-littérature-potentielle-literature" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Wave:</strong> Wave I · Le Lionnais Era</li>
+<li><strong>Founders &amp; Lineage:</strong> Raymond Queneau &amp; François Le Lionnais (with Noël Arnaud, Jacques Bens, Claude Berge, Paul Braffort, Jacques Duchateau, Latis, Jean Lescure, Jean Queval, Albert-Marie Schmidt; later Perec, Calvino, Roubaud)</li>
+<li><strong>Signature Works:</strong> Queneau, Cent mille milliards de poèmes (1961, 10¹⁴ sonnets) &amp; Exercices de style (1947); Perec, La Disparition (1969, e-lipogram) &amp; La Vie mode d’emploi (1978, 10×10 Graeco-Latin bi-square + knight’s tour + clinamen).</li>
+<li><strong>Formal Mechanism:</strong> Syntactic (OuSin: lipogram, S+7, snowball, univocalism) and Semantic/Structural (OuSem: Graeco-Latin bi-squares, tarot grids, anticombinatorics) constraints paired with Lucretius’s clinamen (deliberate rule-bending exception).</li>
+<li><strong>Bridge to <em>PAE-03 / PAE-04</em>:</strong> Direct foundation of PAE-04: Calvino pitched his 12-deed burned house at the 8 Nov 1972 Oulipo luncheon alongside Perec’s La Vie mode d’emploi, evolving from Llullian exhaustion (&ldquo;à la Queneau&rdquo;) to Perecquian clinamen.</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>xml</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;scion_system_instruction name=&quot;SCION — Oulipo: Bi-Square Stanza Engine &amp;amp; Verified Clinamen&quot; version=&quot;1.0&quot; workshop=&quot;Oulipo&quot; year=&quot;1960&quot;&gt;
+  &lt;launch&gt;
+    Run in BUILD+VERIFY mode inside an isolated local workspace. Zero runtime LLM calls permitted in generated artifacts; all constraint checks must execute deterministically in Node.js / browser JS.
+  &lt;/launch&gt;
+  &lt;mission&gt;
+    Construct an inspectable Oulipian potential text over an N×N Graeco-Latin bi-square (default 4×4 rooms × 4×4 object/action pairs = 16 stanzas) governed simultaneously by one syntactic constraint (strict lipogram or S+7 shift) and one explicit Perecquian clinamen (exactly 1 cell deliberately suppresses the secondary attribute, shifting global symmetry in a provable way).
+  &lt;/mission&gt;
+  &lt;constraint_grammar&gt;
+    1. Bi-Square Schedule: Two orthogonal 4×4 Latin squares L_A (inhabitant) and L_B (prop/action) so each ordered pair (a, b) appears exactly once across 16 rooms.
+    2. Syntactic Rule: Enforce a strict character-level lipogram (e.g., zero occurrences of letter &#x27;z&#x27; or &#x27;x&#x27; in French/English, or strict forbidden-word list) verified byte-for-byte across 15/16 rooms.
+    3. Intentional Clinamen: At room coordinate (r*, c*), omit L_B&#x27;s mandated prop so the absence becomes the narrative clue that unlocks the text&#x27;s mystery.
+  &lt;/constraint_grammar&gt;
+  &lt;olog&gt;&lt;![CDATA[
+◻ LATIN PAIR (L_A, L_B) → [Assigns unique (actor, prop) tuple per cell] → ◻ 16-ROOM MATRIX
+◻ 16-ROOM MATRIX → [Filtered through lexical/character lipogram] → ◻ ADMISSIBLE STANZA BANK
+◻ CLINAMEN AT (r*, c*) → [Deletes 1 scheduled prop] → ◻ DETECTABLE STRUCTURAL SWERVE
+◻ VERIFIER SCRIPT → [Audits orthogonality, lipogram=0, clinamen=1] → ◻ PASS / FAIL LEDGER
+  ]]&gt;&lt;/olog&gt;
+  &lt;proof_case id=&quot;oulipo-bisquare-clinamen&quot;&gt;
+    Deliver a self-contained HTML+JS reader where hovering any cell highlights its row/column Latin invariants, swaps alternative stanza lines (Queneau 10^k strip mode), and highlights the exact single-cell clinamen anomaly.
+  &lt;/proof_case&gt;
+  &lt;builder_critic_gates&gt;
+    - Builder ≠ Critic: Critic runs standalone check-oulipo.cjs verifying (a) all 16 pairs (L_A[i][j], L_B[i][j]) are distinct, (b) zero banned characters appear in cells != (r*, c*), and (c) removing the clinamen changes the global room-inference count.
+  &lt;/builder_critic_gates&gt;
+&lt;/scion_system_instruction&gt;</code></pre></div>
+<h3 id="32-1973-oulipopo-ouvroir-de-littérature-policière-potentielle-detective">3.2 1973 · Oulipopo (<em>Ouvroir de Littérature Policière Potentielle</em>) — Detective Fiction<a class="h-anchor" href="#32-1973-oulipopo-ouvroir-de-littérature-policière-potentielle-detective" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Wave:</strong> Wave I · Le Lionnais Era</li>
+<li><strong>Founders &amp; Lineage:</strong> François Le Lionnais, Michel Lebrun, François Rivière, Jacques Baudou, Jean-Pierre Enard (23 Aug 1973; correspondents Paul Braffort, Paul Gayot, Pierre Boileau &amp; Thomas Narcejac; journal Énigmatika, 1976–)</li>
+<li><strong>Signature Works:</strong> Le Lionnais, &ldquo;Qui est le coupable?&rdquo; (Cases A–D, 1972/1973) &amp; &ldquo;Une nouvelle policière en arbre&rdquo; (1967); Énigmatika no. 3 Atlas des plans de romans policiers (&ldquo;topography of phantom places&rdquo;); Calvino, &ldquo;L’incendio della casa abominevole&rdquo; (Feb–Mar 1973).</li>
+<li><strong>Formal Mechanism:</strong> Exhaustive culprit matrices (Cases A–D, including Case D role transfer across commissioner, detective, victim, and culprit), locked-room topology tables, and anticombinatory elimination sieves over suspect × crime graphs.</li>
+<li><strong>Bridge to <em>PAE-03 / PAE-04</em>:</strong> Core narrative engine of PAE-04: Widow Roessler’s burned 12-crime index over 4 suspects (8.916×10¹² castings) + insurer Skiller’s Case D role inversion and 4+1 insurance voiding clauses (policies.html).</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>xml</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;scion_system_instruction name=&quot;SCION — Oulipopo: Case-D Mystery Sieve &amp;amp; Phantom Floor Plan&quot; version=&quot;1.0&quot; workshop=&quot;Oulipopo&quot; year=&quot;1973&quot;&gt;
+  &lt;launch&gt;
+    Run in BUILD+AUDIT mode. Separate syntactic compatibility rules from temporal world-state rules; verify all survivor counts with exact BigInt arithmetic.
+  &lt;/launch&gt;
+  &lt;mission&gt;
+    Build an executable Oulipopo mystery workbench coupling a fixed architectural floor plan (&quot;phantom place&quot; lifted from a 6-room boarding house with lockable doors) to an actorless K-deed crime index and a Le Lionnais Case-D role-transfer twist (the client commissioning the inquiry enters the suspect pool at the climax).
+  &lt;/mission&gt;
+  &lt;constraint_grammar&gt;
+    1. Closed-World Hypothesis Space: N=4 suspects → P=12 ordered non-reflexive pairs across K deeds (|Ω| = 12^K).
+    2. Dual Non-Commuting Sieves: Implement both (a) a static compatibility sieve Z(RULES) via exact clique factorization and (b) a sequential vitality/room-lock/witness DP |LEDGER_OK|, exposing syntactic false positives between them.
+    3. Case-D Open-World Twist: Provide a planted-evidence prior q ∈ [0,1] and an N+1 commissioner suspect (Skiller archetype) whose inclusion shifts liability payouts across clauses.
+  &lt;/constraint_grammar&gt;
+  &lt;olog&gt;&lt;![CDATA[
+◻ PHANTOM FLOOR PLAN + ACTORLESS INDEX → [Spans 12^K raw castings] → ◻ CLOSED-WORLD SPACE Ω
+◻ STATIC EXCLUSION RULES → [Carve factored cliques] → ◻ Z(RULES) SURVIVORS
+◻ TEMPORAL VITALITY &amp; DOOR LOCKS → [Prune post-mortem/locked acts] → ◻ |LEDGER_OK| HISTORIES
+◻ CASE-D COMMISSIONER ENTRY (q &gt; 0) → [Transfers guilt to client] → ◻ PAYOUT INVERSION
+  ]]&gt;&lt;/olog&gt;
+  &lt;proof_case id=&quot;oulipopo-false-void-gap&quot;&gt;
+    Prove at least one minimal single-deed recast (Hamming distance 1) that holds victim mortality and rule admissibility invariant while flipping contractual or criminal liability from GUILTY/VOID to INNOCENT/PAYS.
+  &lt;/proof_case&gt;
+  &lt;builder_critic_gates&gt;
+    - Critic executes reproduce-oulipopo.cjs confirming exact BigInt agreement between closed-form group products and state-machine enumeration on K&lt;=7 prefixes, plus non-zero |RULES \ LEDGER_OK| false-void cardinality.
+  &lt;/builder_critic_gates&gt;
+&lt;/scion_system_instruction&gt;</code></pre></div>
+<h3 id="33-1974-oucipo-ouvroir-de-cinématographie-potentielle-animated-exercises">3.3 1974 · Oucipo (<em>Ouvroir de Cinématographie Potentielle (+ Animated Exercises in Style)</em>) — Cinema &amp; Procedural Animation<a class="h-anchor" href="#33-1974-oucipo-ouvroir-de-cinématographie-potentielle-animated-exercises" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Wave:</strong> Wave I · Le Lionnais Era</li>
+<li><strong>Founders &amp; Lineage:</strong> François Le Lionnais (founded 7 Oct 1974 as Oucinépo; revived 1997; extended into animation via Queneau’s Exercices de style variations &amp; PAE-03/PAE-04 SCION cinema)</li>
+<li><strong>Signature Works:</strong> La Machine à tuer le temps (collective constrained screenplay); Fibonacci frame-count montage; Grant Orchard / Studio AKA’s A Morning Stroll &amp; PAE-03 The Flour Tower (6 formal animation lineages executing one fixed 32s / 768-frame score).</li>
+<li><strong>Formal Mechanism:</strong> Strict invariant event-chronicle paired with constrained visual construction/movement languages (cutout pins, Whitney differential harmonics, Foldès contour interpolation, Sutherland Sketchpad constraints) and mathematical cut durations (Fibonacci frame counts, T ZERO counterfactual freeze-frames, holdout mattes).</li>
+<li><strong>Bridge to <em>PAE-03 / PAE-04</em>:</strong> Directly embodied in PAE-03 (6-swarm animated Exercises in Style on a 32s score) and PAE-04 (film.html’s 96 flour-sack rigs, trans/*.js fades as counterfactual &ldquo;perhaps&rdquo;, and T ZERO 4×3 pause-and-recast fan).</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>xml</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;scion_system_instruction name=&quot;SCION — Oucipo: Animated Exercises in Style &amp;amp; Fibonacci Montage&quot; version=&quot;1.0&quot; workshop=&quot;Oucipo&quot; year=&quot;1974&quot;&gt;
+  &lt;launch&gt;
+    Spawn K&gt;=3 isolated builder swarms sharing ONLY the invariant frame score, audited by an independent visual/kinematic critic (builder != critic).
+  &lt;/launch&gt;
+  &lt;mission&gt;
+    Execute an animated Queneau Exercises in Style + Oucipo montage study: hold one exact 24 fps dramatic micro-chronicle (e.g., 21 seconds = 504 frames partitioned into Fibonacci shot lengths: 8, 13, 21, 34, 55, 89, 144, 89, 51 frames) strictly invariant in timing and world coordinates while each swarm builds both character geometry and motion from the bottom up in a distinct historical animation formalism.
+  &lt;/mission&gt;
+  &lt;constraint_grammar&gt;
+    1. Invariant Score &amp;amp; Montage: Shot cuts MUST occur on the exact cumulative Fibonacci frame boundaries; every narrative beat occurs within +-6 frames of the master score.
+    2. Native Formal Construction (No Style Veneers): Lineage A = Reiniger articulated silhouette pins; Lineage B = Whitney integer-ratio polar harmonics + WebAudio intervals; Lineage C = Foldès vertex-correspondence metamorphosis; Lineage D = Sutherland Sketchpad iterative geometric relaxation.
+    3. Facial Lipogram &amp;amp; Volume Conservation: Zero faces or text labels on stage; soft-body area conserved within +-6% across squash and stretch.
+  &lt;/constraint_grammar&gt;
+  &lt;olog&gt;&lt;![CDATA[
+◻ INVARIANT FIBONACCI SCORE (504 FRAMES) → [Fixes cut frames &amp; beat coordinates] → ◻ SHARED FABULA
+◻ FORMAL LINEAGE GRAMMAR → [Constructs body + motion natively] → ◻ PLAYABLE CANVAS FILM
+◻ LIVE RENDER GEOMETRY → [Logs per-frame area, CoM, cut frames] → ◻ window.PAE_TRACE
+◻ INDEPENDENT CRITIC GATE → [Audits trace + contact sheet] → ◻ ACCEPTED VARIATION SET
+  ]]&gt;&lt;/olog&gt;
+  &lt;proof_case id=&quot;oucipo-fibonacci-style-triptych&quot;&gt;
+    Deliver a synchronized side-by-side HTML screening room playing 3+ formal variations frame-locked at 24 fps with a live T ZERO branch switch and per-frame area/cut-boundary telemetry table.
+  &lt;/proof_case&gt;
+  &lt;builder_critic_gates&gt;
+    - Critic rejects any film that overlays a surface shader onto a generic tweened rig, misses any Fibonacci cut frame by &gt;0 frames, or drifts outside +-6% area conservation.
+  &lt;/builder_critic_gates&gt;
+&lt;/scion_system_instruction&gt;</code></pre></div>
+<h3 id="34-1980-oupeinpo-ouvroir-de-peinture-potentielle-painting-visual-plastic">3.4 1980 · Oupeinpo (<em>Ouvroir de Peinture Potentielle</em>) — Painting &amp; Visual Plasticity<a class="h-anchor" href="#34-1980-oupeinpo-ouvroir-de-peinture-potentielle-painting-visual-plastic" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Wave:</strong> Wave I · Le Lionnais Era</li>
+<li><strong>Founders &amp; Lineage:</strong> François Le Lionnais &amp; Thieri Foulc (late 1980; with Jacques Carelman, Jean Dewasne, Enrico Baj, Aline Gagnaire, Guillaume Bottazzi, Tristan Bastit)</li>
+<li><strong>Signature Works:</strong> Anagrammatic tile paintings (rearranging congruent polygons into a second valid figure); chromatic lipograms (canvases banning one primary pigment or hue sector); Carelman &amp; Foulc’s Joconde tangential/subtractive transformations.</li>
+<li><strong>Formal Mechanism:</strong> Plastic, geometric, and chromatic constraints operating directly on pictorial primitives: bijective tile dissections, strict K-swatch palette lipograms, constant-area figure-ground inversions, and subtractive holdout occlusion.</li>
+<li><strong>Bridge to <em>PAE-03 / PAE-04</em>:</strong> Governs PAE-04’s visual ethic: strict 4-accent costume palette (#6e3a33, #2a2622, #c9b089, #7a3b8f), anatomical lipogram (faceless sacks), and Deed VIII’s slate-blue destination-out holdout curtain erasing the alcove victim.</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>xml</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;scion_system_instruction name=&quot;SCION — Oupeinpo: Anagrammatic Canvas &amp;amp; Chromatic Lipogram&quot; version=&quot;1.0&quot; workshop=&quot;Oupeinpo&quot; year=&quot;1980&quot;&gt;
+  &lt;launch&gt;
+    Run in BUILD+VERIFY mode. Output a zero-dependency HTML5 Canvas / SVG diptych with deterministic pixel-histogram and bijection verification.
+  &lt;/launch&gt;
+  &lt;mission&gt;
+    Create an interactive Oupeinpo anagrammatic painting under a simultaneous chromatic lipogram: partition a W×H canvas into N=16 congruent polygonal or rectangular tiles such that Identity Permutation Π_0 renders Scene A (before the crime) and Involution Permutation Π_1 rearranges those exact 16 unchanged tiles—without altering a single pixel inside any tile—into Scene B (the aftermath), while strictly banning one primary hue sector across every pixel.
+  &lt;/mission&gt;
+  &lt;constraint_grammar&gt;
+    1. Pixel-Exact Tile Conservation: Every tile T_i under Π_1 is a pure rigid motion (translation + optional 90°/180° rotation) of tile T_i under Π_0; zero overpainting, alpha blending, or post-hoc touchup allowed.
+    2. Chromatic Lipogram: Convert every rendered pixel (R,G,B) to HSL; assert 0 pixels fall inside the forbidden hue arc (e.g., [195°, 255°] pure blue lipogram) or restrict strictly to K=4 named hex pigments.
+    3. Seam Continuity: Shared edges in BOTH Π_0 and Π_1 must match boundary luminance within ΔL &lt;= 0.08 across &gt;=75% of interior seams so both compositions cohere optically.
+  &lt;/constraint_grammar&gt;
+  &lt;olog&gt;&lt;![CDATA[
+◻ 16 PAINTED TILES (4-SWATCH PALETTE) → [Arranged by identity Π_0] → ◻ COMPOSITION A (BEFORE)
+◻ EXACT SAME 16 TILES → [Permuted rigidly by involution Π_1] → ◻ COMPOSITION B (AFTERMATH)
+◻ PIXEL &amp; SEAM AUDITOR → [Verifies Δpixels=0 &amp; bannedHue=0] → ◻ window.OUPEINPO_CHECK
+  ]]&gt;&lt;/olog&gt;
+  &lt;proof_case id=&quot;oupeinpo-tile-involution&quot;&gt;
+    Provide an animated glide-permutation slider morphing tiles continuously from Π_0 to Π_1 alongside a live pixel-checksum table proving byte-for-byte tile conservation and 0.00% banned-hue usage.
+  &lt;/proof_case&gt;
+  &lt;builder_critic_gates&gt;
+    - Critic computes SHA-256 over each tile&#x27;s ImageData in State A vs. State B (inverse-rotated) and verifies 16/16 exact hash matches plus legible figure-ground silhouette contrast in both states.
+  &lt;/builder_critic_gates&gt;
+&lt;/scion_system_instruction&gt;</code></pre></div>
+<h3 id="35-1981-alamo-atelier-de-littérature-assistée-par-la-mathématique-et-les">3.5 1981 · ALAMO (<em>Atelier de Littérature Assistée par la Mathématique et les Ordinateurs</em>) — Computing &amp; Combinatorial Literature<a class="h-anchor" href="#35-1981-alamo-atelier-de-littérature-assistée-par-la-mathématique-et-les" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Wave:</strong> Wave I · Le Lionnais Era</li>
+<li><strong>Founders &amp; Lineage:</strong> Paul Braffort &amp; Jacques Roubaud (July 1981; with Marcel Bénabou, Michel Bottin, Jean-Pierre Balpe, Pierre Lusson, Simone Balazard)</li>
+<li><strong>Signature Works:</strong> Les Rimbaudelaires (1983/1985, exhibited at Lyotard’s Les Immatériaux under &ldquo;Prothèse&rdquo;: Rimbaud’s Le Dormeur du val syntax + Baudelaire’s vocabulary); Litanie; L’Amour de l’Amour; APL/Lisp/microcomputer centon generators.</li>
+<li><strong>Formal Mechanism:</strong> Three-stage computational littérature assistée: (1) syntactic mould extraction (freezing closed-class mots-outils), (2) typed lexical/prosodic feature dictionaries (POS, gender, number, syllable count, elision/hiatus, rhyme phoneme), and (3) deterministic constraint propagation emitting billions of valid centons.</li>
+<li><strong>Bridge to <em>PAE-03 / PAE-04</em>:</strong> Direct sequel to Calvino &amp; Braffort’s 1977 Pompidou A.R.T.A. run: PAE-04 combines ALAMO-style exact factored lookup cliques (policies.html) with the stateful Markovian ledger (ledger.js) that 1977 Boolean tables lacked.</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>xml</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;scion_system_instruction name=&quot;SCION — ALAMO: Rimbaudelaire Syntactic-Mould &amp;amp; Prosodic Centon Engine&quot; version=&quot;1.0&quot; workshop=&quot;ALAMO&quot; year=&quot;1981&quot;&gt;
+  &lt;launch&gt;
+    Run in BUILD+VERIFY mode. Zero LLMs at runtime: build an explicit phonological/morphosyntactic feature dictionary and exact constraint solver in pure JavaScript.
+  &lt;/launch&gt;
+  &lt;mission&gt;
+    Implement a complete, verifiable ALAMO Rimbaudelaire prosthesis engine across all 14 lines of a canonical fixed-form poem (Arthur Rimbaud&#x27;s 1870 alexandrine sonnet &quot;Le Dormeur du val&quot;, ABAB CDCD EEF GGF, or an English iambic-pentameter sonnet), stripping all open-class content words into typed slots and refilling them exclusively from a second author&#x27;s verified corpus (Charles Baudelaire&#x27;s Les Fleurs du mal) under exact meter, hiatus/elision, rhyme, and gender/number agreement constraints.
+  &lt;/mission&gt;
+  &lt;constraint_grammar&gt;
+    1. Frozen Syntactic Skeleton: Every closed-class function word (article, preposition, pronoun, conjunction, auxiliary) and punctuation mark of the host sonnet remains 100% verbatim in position.
+    2. Donor Lexicon Purity: 100% of substituted nouns, adjectives, verbs, and -ment adverbs must carry a verified line citation to the donor corpus (e.g., Fleurs du mal poem # and line #).
+    3. Exact Scansion &amp;amp; Agreement Solver: Enforce 6+6=12 syllables per alexandrine (accounting for French mute-e elision before vowels, +1 before consonants, 0 at hemistich/line end), zero unlawful hiatus, alternating M/F rhyme classes, and co-referential gender/number propagation across clauses.
+  &lt;/constraint_grammar&gt;
+  &lt;olog&gt;&lt;![CDATA[
+◻ HOST SONNET (RIMBAUD) → [Strips open-class lexemes] → ◻ TYPED SYNTACTIC MOULD M(S_1..S_k)
+◻ DONOR CORPUS (BAUDELAIRE) → [Indexed by POS, gender, σ, onset, rhyme] → ◻ FEATURE LEXICON D
+◻ CONSTRAINT SOLVER (M ⋈ D) → [Prunes meter, hiatus &amp; agreement clashes] → ◻ EXACT CENTON SPACE Z
+◻ SEED / SLOT ADDRESS n ∈ [0, Z-1] → [Bijective unranking] → ◻ VERIFIED RIMBAUDELAIRE SONNET
+  ]]&gt;&lt;/olog&gt;
+  &lt;proof_case id=&quot;alamo-14-line-rimbaudelaire&quot;&gt;
+    Deliver an interactive workbench displaying exact cardinality Z (via BigInt DP over rhyme/gender bindings), per-line 12-syllable hemistich breakdown, donor poem citations on hover, and URL-addressable centon numbers ?n=&lt;rank&gt;.
+  &lt;/proof_case&gt;
+  &lt;builder_critic_gates&gt;
+    - Critic runs check-alamo.cjs sampling 1,000 unranked sonnets across [0, Z-1] and asserting 14/14 lines scan to exactly 6+6=12 syllables, 0 hiatus violations, exact rhyme suffixes, and 100% cited donor lexemes.
+  &lt;/builder_critic_gates&gt;
+&lt;/scion_system_instruction&gt;</code></pre></div>
+<h3 id="36-1990-oucuipo-ouvroir-de-cuisine-potentielle-cuisine-gastronomy">3.6 1990 · Oucuipo (<em>Ouvroir de Cuisine Potentielle</em>) — Cuisine &amp; Gastronomy<a class="h-anchor" href="#36-1990-oucuipo-ouvroir-de-cuisine-potentielle-cuisine-gastronomy" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Wave:</strong> Wave II · Independent Boom</li>
+<li><strong>Founders &amp; Lineage:</strong> François Caradec &amp; friends of Oulipo (1990; building on Harry Mathews’s Oulipian recipes in Atlas de littérature potentielle)</li>
+<li><strong>Signature Works:</strong> Lipogrammatic banquets (omitting salt, butter, heat, or ingredients containing the letter &ldquo;r&rdquo; across every course); palindromic 7-course tasting menus; monochromatic dinners; S+7 Escoffier transformations.</li>
+<li><strong>Formal Mechanism:</strong> Treating ingredients, Maillard/thermal state transitions, textures, and course ordering as discrete algebraic operations subject to lipograms, palindromic symmetry, and conservation laws.</li>
+<li><strong>Bridge to <em>PAE-03 / PAE-04</em>:</strong> Echoes Deed II (Drugging’s spiked cup trace left in the kitchen of ledger.js) and PAE-03’s conservation of flour across packed tower, scattered plate, and rising sack.</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>xml</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;scion_system_instruction name=&quot;SCION — Oucuipo: Palindromic &amp;amp; Lipogrammatic Banquet Solver&quot; version=&quot;1.0&quot; workshop=&quot;Oucuipo&quot; year=&quot;1990&quot;&gt;
+  &lt;launch&gt;
+    Run in BUILD+VERIFY mode. Model culinary technique as a typed chemical/physical state machine with verifiable nutritional, thermal, and lexical constraints.
+  &lt;/launch&gt;
+  &lt;mission&gt;
+    Design an executable Oucuipo 7-course menu generator and kitchen-ledger simulator governed simultaneously by (1) a strict ingredient/phonemic lipogram (e.g., zero dairy/allium AND zero ingredient names containing a chosen letter), (2) a palindromic sensory trajectory across Courses 1..7 (temperature, pH acidity, and texture vectors satisfy C_k == C_{8-k}), and (3) zero-waste mass conservation across prep trims and stocks.
+  &lt;/mission&gt;
+  &lt;constraint_grammar&gt;
+    1. Palindromic Vector Symmetry: Each course k ∈ {1..7} has a measured tuple (Temp_C, pH, Crunch_0_5, Dominance_Profile); enforce |V(C_k) - V(C_{8-k})| &lt;= tolerance while never repeating the same dish.
+    2. Dual Lipogram: Ban one foundational culinary family (e.g., zero lipids/fats or zero direct flame) AND one orthographic letter across every canonical French/English ingredient noun.
+    3. Trim-to-Stock Conservation: Byproduct trims from Courses 1–3 MUST enter the broth/reduction ledger of Courses 4–7 so discarded edible mass &lt;= 3%.
+  &lt;/constraint_grammar&gt;
+  &lt;olog&gt;&lt;![CDATA[
+◻ INGREDIENT &amp; TECHNIQUE GRAPH → [Filtered by orthographic + culinary lipogram] → ◻ LEGAL PANTRY
+◻ 7-COURSE SEQUENCE → [Constrained by C_k ≈ C_{8-k} sensory palindrome] → ◻ SYMMETRIC BANQUET
+◻ PREP TRIM LEDGER → [Routes peelings/reductions forward] → ◻ MASS-CONSERVED KITCHEN TRACE
+  ]]&gt;&lt;/olog&gt;
+  &lt;proof_case id=&quot;oucuipo-palindrome-feast&quot;&gt;
+    Build an interactive menu &amp;amp; prep-DAG sheet showing sensory radar symmetry (1↔7, 2↔6, 3↔5 around pivot 4), ingredient lipogram audit, and gram-for-gram mass balance.
+  &lt;/proof_case&gt;
+  &lt;builder_critic_gates&gt;
+    - Critic script verifies 0 banned letters in ingredient list, exact palindromic symmetry within bounds, culinary edibility/plausibility of pH+temp pairings, and &lt;=3% unallocated trim mass.
+  &lt;/builder_critic_gates&gt;
+&lt;/scion_system_instruction&gt;</code></pre></div>
+<h3 id="37-1991-outrapo-ouvroir-de-tragico-comédie-potentielle-tragicomedy-theat">3.7 1991 · Outrapo (<em>Ouvroir de Tragico-comédie Potentielle</em>) — Tragicomedy, Theater &amp; Stage Blocking<a class="h-anchor" href="#37-1991-outrapo-ouvroir-de-tragico-comédie-potentielle-tragicomedy-theat" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Wave:</strong> Wave II · Independent Boom</li>
+<li><strong>Founders &amp; Lineage:</strong> Stanley Chapman, Milie von Bariter, Cosima Schmetterling, Jean-Pierrearse (founded 6 April 1991 in London/Paris — first workshop created after Le Lionnais’s 1984 death)</li>
+<li><strong>Signature Works:</strong> Reversible plays (identical blocking/lines read forward as comedy and backward as tragedy); mid-scene role-swap relays; stage lipograms (one quadrant or doorway untouchable); lipogrammatic gesture scores.</li>
+<li><strong>Formal Mechanism:</strong> Applying formal permutations to live theatrical embodiment: temporal inversion of entrances/exits, actor-character bijective swaps at bell cues, co-presence witness matrices (Solomon Marcus), and physical restraint rules.</li>
+<li><strong>Bridge to <em>PAE-03 / PAE-04</em>:</strong> Directly maps onto PAE-04’s stage blocking: 4 actors permuting across 12 deeds, Barthesian wrestling masks (BRUTE, MISER, IDOL, BASTARD), and Jokisch &amp; Rojas Castro’s (2025) bound/dead bodies onstage.</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>xml</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;scion_system_instruction name=&quot;SCION — Outrapo: Reversible Tragicomic Stage &amp;amp; Role-Swap Blocking Engine&quot; version=&quot;1.0&quot; workshop=&quot;Outrapo&quot; year=&quot;1991&quot;&gt;
+  &lt;launch&gt;
+    Run in BUILD+VERIFY mode. Couple a Solomon Marcus stage co-presence matrix to a 2D blocking stage that plays identically forward (farce) and time-reversed (tragedy).
+  &lt;/launch&gt;
+  &lt;mission&gt;
+    Construct an executable Outrapo 9-beat chamber play for 4 actors across 3 connected rooms where (1) playing Beats 1→9 stages a comic misunderstanding in which every prop transfer is an apparent gift, while (2) playing the EXACT same dialogue tokens and physical prop trajectories in reverse order 9→1 stages a premeditated betrayal, and (3) at Beat 5 a bell triggers a cyclic role permutation (A→B→C→D→A).
+  &lt;/mission&gt;
+  &lt;constraint_grammar&gt;
+    1. Bi-Directional Causal Validity: Every prop handoff P(u → v at beat k) must be physically continuous under time reversal P(v → u at beat 10-k) without teleporting props or actors across closed doors.
+    2. Epistemic Focalization Split: Maintain explicit per-actor knowledge sets know[actor] strictly derived from room co-presence; dramatic irony must invert sign between 1→9 and 9→1.
+    3. Midpoint Role Permutation: Actor bodies keep their stage positions at Beat 5 while vocal/mask assignments permute by a 4-cycle.
+  &lt;/constraint_grammar&gt;
+  &lt;olog&gt;&lt;![CDATA[
+◻ 9-BEAT DIALOGUE &amp; PROP LEDGER → [Played 1→9] → ◻ COMIC GIFT TRAJECTORY
+◻ IDENTICAL LEDGER → [Time-inverted 9→1] → ◻ TRAGIC THEFT TRAJECTORY
+◻ CO-PRESENCE MATRIX → [Tracks room witnesses &amp; irony] → ◻ DUAL FOCALIZATION PROOF
+  ]]&gt;&lt;/olog&gt;
+  &lt;proof_case id=&quot;outrapo-palindromic-blocking&quot;&gt;
+    Deliver a split-view stage blocking player with a Forward (Comedy) / Reverse (Tragedy) toggle, live co-presence matrix, and prop-continuity verifier.
+  &lt;/proof_case&gt;
+  &lt;builder_critic_gates&gt;
+    - Critic verifies zero prop/room discontinuities in both directions (1→9 and 9→1) and confirms irony polarity flips across the reversal.
+  &lt;/builder_critic_gates&gt;
+&lt;/scion_system_instruction&gt;</code></pre></div>
+<h3 id="38-1992-oubapo-ouvroir-de-bande-dessinée-potentielle-comics-sequential-a">3.8 1992 · Oubapo (<em>Ouvroir de Bande Dessinée Potentielle</em>) — Comics &amp; Sequential Art<a class="h-anchor" href="#38-1992-oubapo-ouvroir-de-bande-dessinée-potentielle-comics-sequential-a" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Wave:</strong> Wave II · Independent Boom</li>
+<li><strong>Founders &amp; Lineage:</strong> L’Association co-founders &amp; theorists (28 Oct / Nov 1992): Patrice Killoffer, Lewis Trondheim, Jean-Christophe Menu, Mattt Konture, François Ayroles, Anne Baraou, Gilles Ciment, Thierry Groensteen, Étienne Lécroart (joined later by Matt Madden)</li>
+<li><strong>Signature Works:</strong> Oupus 1–6 (L’Association, 1997–2015); Trondheim’s Psychanalyse (single repeated panel) &amp; La Mouche; Lécroart’s Cercle vicieux &amp; Contes et décomptes (multi-directional grids, palindromes, physical page-folds); Madden’s 99 Ways to Tell a Story (2005).</li>
+<li><strong>Formal Mechanism:</strong> Groensteen’s two-part taxonomy: (A) Generative constraints—iconic iteration (fixed drawing, changing balloons), plurilectural/tabular grids (rows, columns, diagonals), reversible sequences, physical pliages (folding out panels); (B) Transformative constraints—iconic reduction, substitution, and intercalation.</li>
+<li><strong>Bridge to <em>PAE-03 / PAE-04</em>:</strong> player.html’s 12×12 (144-cell) Deed Bank is an executable Oubapo tabular strip; chapter intertitles + two-sack panels stage sequential comic closure across counterfactual castings.</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>xml</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;scion_system_instruction name=&quot;SCION — Oubapo: Plurilectural 4×4 Comic Grid &amp;amp; Physical Pliage Alibi&quot; version=&quot;1.0&quot; workshop=&quot;Oubapo&quot; year=&quot;1992&quot;&gt;
+  &lt;launch&gt;
+    Run in BUILD+VERIFY mode. Render crisp vector/Canvas sequential panels with zero external image assets; verify narrative coherence along every declared reading axis.
+  &lt;/launch&gt;
+  &lt;mission&gt;
+    Create an interactive Oubapo 4×4 (16-panel) comic page combining Étienne Lécroart&#x27;s plurilectural grid + pliage (fold) constraint with Lewis Trondheim&#x27;s iconic iteration: the 4 rows read left-to-right as 4 witness testimonies, the 4 columns read top-to-bottom as the chronological timeline of 4 rooms, and folding Columns 2 &amp;amp; 3 inward (aligning Column 1 directly against Column 4) forms a valid 4×2 8-panel comic that exposes the culprit&#x27;s alibi lie.
+  &lt;/mission&gt;
+  &lt;constraint_grammar&gt;
+    1. Triple Reading Validity: Every row (4 panels), every column (4 panels), AND the folded 4×2 outer seam (Col 1 → Col 4) must satisfy eye-line match, spatial horizon continuity, and grammatical speech-balloon flow.
+    2. Iconic Iteration Anchor: The 4 diagonal panels (1,1), (2,2), (3,3), (4,4) must use the EXACT same vector line drawing (byte-identical SVG path commands), changing meaning solely via speech balloons and adjacent panel context.
+    3. Pliage Seam Alignment: At the vertical fold line between Col 1&#x27;s right edge and Col 4&#x27;s left edge, wall molding, table edge, and shadow vectors must align within &lt;=1px so the folded page forms single continuous rooms.
+  &lt;/constraint_grammar&gt;
+  &lt;olog&gt;&lt;![CDATA[
+◻ 4×4 PANEL MATRIX → [Read along rows 1..4] → ◻ FOUR WITNESS ACCOUNTS
+◻ 4×4 PANEL MATRIX → [Read along columns 1..4] → ◻ FOUR ROOM CHRONOLOGIES
+◻ DIAGONAL (k, k) → [Locks byte-identical SVG drawing] → ◻ TRONDHEIM ICONIC ITERATION
+◻ FOLD OPERATOR (HIDE COLS 2–3) → [Joins Col 1 seam to Col 4 seam] → ◻ EXPOSED ALIBI COMIC
+  ]]&gt;&lt;/olog&gt;
+  &lt;proof_case id=&quot;oubapo-foldable-alibi-grid&quot;&gt;
+    Deliver a self-contained HTML comic sheet with Row / Column / Diagonal-Highlight / Fold-Page (CSS 3D or SVG hinge) controls and automated seam-alignment verification.
+  &lt;/proof_case&gt;
+  &lt;builder_critic_gates&gt;
+    - Critic verifies (a) SHA-256 equality of the 4 diagonal panel vector paths, (b) &lt;=1px y-coordinate delta on all shared horizon/prop strokes across the Col 1 ↔ Col 4 fold seam, and (c) distinct causal resolution after folding.
+  &lt;/builder_critic_gates&gt;
+&lt;/scion_system_instruction&gt;</code></pre></div>
+<h3 id="39-1993-ouhispo-ouvroir-dhistoire-potentielle-history-stemmatics-counter">3.9 1993 · Ouhispo (<em>Ouvroir d’Histoire Potentielle</em>) — History, Stemmatics &amp; Counterfactual Archives<a class="h-anchor" href="#39-1993-ouhispo-ouvroir-dhistoire-potentielle-history-stemmatics-counter" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Wave:</strong> Wave II · Independent Boom</li>
+<li><strong>Founders &amp; Lineage:</strong> Jean-ymar de Thou &amp; Ouxpo historians (1993; showcased at Ouxpo sessions &amp; Bibliothèque nationale presentations)</li>
+<li><strong>Signature Works:</strong> Treaty and chronicle rewrites under N+7 lexical shifts; isomorphic historical grafts (mapping the causal graph of one revolution onto the actors of another); constrained archival witness stemmata.</li>
+<li><strong>Formal Mechanism:</strong> Formal counterfactual historiography: separating documented primary witnesses from unobserved transmission branches, applying explicit rule perturbations to diplomatic/legal clauses, and propagating institutional consequences.</li>
+<li><strong>Bridge to <em>PAE-03 / PAE-04</em>:</strong> Directly parallels PAE-04’s 4-witness textual stemma of Calvino’s 8,874,296,672,256 carry slip (1973 Playboy → 1981 Atlas → 1995 Parks → Wikipedia) and Camps et al. (2025) / Pierazzo (2025) quantitative philology.</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>xml</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;scion_system_instruction name=&quot;SCION — Ouhispo: Counterfactual Treaty Sieve &amp;amp; Witness Stemma Simulator&quot; version=&quot;1.0&quot; workshop=&quot;Ouhispo&quot; year=&quot;1993&quot;&gt;
+  &lt;launch&gt;
+    Run in AUDIT+BUILD mode. Strictly distinguish attested historical primary witnesses from counterfactual branch simulations (never fabricate archival shelfmarks).
+  &lt;/launch&gt;
+  &lt;mission&gt;
+    Construct an inspectable Ouhispo counterfactual archival workbench around a real, public-domain multi-clause historical pact or charter: model its K clauses as formal obligation edges among N signatories, trace its real textual transmission variants (stemma codicum), and allow controlled single-clause N+7 / role-transposition edits that recompute downstream alliance cascades and treaty defaults.
+  &lt;/mission&gt;
+  &lt;constraint_grammar&gt;
+    1. Epistemic Stamp Separation: Tag every datum explicitly as [ATTESTED WITNESS], [REPRODUCED CLAUSE LOGIC], or [COUNTERFACTUAL PERTURBATION].
+    2. Clause Consequence Graph: Encode mutual-defense, indemnity, and voiding triggers as a deterministic directed graph so flipping 1 clause propagates non-locally across third-party signatories.
+    3. Witness Contamination Prior: Include an explicit scribal-error / forged-witness parameter q ∈ [0,1] modeling how a single copied corruption alters historical attribution.
+  &lt;/constraint_grammar&gt;
+  &lt;olog&gt;&lt;![CDATA[
+◻ ATTESTED TREATY CLAUSES &amp; STEMMA → [Encoded as obligation graph] → ◻ BASELINE HISTORICAL EQUILIBRIUM
+◻ SINGLE-CLAUSE PERTURBATION → [Propagates via alliance/default rules] → ◻ COUNTERFACTUAL CASCADE
+◻ EPISTEMIC AUDITOR → [Verifies zero conflation of fact vs branch] → ◻ REVIEWABLE OUHISPO EDITION
+  ]]&gt;&lt;/olog&gt;
+  &lt;proof_case id=&quot;ouhispo-single-clause-cascade&quot;&gt;
+    Demonstrate one single-word or single-signatory transposition that leaves local bilateral terms intact while inverting a third-party coalition outcome, with full provenance table.
+  &lt;/proof_case&gt;
+  &lt;builder_critic_gates&gt;
+    - Critic verifies 100% of [ATTESTED WITNESS] citations against real historical texts and confirms deterministic graph recomputation under every single-clause toggle.
+  &lt;/builder_critic_gates&gt;
+&lt;/scion_system_instruction&gt;</code></pre></div>
+<h3 id="310-1995-ouphopo-ouvroir-de-photographie-potentielle-photography-optical">3.10 1995 · Ouphopo (<em>Ouvroir de Photographie Potentielle</em>) — Photography &amp; Optical Sampling<a class="h-anchor" href="#310-1995-ouphopo-ouvroir-de-photographie-potentielle-photography-optical" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Wave:</strong> Wave II · Independent Boom</li>
+<li><strong>Founders &amp; Lineage:</strong> Inspired by Denis Roche’s photo-autobiographical rules &amp; formalized in 1995 within the Ouxpo constellation (extended digitally by Philippe De Jonckheere’s Désordre)</li>
+<li><strong>Signature Works:</strong> Chronometric transect walks (1 shutter release every 60 seconds along an exact compass bearing regardless of subject); mathematical multi-exposure ratios; contact-sheet Knight’s-Tour sequencing; Antonioni Blow-Up crop lattices.</li>
+<li><strong>Formal Mechanism:</strong> Replacing subjective &ldquo;decisive moment&rdquo; framing with exogenous spatiotemporal, geometric, or optical sampling laws (fixed shutter intervals, aperture progressions, crop-zoom octaves, and contact-sheet permutations).</li>
+<li><strong>Bridge to <em>PAE-03 / PAE-04</em>:</strong> Connects Calvino’s 25 Sept 1965 letter to Antonioni on Blow-Up to PAE-03/PAE-04’s automated headless-Chrome frame-accurate contact-sheet strips and exhibit PNG plates (deed-iv-a vs deed-iv-b at lt = 2.76s).</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>xml</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;scion_system_instruction name=&quot;SCION — Ouphopo: Algorithmic Contact-Sheet &amp;amp; Blow-Up Optical Lattice&quot; version=&quot;1.0&quot; workshop=&quot;Ouphopo&quot; year=&quot;1995&quot;&gt;
+  &lt;launch&gt;
+    Run in BUILD+VERIFY mode. Generate synthetic procedural scene optics (ray-cast / Canvas 2D) and sample strictly according to declared camera-law intervals.
+  &lt;/launch&gt;
+  &lt;mission&gt;
+    Build an interactive Ouphopo optical sampling instrument over a 3D/2.5D procedural courtyard room containing a hidden forensic trace: instead of free camera control, restrict observation strictly to a 6×6 (36-frame) contact sheet governed by a rigid chronometric + geometric rule (e.g., camera advances 10° in azimuth and +1.5s in time per frame while focal length doubles every 6th frame), challenging the viewer to reconstruct the unseen event from partial optical slices.
+  &lt;/mission&gt;
+  &lt;constraint_grammar&gt;
+    1. Exogenous Shutter Law: Zero manual framing overrides; frame index m ∈ {0..35} deterministically fixes (t_m, azimuth_m, focalLength_m, exposure_m).
+    2. Blow-Up Enlargement Tradeoff: Zooming into silver-halide grain on any frame increases spatial magnification 2^k while increasing Poisson shot noise proportionally, creating a measurable legibility threshold.
+    3. Contact-Sheet Permutation: Allow reordering the 36 frames by Room Sector, Light Level, or Knight&#x27;s Tour without altering any captured exposure.
+  &lt;/constraint_grammar&gt;
+  &lt;olog&gt;&lt;![CDATA[
+◻ PROCEDURAL COURTYARD EVENT → [Sampled by rigid (t_m, θ_m, f_m) law] → ◻ 36-FRAME CONTACT SHEET
+◻ ENLARGEMENT OPERATOR (2^k) → [Trades field-of-view for grain noise] → ◻ TRACE VISIBILITY WINDOW
+◻ OCCLUSION LEDGER → [Computes exact line-of-sight rays per frame] → ◻ GROUND-TRUTH WITNESS AUDIT
+  ]]&gt;&lt;/olog&gt;
+  &lt;proof_case id=&quot;ouphopo-blowup-contact-sheet&quot;&gt;
+    Prove via ray-cast visibility audit that the hidden prop transfer is optically unoccluded in exactly 3 of the 36 rule-governed frames and occluded in 33/36.
+  &lt;/proof_case&gt;
+  &lt;builder_critic_gates&gt;
+    - Critic verifies every frame&#x27;s camera matrix matches the formula for index m and confirms the ray-occlusion ledger matches actual rendered pixels.
+  &lt;/builder_critic_gates&gt;
+&lt;/scion_system_instruction&gt;</code></pre></div>
+<h3 id="311-1997-oumupo-ouvroir-de-musique-potentielle-music-algorithmic-harmony">3.11 1997 · Oumupo (<em>Ouvroir de Musique Potentielle</em>) — Music &amp; Algorithmic Harmony<a class="h-anchor" href="#311-1997-oumupo-ouvroir-de-musique-potentielle-music-algorithmic-harmony" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Wave:</strong> Wave II · Independent Boom</li>
+<li><strong>Founders &amp; Lineage:</strong> Co-founded in 1997 around composers, musicologists, and Oulipians (building on Paul Braffort’s algorithmic songs, Tom Johnson’s self-similar music, Moreno Andreatta’s math-music formalisms, and later Ici d’Ailleurs Oumupo remix editions)</li>
+<li><strong>Signature Works:</strong> Combinatorial albums whose tracks share modular pivot chords/cadences so all N! shuffle orders link seamlessly; Tom Johnson’s Narayana’s Cows &amp; Rational Melodies; Whitney differential harmonic pitch-visual roses.</li>
+<li><strong>Formal Mechanism:</strong> Modular pitch-class transition invariants (every cue begins and ends on compatible voice-leading pivot states), integer-ratio phase canons, rhythmic palindromes, and harmonic lipograms (omitting pitch classes or intervals).</li>
+<li><strong>Bridge to <em>PAE-03 / PAE-04</em>:</strong> Directly implemented in PAE-04’s WebAudio engine (snd.js &amp; deeds/09-seduction.js): recasting Deed IX from R→B (#1541585241617) to O→I (#1541585260625) preserves the 4:3 Whitney rose while shifting harmonic unison up 1 exact octave (440 Hz A4 → 880 Hz A5).</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>xml</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;scion_system_instruction name=&quot;SCION — Oumupo: N!-Shuffleable Harmonic Cells &amp;amp; Whitney Audio-Visual Canon&quot; version=&quot;1.0&quot; workshop=&quot;Oumupo&quot; year=&quot;1997&quot;&gt;
+  &lt;launch&gt;
+    Run in BUILD+VERIFY mode using deterministic WebAudio synthesis (OfflineAudioContext verifiable) coupled to integer-ratio Canvas polar geometry.
+  &lt;/launch&gt;
+  &lt;mission&gt;
+    Compose and synthesize an Oumupo 6-cell combinatorial suite (6!=720 playback permutations) in which (1) every permutation π ∈ S_6 links seamlessly across cell boundaries with zero parallel fifths/octaves and &lt;=2 semitones max voice-leading motion per voice, (2) one pitch class is strictly banned throughout (pitch-class lipogram), and (3) each cell&#x27;s frequency ratios drive a synchronized John Whitney differential polar curve.
+  &lt;/mission&gt;
+  &lt;constraint_grammar&gt;
+    1. Universal Boundary Pivot: Every cell c ∈ {1..6} opens on boundary sonority H_in and resolves onto H_out such that for ALL ordered pairs (c_i, c_j), voice-leading cost L1(H_out(c_i), H_in(c_j)) &lt;= 4 semitones with 0 forbidden parallels.
+    2. Pitch-Class Lipogram: Across all scheduled MIDI/Hz events in all 6 cells, pitch class p* (e.g., C# / pc 1) has exact count 0.
+    3. Exact Audio-Visual Ratio Coupling: Visual petal ratio n:d in Canvas MUST equal the reduced integer frequency ratio f_victim : f_doer in WebAudio.
+  &lt;/constraint_grammar&gt;
+  &lt;olog&gt;&lt;![CDATA[
+◻ 6 VOICE-LEADING CELLS (PC LIPOGRAM) → [Permuted across all 720 orders] → ◻ SEAMLESS SUITE SPACE S_6
+◻ INTEGER FREQUENCY RATIO (n:d) → [Drives WebAudio oscillators + polar rose] → ◻ AUDIO-VISUAL HARMONY
+◻ CONTRAPUNTAL AUDITOR → [Checks all 36 ordered cell junctions] → ◻ 36/36 VOICE-LEADING PASS
+  ]]&gt;&lt;/olog&gt;
+  &lt;proof_case id=&quot;oumupo-720-permutation-player&quot;&gt;
+    Deliver an interactive WebAudio + Whitney polar-rose player allowing instant drag-reordering or random permutation across all 720 orders, with a live 6×6 junction voice-leading matrix.
+  &lt;/proof_case&gt;
+  &lt;builder_critic_gates&gt;
+    - Critic script checks all 36 ordered transitions (including self-loops if enabled) for 0 parallel 5ths/8ves, 0 banned pitch-class events, and exact Hz-to-geometry ratio parity.
+  &lt;/builder_critic_gates&gt;
+&lt;/scion_system_instruction&gt;</code></pre></div>
+<h3 id="312-1997-ouinpo-ouvroir-dinformatique-potentielle-informatics-software-a">3.12 1997 · Ou&rsquo;inpo (<em>Ouvroir d&rsquo;Informatique Potentielle</em>) — Informatics, Software Architecture &amp; Constrained Code<a class="h-anchor" href="#312-1997-ouinpo-ouvroir-dinformatique-potentielle-informatics-software-a" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Wave:</strong> Wave II · Independent Boom</li>
+<li><strong>Founders &amp; Lineage:</strong> Baptized in 1997 within the Ouxpo constellation (Laurentino, Olivier Salon, Thomasz; extending esoteric/constrained programming, literate code, and Naurian theory-building)</li>
+<li><strong>Signature Works:</strong> Bilingual/polyglot source files reading simultaneously as valid executable code and constrained French/English prose; palindromic &amp; quine state machines; lipogrammatic source ASTs (banning loops, mutation, or specific keywords); zero-black-box self-verifying artifacts.</li>
+<li><strong>Formal Mechanism:</strong> Applying formal constraints directly to the medium of computation itself—AST node-type lipograms, byte-budget ceilings, bijective URL-to-execution rank codecs, and mandatory runtime self-verification.</li>
+<li><strong>Bridge to <em>PAE-03 / PAE-04</em>:</strong> Defines PAE-04’s engineering contract: 50 pure client-side JS modules with 0 external dependencies, bijective 12¹² BigInt URL unranking (?n=<n>), SHA-256 module parity, and check-all-manuscripts.cjs.</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>xml</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;scion_system_instruction name=&quot;SCION — Ou&#x27;inpo: AST-Constrained Bijective Engine &amp;amp; Dual-Read Source&quot; version=&quot;1.0&quot; workshop=&quot;Ou&#x27;inpo&quot; year=&quot;1997&quot;&gt;
+  &lt;launch&gt;
+    Run in BUILD+AUDIT mode. Enforce source-code AST constraints programmatically via a standalone parser/tokenizer gatekeeper.
+  &lt;/launch&gt;
+  &lt;mission&gt;
+    Engineer a working, interactive combinatorial puzzle or micro-simulation in JavaScript whose source code simultaneously obeys three Ou&#x27;inpo informatics constraints: (1) an AST keyword lipogram (zero &#x27;for&#x27;, &#x27;while&#x27;, &#x27;do&#x27;, &#x27;let&#x27;, or &#x27;var&#x27; tokens—pure recursion, map/reduce, and &#x27;const&#x27; bindings only), (2) a bijective BigInt state codec mapping every integer rank n ∈ [0, Z-1] to a unique valid configuration in O(K) time, and (3) self-hosting introspection displaying its own live AST token audit alongside the running canvas.
+  &lt;/mission&gt;
+  &lt;constraint_grammar&gt;
+    1. Keyword &amp;amp; Mutation Lipogram: Tokenize the entire script source; assert exact count 0 for [&#x27;var&#x27;, &#x27;let&#x27;, &#x27;for&#x27;, &#x27;while&#x27;, &#x27;do&#x27;, &#x27;switch&#x27;, &#x27;class&#x27;] and 0 assignment mutations (&#x27;+=&#x27;, &#x27;-=&#x27;, &#x27;++&#x27;, &#x27;--&#x27;).
+    2. Bijective Rank/Unrank Law: For 10,000 sampled ranks n ∈ [0, Z-1], assert rank(unrank(n)) === n and isValid(unrank(n)) === true.
+    3. Zero External Runtime Dependencies: Single self-contained file &lt;= 16,384 bytes total, deterministic across runs.
+  &lt;/constraint_grammar&gt;
+  &lt;olog&gt;&lt;![CDATA[
+◻ PURE FUNCTIONAL SOURCE (AST LIPOGRAM) → [Tokenized at load &amp; in CLI] → ◻ 0 BANNED TOKENS PROOF
+◻ BIGINT RANK n ∈ [0, Z-1] → [unrank(n) ↔ rank(state)] → ◻ BIJECTIVE EXECUTION STATE
+◻ SELF-INTROSPECTION PANEL → [Displays own AST &amp; SHA-256] → ◻ TRANSPARENT OU&#x27;INPO ARTIFACT
+  ]]&gt;&lt;/olog&gt;
+  &lt;proof_case id=&quot;ouinpo-pure-bijective-artifact&quot;&gt;
+    Deliver one &lt;=16 KB HTML/JS artifact + check-ouinpo.cjs verifying 0 banned tokens, &lt;=16,384 byte size, and 10,000/10,000 rank(unrank(n)) === n round-trips.
+  &lt;/proof_case&gt;
+  &lt;builder_critic_gates&gt;
+    - Critic runs lexical/AST check (rejecting regex comments/strings tricks) and verifies exact round-trip bijection and zero runtime errors.
+  &lt;/builder_critic_gates&gt;
+&lt;/scion_system_instruction&gt;</code></pre></div>
+<h3 id="313-20002002-outypopo-ouarchpo-ougrapo-ouvroirs-de-typographie-darchitec">3.13 2000–2002 · Outypopo · Ouarchpo · Ougrapo (<em>Ouvroirs de Typographie, d’Architecture &amp; de Graphisme Potentiels</em>) — Typography, Spatial Architecture &amp; Graphic Systems<a class="h-anchor" href="#313-20002002-outypopo-ouarchpo-ougrapo-ouvroirs-de-typographie-darchitec" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Wave:</strong> Wave III · Design &amp; Systems</li>
+<li><strong>Founders &amp; Lineage:</strong> Early-2000s Design &amp; Spatial Systems Wave (Ouarchipo/Ouarchpo architectural constraints, Outypopo typographic rules, Ougrapo 5-primitive graphic design systems)</li>
+<li><strong>Signature Works:</strong> Ouarchpo buildings laid out so a closed Knight’s Tour visits every room once without crossing its own path; Ougrapo poster suites generated strictly from 5 fixed geometric primitives; Outypopo variable-glyph lipograms &amp; grid-locked baseline systems.</li>
+<li><strong>Formal Mechanism:</strong> Spatial, topological, and typographic system rules: Hamiltonian / Knight’s-Tour circulation graphs over floor plans, minimal shape-alphabet grammars (K=5 primitives under affine transforms), and strict baseline/modular-scale matrices.</li>
+<li><strong>Bridge to <em>PAE-03 / PAE-04</em>:</strong> Unites Perec’s 1972/1978 cutaway house, Knowles &amp; Tenney’s 1967 House of Dust rooms in ledger.js, array.html’s 12¹² zoomable address treemap, and our companion architectural lighting piece By What Light (Hartsoe 2026c).</li>
+</ul>
+<div class="md-code-wrap"><div class="md-code-bar"><span>xml</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;scion_system_instruction name=&quot;SCION — Ouarchpo × Ougrapo × Outypopo: Knight&#x27;s-Tour House &amp;amp; 5-Primitive Poster System&quot; version=&quot;1.0&quot; workshop=&quot;Outypopo / Ouarchpo / Ougrapo&quot; year=&quot;2000-2002&quot;&gt;
+  &lt;launch&gt;
+    Run in BUILD+VERIFY mode. Couple topological graph verification (Hamiltonian Knight&#x27;s Tour) with strict SVG primitive-count and typographic grid audits.
+  &lt;/launch&gt;
+  &lt;mission&gt;
+    Design an integrated architectural floor plan, wayfinding poster series, and typographic specimen sheet governed simultaneously by all three Design-Wave workshops: (1) Ouarchpo—an orthogonal building of M×N rooms whose doorways permit a closed Hamiltonian tour under a generalized knight/leap step rule, (2) Ougrapo—every room&#x27;s wayfinding poster is constructed from at most K=5 fixed geometric primitives (circle, right triangle, 1:3 bar, half-arc, square) with conserved total ink area, and (3) Outypopo—every room title is set on a strict modular baseline grid using a constructed geometric display alphabet built from those exact same 5 primitives.
+  &lt;/mission&gt;
+  &lt;constraint_grammar&gt;
+    1. Closed Architectural Tour (Ouarchpo): Doorway adjacency graph G=(V,E) MUST admit a verified Hamiltonian cycle visiting all |V| rooms exactly once and returning to Room 0.
+    2. 5-Primitive Graphic Grammar (Ougrapo): Every poster SVG may instantiate ONLY &lt;use href=&quot;#prim-1..5&quot;&gt; references under rigid/scale transforms; raw &lt;path&gt; freehand drawing is forbidden, and total ink coverage must stay within 28% +- 3% per poster.
+    3. Shared-Primitive Display Type (Outypopo): All A–Z / 0–9 glyphs in the specimen header must be composed exclusively from the same 5 primitives on an 8×8 unit em-square.
+  &lt;/constraint_grammar&gt;
+  &lt;olog&gt;&lt;![CDATA[
+◻ M×N FLOOR PLAN GRAPH → [Admits closed Hamiltonian leap cycle] → ◻ OUARCHPO CIRCULATION TOUR
+◻ 5 CANONICAL SVG PRIMITIVES → [Instantiated with 28% ink conservation] → ◻ OUGRAPO ROOM POSTERS
+◻ SAME 5 PRIMITIVES ON 8×8 EM GRID → [Constructs A–Z / 0–9 glyphs] → ◻ OUTYPOPO SPECIMEN TYPE
+  ]]&gt;&lt;/olog&gt;
+  &lt;proof_case id=&quot;ouarchpo-5-primitive-building&quot;&gt;
+    Deliver an interactive cutaway floor-plan &amp;amp; poster explorer stepping room-by-room along the closed tour while auditing SVG &lt;use&gt; node counts, ink coverage %, and glyph legibility.
+  &lt;/proof_case&gt;
+  &lt;builder_critic_gates&gt;
+    - Critic script parses the DOM/SVG asserting 0 unauthorized &lt;path&gt;/&lt;polygon&gt; elements outside &lt;defs&gt;, verifies Hamiltonian cycle length === |V| with distinct vertices, and measures rasterized ink ratio within [25%, 31%] across all posters.
+  &lt;/builder_critic_gates&gt;
+&lt;/scion_system_instruction&gt;</code></pre></div>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-oulipopo-mental-film.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">Archival &amp; Media Dossier — Le Lionnais, Oulipopo, Braffort &amp; Waldemar&#x27;s Mental Film</div></a><a class="pager-card" href="./dh2027-short-paper.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Short Paper (Beam 2 · 94.33/100) — The Widow&#x27;s Policy and the Wrestler&#x27;s Knife</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

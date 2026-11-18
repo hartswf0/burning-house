@@ -1,0 +1,90 @@
+{
+  "node": "v23.6.0",
+  "baseline": {
+    "assignments": 8916100448256,
+    "payoutShare": 0.8402777777777778
+  },
+  "filtered": {
+    "assignments": 2663172255744,
+    "payoutShare": 0.7936507936507937
+  },
+  "cases": [
+    {
+      "id": "3399208098824",
+      "pairs": [
+        "BI",
+        "IR",
+        "OB",
+        "OR",
+        "BO",
+        "IB",
+        "OB",
+        "OI",
+        "IO",
+        "BO",
+        "BI",
+        "IO"
+      ],
+      "weight": 1,
+      "voids": true,
+      "frame": {
+        "k": 3,
+        "site": "kitchen",
+        "light": 1,
+        "lightName": "by one candle",
+        "material": "flour",
+        "inhabitants": [
+          "I"
+        ],
+        "dark": false,
+        "found": [
+          {
+            "who": "O",
+            "k": 1,
+            "mat": "cup"
+          }
+        ]
+      },
+      "knowDeedIV": [
+        "R",
+        "I",
+        "O"
+      ],
+      "widowAlive": false
+    },
+    {
+      "id": "3397918153736",
+      "pairs": [
+        "BI",
+        "IR",
+        "OB",
+        "IR",
+        "BO",
+        "IB",
+        "OB",
+        "OI",
+        "IO",
+        "BO",
+        "BI",
+        "IO"
+      ],
+      "weight": 1,
+      "voids": false,
+      "frame": {
+        "k": 3,
+        "site": "kitchen",
+        "light": 1,
+        "lightName": "by one candle",
+        "material": "flour",
+        "inhabitants": [],
+        "dark": false,
+        "found": []
+      },
+      "knowDeedIV": [
+        "R",
+        "I"
+      ],
+      "widowAlive": false
+    }
+  ]
+}

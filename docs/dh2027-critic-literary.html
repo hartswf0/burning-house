@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cold Peer Review — Literary &amp; Oulipian Philology Referee — burning-house</title>
+  <meta name="description" content="Independent ADHO rubric evaluation of Calvino stemmatics, Oulipo/A.R.T.A. scholarship, and comparative humanities framing." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Specialist Audits &amp; Wave Logs</div>
+        <div class="rail-stats">
+          <span>6,313 words</span>
+          <span>· ~27 min read</span>
+          <span>· 20 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#1-executive-verdict-official-adho-scoring-matrix-select-top-k-2-ranking">1. Executive Verdict, Official ADHO Scoring Matrix &amp; select_top_k = 2 Ranking</a></li>
+<li class="toc-item lvl-3"><a href="#11-official-adho-discrete-rubric-matrix-0-3-6-8-10">1.1 Official ADHO Discrete Rubric Matrix ({0, 3, 6, 8, 10})</a></li>
+<li class="toc-item lvl-3"><a href="#12-justification-of-select-top-k-2-ranking-1-papermd-2-long-papermd-drop">1.2 Justification of select_top_k = 2 Ranking (1. paper.md, 2. long-paper.md; Drop proposal.md)</a></li>
+<li class="toc-item lvl-2"><a href="#2-adversarial-audit-i-philology-oulipo-history-the-4-witness-1212-print">2. Adversarial Audit I: Philology, Oulipo History &amp; the 4-Witness 1212 Print Stemma</a></li>
+<li class="toc-item lvl-3"><a href="#21-primary-story-dates-editions-the-4-witness-1212-stemma-verified-1-nua">2.1 Primary Story Dates, Editions &amp; the 4-Witness 1212 Stemma (VERIFIED + 1 Nuance Fix)</a></li>
+<li class="toc-item lvl-3"><a href="#22-tim-parkss-non-alphabetical-english-sequence-blocker-in-side-panel-gu">2.2 Tim Parks’s “Non-Alphabetical” English Sequence (BLOCKER in side-panel-guide.html:803; MAJOR in long-paper.md:14, paper.md:16, proposal.md:16)</a></li>
+<li class="toc-item lvl-3"><a href="#23-paolo-albani-ca-2024-fabrication-unmarked-secondary-citations-blocker">2.3 Paolo Albani (ca. 2024) Fabrication &amp; Unmarked Secondary Citations (BLOCKER in side-panel-guide.html:1032, poster-demo.md:6; MAJOR in long-paper.md:12, paper.md:10)</a></li>
+<li class="toc-item lvl-3"><a href="#24-braffort-bénabou-atlas-1981-31931-coinage-of-anticombinatorics-minor">2.4 Braffort / Bénabou / Atlas (1981: 319–31) &amp; Coinage of Anticombinatorics (MINOR in long-paper.md:12, paper.md:10)</a></li>
+<li class="toc-item lvl-3"><a href="#25-lem-pierazzo-barthes-geertz-obeyesekeresahlins-pie-stress-test">2.5 Lem, Pierazzo, Barthes, Geertz &amp; Obeyesekere/Sahlins (PIE) Stress-Test</a></li>
+<li class="toc-item lvl-2"><a href="#3-adversarial-audit-ii-close-reading-vs-combinatorial-formalism-the-by-w">3. Adversarial Audit II: Close Reading vs. Combinatorial Formalism &amp; the By What Light Firewall</a></li>
+<li class="toc-item lvl-3"><a href="#31-minimal-pair-close-reading-audit-across-beams">3.1 Minimal-Pair Close Reading Audit Across Beams</a></li>
+<li class="toc-item lvl-3"><a href="#32-companion-lab-7-by-what-light-firewall-falsification-audit-blocker-in">3.2 Companion Lab 7 By What Light Firewall &amp; Falsification Audit (BLOCKER in side-panel-guide.html:661; MAJOR across all 4 manuscripts)</a></li>
+<li class="toc-item lvl-2"><a href="#4-adversarial-audit-iii-bibliography-quotes-code-to-prose-truth-pronouns">4. Adversarial Audit III: Bibliography, Quotes, Code-to-Prose Truth &amp; Pronouns</a></li>
+<li class="toc-item lvl-2"><a href="#5-complete-prioritized-defect-ledger-blocker-major-minor">5. Complete Prioritized Defect Ledger (BLOCKER / MAJOR / MINOR)</a></li>
+<li class="toc-item lvl-3"><a href="#blocker-issues-must-fix-before-any-external-submission">BLOCKER Issues (Must Fix Before Any External Submission)</a></li>
+<li class="toc-item lvl-3"><a href="#major-issues-substantive-scholarly-bibliographic-structural-fixes">MAJOR Issues (Substantive Scholarly, Bibliographic &amp; Structural Fixes)</a></li>
+<li class="toc-item lvl-3"><a href="#minor-issues-polish-consistency-conftool-hygiene">MINOR Issues (Polish, Consistency &amp; ConfTool Hygiene)</a></li>
+<li class="toc-item lvl-2"><a href="#6-wave-4-cold-re-audit-defect-closure-matrix-final-adho-sign-off">6. Wave 4 Cold Re-Audit, Defect Closure Matrix &amp; Final ADHO Sign-Off</a></li>
+<li class="toc-item lvl-3"><a href="#61-complete-closure-verification-20-20-wave-3-findings-resolved-0-regres">6.1 Complete Closure Verification (20 / 20 Wave 3 Findings Resolved, 0 Regressions)</a></li>
+<li class="toc-item lvl-3"><a href="#62-post-repair-official-adho-discrete-rubric-scores-0-3-6-8-10-final-sel">6.2 Post-Repair Official ADHO Discrete Rubric Scores ({0, 3, 6, 8, 10}) &amp; Final select_top_k = 2</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Specialist Audits &amp; Wave Logs · dh2027-abominable-house/reviews/critic-literary.md</div>
+        <h1 class="doc-title">Cold Peer Review — Literary &amp; Oulipian Philology Referee</h1>
+        <p class="doc-subtitle">Independent ADHO rubric evaluation of Calvino stemmatics, Oulipo/A.R.T.A. scholarship, and comparative humanities framing.</p>
+        <div class="doc-byline">
+          <span>6,313 words · ~27 min read · 20 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/reviews/critic-literary.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/reviews/critic-literary.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="wave-3-adversarial-literary-philological-peer-review-critic-literary">Wave 3 Adversarial Literary &amp; Philological Peer Review (<code>critic-literary</code>)</h1>
+<p><strong>Conference Target:</strong> ADHO Digital Humanities 2027 (Galway, Ireland · Theme: <em>Creativity</em>, Digital Art(s) &amp; Literary Studies)<br />
+<strong>Reviewer Persona:</strong> External ADHO Literary &amp; Philological Referee (Calvino / Oulipo / Textual Criticism / Digital Poetics)<br />
+<strong>Review Protocol:</strong> Cold fresh-context audit of the frozen submission portfolio (<code>long-paper.md</code>, <code>paper.md</code>, <code>ai-use.md</code>, <code>proposal.md</code>, <code>poster-demo.md</code>, <code>evidence.md</code>, <code>side-panel-guide.html</code>, <code>sources.md</code>), verified directly against live runtime source (<code>paeleo/abominable-house/live/*</code>), Lab 7 companion artifacts (<code>lab7/by-what-light/*</code>, <code>ESSAY-TRACES/DH2027_Abominable_House.pdf</code>), and primary scholarship (<code>ESSAY-TRACES/AlbaniCalvinoConferenceInglese (1).pdf</code>).</p>
+<hr />
+<h2 id="1-executive-verdict-official-adho-scoring-matrix-select-top-k-2-ranking">1. Executive Verdict, Official ADHO Scoring Matrix &amp; <code>select_top_k = 2</code> Ranking<a class="h-anchor" href="#1-executive-verdict-official-adho-scoring-matrix-select-top-k-2-ranking" aria-label="Link to section">#</a></h2>
+<h3 id="11-official-adho-discrete-rubric-matrix-0-3-6-8-10">1.1 Official ADHO Discrete Rubric Matrix (<code>{0, 3, 6, 8, 10}</code>)<a class="h-anchor" href="#11-official-adho-discrete-rubric-matrix-0-3-6-8-10" aria-label="Link to section">#</a></h3>
+<p>Scores strictly use the official ADHO discrete scale <code>{0, 3, 6, 8, 10}</code> across Criteria <code>1</code> (<code>20%</code>), <code>2a</code> (<code>20%</code>), <code>3a</code> (<code>20%</code>), <code>4</code> (<code>15%</code>), <code>5</code> (<code>15%</code>), and <code>6</code> (<code>10%</code>):</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Manuscript</th>
+<th style="text-align: left;">Track &amp; Word Budget (Clean Body / w/ Tables)</th>
+<th style="text-align: center;"><code>1</code> Relevance &amp; <em>Creativity</em> (20%)</th>
+<th style="text-align: center;"><code>2a</code> Scholarship &amp; Philology (20%)</th>
+<th style="text-align: center;"><code>3a</code> Rigor &amp; Close Reading (20%)</th>
+<th style="text-align: center;"><code>4</code> Humanities Insight (15%)</th>
+<th style="text-align: center;"><code>5</code> Clarity &amp; Style (15%)</th>
+<th style="text-align: center;"><code>6</code> Open Science &amp; AI Use (10%)</th>
+<th style="text-align: center;"><strong>Weighted Total (/ 100)</strong></th>
+<th style="text-align: left;">Portfolio Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Beam 2: <code>paper.md</code></strong> (<em>The Widow&rsquo;s Policy and the Wrestler&rsquo;s Knife</em>)</td>
+<td style="text-align: left;">Short Paper, 1,000–1,250w (<code>1,151w</code> / <code>1,197w</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>20.0</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>16.0</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>16.0</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>15.0</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>12.0</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>8.0</code>)</td>
+<td style="text-align: center;"><strong><code>87.0</code></strong></td>
+<td style="text-align: left;"><strong>SELECT <code>#1</code> (<code>select_top_k = 2</code>)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Beam 3: <code>long-paper.md</code></strong> (<em>Reading Over the Machine&rsquo;s Shoulder</em>)</td>
+<td style="text-align: left;">Long Paper, 2,500–3,000w (<code>2,765w</code> / <code>2,871w</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>20.0</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>16.0</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>16.0</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>12.0</code>)</td>
+<td style="text-align: center;"><strong>6</strong> (<code>9.0</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>8.0</code>)</td>
+<td style="text-align: center;"><strong><code>81.0</code></strong></td>
+<td style="text-align: left;"><strong>SELECT <code>#2</code> (<code>select_top_k = 2</code>)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Beam 1: <code>proposal.md</code></strong> (<em>The Flour Sack and the Sieve</em>)</td>
+<td style="text-align: left;">Short Paper, 1,000–1,250w (<code>1,135w</code> / <code>1,190w</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>16.0</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>16.0</code>)</td>
+<td style="text-align: center;"><strong>6</strong> (<code>12.0</code>)</td>
+<td style="text-align: center;"><strong>6</strong> (<code>9.0</code>)</td>
+<td style="text-align: center;"><strong>6</strong> (<code>9.0</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>8.0</code>)</td>
+<td style="text-align: center;"><strong><code>70.0</code></strong></td>
+<td style="text-align: left;"><strong>DROP (<code>#3</code>)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Companion: <code>poster-demo.md</code></strong> (<em>Playing the Charred Copybook</em>)</td>
+<td style="text-align: left;">Poster / Live Demo, 500–750w (<code>639w</code> / <code>639w</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>20.0</code>)</td>
+<td style="text-align: center;"><strong>6</strong> (<code>12.0</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>16.0</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>12.0</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>12.0</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>8.0</code>)</td>
+<td style="text-align: center;"><strong><code>80.0</code></strong></td>
+<td style="text-align: left;"><strong>REVISE &amp; PAIR</strong> (fix Station 3 <code>side-panel-guide.html</code> blockers first)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12-justification-of-select-top-k-2-ranking-1-papermd-2-long-papermd-drop">1.2 Justification of <code>select_top_k = 2</code> Ranking (<code>1. paper.md</code>, <code>2. long-paper.md</code>; Drop <code>proposal.md</code>)<a class="h-anchor" href="#12-justification-of-select-top-k-2-ranking-1-papermd-2-long-papermd-drop" aria-label="Link to section">#</a></h3>
+<ol>
+<li><strong>Rank <code>#1</code> — <code>paper.md</code> (<code>87.0 / 100</code>):</strong> The sharpest, best-proportioned piece of literary-computational criticism in the portfolio. Every section serves a single genuinely surprising humanities discovery—<em>indirect constraint entanglement</em>: imposing Belindo Kid&rsquo;s ethical/physical character decorum (the wrestler never stabs, is never strangled, and can be bound only at gunpoint) reduces <em>Widow Roessler&rsquo;s</em> life-insurance payout probability by <code>10.17</code> percentage points (<code>61.07% -&gt; 50.90%</code>), even though neither clause set mentions the other. Its controlled Deed <code>IV</code> (<em>Knifing</em>) minimal pair (<code>#3399208098824</code> <code>Ogiva -&gt; Roessler</code> vs. <code>#3397918153736</code> <code>Inigo -&gt; Roessler</code>) turns a single digit change into simultaneous visual close reading (Peter Foldès stiletto vs. ear-blade, halo vs. coins), Barthesian myth-shifting (<code>IDOL -&gt; PREDATOR</code>), Kurosawa ego-lie shattering, and an actuarial contract flip (<code>VOID -&gt; PAYS</code>).</li>
+<li><strong>Rank <code>#2</code> — <code>long-paper.md</code> (<code>81.0 / 100</code>):</strong> Earns its Geertzian title (<em>&ldquo;Reading Over the Machine&rsquo;s Shoulder&rdquo;</em>, Geertz 1973, 452) by staging four non-commuting projections (<span class="md-math">\Pi<sub>1</sub></span>–<span class="md-math">\Pi<sub>4</sub></span>) and demonstrating three productive breakdowns where realist cognitive-interiority models (<code>PLoT</code>, <code>BDI</code>, Generative Agents, Barthesian role-casting) collide with Calvino&rsquo;s <em>exterior contractual trap</em>—most compellingly when shifting <code>PIE</code> toward symbolic Barthesian myth-casting drives Belindo&rsquo;s knifings from <code>7.3%</code> to <code>38.6%</code> and druggings from <code>6.8%</code> to <code>42.7%</code>, violating Calvino&rsquo;s explicit character law. It trails <code>paper.md</code> on Clarity (<code>6/10</code>) because cramming <code>63</code> references (<code>18</code> from <code>BoA_DH2025</code>), two minimal pairs, closed-form sieve math, three cognitive breakdowns, raw DOM/JS identifiers (<code>#panel</code>, <code>st.know</code>, <code>signature()</code>), and an undefined <code>PIE</code> acronym into <code>2,871</code> words crowds out any direct quotation of Calvino&rsquo;s or Braffort&rsquo;s prose.</li>
+<li><strong>Rank <code>#3</code> (Cut) — <code>proposal.md</code> (<code>70.0 / 100</code>):</strong> Despite being the <em>only</em> manuscript that properly credits <code>Costagliola d'Abele 2014, 201, cited in Albani ca. 2024, 49, 52 n. 16</code> (<code>proposal.md:10</code>), <code>proposal.md</code> splits into two poorly sutured halves. Sections 2–3 (<code>proposal.md:14–38</code>) audit a rope-binding violation (<code>#1541585241617 -&gt; #1541585260625</code> at Deed <code>IX</code>) caused by <code>PAE-04</code>&lsquo;s own soft-multiplier design in <code>story.js</code> (<code>0.04x</code> penalty rather than a hard mask), across which both Calvino&rsquo;s five <code>FILM</code> rules (<code>PASS -&gt; PASS</code>) and Widow Roessler&rsquo;s life policy (<code>PAYS -&gt; PAYS</code>) remain <strong>completely invariant</strong> (<code>proposal.md:22–25</code>). Section 4 (<code>proposal.md:40–44</code>) then bolts on the <code>78.02B</code> policy gap and <code>10.17</code> pp Widow drop without linking them to Deed <code>IX</code>, while internal QA register (<code>"tested across 17 independent critic rounds"</code>, <code>"HTTP 200"</code>, <code>check-pae04.cjs</code> at <code>proposal.md:12, 16, 18</code>) makes it read like a verification changelog rather than literary scholarship.</li>
+<li><strong>Critical ADHO Program-Committee Self-Overlap Warning:</strong> While <code>paper.md</code> (<code>#1</code>) and <code>long-paper.md</code> (<code>#2</code>) are unequivocally the top <code>k = 2</code> candidates for authorial selection, <strong><code>paper.md</code> is a strict empirical subset of <code>long-paper.md</code></strong> (sharing the exact Deed <code>IV</code> <code>#3399208098824 -&gt; #3397918153736</code> minimal pair, the <code>78,022,300,224</code> false-void theorem, and the <code>61.07% -&gt; 50.90%</code> Widow policy drop). Submitting <em>both</em> <code>paper.md</code> and <code>long-paper.md</code> simultaneously to DH2027—especially alongside the already-drafted Lab 7 DH2027 Short Paper on <em>By What Light</em> (<em>&ldquo;Who Can Act Next? Executable Witness Rules in Calvino&rsquo;s Abominable House&rdquo;</em>)—creates an acute <strong>duplicate-submission / salami-slicing hazard</strong>. Recommended submission pairing: submit <strong>one</strong> <code>PAE-04</code> paper (<code>paper.md</code> for maximum punch, or <code>long-paper.md</code> after prose decompression) paired with a cleaned <strong><code>poster-demo.md</code></strong>.</li>
+</ol>
+<hr />
+<h2 id="2-adversarial-audit-i-philology-oulipo-history-the-4-witness-1212-print">2. Adversarial Audit I: Philology, Oulipo History &amp; the 4-Witness <span class="md-math">12<sup>12</sup></span> Print Stemma<a class="h-anchor" href="#2-adversarial-audit-i-philology-oulipo-history-the-4-witness-1212-print" aria-label="Link to section">#</a></h2>
+<h3 id="21-primary-story-dates-editions-the-4-witness-1212-stemma-verified-1-nua">2.1 Primary Story Dates, Editions &amp; the 4-Witness <span class="md-math">12<sup>12</sup></span> Stemma (VERIFIED + 1 Nuance Fix)<a class="h-anchor" href="#21-primary-story-dates-editions-the-4-witness-1212-stemma-verified-1-nua" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Publication &amp; Archival Dates (<code>long-paper.md:12</code>, <code>paper.md:10</code>, <code>proposal.md:10</code>):</strong> Verified accurate. Calvino presented <em>Les mystères de la maison abominable</em> at the 8 November 1972 Oulipo meeting, was unanimously elected on 14 February 1973, and published <em>&ldquo;L&rsquo;incendio della casa abominevole&rdquo;</em> in the inaugural issue of <em>Playboy Italia</em> (February 1973; US <em>Playboy</em> March 1973). Tim Parks&rsquo;s English translation in <em>Numbers in the Dark</em> (London: Jonathan Cape, 1995, pp. 156–69; New York: Pantheon Books, 1995, pp. 176–89) is accurately paginated across all four manuscripts.</li>
+<li><strong>The 4-Witness <span class="md-math">12<sup>12</sup></span> Print Stemma (<code>long-paper.md:14</code>, <code>side-panel-guide.html:672–695</code>):</strong> Mathematically and stemmatically sound, and a genuine philological contribution:
+  1. Exact value: <span class="md-math">12<sup>12</sup> = \mathbf{8{,}916{,}100{,}448{,}256}</span>.
+  2. Witness 1 (<code>8,874,296,672,256</code> — Calvino 1973 Italian / <em>Romanzi e racconti</em> / Cape &amp; Pantheon 1995, p. 157 [177] / <em>Atlas</em> 1981, p. 323): hand-multiplication slip short by <code>41,803,776,000</code>.
+  3. Witness 2 (<code>8,874,296,662,256</code> — Motte trans. 1986 / Calvino 2003, p. 184): single-digit typesetter&rsquo;s corruption (<code>7 -&gt; 6</code> in the ten-thousands place, losing <code>10,000</code> more).
+  4. Witness 3 (<code>874,296,672,256</code> — English secondary web reception / Wikipedia): loss of leading <code>8,</code> (<code>10x</code> truncation).</li>
+<li><strong>Minor stemmatic caution (<code>long-paper.md:14</code>, <code>proposal.md:16</code>):</strong> Calling <code>8,874,296,672,256</code> <code>"a manual carry slip"</code> states a plausible paleographical conjecture as certainty (<code>41,803,776,000 = 2^9 × 3^5 × 5^3 × 2689</code>, i.e., <span class="md-math">12<sup>12</sup> - 8{,}874{,}296{,}672{,}256</span> arises midway through multi-row decimal partial products of <span class="md-math">144<sup>6</sup></span> or <span class="md-math">12<sup>6</sup>  ×  12<sup>6</sup> = 2{,}985{,}984<sup>2</sup></span>). Phrase as <em>&ldquo;an arithmetic partial-product slip&rdquo;</em> unless citing an autograph worksheet in Barenghi (1994).</li>
+</ul>
+<h3 id="22-tim-parkss-non-alphabetical-english-sequence-blocker-in-side-panel-gu">2.2 Tim Parks&rsquo;s &ldquo;Non-Alphabetical&rdquo; English Sequence (<code>BLOCKER</code> in <code>side-panel-guide.html:803</code>; <code>MAJOR</code> in <code>long-paper.md:14</code>, <code>paper.md:16</code>, <code>proposal.md:16</code>)<a class="h-anchor" href="#22-tim-parkss-non-alphabetical-english-sequence-blocker-in-side-panel-gu" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>What the portfolio claims:</strong> <code>side-panel-guide.html:803</code> asserts that <em>&ldquo;Tim Parks&rsquo;s English translation freezes the 12 deeds in a deliberate non-alphabetical causal sequence—placing VI (Threatening with a Gun) and VII (Tying and Gagging) immediately ahead of VIII (Rape), and IV (Knifing) ahead of XII (Strangling)—so that restraint, weakening, and fatal escalation become state-dependent across columns.&rdquo;</em> Variants appear in <code>long-paper.md:14</code>, <code>paper.md:16</code>, <code>proposal.md:16</code>, and <code>evidence.md:88</code>.</li>
+<li><strong>Philological reality:</strong> This claim fails against Calvino&rsquo;s 1973 Italian text on <strong>two counts</strong>:
+  1. <strong><code>IV</code> (<em>Knifing</em>) before <code>XII</code> (<em>Strangling</em>) IS strictly alphabetical</strong> in both English (<code>K</code> before <code>S</code>) and Calvino&rsquo;s original Italian (<em>1. Accoltellare</em> before <em>11. Strozzare</em>: <em>Accoltellare, Diffamare, Drogare, Indurre al suicidio, Legare e imbavagliare, Minacciare con pistola, Prostituire, Ricattare, Sedurre, Spiare, Strozzare, Violentare</em>). Citing <code>IV</code> before <code>XII</code> as evidence of a <em>&ldquo;non-alphabetical&rdquo;</em> order is factually wrong.
+  2. <strong>Parks did NOT design a &ldquo;deliberate non-alphabetical causal sequence&rdquo;:</strong> Calvino&rsquo;s premise explicitly requires the copybook index to be <em>alphabetical</em> precisely so it conceals chronological sequence (<code>Calvino 1995, 156</code>: <em>&ldquo;listed in alphabetical order, like the index to the chapters&rdquo;</em>). Parks re-sorted Calvino&rsquo;s Italian alphabetical list into English alphabetical order (<code>Blackmail, Drugging, Incitement to suicide, Knifing, Prostitution, [Threatening with a gun, Tying and gagging], Rape, Seduction, Slander, Snooping, Strangling</code>), committing an <strong>accidental alphabetization slip</strong> on items 6–7 (<code>T</code> left where Italian <code>L/M</code>—<em>Legare</em>, <em>Minacciare</em>—sat ahead of <code>R/S</code> before Parks finished re-sorting)! Ironically, <code>live/film.html:462</code> and <code>live/guide.html:601</code> still call <code>I–XII</code> <code>"Alphabetical copybook order"</code> without noticing the <code>T</code>-before-<code>R</code> inversion.</li>
+<li><strong>Required fix:</strong> Frame <em>PAE-04</em>&lsquo;s <code>I–XII</code> column order honestly: Parks&rsquo;s 1995 English rendering attempts to re-alphabetize Calvino&rsquo;s Italian index but accidentally leaves <code>VI</code> (<em>Threatening</em>) and <code>VII</code> (<em>Tying</em>) ahead of <code>VIII</code> (<em>Rape</em>); <em>PAE-04</em> adopts Parks&rsquo;s printed order as an <strong>authored canonical address convention</strong>, which serendipitously enables restraint (<code>VI–VII</code>) prior to <code>VIII</code> while keeping <code>IV</code> (<em>Knifing</em>) alphabetically ahead of <code>XII</code> (<em>Strangling</em>). Delete <em>&ldquo;deliberate non-alphabetical causal sequence&rdquo;</em> from <code>side-panel-guide.html:803</code> and remove <code>"and IV before XII"</code> as an example of non-alphabetical ordering in <code>long-paper.md:14</code>, <code>paper.md:16</code>, <code>proposal.md:16</code>, and <code>evidence.md:88</code>.</li>
+</ul>
+<h3 id="23-paolo-albani-ca-2024-fabrication-unmarked-secondary-citations-blocker">2.3 Paolo Albani (ca. 2024) Fabrication &amp; Unmarked Secondary Citations (<code>BLOCKER</code> in <code>side-panel-guide.html:1032</code>, <code>poster-demo.md:6</code>; <code>MAJOR</code> in <code>long-paper.md:12</code>, <code>paper.md:10</code>)<a class="h-anchor" href="#23-paolo-albani-ca-2024-fabrication-unmarked-secondary-citations-blocker" aria-label="Link to section">#</a></h3>
+<ul>
+<li>Direct inspection of <code>ESSAY-TRACES/AlbaniCalvinoConferenceInglese (1).pdf</code> (pp. 49–56) confirms that Albani mentions <em>&ldquo;The Fire of the Abominable House&rdquo;</em> <strong>only</strong> in a single list bullet on p. 50 and one 6-line paragraph with footnote 16 on p. 52 (citing Costagliola d&rsquo;Abele 2014, p. 201 on Calvino&rsquo;s 8 Nov 1972 Oulipo pitch and 14 Feb 1973 election). Albani <strong>never mentions</strong> <code>Skiller</code>, <code>Waldemar</code>, insurance policies, actuarial pricing, <code>Paul Braffort</code>, or the <code>1977 Centre Pompidou</code> programme.
+  1. <strong><code>side-panel-guide.html:1032</code> (<code>BLOCKER</code>):</strong> Cites <code>(Paolo Albani ca. 2024 on Skiller’s actuarial obsession)</code> — <strong>100% fabricated claim attribution</strong>. Replace with <code>(Calvino 1995, 158–62; Duncan 2012, 101–3)</code>.
+  2. <strong><code>poster-demo.md:6</code> (<code>BLOCKER</code>):</strong> Writes <code>(programmed with Paul Braffort at Centre Pompidou in 1977, Calvino 2003, 183–87; Braffort 1997, 128–39; Albani ca. 2024, 49–56)</code> — falsely attributing the 1977 Braffort/Pompidou programming to Albani. Move or delete <code>Albani ca. 2024</code> here (or tie <code>Albani ca. 2024, 49, 52</code> strictly to the 1972 Oulipo pitch).
+  3. <strong><code>long-paper.md:12</code> &amp; <code>paper.md:10</code> (<code>MAJOR</code> — Secondary-Source Transparency):</strong> <code>long-paper.md:12</code> cites <code>(Costagliola d'Abele 2014, 88, 201; Albani ca. 2024, 49–56; Bénabou 1990, 41–44)</code> and later <code>(Barenghi 1994, 1242; Roubaud 2023, 171–76)</code> as if all four non-English print volumes were inspected firsthand, when every exact page locus (<code>Costagliola d'Abele 2014, 88, 201</code>, <code>Bénabou 1990, 41–44</code>, <code>Barenghi 1994, 1242</code>, <code>Roubaud 2023, 171–76</code>) comes verbatim from Albani&rsquo;s footnotes (pp. 49–55 nn. 1, 7, 16, 17, 29)! Follow <code>proposal.md:10</code>&lsquo;s scholarly honesty (<code>cited in Albani ca. 2024, 49, 52 n. 16</code>) or verify primary volumes directly, and narrow <code>Albani ca. 2024, 49–56</code> to the actual relevant pages (<code>49–50, 52</code>).</li>
+</ul>
+<h3 id="24-braffort-bénabou-atlas-1981-31931-coinage-of-anticombinatorics-minor">2.4 Braffort / Bénabou / <em>Atlas</em> (1981: 319–31) &amp; Coinage of <em>Anticombinatorics</em> (<code>MINOR</code> in <code>long-paper.md:12</code>, <code>paper.md:10</code>)<a class="h-anchor" href="#24-braffort-bénabou-atlas-1981-31931-coinage-of-anticombinatorics-minor" aria-label="Link to section">#</a></h3>
+<ul>
+<li><code>long-paper.md:12</code> states <code>"Braffort (1997, 128–39) coined anticombinatorics"</code> (similarly <code>paper.md:10</code>). While Braffort proposed the term <em>anticombinatoire</em> during his 1975–1977 collaboration with Calvino (recounted retrospectively in Braffort 1997, 128–39), the term entered print sixteen years earlier as the title of Calvino&rsquo;s <strong>1981</strong> <em>Atlas de littérature potentielle</em> essay <em>&ldquo;Prose et anticombinatoire&rdquo;</em> (Oulipo 1981, 319–31; presented at A.R.T.A., Centre Pompidou, June 1977). Write: <em>&ldquo;Braffort coined </em><em>anticombinatorics</em><em> (</em>anticombinatoire<em>, Oulipo 1981, 319–31; recounted in Braffort 1997, 128–39)&rdquo;</em>.</li>
+<li>Note on character naming: Braffort (1997) Frenchifies the wrestler&rsquo;s name in working dossiers as <em>Belinda Kid</em>, whereas Calvino&rsquo;s 1973 Italian (<em>Belindo Kid</em>) and Parks&rsquo;s 1995 English (<em>Belindo Kid</em>, former Uzbek catch-wrestler, <code>he/him</code>) establish the canonical masculine form used consistently across all four manuscripts.</li>
+</ul>
+<h3 id="25-lem-pierazzo-barthes-geertz-obeyesekeresahlins-pie-stress-test">2.5 Lem, Pierazzo, Barthes, Geertz &amp; Obeyesekere/Sahlins (<code>PIE</code>) Stress-Test<a class="h-anchor" href="#25-lem-pierazzo-barthes-geertz-obeyesekeresahlins-pie-stress-test" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Stanisław Lem (<code>long-paper.md:51, 155</code>; <code>side-panel-guide.html:878</code>):</strong></li>
+<li><code>long-paper.md:155</code> cites <code>Lem, Stanisław. 1984 [1973]. "Todorov's Fantastic Theory of Literature." Translated by Robert Abernathy. In *Microworlds*, edited by Franz Rottensteiner, 209–32. Harcourt Brace Jovanovich.</code> (Polish original <em>&ldquo;Fantastyczna teoria literatury Todorova&rdquo;</em>, <em>Teksty</em> 5 [1973]: 25–44; first English publication <em>Science Fiction Studies</em> 1, no. 4 [1974]: 227–37). At <code>long-paper.md:51</code>, citing Lem (1984, 209–32) against one-axis structuralist/Markovian narrative reductions is intellectually apt.</li>
+<li><strong>However, <code>side-panel-guide.html:878</code> (<code>MAJOR</code>)</strong> mischaracterizes <code>Stanislaw Lem’s 1973 [trans. 1984]: 209–232</code> [also missing the Polish <code>ł</code> in <code>Stanisław</code>] as a <code>"critique of combinatorial filtering"</code>—conflating <em>&ldquo;Todorov&rsquo;s Fantastic Theory of Literature&rdquo;</em> (a critique of Todorov&rsquo;s structuralist genre taxonomy) with Lem&rsquo;s contemporaneous <code>"Introduction to A History of Bitic Literature"</code> (<em>Wielkość urojona</em>, 1973; <em>Imaginary Magnitude</em>, trans. Marc E. Heine, 1984), which actually addresses computer-generated/combinatorial literature! Fix <code>side-panel-guide.html:878</code> to read <em>&ldquo;critique of one-axis Markovian narrative taxonomies&rdquo;</em> and restore <code>Stanisław</code>.</li>
+<li><strong>Elena Pierazzo (<code>long-paper.md:6, 175</code>; <code>paper.md:6, 90</code>; <code>proposal.md:12, 80</code>; <code>poster-demo.md:6, 57</code>):</strong> Sole authorship, title (<em>&ldquo;What do you do with 8 thousand billion variants? Toward structural and quantitative philology&rdquo;</em>), pages (<code>1014–15</code>), Zenodo DOI (<code>10.5281/zenodo.19494802</code>), and combinatorial math (<span class="md-math">8{,}255{,}648{,}563{,}200 = 2<sup>24</sup>  ×  3<sup>9</sup>  ×  5<sup>2</sup></span>) are <strong>100% accurate</strong>—and the contrast between philological variant clustering toward reference witnesses vs. detective/actuarial non-reducibility is the strongest DH2025 hook across all four beams (just harmonize title-case vs. sentence-case in <code>proposal.md:80</code>).</li>
+<li><strong>Roland Barthes (<code>long-paper.md:16, 51, 75</code>; <code>paper.md:12, 50</code>; <code>side-panel-guide.html:926, 931</code>):</strong> Cites <em>&ldquo;The World of Wrestling&rdquo;</em> in <em>Mythologies</em> (trans. Annette Lavers, Hill and Wang, 1972 [1957], pp. 15–25). This fits Belindo Kid and <code>ledger.js:30</code>&lsquo;s eight external moral masks (<code>PREDATOR, VICTIM, SCHEMER, IDOL, PARASITE, PENITENT, AVENGER, CORPSE</code>) remarkably well. (<em>Optional enrichment for <code>long-paper.md</code>:</em> Barthes&rsquo;s <em>S/Z</em> [1974 (1970)] is never cited, though distinguishing <em>proairetic</em> deed sequence <code>I–XII</code> from <em>hermeneutic</em> trace/policy reconstruction would further sharpen Section 3.)</li>
+<li><strong>Clifford Geertz (<code>long-paper.md:1, 18, 133</code>):</strong> <code>"ensemble of texts"</code> from <em>&ldquo;Deep Play: Notes on the Balinese Cockfight&rdquo;</em> (<em>The Interpretation of Cultures</em>, Basic Books, 1973, p. 452: <em>&ldquo;an ensemble of texts, themselves ensembles, which the anthropologist strains to read over the shoulders of those to whom they properly belong&rdquo;</em>) is <strong>exact</strong> to the page and earns <code>long-paper.md</code>&lsquo;s title.</li>
+<li><strong>Obeyesekere / Sahlins / <code>PIE</code> Acronym Tangle (<code>BLOCKER</code> in <code>ai-use.md:49</code> &amp; <code>sources.md:128</code>; <code>MAJOR</code> in <code>long-paper.md:34, 57</code>, <code>proposal.md:18, 31</code>, <code>poster-demo.md:12, 14</code>, <code>side-panel-guide.html:739, 744</code>):</strong></li>
+<li>In <code>live/agents.js:6, 19, 25</code>, <code>PIE</code> is explicitly defined as <strong><code>P = practical vs symbolic reasons</code> (Gananath Obeyesekere vs. Marshall Sahlins / Roland Barthes), <code>I = individual vs collective belief</code>, <code>E = entropy</code></strong>, attributed to <strong><code>Hartsoe, Growing Entanglements</code></strong>.</li>
+<li>Yet <strong><code>ai-use.md:49</code> and <code>sources.md:128</code> (<code>BLOCKER</code>) falsely attribute <code>PIE</code> to <code>Chandra et al. (2024)</code> inside <code>live/story.js</code>!</strong> (<code>sources.md:128</code> even invents the phrase <em>&ldquo;Psychological Effect Engine (<code>PIE</code>)&rdquo;</em> for Chandra et al. 2024, which never appears in Chandra et al. 2024, while <code>story.js</code> does not implement <code>PIE</code> at all—<code>agents.js</code> does!)</li>
+<li>Meanwhile, <strong><code>long-paper.md:34, 57</code>, <code>proposal.md:18, 31</code>, and <code>poster-demo.md:12, 14</code> (<code>MAJOR</code>)</strong> deploy the raw acronym <code>PIE</code> repeatedly <strong>without ever expanding <code>P</code>, <code>I</code>, or <code>E</code></strong> and <strong>without citing Obeyesekere (1992), Sahlins (1985/1995), or Hartsoe (<em>Growing Entanglements</em>)</strong>, while <code>side-panel-guide.html:739, 744</code> names <code>Growing Entanglements</code>, <code>Obeyesekere</code>, and <code>Sahlins</code> with zero bibliographic entries!</li>
+</ul>
+<hr />
+<h2 id="3-adversarial-audit-ii-close-reading-vs-combinatorial-formalism-the-by-w">3. Adversarial Audit II: Close Reading vs. Combinatorial Formalism &amp; the <em>By What Light</em> Firewall<a class="h-anchor" href="#3-adversarial-audit-ii-close-reading-vs-combinatorial-formalism-the-by-w" aria-label="Link to section">#</a></h2>
+<h3 id="31-minimal-pair-close-reading-audit-across-beams">3.1 Minimal-Pair Close Reading Audit Across Beams<a class="h-anchor" href="#31-minimal-pair-close-reading-audit-across-beams" aria-label="Link to section">#</a></h3>
+<ol>
+<li><strong>Deed <code>IV</code> (<em>Knifing</em>) Minimal Pair (<code>#3399208098824</code> <code>Ogiva -&gt; Roessler</code> vs. <code>#3397918153736</code> <code>Inigo -&gt; Roessler</code> in <code>paper.md:18–34</code> &amp; <code>long-paper.md:37–41</code>):</strong>
+   - <strong>Verdict: Genuinely earns its literary and visual claim.</strong> Both <code>LEDGER_OK</code> films contain zero physical contradictions, yet swapping one digit (<code>d_3: 10 -&gt; 6</code>) transforms: (a) <strong>visual screen form</strong> (golden-haloed <code>Ogiva</code> extruding a horizontal Peter Foldès stiletto vs. unhaloed <code>Inigo</code> with three debt coins arching his limp sack-ear into a curved blade), (b) <strong>epistemic room state</strong> (<code>Ogiva</code> discovering <code>Inigo</code>&lsquo;s Deed <code>II</code> drugged <code>cup</code> in the lit kitchen with <code>Inigo</code> watching as third-party witness in <code>A</code>, vs. zero bystanders and zero foreign trace discovery in <code>B</code> because <code>Inigo</code> is now the perpetrator), (c) <strong>tragic character arc</strong> (Kurosawa&rsquo;s egoistic protective lies: <code>Ogiva</code>&lsquo;s <em>&ldquo;Being looked at is being safe&rdquo;</em> shattered at <code>XI</code> vs. <code>Inigo</code>&lsquo;s aristocratic detachment <em>&ldquo;Nothing I do counts&rdquo;</em> shattered at <code>IV</code>), and (d) <strong>contractual truth</strong> (<code>Widow: life</code> flipping <code>VOID -&gt; PAYS</code> because <code>Ogiva</code> was <code>Roessler</code>&lsquo;s Deed <code>I</code> blackmail victim whereas <code>Inigo</code> was not).
+   - <strong>Caption defect in <code>long-paper.md:39</code> (<code>MAJOR</code>):</strong> Figure 1&rsquo;s caption reads: <em>&ldquo;Right (<code>B</code>, <code>#3397918153736</code>, <code>Inigo → Roessler</code>): <code>Inigo</code> (with three gold <code>coins</code>, no halo) arches his ear into a curved blade (<code>Widow: life</code> = <code>PAYS</code>); room witness <code>Inigo</code> and Deed <code>II</code>&lsquo;s <code>cup</code> reside strictly in the chapter card and <code>#panel</code>.&rdquo;</em> Syntactically attaching <code>; room witness Inigo and Deed II's cup...</code> to the <code>Right (B)</code> sentence implies <code>Inigo</code> witnesses himself in <code>B</code>! Verified in <code>ledger.js</code>: <code>A</code> (<code>#3399208098824</code>) has <code>inhabitants: ["I"], found: [{who:"O", k:1, mat:"cup"}]</code>, whereas <code>B</code> (<code>#3397918153736</code>) has <code>inhabitants: [], found: []</code>. Split that clause into a standalone sentence explicitly scoped to <code>Left (A)</code>.</li>
+<li><strong>Deed <code>IX</code> (<em>Seduction</em>) Minimal Pair (<code>#1541585241617</code> <code>Roessler -&gt; Belindo</code> vs. <code>#1541585260625</code> <code>Ogiva -&gt; Inigo</code> in <code>long-paper.md:34</code> &amp; <code>proposal.md:18–38</code>):</strong>
+   - <strong>Verdict: Works inside <code>long-paper.md</code> as a foil to soft cognitive scoring, but fails as the centerpiece of <code>proposal.md</code>.</strong> In <code>long-paper.md:34, 57</code>, <code>#1541585241617</code> demonstrates a sharp theoretical point: why continuous soft-penalty narrative scorers (<code>story.js</code>, <span class="md-math">Support(\Pi<sub>3</sub>) = \Omega</span>) trap greedy MCTS rollouts in physically illegal states (<code>Roessler</code> seducing <code>Belindo</code> while still bound by <code>Ogiva</code>&lsquo;s Deed <code>VII</code> rope). In <code>proposal.md</code>, however, because <strong>neither</strong> <code>FILM</code> legality (<code>PASS -&gt; PASS</code>) <strong>nor</strong> any insurance policy (<code>Widow: life</code> = <code>PAYS -&gt; PAYS</code>) changes between <code>#1541585241617</code> and <code>#1541585260625</code>, spending two-thirds of a Short Paper on repairing <code>PAE-04</code>&lsquo;s own <code>tiedUntil</code> soft-multiplier artifact leaves the literary argument under-motivated until Section 4 changes the subject.</li>
+</ol>
+<h3 id="32-companion-lab-7-by-what-light-firewall-falsification-audit-blocker-in">3.2 Companion Lab 7 <em>By What Light</em> Firewall &amp; Falsification Audit (<code>BLOCKER</code> in <code>side-panel-guide.html:661</code>; <code>MAJOR</code> across all 4 manuscripts)<a class="h-anchor" href="#32-companion-lab-7-by-what-light-firewall-falsification-audit-blocker-in" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>Factual Falsification in <code>side-panel-guide.html:661</code> (<code>BLOCKER</code>):</strong></li>
+<li><code>side-panel-guide.html:661</code> states: <em>&ldquo;Whereas Watson Hartsoe’s earlier fixed-crime browser piece By What Light scrubs four parallel Rashomon testimonies over one invariant event, PAE-04 couples every base-12 digit to downstream room occupancy, trace discovery&hellip;&rdquo;</em></li>
+<li><strong>Direct audit of <code>lab7/by-what-light/index.html:43–59</code> and <code>ESSAY-TRACES/DH2027_Abominable_House.pdf</code> (<em>&ldquo;Who Can Act Next? Executable Witness Rules in Calvino&rsquo;s Abominable House&rdquo;</em>):</strong> <em>By What Light</em> (<code>Lab 7 · Film 29/32</code>) is <strong>NOT</strong> a fixed-crime piece scrubbing four parallel <em>Rashomon</em> testimonies over one invariant event! It is a combinatorial 12-deed Calvino <em>Abominable House</em> flour-sack animation and <code>BigInt</code> DP engine (<code>5.46 × 10^36</code> raw histories; <code>3,790,040,669,283,834,371,506,176</code> legal framed histories) coupling Knowles &amp; Tenney&rsquo;s four <em>House of Dust</em> axes (material, room, light, witnesses) to sequential culprit eligibility! Rewrite <code>side-panel-guide.html:661</code> immediately to state the true architectural distinction: <em>By What Light</em> varies Knowles &amp; Tenney&rsquo;s four room/lighting axes per deed (<span class="md-math">60{,}480<sup>12</sup></span> tuples) without insurance contracts or cognitive <code>BDI</code>/<code>PLoT</code> minds, whereas <em>PAE-04</em> fixes deterministic house schedules over <span class="md-math">12<sup>12</sup></span> actor-victim castings and couples them to closed-form actuarial policy pricing and cognitive watcher breakdowns.</li>
+<li><strong>1-Clause Firewall &amp; Missing Citation Audit (<code>long-paper.md:8, 34</code>, <code>paper.md:6</code>, <code>proposal.md:6</code>, <code>poster-demo.md:6</code> — <code>MAJOR</code>):</strong>
+  1. All four manuscripts include the 1-clause boundary (<code>distinct from our separate companion room-lighting study *By What Light*</code> / <code>companion room-lighting work *By What Light*</code>), <strong>but NONE of the four manuscripts includes <em>By What Light</em> (or its DH2027 companion paper) in <code>## References</code>!</strong> Under ADHO open review, naming a concurrent submission on the <em>same Calvino short story</em> with the <em>same flour-sack cast</em>, <em>same Knowles &amp; Tenney House of Dust slots</em>, and <em>same Oulipo bibliography</em> without a verifiable citation prevents reviewers from auditing non-overlap. Add a formal <code>Hartsoe 2026c</code> entry in <code>## References</code> in every manuscript that names <em>By What Light</em>.
+  2. <strong>Firewall encroachment in <code>long-paper.md:34</code> (<code>MAJOR</code>):</strong> <code>long-paper.md:34</code> explicitly runs a room-darkening witness-blinding test (<code>"whereas darkening the bedroom in code (lightAt('bedroom', 8) = 0) blinds Belindo without erasing the physical flower trace"</code>). That exact counterfactual—toggling room light to blind a bystander in Calvino&rsquo;s <em>Abominable House</em> under Knowles &amp; Tenney&rsquo;s <em>House of Dust</em> grammar—is the <strong>central thesis and Table 1 experiment</strong> of the companion <em>By What Light</em> DH2027 Short Paper (<code>ESSAY-TRACES/DH2027_Abominable_House.pdf</code>, p. 2)! Cut the <code>lightAt('bedroom', 8) = 0</code> clause from <code>long-paper.md:34</code> to keep the firewall airtight.</li>
+</ul>
+<hr />
+<h2 id="4-adversarial-audit-iii-bibliography-quotes-code-to-prose-truth-pronouns">4. Adversarial Audit III: Bibliography, Quotes, Code-to-Prose Truth &amp; Pronouns<a class="h-anchor" href="#4-adversarial-audit-iii-bibliography-quotes-code-to-prose-truth-pronouns" aria-label="Link to section">#</a></h2>
+<ol>
+<li><strong><code>Kurosawa 1982 [1950]</code> Chimeric Citation (<code>MAJOR</code> in <code>long-paper.md:41, 51, 153</code> &amp; <code>paper.md:29, 82</code>):</strong>
+   - Both manuscripts cite: <code>Kurosawa, Akira. 1982 [1950]. *Rashomon: Akira Kurosawa, Director*. Edited by Donald Richie. Rutgers University Press.</code>
+   - <strong>Fact check:</strong> Donald Richie&rsquo;s Rutgers Films in Print volume <em>Rashomon: Akira Kurosawa, Director</em> was published in <strong>1987</strong> (not 1982, and <code>[1950]</code> is the film&rsquo;s release date, not the anthology&rsquo;s!). As <code>live/film.html:641</code> and <code>live/guide.html:539–541</code> themselves record, the 1982 source of Kurosawa&rsquo;s quote on egoistic protective lies is Kurosawa&rsquo;s memoir <strong><em>Something Like an Autobiography</em></strong>, translated by Audie E. Bock (New York: Alfred A. Knopf, <strong>1982</strong>, p. 183; excerpted in Richie, ed., <em>Rashomon: Akira Kurosawa, Director</em>, Rutgers University Press, <strong>1987</strong>, pp. 113–17). Fix the reference in <code>long-paper.md:153</code> and <code>paper.md:82</code> to cite <em>Something Like an Autobiography</em> (1982, trans. Bock, Knopf, 183) or Richie&rsquo;s <strong>1987</strong> anthology accurately.</li>
+<li><strong>Inconsistent <code>Hartsoe 2026a</code> / <code>2026b</code> Mapping Across Portfolio (<code>MAJOR</code> in <code>proposal.md:16–20, 36, 70–72</code> &amp; <code>evidence.md:17–18</code>):</strong>
+   - In <code>long-paper.md:139–141</code>, <code>paper.md:74–76</code>, and <code>poster-demo.md:47–49</code>: <code>2026a</code> = <code>burning-house</code> (GitHub verification archive) and <code>2026b</code> = <code>bolas</code> (live artwork).
+   - In <code>proposal.md:70–72</code> and <code>evidence.md:17–18</code>: <strong>the labels are inverted</strong> (<code>2026a</code> = <code>bolas</code> live artwork; <code>2026b</code> = <code>burning-house</code> verification archive)! Standardize <code>2026a</code> and <code>2026b</code> across every file in <code>dh2027-abominable-house/</code>.</li>
+<li><strong>Runtime Formula &amp; UI Mismatches in <code>side-panel-guide.html</code> (<code>BLOCKER</code> at <code>832, 838, 844, 878</code>; <code>MINOR</code> at <code>625, 755</code> and <code>long-paper.md:18</code>):</strong>
+   - <strong>Modal believability thresholds (<code>side-panel-guide.html:878</code> vs. <code>live/story.js:51</code> — <code>BLOCKER</code>):</strong> <code>side-panel-guide.html:878</code> claims the five <code>STORY.score</code> tiers are <code>PREPOSTEROUS 0..0.05</code>, <code>POSSIBLE 0.05..0.35</code>, <code>PLAUSIBLE 0.35..0.65</code>, <code>PROBABLE 0.65..0.95</code>, <code>CERTAIN 0.95..1.00</code>. In <code>live/story.js:51</code>, the actual thresholds are <strong><code>0.05, 0.30, 0.70, 0.95</code></strong> (<code>p&lt;=.05</code>, <code>p&lt;=.30</code>, <code>p&lt;=.70</code>, <code>p&lt;=.95</code>)! Six lines later (<code>side-panel-guide.html:892</code>), the guide itself notes whole-film believability dropping from <code>0.3131 PLAUSIBLE</code> to <code>0.2994 POSSIBLE</code>—which crosses <strong><code>0.30</code></strong>, refuting its own <code>0.35</code> formula on the same slide!
+   - <strong>Three wrong <code>CROSSED.audience</code> formulas (<code>side-panel-guide.html:832, 838, 844</code> vs. <code>live/crossed.js:32–35</code> — <code>BLOCKER</code>):</strong><ul>
+<li><code>surprise</code> (<code>L832</code>): Guide writes <code>−ln P_watcher(d_k | d_0..k−1)</code>; <code>crossed.js:32</code> actually computes <strong>base-12 normalized surprisal capped at <code>1.5</code></strong>: <code>min(1.5, -log2(P) / log2(12))</code> (for <code>P = 0.27</code>, <code>-ln(0.27) = 1.309</code>, whereas <code>-log2(0.27)/log2(12) = 0.527</code>, matching the guide&rsquo;s own <code>0.52</code> readout!).</li>
+<li><code>twist</code> (<code>L838</code>): Guide writes <code>"Jensen–Shannon shift in inferred hidden-plan posterior"</code>; <code>crossed.js:33</code> actually sums <strong>asymmetric Kullback–Leibler divergence</strong> <code>KL(np[s] || post[s])</code> in bits across the four sacks (<code>lg2(q[j]/p0)</code>), not symmetric bounded Jensen–Shannon divergence!</li>
+<li><code>suspense</code> (<code>L844</code>): Guide writes <code>"Forward survival hazard P(future fatal deed kills)"</code>; <code>crossed.js:35</code> actually sets <code>suspense: Hb(pd)</code>—the <strong>binary Shannon entropy</strong> <code>-pd*log2(pd) - (1-pd)*log2(1-pd)</code> of survival hazard <code>pd</code> (so <code>pd = 0.97</code> yields <code>suspense = 0.194</code>, not <code>0.97</code>!).</li>
+<li><strong>Sidebar width &amp; default entropy slider (<code>side-panel-guide.html:625, 755</code>, <code>long-paper.md:18</code> — <code>MINOR</code>):</strong> Both <code>long-paper.md:18</code> and <code>side-panel-guide.html:625</code> describe <code>film.html</code>&lsquo;s <code>#panel</code> as <code>380px</code> wide; <code>live/film.html:10</code> sets <code>grid-template-columns: 1fr 460px</code> (<code>460px</code> wide). And <code>side-panel-guide.html:755</code> initializes <code>#slE</code> at <code>50</code> (<code>τ = 0.880</code>), whereas <code>live/film.html:96</code> initializes <code>#pE</code> at <code>40</code> (<code>τ = 0.720</code>).</li>
+</ul>
+</li>
+<li><strong>1-to-1 Citation Parity, Pronouns &amp; Word Budgets:</strong>
+   - <strong>Citation parity:</strong> Every entry in <code>## References</code> across <code>long-paper.md</code> (<code>63/63</code>), <code>paper.md</code> (<code>27/27</code>), <code>proposal.md</code> (<code>18/18</code>), and <code>poster-demo.md</code> (<code>18/18</code>) is cited in the body (<code>0</code> orphan references). Reverse parity fails only on unreferenced inline mentions of <code>*By What Light*</code> (all 4 manuscripts), <code>PIE</code>&lsquo;s theoretical sources (<code>long-paper.md</code>, <code>proposal.md</code>, <code>poster-demo.md</code>), and <code>Calvino's 1967 *t zero*</code> (<code>proposal.md:16</code>). <code>side-panel-guide.html</code> cites ~15 scholars inline (<code>Parks</code>, <code>Calvino</code>, <code>Braffort</code>, <code>Albani</code>, <code>Lem</code>, <code>Pierazzo</code>, <code>Barthes</code>, <code>Kurosawa</code>, <code>Bratman</code>, <code>Rao &amp; Georgeff</code>, <code>Park et al.</code>, <code>Chandra et al.</code>, <code>Obeyesekere</code>, <code>Sahlins</code>) with <strong>no bibliography section</strong>.
+   - <strong>Pronouns &amp; character attributes:</strong> Verified <strong>100% consistent</strong> across all files: <code>Widow Roessler</code> (<code>she/her</code>), <code>Ogiva</code> (<code>she/her</code>), <code>Belindo Kid</code> (<code>he/him</code>), <code>Inigo</code> (<code>he/him</code>).
+   - <strong>Word counts:</strong> Excluding Title, Keywords, Generative AI Disclosure, and References, clean body word counts are: <code>long-paper.md</code> = <code>2,871w</code> (<code>2,765w</code> excl. tables; target <code>2,500–3,000w</code>), <code>paper.md</code> = <code>1,197w</code> (<code>1,151w</code> excl. Table 1; target <code>1,000–1,250w</code>), <code>proposal.md</code> = <code>1,190w</code> (<code>1,135w</code> excl. Table 1; target <code>1,000–1,250w</code>), <code>poster-demo.md</code> = <code>639w</code> (target <code>500–750w</code>). <em>Caution:</em> If ConfTool&rsquo;s paste box includes section headings + AI Disclosure (<code>long-paper.md</code> = <code>3,059w</code>; <code>paper.md</code> = <code>1,380w</code>; <code>proposal.md</code> = <code>1,344w</code>), move <code>## Generative AI Disclosure</code> into ConfTool&rsquo;s dedicated AI-disclosure field and trim ~50 words of parenthetical citations in <code>long-paper.md</code> and <code>paper.md</code> for safety. Also align <code>ai-use.md:81–87</code>, which currently lumps <code>paper.md</code> and <code>proposal.md</code> into one ConfTool paste block matching neither manuscript verbatim.</li>
+</ol>
+<hr />
+<h2 id="5-complete-prioritized-defect-ledger-blocker-major-minor">5. Complete Prioritized Defect Ledger (<code>BLOCKER</code> / <code>MAJOR</code> / <code>MINOR</code>)<a class="h-anchor" href="#5-complete-prioritized-defect-ledger-blocker-major-minor" aria-label="Link to section">#</a></h2>
+<h3 id="blocker-issues-must-fix-before-any-external-submission"><code>BLOCKER</code> Issues (Must Fix Before Any External Submission)<a class="h-anchor" href="#blocker-issues-must-fix-before-any-external-submission" aria-label="Link to section">#</a></h3>
+<ol>
+<li><strong><code>[BLOCKER-01]</code> <code>dh2027-abominable-house/side-panel-guide.html:661</code> — Factual Falsification of Companion Artwork <em>By What Light</em></strong>
+   - <strong>Problem:</strong> Describes <em>By What Light</em> as a <em>&ldquo;fixed-crime browser piece [that] scrubs four parallel Rashomon testimonies over one invariant event.&rdquo;</em> In reality (<code>lab7/by-what-light/index.html:43–59</code>; <code>ESSAY-TRACES/DH2027_Abominable_House.pdf</code>), <em>By What Light</em> is a combinatorial 12-deed Calvino <em>Abominable House</em> flour-sack piece (<code>3.79 × 10^24</code> legal histories) varying Knowles &amp; Tenney&rsquo;s four room/lighting axes per deed.
+   - <strong>Concrete Fix:</strong> Replace <code>Whereas Watson Hartsoe’s earlier fixed-crime browser piece By What Light scrubs four parallel Rashomon testimonies over one invariant event, PAE-04 couples...</code> with <code>Whereas Watson Hartsoe’s companion room-lighting piece By What Light varies Knowles and Tenney’s four House of Dust environmental slots per deed to test witness-blinding eligibility without insurance contracts, PAE-04 fixes room schedules over 12^12 actor-victim castings and couples every digit to closed-form actuarial pricing and cognitive watcher state.</code></li>
+<li><strong><code>[BLOCKER-02]</code> <code>dh2027-abominable-house/side-panel-guide.html:1032</code> &amp; <code>dh2027-abominable-house/poster-demo.md:6</code> — Fabricated / Misplaced Attribution to Paolo Albani (ca. 2024)</strong>
+   - <strong>Problem:</strong> <code>side-panel-guide.html:1032</code> cites <code>(Paolo Albani ca. 2024 on Skiller’s actuarial obsession)</code>, and <code>poster-demo.md:6</code> cites <code>Albani ca. 2024, 49–56</code> for the 1977 Centre Pompidou programming with Paul Braffort. In <code>AlbaniCalvinoConferenceInglese (1).pdf</code> (pp. 49–56), Albani never mentions Skiller, insurance policies, Braffort, or Centre Pompidou (mentioning <em>Abominable House</em> solely on pp. 50, 52 regarding Calvino&rsquo;s Nov. 1972 Oulipo pitch).
+   - <strong>Concrete Fix:</strong> At <code>side-panel-guide.html:1032</code>, replace <code>(Paolo Albani ca. 2024 on Skiller’s actuarial obsession)</code> with <code>(Calvino 1995, 158–62; Duncan 2012, 101–3)</code>. At <code>poster-demo.md:6</code>, attach <code>Albani ca. 2024, 49, 52</code> to Calvino&rsquo;s 1972 Oulipo pitch (or delete it from the 1977 Pompidou parenthetical and <code>References</code> <code>poster-demo.md:31</code>).</li>
+<li><strong><code>[BLOCKER-03]</code> <code>dh2027-abominable-house/ai-use.md:49</code> &amp; <code>dh2027-abominable-house/sources.md:128</code> — False Attribution of <code>PIE</code> to Chandra et al. (2024) and <code>live/story.js</code></strong>
+   - <strong>Problem:</strong> <code>ai-use.md:49</code> lists <code>Chandra et al. (2024) PIE</code> under <code>live/story.js</code>, and <code>sources.md:128</code> invents <code>"Psychological Effect Engine (PIE)"</code> for Chandra et al. (2024). In <code>live/agents.js:6, 19, 25</code>, <code>PIE</code> (<code>Practical/Symbolic</code>, <code>Individual/Collective</code>, <code>Entropy</code>) is in <code>agents.js</code> (not <code>story.js</code>) and derives from Hartsoe&rsquo;s <em>Growing Entanglements</em> (Obeyesekere / Sahlins / Barthes), not Chandra et al. (2024).
+   - <strong>Concrete Fix:</strong> In <code>ai-use.md:49–50</code>, move <code>PIE</code> out of <code>live/story.js</code> into <code>live/agents.js</code> (<code>Hartsoe, Growing Entanglements: Practical/Symbolic [Obeyesekere/Sahlins], Individual/Collective, Entropy</code>) and attribute <code>Chandra et al. (2024)</code> strictly to inverse-inverse planning storytelling/watcher curves (<code>story.js</code> / <code>crossed.js</code>). Correct <code>sources.md:128</code> to remove <code>"Psychological Effect Engine (PIE)"</code>.</li>
+<li><strong><code>[BLOCKER-04]</code> <code>dh2027-abominable-house/side-panel-guide.html:803</code> — False Claim of Parks&rsquo;s &ldquo;Deliberate Non-Alphabetical Causal Sequence&rdquo; (<code>IV</code> before <code>XII</code>)</strong>
+   - <strong>Problem:</strong> Claims Parks froze a <em>&ldquo;deliberate non-alphabetical causal sequence—placing &hellip; IV (Knifing) ahead of XII (Strangling)&rdquo;</em>. <code>Knifing</code> before <code>Strangling</code> <em>is</em> alphabetical in both Italian and English, and <code>VI–VII</code> (<code>Threatening</code>, <code>Tying</code>) before <code>VIII</code> (<code>Rape</code>) is an accidental English re-alphabetization slip by Parks, not an authorial causal plot design.
+   - <strong>Concrete Fix:</strong> Rewrite <code>side-panel-guide.html:803</code> to state that <em>PAE-04</em> freezes Parks&rsquo;s printed 1995 copybook order—which re-alphabetizes Calvino&rsquo;s Italian index into English (<code>Blackmail</code> to <code>Strangling</code>) save for an inversion leaving <code>VI</code> (<em>Threatening</em>) and <code>VII</code> (<em>Tying</em>) ahead of <code>VIII</code> (<em>Rape</em>)—turning that fixed column convention into causal state dependencies across deeds.</li>
+<li><strong><code>[BLOCKER-05]</code> <code>dh2027-abominable-house/side-panel-guide.html:832, 838, 844, 878</code> — Four Mathematical Formula &amp; Threshold Mismatches Against <code>story.js</code> and <code>crossed.js</code></strong>
+   - <strong>Problem:</strong> <code>L878</code> states modal tiers split at <code>0.35</code> and <code>0.65</code> (<code>story.js:51</code> uses <code>0.30</code> and <code>0.70</code>, contradicting <code>L892</code> on the same slide); <code>L832</code> writes <code>−ln P</code> (<code>crossed.js:32</code> computes <code>min(1.5, -log2(P)/log2(12))</code>); <code>L838</code> writes <code>Jensen–Shannon</code> (<code>crossed.js:33</code> computes summed <code>KL</code> divergence in bits); <code>L844</code> writes <code>P(future fatal deed kills)</code> (<code>crossed.js:35</code> computes binary Shannon entropy <code>Hb(pd)</code>).
+   - <strong>Concrete Fix:</strong> Update <code>side-panel-guide.html:878</code> to <code>0.05 / 0.30 / 0.70 / 0.95</code>, <code>L832</code> to <code>min(1.5, −log₂ P_watcher / log₂ 12)</code>, <code>L838</code> to <code>Summed KL shift ∑_s D_KL(q_s ‖ p_s) in hidden-plan posteriors (bits)</code>, and <code>L844</code> to <code>Binary Shannon entropy H_b(p_kill) of forward lethal hazard</code>.</li>
+</ol>
+<h3 id="major-issues-substantive-scholarly-bibliographic-structural-fixes"><code>MAJOR</code> Issues (Substantive Scholarly, Bibliographic &amp; Structural Fixes)<a class="h-anchor" href="#major-issues-substantive-scholarly-bibliographic-structural-fixes" aria-label="Link to section">#</a></h3>
+<ol>
+<li><strong><code>[MAJOR-01]</code> <code>long-paper.md:41, 51, 153</code> &amp; <code>paper.md:29, 82</code> — Chimeric <code>Kurosawa 1982 [1950]</code> Reference</strong>
+   - <strong>Problem:</strong> Fuses the <code>1982</code> date of Kurosawa&rsquo;s <em>Something Like an Autobiography</em> (Knopf, trans. Audie E. Bock) onto Donald Richie&rsquo;s <strong>1987</strong> anthology <em>Rashomon: Akira Kurosawa, Director</em> (Rutgers University Press).
+   - <strong>Concrete Fix:</strong> Replace with <code>Kurosawa, Akira. 1982. *Something Like an Autobiography*. Translated by Audie E. Bock. Alfred A. Knopf.</code> (and cite <code>Kurosawa 1982, 183</code> inline), or date Richie&rsquo;s Rutgers volume <code>1987</code> (pp. 113–17).</li>
+<li><strong><code>[MAJOR-02]</code> <code>long-paper.md:8, 34</code>, <code>paper.md:6</code>, <code>proposal.md:6</code>, <code>poster-demo.md:6</code> — Unreferenced Companion Study <em>By What Light</em> + Room-Darkening Firewall Leak in <code>long-paper.md:34</code></strong>
+   - <strong>Problem:</strong> All four manuscripts name <code>*By What Light*</code> inline without a <code>References</code> entry, and <code>long-paper.md:34</code> runs a <code>lightAt('bedroom', 8) = 0</code> witness-blinding test encroaching directly on the companion DH2027 <em>By What Light</em> Short Paper (<code>ESSAY-TRACES/DH2027_Abominable_House.pdf</code>). Also caution against submitting both <code>paper.md</code> and <code>long-paper.md</code> concurrently.
+   - <strong>Concrete Fix:</strong> Add <code>Hartsoe 2026c</code> (<em>By What Light</em>, live URL / companion manuscript) to <code>## References</code> in each manuscript naming it, and cut <code>whereas darkening the bedroom in code (lightAt('bedroom', 8) = 0) blinds Belindo without erasing the physical flower trace</code> from <code>long-paper.md:34</code>.</li>
+<li><strong><code>[MAJOR-03]</code> <code>long-paper.md:34, 57</code>, <code>proposal.md:18, 31</code>, <code>poster-demo.md:12, 14</code>, <code>side-panel-guide.html:739, 744</code> — Undefined <code>PIE</code> Acronym &amp; Uncited Theoretical Lineage</strong>
+   - <strong>Problem:</strong> <code>PIE</code> appears unexpanded in <code>long-paper.md</code>, <code>proposal.md</code>, and <code>poster-demo.md</code>, without citing Obeyesekere (1992), Sahlins (1985/1995), or Hartsoe (<em>Growing Entanglements</em>).
+   - <strong>Concrete Fix:</strong> Expand <code>PIE</code> at first use (<code>Practical/Symbolic–Individual/Collective–Entropy</code> agent utility dials; <code>agents.js</code>) and add concise citations (or replace raw <code>PIE</code> shorthand in <code>poster-demo.md</code> with plain English <code>"practical-versus-symbolic motive dial"</code>).</li>
+<li><strong><code>[MAJOR-04]</code> <code>long-paper.md:12</code> &amp; <code>paper.md:10</code> — Unmarked Indirect Citations Derived from Albani (ca. 2024)</strong>
+   - <strong>Problem:</strong> Cites <code>Costagliola d'Abele 2014, 88, 201</code>, <code>Bénabou 1990, 41–44</code>, <code>Barenghi 1994, 1242</code>, and <code>Roubaud 2023, 171–76</code> as firsthand consultations when exact loci mirror Albani&rsquo;s footnotes (pp. 49–55); cites <code>Albani ca. 2024, 49–56</code> instead of <code>49–50, 52</code>.
+   - <strong>Concrete Fix:</strong> Adopt <code>proposal.md:10</code>&lsquo;s transparent <code>cited in Albani ca. 2024, 49, 52 n. 16</code> format unless each Italian/French volume is verified firsthand, and narrow Albani&rsquo;s page locus to <code>49–50, 52</code>.</li>
+<li><strong><code>[MAJOR-05]</code> <code>long-paper.md:14</code>, <code>paper.md:16</code>, <code>proposal.md:16</code>, <code>evidence.md:88</code> — Overclaiming <code>IV</code> (<em>Knifing</em>) Before <code>XII</code> (<em>Strangling</em>) as Non-Alphabetical</strong>
+   - <strong>Problem:</strong> Groups <code>IV</code> before <code>XII</code> with <code>VI–VII</code> before <code>VIII</code> as Parks&rsquo;s <em>&ldquo;non-alphabetical&rdquo;</em> departure, when <code>Knifing</code> before <code>Strangling</code> is strictly alphabetical in both Italian and English.
+   - <strong>Concrete Fix:</strong> Specify accurately: <em>&ldquo;Parks&rsquo;s (1995, 156) printed English index (<code>I–XII</code>, alphabetically <code>Blackmail</code> to <code>Strangling</code> save for <code>VI</code> </em>Threatening<em> and <code>VII</code> </em>Tying<em> left ahead of <code>VIII</code> </em>Rape<em>)&rdquo;</em>.</li>
+<li><strong><code>[MAJOR-06]</code> <code>long-paper.md:39</code> — Misleading Figure 1 Caption Attaching <code>A</code>&lsquo;s Room Witness (<code>Inigo</code>) and <code>cup</code> Trace to <code>B</code> (<code>Inigo -&gt; Roessler</code>)</strong>
+   - <strong>Problem:</strong> Semicolon attachment at the end of <code>Right (B, #3397918153736, Inigo → Roessler)</code> implies <code>Inigo</code> is room witness in <code>B</code> (where <code>Inigo</code> is perpetrator and <code>inhabitants = [], found = []</code>).
+   - <strong>Concrete Fix:</strong> Change <code>; room witness Inigo and Deed II's cup reside strictly in the chapter card and #panel.</code> to <code>. Even in Left (A), third-party kitchen witness Inigo and Deed II's discovered cup appear strictly in the chapter card and #panel rather than on the two-sack Canvas.</code></li>
+<li><strong><code>[MAJOR-07]</code> <code>proposal.md:16–20, 36, 70–72</code> &amp; <code>evidence.md:17–18</code> — Inverted <code>Hartsoe 2026a</code> / <code>2026b</code> Identifiers Across Portfolio</strong>
+   - <strong>Problem:</strong> Swaps <code>2026a</code> and <code>2026b</code> relative to <code>long-paper.md</code>, <code>paper.md</code>, and <code>poster-demo.md</code>.
+   - <strong>Concrete Fix:</strong> Standardize <code>Hartsoe 2026a</code> = <code>burning-house</code> verification archive and <code>Hartsoe 2026b</code> = <code>bolas</code> live artwork (or vice versa) uniformly across all seven portfolio files.</li>
+<li><strong><code>[MAJOR-08]</code> <code>side-panel-guide.html:878</code> — Mischaracterization of Lem (1984: 209–32) + Missing Diacritic</strong>
+   - <strong>Problem:</strong> Calls Lem&rsquo;s <em>&ldquo;Todorov&rsquo;s Fantastic Theory of Literature&rdquo;</em> a <code>"critique of combinatorial filtering"</code> (conflating it with Lem&rsquo;s 1973/1984 <em>&ldquo;Bitic Literature&rdquo;</em>) and spells <code>Stanisław</code> as <code>Stanislaw</code>.
+   - <strong>Concrete Fix:</strong> Change to <code>Stanisław Lem’s 1973 [trans. 1984]: 209–232 critique of one-axis Markovian narrative taxonomies</code> and add a compact References footer to <code>side-panel-guide.html</code>.</li>
+<li><strong><code>[MAJOR-09]</code> <code>long-paper.md:6–61</code> — Citation Congestion (<code>63</code> References) &amp; Zero Primary Textual Quotation from Calvino (1995)</strong>
+   - <strong>Problem:</strong> Over-dense parenthetical stacks (<code>18</code> <code>BoA_DH2025</code> abstracts) and JS/DOM identifiers (<code>#panel</code>, <code>st.know</code>, <code>signature()</code>) crowd out Calvino&rsquo;s own prose voice.
+   - <strong>Concrete Fix:</strong> Trim 6–8 peripheral <code>BoA_DH2025</code> name-checks (~100 words), translate raw DOM/code identifiers into prose on second mention, and weave 1–2 brief verbatim phrases from Parks&rsquo;s translation (<code>Calvino 1995, 156, 168–69</code>) on the charred copybook and Waldemar&rsquo;s insurance desk.</li>
+</ol>
+<h3 id="minor-issues-polish-consistency-conftool-hygiene"><code>MINOR</code> Issues (Polish, Consistency &amp; ConfTool Hygiene)<a class="h-anchor" href="#minor-issues-polish-consistency-conftool-hygiene" aria-label="Link to section">#</a></h3>
+<ol>
+<li><strong><code>[MINOR-01]</code> <code>long-paper.md:12</code> &amp; <code>paper.md:10</code> — Anachronistic <code>1997</code> Date Implied for Coinage of <em>Anticombinatorics</em></strong>
+   - <strong>Fix:</strong> Clarify that Braffort coined <em>anticombinatoire</em> during their 1975–1977 work (<code>Oulipo 1981, 319–31; recounted in Braffort 1997, 128–39</code>).</li>
+<li><strong><code>[MINOR-02]</code> <code>long-paper.md:18</code> &amp; <code>side-panel-guide.html:625, 755</code> — <code>#panel</code> Width (<code>380px</code> vs. <code>460px</code>) &amp; Default <code>#pE</code> Slider (<code>50</code> vs. <code>40</code>)</strong>
+   - <strong>Fix:</strong> Change <code>380px</code> to <code>460px</code> (matching <code>live/film.html:10</code> <code>grid-template-columns: 1fr 460px</code>) or omit pixel width in <code>long-paper.md:18</code>; set <code>side-panel-guide.html:755</code> default <code>#slE</code> to <code>40</code> (<code>τ = 0.720</code>) to match <code>live/film.html:96</code>.</li>
+<li><strong><code>[MINOR-03]</code> <code>proposal.md:16</code> — Unreferenced Inline Mention of Calvino&rsquo;s 1967 <em>t zero</em></strong>
+   - <strong>Fix:</strong> Either add <code>Calvino 1969 [1967]</code> (<em>t zero</em>) to <code>proposal.md</code> <code>References</code> (matching <code>long-paper.md:91</code>) or cite parenthetically without implying an indexed <code>1967</code> reference entry.</li>
+<li><strong><code>[MINOR-04]</code> <code>ai-use.md:65, 81–87</code> — Divergent ConfTool AI Disclosure Blocks vs. Manuscript <code>## Generative AI Disclosure</code> Sections</strong>
+   - <strong>Fix:</strong> Synchronize <code>ai-use.md</code> into separate exact copy-paste blocks matching <code>long-paper.md:65</code>, <code>paper.md:44</code>, <code>proposal.md:48</code>, and <code>poster-demo.md:27</code> word-for-word, and ensure <code>## Generative AI Disclosure</code> is placed in ConfTool&rsquo;s dedicated disclosure field rather than counted against body word limits.</li>
+<li><strong><code>[MINOR-05]</code> <code>long-paper.md:14</code> &amp; <code>proposal.md:16</code> — Over-Specific <code>"manual carry slip"</code> Conjecture for <code>8,874,296,672,256</code></strong>
+   - <strong>Fix:</strong> Soften <code>"via a manual carry slip"</code> to <code>"via a manual multiplication slip"</code> unless citing a manuscript calculation sheet.</li>
+<li><strong><code>[MINOR-06]</code> <code>proposal.md:80</code> vs. <code>long-paper.md:175</code>, <code>paper.md:90</code>, <code>poster-demo.md:57</code> — Inconsistent Capitalization &amp; Publisher Strings in <code>References</code></strong>
+   - <strong>Fix:</strong> Harmonize Chicago 17th sentence/title casing (<code>Pierazzo 2025</code> title) and publisher-place formatting (<code>Lisbon: NOVA FCSH / ADHO</code> vs. <code>ADHO</code>) across the portfolio.</li>
+</ol>
+<hr />
+<h2 id="6-wave-4-cold-re-audit-defect-closure-matrix-final-adho-sign-off">6. Wave 4 Cold Re-Audit, Defect Closure Matrix &amp; Final ADHO Sign-Off<a class="h-anchor" href="#6-wave-4-cold-re-audit-defect-closure-matrix-final-adho-sign-off" aria-label="Link to section">#</a></h2>
+<p>Following Wave 4 surgical revisions and PDF generation (<code>long-paper.pdf</code> <code>8 pp</code>, <code>paper.pdf</code> <code>4 pp</code>, <code>proposal.pdf</code> <code>3 pp</code>, <code>poster-demo.pdf</code> <code>3 pp</code>), all seven text/HTML artifacts (<code>long-paper.md</code>, <code>paper.md</code>, <code>proposal.md</code>, <code>poster-demo.md</code>, <code>ai-use.md</code>, <code>evidence.md</code>, <code>sources.md</code>, and <code>side-panel-guide.html</code>) were re-audited line-by-line from scratch.</p>
+<h3 id="61-complete-closure-verification-20-20-wave-3-findings-resolved-0-regres">6.1 Complete Closure Verification (<code>20 / 20</code> Wave 3 Findings Resolved, <code>0</code> Regressions)<a class="h-anchor" href="#61-complete-closure-verification-20-20-wave-3-findings-resolved-0-regres" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong><code>[BLOCKER-01]</code> RESOLVED (<code>side-panel-guide.html</code>):</strong> Falsified <em>&ldquo;fixed-crime Rashomon scrubber&rdquo;</em> description of <em>By What Light</em> completely purged and replaced with the exact architectural contrast (<code>Hartsoe 2026c</code> varying Knowles &amp; Tenney&rsquo;s four <em>House of Dust</em> slots without insurance contracts or <code>BDI</code> minds).</li>
+<li><strong><code>[BLOCKER-02]</code> RESOLVED (<code>side-panel-guide.html</code> &amp; <code>poster-demo.md:6</code>):</strong> Fabricated <code>(Paolo Albani ca. 2024 on Skiller's actuarial obsession)</code> replaced with <code>(Calvino 1995, 158–62; Duncan 2012, 101–3)</code>; <code>poster-demo.md:6</code> scopes <code>Albani ca. 2024, 49–50, 52</code> strictly to Calvino&rsquo;s November 1972 Oulipo pitch.</li>
+<li><strong><code>[BLOCKER-03]</code> RESOLVED (<code>ai-use.md:49–51</code> &amp; <code>sources.md:27, 141–168</code>):</strong> <code>PIE</code> removed from <code>live/story.js</code> and <code>Chandra et al. (2024)</code> (<code>"Psychological Effect Engine"</code> purged) and accurately documented under <code>live/agents.js</code> (<code>Hartsoe 2024</code>, <em>Growing Entanglements</em>; <code>Obeyesekere 1992</code>; <code>Sahlins 1995</code>).</li>
+<li><strong><code>[BLOCKER-04]</code> RESOLVED (<code>side-panel-guide.html</code>, <code>long-paper.md:14</code>, <code>paper.md:16</code>, <code>proposal.md:16</code>, <code>evidence.md:92</code>):</strong> Parks&rsquo;s 1995 English copybook index accurately characterized across all files (<code>A–Z</code> from <code>Blackmail</code> to <code>Strangling</code> save for the accidental <code>VI–VII</code> <code>T</code>-before-<code>R</code> inversion ahead of <code>VIII</code> <em>Rape</em>).</li>
+<li><strong><code>[BLOCKER-05]</code> RESOLVED (<code>side-panel-guide.html</code>):</strong> Modal believability cutoffs updated to <code>0.05 / 0.30 / 0.70 / 0.95</code> (<code>story.js:51</code>), and all four <code>CROSSED.audience</code> equations (<code>crossed.js:32–35</code>: base-12 capped <code>surprise &lt;= 1.5</code>, summed <code>D_KL</code> <code>twist</code> in bits, binary entropy <code>H_b(p_d)</code> <code>suspense</code>, and <code>irony</code>) match runtime code exactly.</li>
+<li><strong><code>[MAJOR-01]</code>–<code>[MAJOR-09]</code> &amp; <code>[MINOR-01]</code>–<code>[MINOR-06]</code> ALL RESOLVED (<code>15 / 15</code>):</strong></li>
+<li><code>Kurosawa 1982</code> corrected to <em>Something Like an Autobiography</em> (trans. Audie E. Bock, Knopf, p. 183) across <code>long-paper.md:41, 51, 147</code>, <code>paper.md:29, 84</code>, <code>ai-use.md:49</code>, and <code>sources.md:26, 104</code>.</li>
+<li>Companion <em>By What Light</em> (<code>Hartsoe 2026c</code>) formally added to <code>## References</code> in all four manuscripts (<code>100%</code> bidirectional <code>1:1</code> citation-to-reference parity across <code>62</code>, <code>29</code>, <code>21</code>, and <code>20</code> references), and <code>lightAt('bedroom', 8) = 0</code> excised from <code>long-paper.md:34</code>.</li>
+<li><code>PIE</code> expanded at first use (<code>Practical/Symbolic</code>, <code>Individual/Collective</code>, <code>Entropy</code> <span class="md-math">\tau = 0.08 + 1.6E</span>) with <code>Hartsoe 2024</code>, <code>Obeyesekere 1992</code>, and <code>Sahlins 1995</code> cited (<code>long-paper.md:34, 129, 159, 181</code>; <code>proposal.md:31, 72</code>; <code>poster-demo.md:14, 47</code>).</li>
+<li>Secondary sources derived from Albani transparently credited (<code>cited in Albani ca. 2024, 49–50, 52</code> in <code>long-paper.md:12</code> &amp; <code>paper.md:10</code>), <em>anticombinatoire</em> anchored to <code>Oulipo 1981, 319–31; recounted in Braffort 1997, 128–39</code>, and <span class="md-math">8{,}874{,}296{,}672{,}256 = 12<sup>6</sup>(12<sup>6</sup> - 14{,}000)</span> stated precisely.</li>
+<li><code>long-paper.md</code> prose decompressed (<code>2,799w</code> official / <code>2,934w</code> inline), incorporating verbatim Calvino (<code>1995, 156, 168–69</code>) phrases, <code>Mateas and Stern 2005</code>, exact <code>460px</code> <code>#panel</code> &amp; <code>film.html?n=</code> routing, clean <code>A</code>-vs-<code>B</code> witness/trace scoping in Figure 1 (<code>long-paper.md:39</code>), and the exact <code>LEDGER_OK</code> boundary on <code>78,022,624,680</code> false voids (<code>?n=1541585260625</code> &amp; <code>?n=1541584246289</code> inside <code>FILM ∩ LEDGER_OK</code>; <code>?n=1541585241617</code> excluded from <code>LEDGER_OK</code> by <code>tied</code>).</li>
+<li>Uniform <code>Hartsoe 2026a</code> (<code>burning-house</code>), <code>2026b</code> (<code>bolas</code>), <code>2026c</code> (<em>By What Light</em>) keys across all files, <code>Stanisław Lem 1984 [1973], 209–32</code> + <code>#refs</code> card in <code>side-panel-guide.html</code>, <code>Calvino 1969 [1967]</code> (<em>t zero</em>) in <code>proposal.md:60</code>, and word-for-word synced ConfTool disclosure blocks + DH2027 Open Peer Review documentation in <code>ai-use.md</code> (§4.5, §5.1–5.4).</li>
+</ul>
+<h3 id="62-post-repair-official-adho-discrete-rubric-scores-0-3-6-8-10-final-sel">6.2 Post-Repair Official ADHO Discrete Rubric Scores (<code>{0, 3, 6, 8, 10}</code>) &amp; Final <code>select_top_k = 2</code><a class="h-anchor" href="#62-post-repair-official-adho-discrete-rubric-scores-0-3-6-8-10-final-sel" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Repaired Wave 4 Manuscript</th>
+<th style="text-align: left;">Official / Inline Words</th>
+<th style="text-align: center;"><code>1</code> Relevance (20%)</th>
+<th style="text-align: center;"><code>2a</code> Scholarship (20%)</th>
+<th style="text-align: center;"><code>3a</code> Rigor &amp; Close Reading (20%)</th>
+<th style="text-align: center;"><code>4</code> Humanities Insight (15%)</th>
+<th style="text-align: center;"><code>5</code> Clarity &amp; Style (15%)</th>
+<th style="text-align: center;"><code>6</code> Open Science &amp; AI Use (10%)</th>
+<th style="text-align: center;"><strong>Final Wave 4 Score (/ 100)</strong></th>
+<th style="text-align: center;">Delta vs. Wave 3</th>
+<th style="text-align: left;">Final Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Beam 3: <code>long-paper.md</code></strong> (<code>.pdf</code>, <code>8 pp</code>)</td>
+<td style="text-align: left;"><code>2,799w</code> / <code>2,934w</code> (<code>2,500–3,000w</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>20.0</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>20.0</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>20.0</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>15.0</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>12.0</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>10.0</code>)</td>
+<td style="text-align: center;"><strong><code>97.0</code></strong></td>
+<td style="text-align: center;"><code>+16.0</code></td>
+<td style="text-align: left;"><strong>SELECT <code>#1A</code> (<code>select_top_k = 2</code> Flagship Long Paper)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Beam 2: <code>paper.md</code></strong> (<code>.pdf</code>, <code>4 pp</code>)</td>
+<td style="text-align: left;"><code>1,136w</code> / <code>1,209w</code> (<code>1,000–1,250w</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>20.0</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>20.0</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>20.0</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>15.0</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>12.0</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>10.0</code>)</td>
+<td style="text-align: center;"><strong><code>97.0</code></strong></td>
+<td style="text-align: center;"><code>+10.0</code></td>
+<td style="text-align: left;"><strong>SELECT <code>#1B</code> (<code>select_top_k = 2</code> Top Short Paper)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Beam 1: <code>proposal.md</code></strong> (<code>.pdf</code>, <code>3 pp</code>)</td>
+<td style="text-align: left;"><code>1,142w</code> / <code>1,208w</code> (<code>1,000–1,250w</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>16.0</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>20.0</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>16.0</code>)</td>
+<td style="text-align: center;"><strong>6</strong> (<code>9.0</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>12.0</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>10.0</code>)</td>
+<td style="text-align: center;"><strong><code>83.0</code></strong></td>
+<td style="text-align: center;"><code>+13.0</code></td>
+<td style="text-align: left;"><strong>HOLD / ARCHIVE (<code>#3</code>)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Companion: <code>poster-demo.md</code></strong> (<code>.pdf</code>, <code>3 pp</code> + <code>side-panel-guide.html</code>)</td>
+<td style="text-align: left;"><code>627w</code> / <code>659w</code> (<code>500–750w</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>20.0</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>20.0</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>20.0</code>)</td>
+<td style="text-align: center;"><strong>8</strong> (<code>12.0</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>15.0</code>)</td>
+<td style="text-align: center;"><strong>10</strong> (<code>10.0</code>)</td>
+<td style="text-align: center;"><strong><code>97.0</code></strong></td>
+<td style="text-align: center;"><code>+17.0</code></td>
+<td style="text-align: left;"><strong>READY TO SUBMIT</strong> alongside <em>either</em> <code>long-paper.md</code> <em>or</em> <code>paper.md</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Final Sign-Off Verdict:</strong> <strong><code>0</code> BLOCKERS, <code>0</code> MAJORS, <code>0</code> MINORS remaining.</strong> For <code>select_top_k = 2</code> across the three paper beams, <strong><code>long-paper.md</code> (<code>97.0 / 100</code>)</strong> and <strong><code>paper.md</code> (<code>97.0 / 100</code>)</strong> tie at the top with exemplary philological, literary-critical, and computational rigor (leaving <strong><code>proposal.md</code> at <code>83.0 / 100</code></strong> as <code>#3</code>). As noted in §1.2, submit <strong>either</strong> <code>long-paper.md</code> (comprehensive 4-projection flagship) <strong>or</strong> <code>paper.md</code> (surgical constraint-entanglement Short Paper) paired with <strong><code>poster-demo.md</code> (<code>97.0 / 100</code>)</strong>, rather than submitting <code>long-paper.md</code> and <code>paper.md</code> simultaneously to the same CFP track.</p>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-critic-arts.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">Cold Peer Review — Digital Arts, Animation &amp; Interface Referee</div></a><a class="pager-card" href="./dh2027-critic-method.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Cold Peer Review — Computational Method &amp; Combinatorics Referee</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

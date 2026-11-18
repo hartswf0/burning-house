@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Repository Parity Audit, SHA-256 Hashes &amp; URL Discipline — burning-house</title>
+  <meta name="description" content="Byte-level parity check across local workspace, hartswf0/bolas, and hartswf0/burning-house plus verified DH2027 CFP rules." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Galway Portfolio &amp; Evidence</div>
+        <div class="rail-stats">
+          <span>2,242 words</span>
+          <span>· ~10 min read</span>
+          <span>· 6 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#1-executive-verdict-what-changed-between-12-nov-2026-preflight-and-13-no">1. Executive Verdict: What Changed Between 12 Nov 2026 Preflight and 13 Nov 2026 Live Freeze</a></li>
+<li class="toc-item lvl-2"><a href="#2-repository-commit-and-pull-request-freeze-ledger">2. Repository, Commit, and Pull Request Freeze Ledger</a></li>
+<li class="toc-item lvl-2"><a href="#3-official-adho-dh2027-endpoints-submission-contract-2026-11-13t053349z">3. Official ADHO DH2027 Endpoints &amp; Submission Contract (2026-11-13T05:33:49Z)</a></li>
+<li class="toc-item lvl-2"><a href="#4-file-by-file-parity-diff-matrix-html-entrypoints-paeleoabominable-hous">4. File-by-File Parity &amp; Diff Matrix: HTML Entrypoints (paeleo/abominable-house/)</a></li>
+<li class="toc-item lvl-2"><a href="#5-complete-cryptographic-parity-table-all-50-pae-04-js-modules-companion">5. Complete Cryptographic Parity Table: All 50 PAE-04 JS Modules &amp; Companion By What Light Engine</a></li>
+<li class="toc-item lvl-3"><a href="#companion-repository-parity-by-what-light-hartswf02700-fa26-vs-burning-h">Companion Repository Parity: By What Light (hartswf0/2700-fa26 vs. burning-house/lab7/by-what-light/)</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Galway Portfolio &amp; Evidence · dh2027-abominable-house/manifest.md</div>
+        <h1 class="doc-title">Repository Parity Audit, SHA-256 Hashes &amp; URL Discipline</h1>
+        <p class="doc-subtitle">Byte-level parity check across local workspace, hartswf0/bolas, and hartswf0/burning-house plus verified DH2027 CFP rules.</p>
+        <div class="doc-byline">
+          <span>2,242 words · ~10 min read · 6 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/manifest.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/manifest.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="wave-0-live-vs-pinned-deployment-freeze-manifestmd">Wave 0 Live vs. Pinned Deployment Freeze (<code>manifest.md</code>)</h1>
+<p><strong>Audit Timestamp (UTC)</strong>: <code>2026-11-13T05:33:53Z</code> (<code>2026-11-13T00:33:53-05:00</code>)<br />
+<strong>Audited By</strong>: <code>dh-comparator</code> (Wave 0/1 DH Scholarship, Deployment Freeze &amp; Multi-Beam Architecture Specialist)<br />
+<strong>Scope</strong>: Live HTTP status, byte lengths, SHA-256 digests, commit/PR lineage, and file-by-file diffs across <code>hartswf0/bolas</code>, <code>hartswf0/burning-house</code>, <code>hartswf0/2700-fa26</code>, local workspace <code>/Users/gaia/burning house/</code>, Zenodo <code>19494802</code>, and official ADHO DH2027 endpoints.</p>
+<hr />
+<h2 id="1-executive-verdict-what-changed-between-12-nov-2026-preflight-and-13-no">1. Executive Verdict: What Changed Between 12 Nov 2026 Preflight and 13 Nov 2026 Live Freeze<a class="h-anchor" href="#1-executive-verdict-what-changed-between-12-nov-2026-preflight-and-13-no" aria-label="Link to section">#</a></h2>
+<ol>
+<li><strong><code>bolas</code> PR #14 (<code>PAE-04: The Policies and The Whole House</code>) IS MERGED AND LIVE</strong>:
+   - Earlier preflight notes (<a href="./dh2027-evidence.html">evidence.md</a>, <a href="../SCION%20SWARMS/SCION_PAE04_DH2027_Paper_Swarm.poml">SCION_PAE04_DH2027_Paper_Swarm.poml</a>) recorded <code>https://hartswf0.github.io/bolas/paeleo/abominable-house/live/policies.html</code> returning HTTP <code>404</code> prior to GitHub Pages propagation.
+   - As verified via GitHub REST API and live HTTPS fetches at <code>2026-11-13T05:33:51Z</code>, <strong>PR #14 merged into <code>hartswf0/bolas</code> <code>main</code> at <code>2026-11-12T16:33:58Z</code></strong>, and its merge commit <strong>is</strong> the pinned hash <code>2f3a56e20b4ecfdaa5f7522d7741729cec9ac5ee</code> (parents <code>0ef3a04103f4</code> + PR #14 tip <code>e6e7ec2ca0a2b4f2409f8639fc08cbfcc0763584</code>).
+   - Subsequent merges <strong>PR #16</strong> (<code>fa6f9cf1e7</code>, <code>2026-11-12T17:29:02Z</code>, adding <code>live/guide.html</code>) and <strong>PR #17</strong> (<code>1787dfc990</code>, <code>2026-11-12T22:10:01Z</code>, updating <code>live/guide.html</code> and adding <code>live/reorder.html</code> + 27 <code>live/vo/*.mp3</code> files) advanced <code>bolas</code> <code>main</code> to <strong><code>d57bb5972afc6c4bf82d156f58581501b6cb511d</code></strong> (<code>2026-11-13T05:28:13Z</code>), which is now live on <code>hartswf0.github.io/bolas</code> (<code>Last-Modified: Fri, 13 Nov 2026 05:33:22 GMT</code>).</li>
+<li><strong>100% Byte-for-Byte Identity Across All 50 PAE-04 JavaScript Modules and Actuarial <code>//CORE</code></strong>:
+   - Every single one of the <strong>50 <code>.js</code> files</strong> in <code>paeleo/abominable-house/live/</code>—all 9 engine/scoring modules (<code>ledger.js</code>, <code>story.js</code>, <code>agents.js</code>, <code>crossed.js</code>, <code>atlas.js</code>, <code>atlasdata.js</code>, <code>kit.js</code>, <code>layers.js</code>, <code>snd.js</code>), all 12 <code>deeds/*.js</code>, all 12 <code>conseq/*.js</code>, all 4 <code>memory/*.js</code>, and all 13 <code>trans/*.js</code>—returns <strong>HTTP 200</strong> and is <strong>100% byte-for-byte identical</strong> across all five targets: (a) local workspace, (b) <code>bolas</code> pin <code>2f3a56e20b4e</code>, (c) <code>bolas</code> <code>main</code> <code>d57bb5972a</code>, (d) live <code>bolas</code> Pages, and (e) live <code>burning-house</code> Pages (<code>7d180ad6fb0d</code>).
+   - Furthermore, the executable actuarial engine (<code>source.slice(source.indexOf('//CORE'), source.indexOf('//UI'))</code>, lines 177–238) inside <a href="../paeleo/abominable-house/live/policies.html#L177-L238">policies.html</a> has SHA-256 <code>2684d528ff3ee1ee2984788c782ca4411dbc4f43664577808f15ab9e91d59c0f</code> across <strong>both</strong> <code>bolas</code> Pages and <code>burning-house</code> Pages (only 2 HTML wrapper lines—favicon <code>&lt;link&gt;</code> tags and a <code>BURNING-HOUSE</code> nav anchor—differ).</li>
+<li><strong>12 HTML Wrapper/UI Divergences Between <code>bolas</code> Pages (<code>d57bb5972a</code>) and <code>burning-house</code> Pages (<code>7d180ad6fb</code>)</strong>:
+   - Local <code>/Users/gaia/burning house/paeleo/abominable-house/</code> matches live <code>https://hartswf0.github.io/burning-house/paeleo/abominable-house/</code> (<code>7d180ad6fb0d6e1924bdc232cab19d49a64ae159</code>, <code>2026-11-12T17:43:33Z</code>) <strong>100% byte-for-byte across all 62 files</strong>.
+   - However, <strong>four substantive UI divergences</strong> separate <code>burning-house</code> (<code>7d180ad6fb</code>) and <code>bolas</code> (<code>d57bb5972a</code>):<ol>
+<li><strong><code>live/array.html</code> (<code>53,370</code> B on <code>burning-house</code> vs. <code>20,630</code> B on <code>bolas</code>, <code>+639/-41</code> lines)</strong>: Commit <code>7d180ad</code> added Views <code>5 ADDRESS</code> (exact <code>BigInt</code> recursive <span class="md-math">12<sup>12</sup></span> map + 132 Hamming-1 neighbours) and <code>6 BEHAVIOUR</code> + shared exact <code>QUERY</code> bar on <code>burning-house</code>; <code>bolas</code> still serves the earlier 4-view <code>array.html</code>.</li>
+<li><strong><code>live/film.html</code> (<code>79,772</code> B on <code>burning-house</code> vs. <code>65,719</code> B on <code>bolas</code>, <code>+117/-23</code> lines)</strong>: <code>burning-house</code> reorganizes controls into a 3-tab <code>.ctl-tabs</code> bar (<code>Watch</code> / <code>Author</code> / <code>Guide</code>) with <code>guide-pill</code> badge; <code>bolas</code> uses inline <code>a.gq</code> links added in PR #16/#17.</li>
+<li><strong><code>live/guide.html</code> (<code>81,499</code> B on <code>burning-house</code> vs. <code>82,386</code> B on <code>bolas</code>, <code>+1042/-501</code> lines; <code>404</code> at pin <code>2f3a56e2</code>)</strong>: Different interactive guide layouts (<code>Field Guide &amp; Slide Deck</code> on <code>burning-house</code> vs. bystander-sack bench <code>Film Bank Guide</code> + voiceover MP3 hooks from PR #17 on <code>bolas</code>).</li>
+<li><strong><code>live/reorder.html</code> (<code>26,464</code> B HTTP <code>200</code> on <code>bolas</code>; absent on <code>burning-house</code>)</strong> and <strong><code>live/player.html</code> (<code>16,337</code> B on <code>burning-house</code> vs. <code>10,546</code> B on <code>bolas</code>, <code>+52/-12</code> lines)</strong>: PR #17 added <code>live/reorder.html</code> and 27 <code>live/vo/*.mp3</code> clips exclusively to <code>bolas</code>, whereas <code>burning-house</code> added <code>.meta-box</code> / <code>.cast-grid</code> explicitly clarifying <code>144</code> ordered-pair cells vs. <code>96</code> single-sack role rigs (<code>C07</code>).</li>
+</ol>
+</li>
+<li><strong>Canonical Citation Rule for the DH2027 Paper</strong>:
+   - <strong>Never cite <code>live/array.html#address</code> or <code>5 ADDRESS</code> against the <code>bolas</code> URL</strong> (where Views 5–6 do not exist), and <strong>never cite <code>live/reorder.html</code> against the <code>burning-house</code> URL</strong> (where it does not exist).
+   - Every mathematical, ledger, story, cognitive, and actuarial claim in all three paper beams rests on <code>ledger.js</code>, <code>story.js</code>, <code>agents.js</code>, <code>crossed.js</code>, <code>deeds/*.js</code>, <code>conseq/*.js</code>, <code>film.html</code> (<code>#</code> base-12 hash), and <code>policies.html</code>—all of which are <strong>live (HTTP 200) and computationally identical on BOTH <code>bolas</code> and <code>burning-house</code></strong>.
+   - <strong>Recommended URL discipline in manuscript prose</strong>: Anchor primary PAE-04 artifacts to <code>https://hartswf0.github.io/bolas/paeleo/abominable-house/</code> (pinned to commit <code>2f3a56e20b4ecfdaa5f7522d7741729cec9ac5ee</code> / <code>main</code> <code>d57bb5972afc6c4bf82d156f58581501b6cb511d</code> for <code>live/film.html</code>, <code>live/player.html</code>, <code>live/numbers.html</code>, and <code>live/policies.html</code>), and cite <code>https://hartswf0.github.io/burning-house/</code> (<code>7d180ad6fb0d6e1924bdc232cab19d49a64ae159</code>) only if referencing the unified research edition, VTX-0.1 workbench, or <code>live/array.html#address</code>.</li>
+</ol>
+<hr />
+<h2 id="2-repository-commit-and-pull-request-freeze-ledger">2. Repository, Commit, and Pull Request Freeze Ledger<a class="h-anchor" href="#2-repository-commit-and-pull-request-freeze-ledger" aria-label="Link to section">#</a></h2>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Repository / Resource</th>
+<th style="text-align: left;">Branch / Ref</th>
+<th style="text-align: left;">Exact Commit SHA / Identifier</th>
+<th style="text-align: left;">Commit / Merge Timestamp (UTC)</th>
+<th style="text-align: left;">Status &amp; Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>hartswf0/bolas</code></td>
+<td style="text-align: left;">Pin (<code>PR #14</code> merge)</td>
+<td style="text-align: left;"><code>2f3a56e20b4ecfdaa5f7522d7741729cec9ac5ee</code></td>
+<td style="text-align: left;"><code>2026-11-12T16:33:57Z</code></td>
+<td style="text-align: left;"><strong>MERGED</strong> (<code>PAE-04: The Policies and The Whole House</code>, tip <code>e6e7ec2ca0a2</code>). Matches <code>&lt;poml&gt;</code> pinned hash.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hartswf0/bolas</code></td>
+<td style="text-align: left;"><code>PR #15</code> (<code>cities/*</code>)</td>
+<td style="text-align: left;"><code>1d93cc5743...</code> (head)</td>
+<td style="text-align: left;">Open as of <code>2026-11-13T05:35Z</code></td>
+<td style="text-align: left;"><strong>OPEN</strong> (unrelated to <code>paeleo/abominable-house/</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hartswf0/bolas</code></td>
+<td style="text-align: left;"><code>PR #16</code> (<code>guide</code>)</td>
+<td style="text-align: left;"><code>fa6f9cf1e7...</code> (merge)</td>
+<td style="text-align: left;"><code>2026-11-12T17:29:02Z</code></td>
+<td style="text-align: left;"><strong>MERGED</strong> (<code>PAE-04: Film Bank Guide</code>, added <code>live/guide.html</code> + <code>a.gq</code> links in <code>live/film.html</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hartswf0/bolas</code></td>
+<td style="text-align: left;"><code>PR #17</code> (<code>reorder</code> + VO)</td>
+<td style="text-align: left;"><code>1787dfc990...</code> (merge)</td>
+<td style="text-align: left;"><code>2026-11-12T22:10:01Z</code></td>
+<td style="text-align: left;"><strong>MERGED</strong> (updated <code>live/guide.html</code>, added <code>live/reorder.html</code> + 27 <code>live/vo/*.mp3</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hartswf0/bolas</code></td>
+<td style="text-align: left;"><code>main</code> HEAD (Pages live)</td>
+<td style="text-align: left;"><code>d57bb5972afc6c4bf82d156f58581501b6cb511d</code></td>
+<td style="text-align: left;"><code>2026-11-13T05:28:13Z</code></td>
+<td style="text-align: left;"><strong>LIVE</strong> on <code>https://hartswf0.github.io/bolas/</code> (<code>Last-Modified: 2026-11-13T05:33:22Z</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hartswf0/burning-house</code></td>
+<td style="text-align: left;"><code>main</code> HEAD (Pages live &amp; local)</td>
+<td style="text-align: left;"><code>7d180ad6fb0d6e1924bdc232cab19d49a64ae159</code></td>
+<td style="text-align: left;"><code>2026-11-12T17:43:33Z</code></td>
+<td style="text-align: left;"><strong>LIVE</strong> on <code>https://hartswf0.github.io/burning-house/</code> and identical to local <code>/Users/gaia/burning house/</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hartswf0/2700-fa26</code></td>
+<td style="text-align: left;"><code>main</code> HEAD (Pages live)</td>
+<td style="text-align: left;"><code>58d3c5808f1bcdd193a55ad776e55b05ce93f82d</code></td>
+<td style="text-align: left;"><code>2026-11-09T17:17:48Z</code></td>
+<td style="text-align: left;"><strong>LIVE</strong> on <code>https://hartswf0.github.io/2700-fa26/LAB%207%20-%20CLASSES/by-what-light/</code> (companion <em>By What Light</em> repo).</td>
+</tr>
+<tr>
+<td style="text-align: left;">Zenodo DH2025 BoA</td>
+<td style="text-align: left;">Version v1 (<code>19494802</code>)</td>
+<td style="text-align: left;"><code>doi:10.5281/zenodo.19494802</code></td>
+<td style="text-align: left;"><code>2026-04-10T10:02:02Z</code></td>
+<td style="text-align: left;"><strong>LIVE</strong> (HTTP <code>200</code>, open-access CC-BY-4.0 <code>BoA_DH2025.pdf</code>, 1,464 PDF pages).</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-official-adho-dh2027-endpoints-submission-contract-2026-11-13t053349z">3. Official ADHO DH2027 Endpoints &amp; Submission Contract (<code>2026-11-13T05:33:49Z</code>)<a class="h-anchor" href="#3-official-adho-dh2027-endpoints-submission-contract-2026-11-13t053349z" aria-label="Link to section">#</a></h2>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Endpoint URL</th>
+<th style="text-align: center;">HTTP</th>
+<th style="text-align: right;">Bytes</th>
+<th style="text-align: left;">SHA-256 Digest</th>
+<th style="text-align: left;">Verified Policy / Rule Extracted from Primary Document</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>https://dh2027.adho.org/call-for-proposals/</code></td>
+<td style="text-align: center;"><code>200</code></td>
+<td style="text-align: right;"><code>89,552</code></td>
+<td style="text-align: left;"><code>56ce9091aa15f4761c6742d73556ce77ab9934dcb319de76c77de47a3300072b</code></td>
+<td style="text-align: left;">University of Galway, <strong>June 28 – July 3, 2027</strong>; Theme: <strong>&ldquo;Creativity&rdquo;</strong> (5 areas incl. Computational creativity, Creative methods, Digital arts). <strong>Deadline: Nov 20, 2026, 11:59 PM AoE</strong>. <strong>Long paper: 2,500–3,000 words</strong> (published in <em>Anthology of Computers and the Humanities</em>). <strong>Short paper: 1,000–1,250 words</strong> (<em>Book of Abstracts</em>). <strong>Poster: 500–750 words</strong>. Captions <strong>count</strong>; table contents, references, and mandatory <strong>AI disclosure statement</strong> do <strong>not</strong> count. Appendices allowed for extra tables/figures. <strong>Open review</strong> (non-anonymous).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>https://dh2027.adho.org/dh-2027-faq/</code></td>
+<td style="text-align: center;"><code>200</code></td>
+<td style="text-align: right;"><code>82,522</code></td>
+<td style="text-align: left;"><code>3c44f1ca3dae853d42dcf44d62c985b6663e53a081a284b9d76615bcb8dfb8a</code></td>
+<td style="text-align: left;"><strong>Length parity</strong>: Submitted and published versions have virtually identical length (<em>&ldquo;submit from the beginning what you would like to see published&rdquo;</em>). <strong>Citation style</strong>: Any consistent field-appropriate style. <strong>Multi-submission &amp; presenting limit</strong>: Unlimited submissions for review, <strong>but an individual may normally serve as presenting author on at most ONE accepted paper (long OR short), ONE poster, and ONE workshop/mini-conference</strong> (unless a co-author presents the second paper or an exception is granted). <strong>Special tracks</strong>: Technical Track and Digital Art(s) Track are <strong>designations</strong>, not separate formats.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>https://dh2027.adho.org/wp-content/uploads/2026/10/DH2027-Digital_Arts_Track_Evaluation_Criteria.pdf</code></td>
+<td style="text-align: center;"><code>200</code></td>
+<td style="text-align: right;"><code>282,975</code></td>
+<td style="text-align: left;"><code>622016c8e5f9bb3360d426c0c182493f8f8f53f4ab6e62d138953dc3b70f42d4</code></td>
+<td style="text-align: left;"><code>Last-Modified: Thu, 01 Oct 2026 16:46:40 GMT</code> (8 pp.). Weights: <code>[1, 20%]</code> State of knowledge/art &amp; references; <code>[2a, 20%]</code> Creative/conceptual/critical/technical contribution beyond state of art; <code>[3a, 20%]</code> Artistic/research process, materiality, medium, &amp; why; <code>[4, 15%]</code> Diversity of topics, approaches, &amp; cited perspectives; <code>[5, 15%]</code> Structure &amp; clarity; <code>[Overall, 10%]</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>https://adho.org/wp-content/uploads/2023/12/ADHO-DH-Conference-Evaluation-criteria.pdf</code></td>
+<td style="text-align: center;"><code>200</code></td>
+<td style="text-align: right;"><code>77,065</code></td>
+<td style="text-align: left;"><code>8129bc8726658c652ce65d3f8cb24372821c398f0689715eb2d969918b55d172</code></td>
+<td style="text-align: left;">General ADHO rubric (<code>20% / 20% / 20% / 15% / 15% / 10%</code>), identical weights to Digital Arts Track rubric.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>https://www.conftool.pro/dh2027/</code></td>
+<td style="text-align: center;"><code>200</code></td>
+<td style="text-align: right;"><code>19,316</code></td>
+<td style="text-align: left;"><code>97b84bf3df0a5f0878a7fb2a2c4f6bc2727bf74764c8f1167c56e80bd9f5ad65</code></td>
+<td style="text-align: left;">Active ConfTool login/submission portal for DH2027 (<code>initial submission in all formats: PDF file</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-file-by-file-parity-diff-matrix-html-entrypoints-paeleoabominable-hous">4. File-by-File Parity &amp; Diff Matrix: HTML Entrypoints (<code>paeleo/abominable-house/</code>)<a class="h-anchor" href="#4-file-by-file-parity-diff-matrix-html-entrypoints-paeleoabominable-hous" aria-label="Link to section">#</a></h2>
+<blockquote>
+<p><strong>Note</strong>: In every row below, <code>Local</code> (<code>/Users/gaia/burning house/paeleo/abominable-house/&lt;path&gt;</code>) and live <code>burning-house</code> Pages (<code>https://hartswf0.github.io/burning-house/paeleo/abominable-house/&lt;path&gt;</code>) have <strong>identical byte counts and identical SHA-256 digests</strong>. Likewise, <code>bolas</code> <code>main</code> (<code>d57bb5972a</code>) and live <code>bolas</code> Pages (<code>https://hartswf0.github.io/bolas/paeleo/abominable-house/&lt;path&gt;</code>) have <strong>identical byte counts and identical SHA-256 digests</strong>.</p>
+</blockquote>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Relative Path</th>
+<th style="text-align: left;"><code>bolas</code> Pin (<code>2f3a56e2</code>) Bytes / SHA-256</th>
+<th style="text-align: left;">Live <code>bolas</code> Pages (<code>d57bb597</code>) HTTP / Bytes / SHA-256</th>
+<th style="text-align: left;">Local &amp; Live <code>burning-house</code> (<code>7d180ad6</code>) HTTP / Bytes / SHA-256</th>
+<th style="text-align: left;">Diff (<code>bolas</code> Pages <span class="md-math"> → </span> Local/<code>burning-house</code>) &amp; Substantive Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/index.html">index.html</a></td>
+<td style="text-align: left;"><code>19,171</code> B<br><code>8d19eba8d0ef...</code></td>
+<td style="text-align: left;"><code>200</code> · <code>19,770</code> B<br><code>3ca457a02c8d00b85d12cdda43d4dfd4992ba8c0fdc021d270fef8db0314d002</code></td>
+<td style="text-align: left;"><code>200</code> · <code>19,793</code> B<br><code>ab48f815a952b4677783aeda226325307db14210bd495fae4bfdd1f6c7f90b60</code></td>
+<td style="text-align: left;"><code>+16 / -18</code> lines: Favicon links, breadcrumb (<code>CRASH LAB</code> vs <code>BURNING-HOUSE</code>), and Lab 7 relative link vs <code>2700-fa26</code> URL; <code>bolas</code> <code>main</code> also links <code>live/guide.html</code> &amp; <code>live/reorder.html</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/whole-house.html">whole-house.html</a></td>
+<td style="text-align: left;"><code>23,842</code> B<br><code>effac72adbb6...</code></td>
+<td style="text-align: left;"><code>200</code> · <code>23,842</code> B<br><code>effac72adbb6c7ae85f9ee6aacb9ac34df5db6ef4506e17a308a263b82e495d0</code></td>
+<td style="text-align: left;"><code>200</code> · <code>23,123</code> B<br><code>cfdcf0fc0a0e9afe0cb7d24fcb2ae27c0fb58f1716669032c394902ce0d44ae7</code></td>
+<td style="text-align: left;"><code>+29 / -25</code> lines: Absolute <code>bolas</code> nav URLs converted to relative <code>./*</code> links + <code>FIELD GUIDE &amp; SLIDES</code> link on <code>burning-house</code>. Zero change to count tables.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/paper.html">paper.html</a></td>
+<td style="text-align: left;"><code>40,057</code> B<br><code>076a48365581...</code></td>
+<td style="text-align: left;"><code>200</code> · <code>40,057</code> B<br><code>076a48365581d04f0087a070f18c075e5222711d0d4b75239d51972adf113714</code></td>
+<td style="text-align: left;"><code>200</code> · <code>40,146</code> B<br><code>29991785c7f7f08e39fd4afeedcf647d02bf5df0d5b5f7b447afd6fdf3ac9e6a</code></td>
+<td style="text-align: left;"><code>+8 / -7</code> lines: Nav links + <strong>Claim C09 fix</strong> (<code>"eighteen critic rounds"</code> on <code>bolas</code> corrected to <code>"seventeen critic rounds"</code> on <code>burning-house</code>). <strong>Use <code>17</code> critic rounds in all paper prose.</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/journal.html">journal.html</a></td>
+<td style="text-align: left;"><code>37,198</code> B<br><code>921519b41d70...</code></td>
+<td style="text-align: left;"><code>200</code> · <code>37,198</code> B<br><code>921519b41d703f0c023fbf802bd4805577eafb51453094df8e9bc64f4d982225</code></td>
+<td style="text-align: left;"><code>200</code> · <code>37,326</code> B<br><code>9e58c45217a841cfe5bc7497257aaffb278110a74ee94b3376cc949c4b516b3c</code></td>
+<td style="text-align: left;"><code>+4 / -4</code> lines: Wrapper favicons and relative <code>./*</code> nav links only.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/slides.html">slides.html</a></td>
+<td style="text-align: left;"><code>36,711</code> B<br><code>edc1252d7c0f...</code></td>
+<td style="text-align: left;"><code>200</code> · <code>36,711</code> B<br><code>edc1252d7c0f2c14a57a9b6f59ad197827be85c594c2a0c1532efdc31b5275fd</code></td>
+<td style="text-align: left;"><code>200</code> · <code>36,994</code> B<br><code>a31bd4c50addc4bd7df65728351b3baefe951d772be22cbb139865f865f71f13</code></td>
+<td style="text-align: left;"><code>+1 / -1</code> line: Favicon <code>&lt;link&gt;</code> header only.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/abom.html">live/abom.html</a></td>
+<td style="text-align: left;"><code>48,785</code> B<br><code>4eeab9b3ba55...</code></td>
+<td style="text-align: left;"><code>200</code> · <code>48,785</code> B<br><code>4eeab9b3ba55693d5a4d18be3cc0a633513d8401d015b32f47b63c82b7f6a2be</code></td>
+<td style="text-align: left;"><code>200</code> · <code>49,148</code> B<br><code>3b74659777b5cbdb05010733cf3294f7cefa2cf2b371cdaab32761dc29d4b278</code></td>
+<td style="text-align: left;"><code>+5 / -5</code> lines: Replaces broken <code>file:///home/claude/yt/fonts/*.ttf</code> fallback URLs with <code>../../flour-tower/live/fonts/*.ttf</code> + adds back-link.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/film.html">live/film.html</a></td>
+<td style="text-align: left;"><code>64,876</code> B<br><code>876630ac4c72...</code></td>
+<td style="text-align: left;"><code>200</code> · <code>65,719</code> B<br><code>0a261884bb07b7e1a10e9119bd8fe8c1e823a7704ccf24a354a6d28bab0f0ce8</code></td>
+<td style="text-align: left;"><code>200</code> · <code>79,772</code> B<br><code>ff81b2571008ac0d98d39b599904dae1c0e56868509225d5321560e5ea18c8d1</code></td>
+<td style="text-align: left;"><code>+117 / -23</code> lines: <strong>UI layout divergence</strong> (<code>burning-house</code> groups controls into <code>Watch</code>/<code>Author</code>/<code>Guide</code> tabs; <code>bolas</code> uses single-pane layout with <code>a.gq</code> deep links to <code>guide.html</code>). Base-12 <code>#&lt;integer&gt;</code> URL hash routing, <code>T ZERO</code>, <code>SIX MEMOS</code>, and all JS engine calls are identical!</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/player.html">live/player.html</a></td>
+<td style="text-align: left;"><code>10,546</code> B<br><code>4b70af39eca2...</code></td>
+<td style="text-align: left;"><code>200</code> · <code>10,546</code> B<br><code>4b70af39eca2d952004c1dff90ae0e6af33ecd754b05583a2b3ebf797098c9f9</code></td>
+<td style="text-align: left;"><code>200</code> · <code>16,337</code> B<br><code>6c53bf235062d22f1661eb0251c762f9ff54dbd4d23853c2aa699eb709b24140</code></td>
+<td style="text-align: left;"><code>+52 / -12</code> lines: <code>burning-house</code> adds <code>.meta-box</code> &amp; <code>.cast-grid</code> documenting <code>144</code> ordered-pair shots vs. <code>96</code> single-sack role rigs (<code>C07</code>) and costume hex codes (<code>C08</code>). Punch-card &amp; Canvas playback identical.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/numbers.html">live/numbers.html</a></td>
+<td style="text-align: left;"><code>45,291</code> B<br><code>14b68e596244...</code></td>
+<td style="text-align: left;"><code>200</code> · <code>45,291</code> B<br><code>14b68e596244c88928795e785407eeba022704b8563462020fa61cadf65d9d64</code></td>
+<td style="text-align: left;"><code>200</code> · <code>45,942</code> B<br><code>61c93c6b77322fb989c6d17767bcad7d7cf37b983c3c6253aecef5238ecb762e</code></td>
+<td style="text-align: left;"><code>+4 / -3</code> lines: <strong>Claim C10 fix</strong> on <code>burning-house</code> (replaces <code>"most of the violent deeds"</code> with exact Belindo shares: knifing <code>0.073 -&gt; 0.386</code>, drugging <code>0.068 -&gt; 0.427</code>, tying <code>0.701 -&gt; 0.359</code>, strangling <code>0.647 -&gt; 0.322</code>). <strong>Use exact directional shares in prose.</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/policies.html">live/policies.html</a></td>
+<td style="text-align: left;"><code>22,150</code> B<br><code>bbabf6d05d28...</code></td>
+<td style="text-align: left;"><code>200</code> · <code>22,150</code> B<br><code>bbabf6d05d285273bc7fbdddcff155d4f98b9b21f642725b26d0aec00f7aadad</code></td>
+<td style="text-align: left;"><code>200</code> · <code>22,502</code> B<br><code>9f0cbd3960c7fcd544884c256e0c81cadc2d8332d240ea9351b081dc59910ee9</code></td>
+<td style="text-align: left;"><code>+2 / -2</code> lines: Wrapper favicons + nav link only. <strong><code>//CORE</code> slice (<code>2684d528ff3ee1ee...</code>) is 100% identical</strong> (<code>8,916,100,448,256</code> <span class="md-math"> → </span> <code>2,663,172,255,744</code>; Widow life <code>84.0%</code> <span class="md-math"> → </span> <code>79.4%</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/array.html">live/array.html</a></td>
+<td style="text-align: left;"><code>20,630</code> B<br><code>a3eede1db7ce...</code></td>
+<td style="text-align: left;"><code>200</code> · <code>20,630</code> B<br><code>a3eede1db7ce4dbadd1747eb79a4c6ed6a32462c20da7c210a0ec43278dc0d24</code></td>
+<td style="text-align: left;"><code>200</code> · <code>53,370</code> B<br><code>b0c3b0a1325d4c7747e57d781513e9f33407697ef7afb0baeb10c59fac2a0ab2</code></td>
+<td style="text-align: left;"><code>+639 / -41</code> lines: <strong>Major feature split</strong>—<code>burning-house</code> adds <code>5 ADDRESS</code> (<span class="md-math">12<sup>12</sup></span> zoom map) &amp; <code>6 BEHAVIOUR</code> views; <code>bolas</code> has Views 1–4 only.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/guide.html">live/guide.html</a></td>
+<td style="text-align: left;"><code>404</code> (absent at PR #14)</td>
+<td style="text-align: left;"><code>200</code> · <code>82,386</code> B<br><code>09170e27e1c3fab8cec068e971358f7d2de22aa3aeb877edce4302eb641f8f29</code></td>
+<td style="text-align: left;"><code>200</code> · <code>81,499</code> B<br><code>ad0d62b71b389ac2f71b8d4a0a919022bda9e15e78620d49c197392b2fd141be</code></td>
+<td style="text-align: left;"><code>+1042 / -501</code> lines: Two distinct guide implementations (<code>Film Bank Guide</code> + 27 <code>vo/*.mp3</code> on <code>bolas</code> PR #16/#17 vs. <code>Field Guide &amp; Slide Deck</code> on <code>burning-house</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/reorder.html</code></td>
+<td style="text-align: left;"><code>404</code> (absent at PR #14)</td>
+<td style="text-align: left;"><code>200</code> · <code>26,464</code> B<br><code>547af7fbafa8056c0e6fcb26efa61f2cf417c763156c2e09765294f965e5d720</code></td>
+<td style="text-align: left;">Absent locally (<code>503</code>/<code>404</code> on <code>burning-house</code> Pages)</td>
+<td style="text-align: left;">Added on <code>bolas</code> in PR #17 (<code>2026-11-12T22:10:01Z</code>); not present in <code>burning-house</code> (<code>7d180ad</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-complete-cryptographic-parity-table-all-50-pae-04-js-modules-companion">5. Complete Cryptographic Parity Table: All 50 PAE-04 JS Modules &amp; Companion <em>By What Light</em> Engine<a class="h-anchor" href="#5-complete-cryptographic-parity-table-all-50-pae-04-js-modules-companion" aria-label="Link to section">#</a></h2>
+<p>Every file in the first block below was verified HTTP <code>200</code> with <strong>100% identical byte length and SHA-256 digest</strong> across Local (<code>/Users/gaia/burning house/paeleo/abominable-house/</code>), <code>bolas</code> Pin (<code>2f3a56e20b4e</code>), <code>bolas</code> <code>main</code> (<code>d57bb5972a</code>), Live <code>bolas</code> Pages, and Live <code>burning-house</code> Pages (<code>7d180ad6fb</code>):</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Module Group / Relative Path</th>
+<th style="text-align: right;">Bytes</th>
+<th style="text-align: left;">Verified Identical SHA-256 Across All 5 Targets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/ledger.js">live/ledger.js</a></td>
+<td style="text-align: right;"><code>12,149</code></td>
+<td style="text-align: left;"><code>af09d91bf71d124468d0f732f267854232a0341244f793d3f3bcdf66d07ade31</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/story.js">live/story.js</a></td>
+<td style="text-align: right;"><code>10,085</code></td>
+<td style="text-align: left;"><code>e340c0bbc83579baa632503fa0fb746122b920546ff59cbf8a9a94b9a4edc842</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/agents.js">live/agents.js</a></td>
+<td style="text-align: right;"><code>8,710</code></td>
+<td style="text-align: left;"><code>8f476b139dc06b0d1e82659e6f9ea4bff60e0e6b0d56e1fb508a34307d285807</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/crossed.js">live/crossed.js</a></td>
+<td style="text-align: right;"><code>9,560</code></td>
+<td style="text-align: left;"><code>31d01cadb96f15d2b4e3edd775fdfa751c7e7cc7ba46e4af67c9351211795456</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/atlas.js">live/atlas.js</a></td>
+<td style="text-align: right;"><code>20,635</code></td>
+<td style="text-align: left;"><code>f06f388f47a70963fb35a8459838ca62930a9e0cda6a84773d88ccebb03ab528</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/atlasdata.js">live/atlasdata.js</a></td>
+<td style="text-align: right;"><code>1,064,461</code></td>
+<td style="text-align: left;"><code>126fdf51af242f997ba190da542c13d1e347e5695de1d8dd99ea3072f580fc37</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/kit.js">live/kit.js</a></td>
+<td style="text-align: right;"><code>4,640</code></td>
+<td style="text-align: left;"><code>32485768b649cccea9d441d16762a50405f9120456762b46480ead04930dd4b5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/layers.js">live/layers.js</a></td>
+<td style="text-align: right;"><code>1,704</code></td>
+<td style="text-align: left;"><code>468ba6cfdbc0c72d4a04671cf8e35477cf32ecc2db29af18c7b52a7b36dd01ab</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../paeleo/abominable-house/live/snd.js">live/snd.js</a></td>
+<td style="text-align: right;"><code>2,335</code></td>
+<td style="text-align: left;"><code>cfe17c92fb875b518a62104de90711f421dcddbe6fac6e1eb8a8d4fe5e32397d</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/deeds/01-blackmail.js</code> .. <code>12-strangling.js</code> (12 files)</td>
+<td style="text-align: right;"><code>23,068</code>–<code>45,650</code></td>
+<td style="text-align: left;"><strong>All 12 identical</strong> (<code>01</code>: <code>87dcdb9b...</code>, <code>02</code>: <code>0991d928...</code>, <code>03</code>: <code>ea1874c3...</code>, <code>04</code>: <code>bf164545...</code>, <code>05</code>: <code>e9893ed5...</code>, <code>06</code>: <code>80adf8f1...</code>, <code>07</code>: <code>c730b2aa...</code>, <code>08</code>: <code>25036ef9...</code>, <code>09</code>: <code>dbb99dd3...</code>, <code>10</code>: <code>b462dbe3...</code>, <code>11</code>: <code>9a90f661...</code>, <code>12</code>: <code>76ae2397...</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/conseq/01-blackmail.js</code> .. <code>12-strangling.js</code> (12 files)</td>
+<td style="text-align: right;"><code>29,759</code>–<code>49,318</code></td>
+<td style="text-align: left;"><strong>All 12 identical</strong> (<code>01</code>: <code>bc972441...</code>, <code>02</code>: <code>f3b62156...</code>, <code>03</code>: <code>3e860889...</code>, <code>04</code>: <code>a392600c...</code>, <code>05</code>: <code>1980ed7f...</code>, <code>06</code>: <code>1e8ec971...</code>, <code>07</code>: <code>a50ced9a...</code>, <code>08</code>: <code>b1150434...</code>, <code>09</code>: <code>3d1e3b86...</code>, <code>10</code>: <code>7e8dc9e5...</code>, <code>11</code>: <code>969ebec4...</code>, <code>12</code>: <code>f8a154a1...</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/memory/R.js</code>, <code>B.js</code>, <code>I.js</code>, <code>O.js</code> (4 files)</td>
+<td style="text-align: right;"><code>28,995</code>–<code>47,025</code></td>
+<td style="text-align: left;"><strong>All 4 identical</strong> (<code>R</code>: <code>fb43eb29...</code>, <code>B</code>: <code>84b31722...</code>, <code>I</code>: <code>13afe30a...</code>, <code>O</code>: <code>7cb76b96...</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/trans/00.js</code> .. <code>12.js</code> (13 files)</td>
+<td style="text-align: right;"><code>19,597</code>–<code>39,584</code></td>
+<td style="text-align: left;"><strong>All 13 identical</strong> (<code>00</code>: <code>1c360d90...</code>, <code>01</code>: <code>c693c0a2...</code>, <code>02</code>: <code>170e760c...</code>, <code>03</code>: <code>54f7792f...</code>, <code>04</code>: <code>385d2501...</code>, <code>05</code>: <code>39039cde...</code>, <code>06</code>: <code>aa1f2dfd...</code>, <code>07</code>: <code>128e5ee7...</code>, <code>08</code>: <code>225f4772...</code>, <code>09</code>: <code>f1faf40f...</code>, <code>10</code>: <code>a4f0fbe8...</code>, <code>11</code>: <code>2ededa39...</code>, <code>12</code>: <code>a0f7df51...</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="companion-repository-parity-by-what-light-hartswf02700-fa26-vs-burning-h">Companion Repository Parity: <em>By What Light</em> (<code>hartswf0/2700-fa26</code> vs. <code>burning-house/lab7/by-what-light/</code>)<a class="h-anchor" href="#companion-repository-parity-by-what-light-hartswf02700-fa26-vs-burning-h" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;"><code>2700-fa26</code> (<code>58d3c5808f1b</code>) HTTP / Bytes / SHA-256</th>
+<th style="text-align: left;">Local &amp; <code>burning-house</code> (<code>7d180ad6fb</code>) HTTP / Bytes / SHA-256</th>
+<th style="text-align: left;">Parity Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="../lab7/by-what-light/film-src/engine.js">film-src/engine.js</a></td>
+<td style="text-align: left;"><code>200</code> · <code>10,492</code> B · <code>599cc3b2542e20eee6bf5ac1898d8f2c23376c11d10ec6c2182b02c20b2aa8f6</code></td>
+<td style="text-align: left;"><code>200</code> · <code>10,492</code> B · <code>599cc3b2542e20eee6bf5ac1898d8f2c23376c11d10ec6c2182b02c20b2aa8f6</code></td>
+<td style="text-align: left;"><strong>100% IDENTICAL</strong> (<code>85,008</code>-state DP, <span class="md-math">3.79  ×  10<sup>24</sup></span> framed histories).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../lab7/by-what-light/film-src/film.json">film-src/film.json</a></td>
+<td style="text-align: left;"><code>200</code> · <code>3,975</code> B · <code>45f53e9cee44e65c936df7bd76be58828702c345a5877d3e9bb93ebfc23fec81</code></td>
+<td style="text-align: left;"><code>200</code> · <code>3,975</code> B · <code>45f53e9cee44e65c936df7bd76be58828702c345a5877d3e9bb93ebfc23fec81</code></td>
+<td style="text-align: left;"><strong>100% IDENTICAL</strong>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../lab7/by-what-light/index.html">index.html</a></td>
+<td style="text-align: left;"><code>200</code> · <code>14,045</code> B · <code>aac52747b203671a56b789d4fd0a8f97a6c87b9ee6d58898b93fd74f0b58ba4b</code></td>
+<td style="text-align: left;"><code>200</code> · <code>14,626</code> B · <code>d4a4848c8e6080eca51681dbf608d219fe0ec33046c862a5f549b05b5a4e5951</code></td>
+<td style="text-align: left;">Wrapper/header nav diff only (<code>Lab 7</code> vs <code>burning-house</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Machine-readable raw JSON and unified <code>.diff</code> files from this freeze are archived in scratch storage at <code>/Users/gaia/.gemini/antigravity/brain/efc11ae5-b898-4cef-968c-df5d18bcd5d0/scratch/</code>.</em></p>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-long-paper.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">Flagship Long Paper (Beam 3 · 97.00/100) — Reading Over the Machine&#x27;s Shoulder</div></a><a class="pager-card" href="./dh2027-method.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Formal Methods: State Machine, Factored Sieve &amp; PIE/MCTS Audits</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

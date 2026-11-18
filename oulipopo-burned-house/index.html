@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>François Le Lionnais, the Oulipopo, and Calvino’s Burned House: Mental Film &amp; Reorder in Crime</title>
+  <meta name="description" content="Interactive exhibition and visual workbench uniting François Le Lionnais's Oulipopo detective structures, Italo Calvino and Paul Braffort's unfinished L'ordre dans le crime, and PAE-04's procedural flour-sack cinema across Casting, Chronology, and Point of View." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get('plate');
+        var s = q || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper', 'notebook', 'ochre', 'night'].indexOf(s) !== -1) {
+          document.documentElement.setAttribute('data-plate', s);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./mental-film.css" />
+</head>
+<body>
+  <header class="topbar">
+    <nav class="topbar-nav" aria-label="Exhibition and repository navigation">
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="nav-sep">/</span>
+      <span style="font-weight:700;">Mental Film &amp; Reorder in Crime</span>
+      <span class="nav-sep">·</span>
+      <a class="nav-crumb" href="#wb1">I · Reorder Stage</a>
+      <a class="nav-crumb" href="#wb2">II · Fades &amp; Mirrors</a>
+      <a class="nav-crumb" href="#wb3">III · Oulipopo &amp; Arsenal</a>
+      <span class="nav-sep">|</span>
+      <a class="screening-pill" href="./screening.html">▶ Watch 1920×1080 Oulipo SCION Films</a>
+      <a class="nav-crumb" href="./essay-reader.html" style="font-weight:700;">Monograph Reader →</a>
+      <a class="nav-crumb" href="../paeleo/abominable-house/live/film.html">PAE-04 Film Bank</a>
+      <a class="nav-crumb" href="../paeleo/abominable-house/live/array.html">12¹² Array</a>
+      <a class="nav-crumb" href="../paeleo/abominable-house/live/policies.html">Policies</a>
+    </nav>
+    <div class="plate-group" role="group" aria-label="Reading and screening plate">
+      <button type="button" class="plate-btn active" data-set-plate="paper" aria-pressed="true">Paper</button>
+      <button type="button" class="plate-btn" data-set-plate="notebook" aria-pressed="false">Notebook</button>
+      <button type="button" class="plate-btn" data-set-plate="ochre" aria-pressed="false">Ochre</button>
+      <button type="button" class="plate-btn" data-set-plate="night" aria-pressed="false">Night</button>
+    </div>
+  </header>
+
+  <div class="page-shell exhibition-sheet">
+    <!-- ═══ EXHIBITION MASTHEAD ═══ -->
+    <header class="masthead">
+      <p class="kicker">Interactive Exhibition &amp; Forensic Workbench · Oulipo / Oulipopo / PAE-04</p>
+      <h1>François Le Lionnais, the Oulipopo, and Calvino’s Burned House: Mental Film &amp; Reorder in Crime</h1>
+      <p class="masthead-lede">
+        When Widow Roessler’s boarding house burns to the ground, only an alphabetical index of twelve abominable deeds survives in the ashes. Paul Braffort’s 1977 programs (<code>SELEC1</code>, <code>SELEC2</code>) and <code>PAE-04</code>’s base-12 address space (<code>12<sup>12</sup></code>) vary <em>who did what to whom</em> while holding deed order fixed to the alphabetical index. Yet in Calvino’s 1973 story, programmer Waldemar solves the case only when his combinatorial printout dissolves into <em>“a mental film packed with fades and metamorphoses”</em>—unlocking three independent axes: <strong>Casting</strong>, <strong>Chronology</strong> (<code>π ∈ S<sub>12</sub></code>), and <strong>Point of View</strong>.
+      </p>
+
+      <div class="screening-hero-banner" aria-label="1920 by 1080 Oulipo SCION Screening Room Callout">
+        <div>
+          <p class="kicker">Full-Screen 1920×1080 Cinema + Granular Cloth &amp; Flour Sound (K.SND)</p>
+          <h2>Watch the Four 1920×1080 Oulipo SCION Animated Films</h2>
+          <p style="margin-bottom:12px;">
+            Screen all 12 real <code>PAE-04</code> procedural flour-sack rigs, consequence beats, Viterbi memory streams, engraved house transillumination (<code>trans/00.js</code>), and 9-room Sound-to-Action pullout (<code>trans/12.js</code>) re-edited across <code>π ∈ S<sub>12</sub></code>—or run them directly inside Workbench I below.
+          </p>
+          <a class="btn primary" href="./screening.html" style="background:#e87a56;border-color:#e87a56;color:#14110e;font-weight:700;">▶ WATCH 1920×1080 OULIPO SCION FILMS (screening.html) →</a>
+        </div>
+        <div class="screening-reel-links">
+          <a class="screening-reel-card" href="./screening.html#reel-1">
+            <strong>Reel I · La Machine à tuer le temps</strong>
+            12-deed 1920×1080 cut + Split-Screen Alpha vs. IX &lt; VII &amp; Staged Suicide
+          </a>
+          <a class="screening-reel-card" href="./screening.html#reel-2">
+            <strong>Reel II · Fades &amp; Metamorphoses</strong>
+            Dual-buffer 1920×1080 live rig cross-dissolve + dual granular WebAudio
+          </a>
+          <a class="screening-reel-card" href="./screening.html#reel-3">
+            <strong>Reel III · Deed IX Mirror Cutaway</strong>
+            Engraved boarding house + live ray-traced stairwell keyhole mirror
+          </a>
+          <a class="screening-reel-card" href="./screening.html#reel-4">
+            <strong>Reel IV · The Four Doorways</strong>
+            Skiller’s bell, Waldemar’s morph, Case D copybook &amp; approaching sirens
+          </a>
+        </div>
+      </div>
+
+      <div class="cta-strip">
+        <a class="btn primary" href="./screening.html">▶ Open 1920×1080 Screening Room →</a>
+        <a class="btn" href="./essay-reader.html">Read Full Scholarly Monograph &amp; Arsenal Dossier →</a>
+        <a class="btn" href="#wb1">I · Launch Reorder in Crime Stage</a>
+        <a class="btn" href="#wb2">II · Optical Dissolve, Mirror &amp; Doorway Lab</a>
+        <a class="btn" href="#wb3">III · Oulipopo Matrix &amp; Arsenal Archive</a>
+        <a class="btn" href="../paeleo/abominable-house/live/film.html?n=1541585241617">Open PAE-04 Film Bank (#1541585241617) ↗</a>
+        <a class="btn" href="../index.html">← Back to burning-house</a>
+      </div>
+
+      <div class="metrics-ribbon" aria-label="Verified combinatorial metrics">
+        <div class="metric-card">
+          <div class="metric-label">Raw Casting Space (12¹²)</div>
+          <div class="metric-val" id="metric12Pow12">8,916,100,448,256</div>
+          <div class="metric-sub">12 ordered pairs independently assigned to 12 alphabetical slots</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Casting × Chronology (12! × 12¹²)</div>
+          <div class="metric-val" id="metricFullSpace">4,270,826,380,475,341,209,600</div>
+          <div class="metric-sub">Exact BigInt (<code>479,001,600 × 12¹²</code> ≈ <code>4.27 × 10²¹</code> histories)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Balanced 3-Done / 3-Suffered</div>
+          <div class="metric-val" id="metricBalanced">5,112,676,800</div>
+          <div class="metric-sub"><code>numbers.html</code> count over 138 zero-diagonal 4×4 tables (repeats allowed)</div>
+        </div>
+        <div class="metric-card highlight">
+          <div class="metric-label">Calvino Full Aesthetic Symmetry</div>
+          <div class="metric-val" id="metricCalvinoSym">746,496</div>
+          <div class="metric-sub"><em>Prose et anticombinatoire</em> (1981): 12 pairs once, 4 classes × 3 deeds, no class reciprocity</div>
+        </div>
+        <div class="metric-card highlight">
+          <div class="metric-label">Screened Cut #1541585241617</div>
+          <div class="metric-val" id="metricScreenedCut">0.596 → 0.791 / 0 err</div>
+          <div class="metric-sub">Widow acts bound at IX; cleared by swap <code>IX &lt; VII</code> OR 1-deed edit <code>#1541584246289</code></div>
+        </div>
+      </div>
+
+      <div class="scion-strip" aria-label="SCION Oulipo Lineage Genome">
+        <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent);margin-right:4px;">SCION OULIPO SWARM LINEAGE:</span>
+        <span class="scion-tag"><b>#1</b> La Machine à tuer le temps (Fixed 12-shot pool re-edited)</span>
+        <span class="scion-tag"><b>#4</b> Récits d’Ellis Island (Place, records &amp; witnesses distinct)</span>
+        <span class="scion-tag"><b>#8</b> Monsieur Ripois &amp; <b>#17</b> 99 Ways · Subjective (Interested POV)</span>
+        <span class="scion-tag"><b>#21</b> Exercices de style (Fixed incident, varied rule)</span>
+        <span class="scion-tag"><b>#22</b> La Cité Raymond Queneau &amp; <b>#25</b> Le Maki Mococo (Fade / frame shifts meaning)</span>
+      </div>
+
+      <div class="cast-ribbon" aria-label="PAE-04 Boarding-House Flour-Sack Cast">
+        <div class="cast-pill"><span class="swatch swatch-R"></span><div><strong>Widow Roessler (R)</strong> · <code>#6e3a33</code><br><span class="mono" style="font-size:10.5px;color:var(--muted);">Landlady · Parlour · Shawl rig (168×122)</span></div></div>
+        <div class="cast-pill"><span class="swatch swatch-B"></span><div><strong>Belindo Kid (B)</strong> · <code>#2a2622</code><br><span class="mono" style="font-size:10.5px;color:var(--muted);">Uzbek Wrestler · Cellar · Belt rig (244×214)</span></div></div>
+        <div class="cast-pill"><span class="swatch swatch-I"></span><div><strong>Inigo (I)</strong> · <code>#c9b089</code><br><span class="mono" style="font-size:10.5px;color:var(--muted);">Disinherited Lord · Attic · Limp ears (128×98)</span></div></div>
+        <div class="cast-pill"><span class="swatch swatch-O"></span><div><strong>Ogiva (O)</strong> · <code>#7a3b8f</code><br><span class="mono" style="font-size:10.5px;color:var(--muted);">Ex-Model · Bedroom · Violet wig (80×184)</span></div></div>
+      </div>
+    </header>
+
+    <!-- ═════════════════════════════════════════════════════════════════════
+         WORKBENCH I · REORDER IN CRIME (CASTING × CHRONOLOGY × RULE)
+         ═════════════════════════════════════════════════════════════════════ -->
+    <section class="workbench" id="wb1" aria-labelledby="wb1Title">
+      <div class="wb-header">
+        <div>
+          <p class="kicker">Workbench I · SCION #1 La Machine à tuer le temps × ReorderEngine</p>
+          <h2 id="wb1Title">Reorder in Crime: Live Casting × Chronology × Rule Stage &amp; House Ledger</h2>
+          <p class="wb-desc">
+            Every base-12 address <code>n ∈ [0, 12<sup>12</sup> − 1]</code> freezes twelve raw shots, but the charred index lists them alphabetically (<em>Blackmail</em> to <em>Strangling</em>), not chronologically. Load a canonical specimen, drag or step-arrow any deed across <code>π ∈ S<sub>12</sub></code>, or toggle Waldemar’s post-mortem suicide-staging rule to watch vitality, rope bindings, witnesses, and plausibility recompute live.
+          </p>
+        </div>
+      </div>
+
+      <div class="preset-bar" id="wb1Presets" role="toolbar" aria-label="Specimen presets">
+        <span class="preset-bar-label">Specimens:</span>
+        <button type="button" class="preset-btn active" data-preset="screened">1 · Screened Cut #1541585241617 (Alpha · 0.596 · Bound Widow Bug)</button>
+        <button type="button" class="preset-btn" data-preset="chronofix">2 · Chronology Fix on #1541585241617 (IX Seduction &lt; VII Tying · 0 Errors)</button>
+        <button type="button" class="preset-btn" data-preset="castfix">3 · One-Deed Casting Fix #1541584246289 (VII: B→O · 0.791 · 0 Errors)</button>
+        <button type="button" class="preset-btn" data-preset="calvinosym">4 · Calvino Full Aesthetic Symmetry (1 of 746,496 Pool)</button>
+        <button type="button" class="preset-btn" data-preset="selec2">5 · Braffort 1977 SELEC2 (Arno, Beba, Clem, Dani · Orsay Bug)</button>
+        <button type="button" class="preset-btn" data-preset="suicide">6 · Waldemar Staged-Suicide (XII Strangling → IV Knifing on Inigo)</button>
+      </div>
+
+      <div class="wb1-grid">
+        <!-- Left Column: Canvas Stage + Transport + Epistemic Rule Overrides -->
+        <div>
+          <div class="stage-frame">
+            <canvas id="wb1Canvas" class="stage-canvas" width="1920" height="1080" aria-label="1920x1080 PAE-04 procedural flour-sack boarding-house stage"></canvas>
+          </div>
+          <div class="stage-transport">
+            <button type="button" class="btn sm primary" id="wb1PlayBtn">PAUSE</button>
+            <button type="button" class="btn sm" id="wb1PrevBtn" title="Previous beat">◀ STEP</button>
+            <button type="button" class="btn sm" id="wb1NextBtn" title="Next beat">STEP ▶</button>
+            <button type="button" class="btn sm active" id="wb1RigModeBtn" title="Switch between real 1920x1080 PAE-04 rig, consequence beat, and forensic schematic">Stage: 1920×1080 PAE-04 Rig</button>
+            <button type="button" class="btn sm active" id="wb1LeversBtn" aria-pressed="true" title="Toggle Barthesian archetype levers">Levers: ON</button>
+            <button type="button" class="btn sm" id="wb1SoundBtn" aria-pressed="false" title="Toggle WebAudio K.SND granular sound">🔇 Sound: OFF</button>
+            <input type="range" id="wb1Scrub" min="0" max="1199" value="0" aria-label="Timeline scrubber across 12 chronological steps" />
+            <span class="transport-readout" id="wb1TimeReadout">Step 1/12 · 0.0s</span>
+          </div>
+
+          <div class="stage-transport" style="margin-top:6px;border-top:1px solid var(--rule-strong);">
+            <label for="wb1FilmInput" class="mono" style="font-size:11px;color:var(--muted);">Base-12 Address <code>n</code>:</label>
+            <input type="text" id="wb1FilmInput" value="1541585241617" class="search-input" style="max-width:190px;padding:4px 8px;" aria-label="Base-12 film number" />
+            <button type="button" class="btn sm" id="wb1LoadFilmBtn">Decode Address</button>
+            <button type="button" class="btn sm" id="wb1ResetOrderBtn">Reset Alpha Order (I..XII)</button>
+            <button type="button" class="btn sm" id="wb1SwapIXVIIBtn" title="Place IX Seduction before VII Tying">Swap IX &lt; VII</button>
+            <a class="btn sm" href="./screening.html#reel-1" style="margin-left:auto;">Full Screening Room ↗</a>
+          </div>
+
+          <div class="rule-toggles" aria-label="Mental-Film Epistemic Rule Toggles">
+            <div class="rule-card" id="cardRuleSuicide">
+              <div class="rule-card-head">
+                <span>Waldemar’s Staged-Suicide Rule</span>
+                <button type="button" class="btn sm" id="ruleStagedSuicide" aria-pressed="false">OFF · Fatal Knife</button>
+              </div>
+              <p id="ruleSuicideDesc">
+                <strong>Strict Braffort Rule:</strong> Knifing (<code>IV</code>) after Strangling (<code>XII</code>) is rejected as <code>IMPOSSIBLE (dead victim)</code>. Toggle ON to admit post-mortem stabbing as <em>fabricated suicide staging</em>.
+              </p>
+            </div>
+
+            <div class="rule-card" id="cardRuleMirror">
+              <div class="rule-card-head">
+                <span>Deed IX Angled Mirror</span>
+                <button type="button" class="btn sm" id="ruleMirrorIX" aria-pressed="false">OFF · Blocked</button>
+              </div>
+              <p>
+                <strong>Optical Sightline Override:</strong> Grants an adjoining corridor/alcove tenant optical witness access to <code>IX · Seduction</code> via wall mirror reflection, updating downstream knowledge chains.
+              </p>
+            </div>
+
+            <div class="rule-card" id="cardRuleSalted">
+              <div class="rule-card-head">
+                <span>Salted Index Noise</span>
+                <select id="saltedSlotSelect" class="slot-pair-select" style="width:auto;" aria-label="Select salted copybook slot">
+                  <option value="-1">None (All 12 Authentic)</option>
+                  <option value="0">Salt I · Blackmail</option>
+                  <option value="1">Salt II · Drugging</option>
+                  <option value="2">Salt III · Incitement</option>
+                  <option value="3">Salt IV · Knifing</option>
+                  <option value="4">Salt V · Prostitution</option>
+                  <option value="5">Salt VI · Gun Threat</option>
+                  <option value="6">Salt VII · Tying</option>
+                  <option value="7">Salt VIII · Assault</option>
+                  <option value="8">Salt IX · Seduction</option>
+                  <option value="9">Salt X · Slander</option>
+                  <option value="10">Salt XI · Snooping</option>
+                  <option value="11">Salt XII · Strangling</option>
+                </select>
+              </div>
+              <p>
+                <strong>Skiller / Rival Programmer Test:</strong> Treats one notebook entry as planted decoy noise and recomputes the 11-deed history &amp; Widow Roessler’s life-payout status.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live House Ledger & Plausibility Inspector -->
+        <aside class="ledger-panel" aria-label="Live House Ledger and Plausibility Readout">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+            <span class="kicker" style="margin:0;">Live House Ledger · <code id="wb1EngineBadge">ReorderEngine</code></span>
+            <span class="mono" style="font-size:11px;color:var(--muted);" id="wb1CastModeBadge">Cast: R · B · I · O</span>
+          </div>
+
+          <div class="ledger-score-row">
+            <div class="stat-box">
+              <div class="k">Geom. Plausibility</div>
+              <div class="v" id="wb1ScoreVal">0.596</div>
+              <div class="mono" style="font-size:10px;color:var(--muted);" id="wb1TierVal">PLAUSIBLE</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Contradictions</div>
+              <div class="v err" id="wb1ErrCountVal">1</div>
+              <div class="mono" style="font-size:10px;color:var(--muted);" id="wb1ErrSubVal">ledger check</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Widow Life Policy</div>
+              <div class="v err" id="wb1PolicyVal">VOID</div>
+              <div class="mono" style="font-size:10px;color:var(--muted);" id="wb1PolicySubVal">beneficiary exclusion</div>
+            </div>
+          </div>
+
+          <div class="diagnostic-banner err" id="wb1DiagnosticBanner">
+            Loading specimen ledger…
+          </div>
+
+          <div>
+            <div class="mono" style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);margin-bottom:6px;">
+              State After Current Beat (<span id="wb1BeatHeader">Step 1/12</span>)
+            </div>
+            <div class="tenant-ledger-grid" id="wb1TenantGrid"></div>
+          </div>
+
+          <div class="stat-box" id="wb1AuditSummary" style="font-size:12.5px;line-height:1.45;">
+            <strong>Combinatorial Audit Note:</strong> In alphabetical order, <code>#1541585241617</code> scores <code>0.596</code> with <code>28 / 132</code> single-deed Hamming neighbors scoring higher (peaking at <code>#1541584246289</code>, <code>0.791</code>, <code>0</code> contradictions). Reordering <code>IX · Seduction</code> ahead of <code>VII · Tying</code> clears the bound-actor contradiction without altering a single character assignment.
+          </div>
+        </aside>
+      </div>
+
+      <!-- 12-Slot Draggable & Arrow-Reorderable Chronology Strip -->
+      <div class="timeline-box">
+        <div class="timeline-head">
+          <h3>Chronology Permutation Strip (<code>π ∈ S<sub>12</sub></code>) — Drag Cards, Click <code>◀ ▶</code> Arrows to Reorder Time, or Edit Pairs</h3>
+          <span class="mono" style="font-size:11px;color:var(--muted);" id="wb1OrderPermReadout">Order: I → II → III → IV → V → VI → VII → VIII → IX → X → XI → XII</span>
+        </div>
+        <div class="timeline-strip" id="wb1TimelineStrip" role="list" aria-label="12 chronological deed slots"></div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════════
+         WORKBENCH II · "A MENTAL FILM PACKED WITH FADES AND METAMORPHOSES"
+         ═════════════════════════════════════════════════════════════════════ -->
+    <section class="workbench" id="wb2" aria-labelledby="wb2Title">
+      <div class="wb-header">
+        <div>
+          <p class="kicker">Workbench II · SCION #8 Monsieur Ripois × #17 Subjective × #22/#25 Frame Shifts</p>
+          <h2 id="wb2Title">“A Mental Film Packed with Fades and Metamorphoses”: Mirror, Relay &amp; Threshold Lab</h2>
+          <p class="wb-desc">
+            Where Braffort’s discrete truth tables must choose <code>0</code> or <code>1</code>, Waldemar’s mental cinema uses the <strong>optical dissolve (fade)</strong> as an epistemic operator—<em>“perhaps”</em>—testing what a wall mirror, a painted fingernail, or a recurring doorway changes without touching the surviving burned index.
+          </p>
+        </div>
+      </div>
+
+      <!-- SUB-LAB II.A: DEED IX MIRROR TEST -->
+      <article class="sublab" id="labMirror">
+        <div class="sublab-head">
+          <div>
+            <span class="kicker">Lab II.A · Optical Assumption &amp; Architectural Sightlines</span>
+            <h3>Deed IX Mirror Test &amp; <em>Énigmatika</em> no. 3 “Topography of Phantom Places”</h3>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn sm" data-mirror-set="0">Take 1 · Blocked (0.00)</button>
+            <button type="button" class="btn sm" data-mirror-set="0.5">Optical Fade · “Perhaps” (0.50)</button>
+            <button type="button" class="btn sm primary" data-mirror-set="1">Take 2 · Mirror Witness (1.00)</button>
+            <button type="button" class="btn sm" id="mirrorEnigmatikaToggle" aria-pressed="false">Architectural Sightline Plan (Énigmatika #3)</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="stage-frame">
+            <canvas id="mirrorCanvas" class="stage-canvas" width="900" height="506" aria-label="Deed IX Bedroom and Corridor Mirror Sightline Canvas"></canvas>
+          </div>
+          <div>
+            <div class="slider-control">
+              <label for="mirrorFadeSlider">
+                <span>Optical Cross-Dissolve (<code>Fade = Epistemic “Perhaps”</code>)</span>
+                <span id="mirrorFadeVal">0.00 · Curtain Occludes Corridor</span>
+              </label>
+              <input type="range" id="mirrorFadeSlider" min="0" max="1" step="0.01" value="0" />
+            </div>
+
+            <div class="slider-control" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <span class="mono" style="font-size:11.5px;font-weight:600;">Observer in Corridor Alcove:</span>
+              <select id="mirrorWitnessSelect" class="slot-pair-select" style="width:auto;" aria-label="Corridor observer">
+                <option value="R">Widow Roessler (R) · Landlady</option>
+                <option value="I">Inigo (I) · Attic Tenant</option>
+                <option value="O">Ogiva (O) · Bypasses XI Snooping Keyhole</option>
+              </select>
+            </div>
+
+            <div class="diagnostic-banner" id="mirrorTraceReadout"></div>
+
+            <div class="stat-box" style="margin-top:10px;font-size:13px;line-height:1.48;">
+              <strong>Three Spatial Grammars of Oulipopo &amp; Oulipo:</strong>
+              <ul style="margin:6px 0 0;padding-left:18px;">
+                <li><strong>Baudou &amp; Annie Matiquat (<em>Énigmatika</em> no. 3 / <em>Atlas des plans</em>):</strong> Detective floorplans as a <em>“topography of phantom places”</em> where alibis hinge on geometric sightlines and mirrors.</li>
+                <li><strong>Georges Perec (8 Nov 1972 / <em>La Vie mode d’emploi</em>):</strong> A 10×10 cutaway apartment façade traversed by knight’s tour.</li>
+                <li><strong>Calvino’s Burned House:</strong> All walls have burned to ash; Waldemar must mentally project rooms and mirrors back around twelve bare index entries (Italian infinitives / Parks’s English nouns).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SUB-LAB II.B: SEDUCTION METAMORPHOSIS & CREPAX RELAY -->
+      <article class="sublab" id="labSeduction">
+        <div class="sublab-head">
+          <div>
+            <span class="kicker">Lab II.B · Index Word Invariant vs. Visual Relay &amp; Obtuse Detail</span>
+            <h3><code>IX · SEDUCTION</code> Metamorphosis &amp; Guido Crepax (<em>Linus</em> no. 352, July 1994)</h3>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn sm active" data-prop-toggle="nails" aria-pressed="true">Ogiva’s Painted Nails (Barthes Obtuse Detail)</button>
+            <button type="button" class="btn sm active" data-prop-toggle="cigarette" aria-pressed="true">Cigarette Smoke</button>
+            <button type="button" class="btn sm active" data-prop-toggle="keyhole" aria-pressed="true">Keyhole Frame</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="stage-frame">
+              <canvas id="seductionCanvas" class="stage-canvas" width="840" height="472" aria-label="Seduction metamorphosis procedural stage"></canvas>
+            </div>
+            <div class="slider-control" style="margin-top:10px;margin-bottom:0;">
+              <label for="seductionMorphSlider">
+                <span>Role &amp; Gesture Metamorphosis under Fixed Heading <code>IX · SEDUCTION</code></span>
+                <span id="seductionMorphVal">0.00 · Ogiva (O) → Belindo (B)</span>
+              </label>
+              <input type="range" id="seductionMorphSlider" min="0" max="1" step="0.01" value="0" />
+            </div>
+          </div>
+
+          <div>
+            <div class="mono" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent);margin-bottom:6px;">
+              Guido Crepax · <em>Valentina legge</em> (<em>Linus</em> no. 352, July 1994) — 4-Panel Simultaneous Relay
+            </div>
+            <div class="crepax-strip" id="crepaxStrip" aria-label="4-panel Guido Crepax analytical tribute"></div>
+            <p style="font-size:13px;line-height:1.45;color:var(--muted);margin:8px 0 0;">
+              <strong>Barthesian Relay &amp; Eisenstein’s Third Meaning:</strong> While the burned copybook supplies only symbolic anchorage (<code>IX · Seduction</code>), Waldemar’s mental film—and Crepax’s comic-strip montage analyzed by Virginia Benedetti—linger on irreducible visual excess: Ogiva’s lacquered fingernails, half-closed thresholds, and synchronized glances that exceed combinatorial algebra.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SUB-LAB II.C: THE FOUR DOORWAYS & CASE D -->
+      <article class="sublab" id="labDoorways">
+        <div class="sublab-head">
+          <div>
+            <span class="kicker">Lab II.C · Threshold Fades &amp; Le Lionnais’s Case D (Reader-as-Culprit)</span>
+            <h3>The Four Doorways &amp; Actuarial Complicity Desk</h3>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn sm active" data-door-stop="0">1 · Skiller at Boarding House</button>
+            <button type="button" class="btn sm" data-door-stop="1">2 · Waldemar as Visitor</button>
+            <button type="button" class="btn sm" data-door-stop="2">3 · Salted Copybook / Rival</button>
+            <button type="button" class="btn sm" data-door-stop="3">4 · Waldemar’s Doorbell &amp; Sirens</button>
+            <button type="button" class="btn sm primary" id="doorwayPlayBtn">AUTO-FADE</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="stage-frame">
+              <canvas id="doorwayCanvas" class="stage-canvas" width="840" height="472" aria-label="Four Doorways threshold dissolve stage"></canvas>
+            </div>
+            <div class="slider-control" style="margin-top:10px;margin-bottom:0;">
+              <label for="doorwayFadeSlider">
+                <span>Threshold Replay Scrubber (Same Frame, Four Epistemic Worlds)</span>
+                <span id="doorwayFadeLabel">Fade 1.00 · Skiller Rings Before the Fire</span>
+              </label>
+              <input type="range" id="doorwayFadeSlider" min="0" max="3" step="0.01" value="0" />
+            </div>
+          </div>
+
+          <div class="complicity-box" id="caseDControl">
+            <div class="kicker" style="margin-bottom:4px;">Case D Complicity Control · Reader Intervention</div>
+            <h4 style="margin:0 0 8px;font-size:17px;color:var(--ink);">Salt or Suppress a Clue — Shift Skiller’s Insurance Payout</h4>
+            <p style="font-size:13.5px;margin:0 0 10px;line-height:1.42;">
+              In 1972 Le Lionnais reserved <strong>Case D</strong> for the mystery in which <em>the reader is the culprit</em> (without supernatural trick or cheap hoax). Choose how you edit the burned copybook below and watch your editorial act determine whether Widow Roessler’s policy pays or voids:
+            </p>
+
+            <label for="caseDSelect" class="mono" style="font-size:11px;font-weight:700;display:block;margin-bottom:4px;">Your Editorial / Forensic Act:</label>
+            <select id="caseDSelect" class="slot-pair-select" style="padding:6px 8px;font-size:12px;margin-bottom:10px;">
+              <option value="unconstrained">0 · Unconstrained Prior (12¹² Raw Index · No Rules)</option>
+              <option value="five_rules" selected>1 · Apply Neutral Physical Sieve (5 Film Rules · Confounder!)</option>
+              <option value="salt_suicide">2 · Salt Slot III (Plant Incitement to Suicide → Widow Roessler)</option>
+              <option value="suppress_knife">3 · Suppress Slot IV Blade Trace (Admit Post-Mortem Staging)</option>
+              <option value="frame_arson">4 · Attribute Slot XIII Arson to Beneficiary Conspiracy</option>
+            </select>
+
+            <div class="policy-bars">
+              <div class="policy-row">
+                <span>Widow Life Policy</span>
+                <div class="policy-track"><div class="policy-fill" id="polWidowBar" style="width:79.4%;"></div></div>
+                <strong id="polWidowPct">79.4% PAYS</strong>
+              </div>
+              <div class="policy-row">
+                <span>House Fire Policy</span>
+                <div class="policy-track"><div class="policy-fill" id="polFireBar" style="width:95.8%;"></div></div>
+                <strong id="polFirePct">95.8% PAYS</strong>
+              </div>
+            </div>
+
+            <div class="diagnostic-banner warn" id="caseDVerdictBox" style="font-size:12.5px;"></div>
+
+            <div style="margin-top:10px;font-size:12px;line-height:1.4;color:var(--muted);">
+              <strong>Case D Lineage:</strong> Le Lionnais (11 Sept 1962 trapdoor memory; <em>Qui est le coupable?</em>, Feb 1972) → Peter Lovesey, <em>“Youdunnit”</em> (1989) → Jean-Louis Bailly, <em>La Dispersion des cendres</em> (1990) → Raul Montanari, <em>Sei tu l’assassino</em> (1997) → Rob Bevan &amp; Tim Wright, <em>Online Caroline</em> (2000–01).
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════════════
+         WORKBENCH III · LE LIONNAIS, OULIPOPO & THE ARSENAL DOSSIER
+         ═════════════════════════════════════════════════════════════════════ -->
+    <section class="workbench" id="wb3" aria-labelledby="wb3Title">
+      <div class="wb-header">
+        <div>
+          <p class="kicker">Workbench III · SCION #4 Récits d’Ellis Island (Records, Traces &amp; Witnesses Kept Distinct)</p>
+          <h2 id="wb3Title">Le Lionnais, the Oulipopo &amp; the BnF Arsenal / BILIPO Archival Dossier</h2>
+          <p class="wb-desc">
+            Explore Le Lionnais’s combinatorial criminology alongside Jacques Dubois’s 1987 structural response, compare reader-operated trees against Fournel’s <code>Author → Computer → Work</code> sieve, and inspect verified vs. open holdings across BnF Bibliothèque de l’Arsenal (<code>Don Paul Braffort, 1</code>) and BILIPO (<code>LEB31</code>).
+          </p>
+        </div>
+        <div>
+          <a class="btn primary" href="./essay-reader.html">Open Complete Monograph (essay.md) →</a>
+        </div>
+      </div>
+
+      <!-- SUB-LAB III.A: QUI EST LE COUPABLE MATRIX + DUBOIS -->
+      <article class="sublab" id="labMatrix">
+        <div class="sublab-head">
+          <div>
+            <span class="kicker">III.A · Subsidia Pataphysica no. 15 (Feb 1972) &amp; La Littérature potentielle (1973)</span>
+            <h3>Interactive <em>Qui est le coupable?</em> Matrix (<code>Cases A–D × 10 Causes</code>) &amp; Dubois Role-Transfer Key</h3>
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+          <span class="mono" style="font-size:11px;font-weight:700;color:var(--accent);">Jacques Dubois (1987) Role-Transfer Overlay:</span>
+          <button type="button" class="btn sm active" data-dubois="none">Matrix Baseline</button>
+          <button type="button" class="btn sm" data-dubois="victim">Victim = Culprit</button>
+          <button type="button" class="btn sm" data-dubois="detective">Detective = Culprit (Oedipus / Larsan)</button>
+          <button type="button" class="btn sm" data-dubois="narrator">Narrator = Culprit (Ackroyd / Waldemar)</button>
+          <button type="button" class="btn sm primary" data-dubois="commissioner">Commissioner of Inquiry = Culprit (Insurer Skiller!)</button>
+        </div>
+
+        <div class="diagnostic-banner" id="duboisReadout" style="margin-bottom:12px;"></div>
+
+        <div class="matrix-wrap">
+          <table class="matrix-table" id="leLionnaisMatrix" aria-label="Le Lionnais Who Is Guilty classification table"></table>
+        </div>
+
+        <div class="stat-box" id="matrixCellDetail" style="margin-top:10px;font-size:13.5px;line-height:1.48;">
+          Click any cell in Le Lionnais’s <code>4 × 10</code> classification matrix above to inspect its epistemic disclosure rule, Oulipopo exemplars, and connection to Calvino’s <em>Abominable House</em>.
+        </div>
+      </article>
+
+      <!-- SUB-LAB III.B: TREE VS ANTICOMBINATORIAL SIEVE -->
+      <article class="sublab" id="labTreeSieve">
+        <div class="sublab-head">
+          <div>
+            <span class="kicker">III.B · Reader-Operated Arborescence vs. Author-Operated Sieve</span>
+            <h3><em>Une nouvelle policière en arbre</em> &amp; <em>Jus d’Oronge</em> vs. Fournel’s <code>Author → Computer → Work</code></h3>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn sm active" data-tree-mode="lionnais">Le Lionnais 1967 Tree (79th Meeting)</button>
+            <button type="button" class="btn sm" data-tree-mode="debyser">Debyser &amp; Porla 1984 Jus d’Oronge (476 Units)</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <!-- Left: Interactive Tree Reader -->
+          <div class="tree-node-box" id="treePlayer">
+            <div>
+              <div class="mono" style="font-size:11px;color:var(--accent);font-weight:700;" id="treePathCrumb">Level 1 / 5 · Root Node</div>
+              <h4 style="margin:6px 0 8px;font-size:19px;color:var(--ink);" id="treeNodeTitle">Opening Situation</h4>
+              <p style="margin:0 0 12px;font-size:15px;line-height:1.48;" id="treeNodeBody"></p>
+              <div class="tree-choices" id="treeChoices"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--rule);font-family:var(--font-mono);font-size:11px;color:var(--muted);">
+              <span id="treeFootnote">La Littérature potentielle (1973, p. 276 [p. 272 in some citations]) · BILIPO LEB31</span>
+              <button type="button" class="btn sm" id="treeResetBtn">Restart Tree</button>
+            </div>
+          </div>
+
+          <!-- Right: Anticombinatorial Sieve Funnel -->
+          <div>
+            <div class="mono" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink);margin-bottom:8px;">
+              Anticombinatorial Contraction Ladder (Log₁₀ Scale · Toggle Sieve Stages)
+            </div>
+            <div class="sieve-ladder" id="sieveVisualizer"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SUB-LAB III.C: ARSENAL & BILIPO ARCHIVE EXPLORER + 1962-2026 TIMELINE -->
+      <article class="sublab" id="labArchive">
+        <div class="sublab-head">
+          <div>
+            <span class="kicker">III.C · Provenance Ledger (1962–2026) · Verified Records vs. Open Questions</span>
+            <h3>BnF Bibliothèque de l’Arsenal (<code>Don Paul Braffort, 1</code>, <code>ff. 53–84</code>), BILIPO <code>LEB31</code> &amp; Chronology</h3>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <a class="btn sm" href="./SCION_Oulipopo_Burned_House.md">SCION Spec (.md)</a>
+            <a class="btn sm" href="./repo-bibliographic-audit.md">Repo Bibliographic Audit</a>
+            <a class="btn sm primary" href="./essay-reader.html#4-timeline-provenance-the-braffort-skyvington-arsenal-archive-19622026">Deep Notes in Monograph →</a>
+          </div>
+        </div>
+
+        <h4 style="font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;margin:0 0 10px;color:var(--ink);">
+          Archival Dossiers &amp; Manuscript Folios (Arsenal · BILIPO · BnF Queneau)
+        </h4>
+        <div class="folio-grid" id="arsenalGrid"></div>
+
+        <h4 style="font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;margin:18px 0 10px;color:var(--ink);">
+          Open Philological &amp; Archival Questions (Strictly Kept Distinct from Verified Record)
+        </h4>
+        <div class="folio-grid" id="openQuestionsGrid"></div>
+
+        <h4 style="font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;margin:20px 0 10px;color:var(--ink);">
+          Filterable Chronology (1962–2026)
+        </h4>
+        <div class="filter-toolbar">
+          <input type="search" id="tlSearch" class="search-input" placeholder="Search 1962–2026 chronology (e.g., Braffort, Skyvington, Lebrun, Playboy, Crepax, SELEC2)…" aria-label="Search timeline" />
+          <div style="display:flex;gap:4px;flex-wrap:wrap;" id="tlCategoryBar">
+            <button type="button" class="btn sm active" data-tl-cat="all">All</button>
+            <button type="button" class="btn sm" data-tl-cat="oulipopo">Oulipo / Oulipopo</button>
+            <button type="button" class="btn sm" data-tl-cat="calvino">Calvino &amp; Braffort</button>
+            <button type="button" class="btn sm" data-tl-cat="archive">Manuscripts &amp; Arsenal</button>
+            <button type="button" class="btn sm" data-tl-cat="reception">Adaptations &amp; PAE-04</button>
+          </div>
+          <div style="display:flex;gap:4px;" id="tlStatusBar">
+            <button type="button" class="btn sm active" data-tl-status="all">All Status</button>
+            <button type="button" class="btn sm" data-tl-status="VERIFIED">VERIFIED</button>
+            <button type="button" class="btn sm" data-tl-status="OPEN">OPEN / UNVERIFIED</button>
+          </div>
+        </div>
+
+        <div class="timeline-list" id="timelineContainer" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <footer class="exhibition-footer">
+      <div>
+        <strong>Mental Film &amp; Reorder in Crime</strong> · Companion exhibition to <a href="./essay-reader.html">François Le Lionnais, the Oulipopo, and Calvino’s Burned House</a>.
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="./screening.html">1920×1080 Screening Room</a>
+        <a href="./essay-reader.html">Monograph Reader</a>
+        <a href="../index.html">burning-house Root</a>
+        <a href="../paeleo/abominable-house/live/film.html">PAE-04 Film Bank</a>
+        <a href="../paeleo/abominable-house/live/player.html">Deed Bank</a>
+        <a href="../docs/index.html">Reading Room</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Load real 1920×1080 PAE-04 procedural animation & granular sound modules (graceful schematic fallback if absent) -->
+  <script>
+    window.DEEDS = window.DEEDS || {};
+    window.CONSEQS = window.CONSEQS || {};
+    window.MEMORIES = window.MEMORIES || {};
+    window.TRANS = window.TRANS || {};
+    function CONSEQ(d) { window.CONSEQS[d.deed] = d; }
+    function MEMORY(d) { window.MEMORIES[d.who] = d; }
+    function TRANSITION(d) { window.TRANS[d.k] = d; }
+  </script>
+  <script src="../paeleo/abominable-house/live/kit.js"></script>
+  <script src="../paeleo/abominable-house/live/ledger.js"></script>
+  <script src="../paeleo/abominable-house/live/story.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/01-blackmail.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/02-drugging.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/03-incitement.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/04-knifing.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/05-prostitution.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/06-gun.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/07-tying.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/08-assault.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/09-seduction.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/10-slander.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/11-snooping.js"></script>
+  <script src="../paeleo/abominable-house/live/deeds/12-strangling.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/01-blackmail.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/02-drugging.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/03-incitement.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/04-knifing.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/05-prostitution.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/06-gun.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/07-tying.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/08-assault.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/09-seduction.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/10-slander.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/11-snooping.js"></script>
+  <script src="../paeleo/abominable-house/live/conseq/12-strangling.js"></script>
+  <script src="../paeleo/abominable-house/live/memory/R.js"></script>
+  <script src="../paeleo/abominable-house/live/memory/B.js"></script>
+  <script src="../paeleo/abominable-house/live/memory/I.js"></script>
+  <script src="../paeleo/abominable-house/live/memory/O.js"></script>
+
+  <!-- Load @reorder-lab's engine; mental-film.js hooks window.DEEDS + window.ReorderEngine with full offline fallback -->
+  <script src="./reorder-engine.js"></script>
+  <script src="./mental-film.js"></script>
+</body>
+</html>

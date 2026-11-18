@@ -1,0 +1,3119 @@
+{
+  "meta": {
+    "engineVersion": "1.0.0",
+    "generatedBy": "oulipopo-burned-house/verify-counts.cjs",
+    "referenceCheckedAgainst": [
+      "paeleo/abominable-house/live/ledger.js",
+      "paeleo/abominable-house/live/story.js",
+      "paeleo/abominable-house/live/numbers.html",
+      "paeleo/abominable-house/live/policies.html",
+      "paeleo/abominable-house/live/array.html",
+      "ESSAY-TRACES/Fournel_Calvino_2003_NMR_OULIPO.pdf"
+    ],
+    "equivalenceRandomFilmsVerified": 1000,
+    "elapsedMs": 12234
+  },
+  "spaces": {
+    "rawCastings": "8,916,100,448,256",
+    "chronologyPermutations": "479,001,600",
+    "fullHistoriesBigInt": "4,270,826,380,475,341,209,600",
+    "balancedCount": "5,112,676,800",
+    "calvinoSymmetricCount": "746,496",
+    "rawAssignments_12pow12": "8916100448256",
+    "rawAssignmentsFormatted": "8,916,100,448,256",
+    "deedOrders_12fact": "479001600",
+    "deedOrdersFormatted": "479,001,600",
+    "castingAndChronologyHistories_exactBigInt": "4270826380475341209600",
+    "castingAndChronologyHistoriesFormatted": "4,270,826,380,475,341,209,600",
+    "castingAndChronologyHistories_scientific": "4.270826380475341e+21",
+    "primeFactorization_12fact_x_12pow12": "2^34 * 3^17 * 5^2 * 7 * 11 = 2^34 * 248,594,813,775 = 4,270,826,380,475,341,209,600",
+    "singlePrecisionFloat32Note": {
+      "float32ProductFormatted": "4,270,826,295,555,247,833,088",
+      "legacyRoundedApproximationFormatted": "4,270,826,339,814,998,016,000",
+      "explanation": "Exact BigInt 479001600n * 8916100448256n = 4,270,826,380,475,341,209,600 (2^34 * 248,594,813,775 has a 38-bit odd significand, so IEEE-754 float64 exceeds Number.MAX_SAFE_INTEGER and formats as 4.270826380475341e+21, IEEE-754 float32 Math.fround rounds to 4,270,826,295,555,247,833,088, and 4,270,826,339,814,998,016,000 is a legacy rounded approximation)."
+    },
+    "historicalArithmeticSlips": {
+      "calvino1973ItalianEdition": "8,874,296,672,256",
+      "calvino1973DeltaFromTrue": "-41803776000",
+      "calvino1977_1981FrenchEdition": "8,874,296,662,256",
+      "wikipediaTruncation": "874,296,672,256"
+    },
+    "pae04FiveRuleSurvivors": {
+      "exactBigInt": "2663172255744",
+      "formatted": "2,663,172,255,744",
+      "shareOf12pow12": 0.2986924913194444,
+      "subgroupCounts": {
+        "G_A_violence5": "88452",
+        "G_B_sexual3": "1728",
+        "G_C_info3": "1452",
+        "G_D_drugging1": "12"
+      }
+    }
+  },
+  "screenedCutAudit": {
+    "address": "1541585241617",
+    "addressFormatted": "1,541,585,241,617",
+    "base12": "20A929940A95",
+    "digits": [
+      2,
+      0,
+      10,
+      9,
+      2,
+      9,
+      9,
+      4,
+      0,
+      10,
+      9,
+      5
+    ],
+    "castings": [
+      {
+        "deedIndex": 0,
+        "roman": "I",
+        "deed": "blackmail",
+        "deedName": "Blackmail",
+        "pairIndex": 2,
+        "pair": "R->O"
+      },
+      {
+        "deedIndex": 1,
+        "roman": "II",
+        "deed": "drugging",
+        "deedName": "Drugging",
+        "pairIndex": 0,
+        "pair": "R->B"
+      },
+      {
+        "deedIndex": 2,
+        "roman": "III",
+        "deed": "incitement",
+        "deedName": "Incitement to Suicide",
+        "pairIndex": 10,
+        "pair": "O->B"
+      },
+      {
+        "deedIndex": 3,
+        "roman": "IV",
+        "deed": "knifing",
+        "deedName": "Knifing",
+        "pairIndex": 9,
+        "pair": "O->R"
+      },
+      {
+        "deedIndex": 4,
+        "roman": "V",
+        "deed": "prostitution",
+        "deedName": "Prostitution",
+        "pairIndex": 2,
+        "pair": "R->O"
+      },
+      {
+        "deedIndex": 5,
+        "roman": "VI",
+        "deed": "gun",
+        "deedName": "Threatening with a Gun",
+        "pairIndex": 9,
+        "pair": "O->R"
+      },
+      {
+        "deedIndex": 6,
+        "roman": "VII",
+        "deed": "tying",
+        "deedName": "Tying and Gagging",
+        "pairIndex": 9,
+        "pair": "O->R"
+      },
+      {
+        "deedIndex": 7,
+        "roman": "VIII",
+        "deed": "assault",
+        "deedName": "Rape",
+        "pairIndex": 4,
+        "pair": "B->I"
+      },
+      {
+        "deedIndex": 8,
+        "roman": "IX",
+        "deed": "seduction",
+        "deedName": "Seduction",
+        "pairIndex": 0,
+        "pair": "R->B"
+      },
+      {
+        "deedIndex": 9,
+        "roman": "X",
+        "deed": "slander",
+        "deedName": "Slander",
+        "pairIndex": 10,
+        "pair": "O->B"
+      },
+      {
+        "deedIndex": 10,
+        "roman": "XI",
+        "deed": "snooping",
+        "deedName": "Snooping",
+        "pairIndex": 9,
+        "pair": "O->R"
+      },
+      {
+        "deedIndex": 11,
+        "roman": "XII",
+        "deed": "strangling",
+        "deedName": "Strangling",
+        "pairIndex": 5,
+        "pair": "B->O"
+      }
+    ],
+    "alphabeticalScore": 0.5963497467016876,
+    "alphabeticalTier": "PLAUSIBLE",
+    "alphabeticalContradictionCount": 1,
+    "alphabeticalContradictions": [
+      {
+        "k": 8,
+        "deedIndex": 8,
+        "deed": "seduction",
+        "who": "R",
+        "role": "doer",
+        "why": "tied"
+      }
+    ],
+    "contradictionCausalChain": "At Deed VII (index 6, Tying in cellar), Ogiva ties Widow Roessler (O->R, pair 9), setting tiedUntil.R = 6 + 3 = 9 (blocking steps 7 and 8). At Deed IX (index 8, Seduction in bedroom), Widow Roessler attempts to seduce Belindo (R->B, pair 0) while 8 < 9 (still bound).",
+    "passesStaticFiveRules": true,
+    "policies": {
+      "widowLifeStaticVoid": true,
+      "widowLifeStaticStatus": "VOID",
+      "widowLifeLedgerVoid": false,
+      "widowLifeLedgerStatus": "PAYS",
+      "belindoTourNarrowVoid": false,
+      "belindoTourNarrowStatus": "PAYS",
+      "belindoTourBroadVoid": true,
+      "belindoTourBroadStatus": "VOID"
+    },
+    "hamming1Sphere": {
+      "totalNeighbors": 132,
+      "higherScoringCount": 28,
+      "zeroContradictionCount": 15,
+      "higherAndZeroContradictionCount": 14,
+      "bestNeighbor": {
+        "address": "1541584246289",
+        "addressFormatted": "1,541,584,246,289",
+        "base12": "20A929540A95",
+        "changedSlot": {
+          "deedIndex": 6,
+          "roman": "VII",
+          "deed": "tying",
+          "from": "O->R",
+          "to": "B->O"
+        },
+        "believ": 0.7913949997237961,
+        "tier": "PROBABLE",
+        "contradictionCount": 0,
+        "passesStaticFiveRules": true
+      },
+      "top5Neighbors": [
+        {
+          "deedIndex": 6,
+          "roman": "VII",
+          "deed": "tying",
+          "fromPairIndex": 9,
+          "fromPair": "O->R",
+          "toPairIndex": 5,
+          "toPair": "B->O",
+          "address": "1541584246289",
+          "addressString": "1541584246289",
+          "base12": "20A929540A95",
+          "believ": 0.7913949997237961,
+          "deltaBeliev": 0.1950452530221085,
+          "contradictionCount": 0,
+          "passesFiveRules": true,
+          "widowLifeVoid": true,
+          "belindoTourNarrowVoid": false
+        },
+        {
+          "deedIndex": 8,
+          "roman": "IX",
+          "deed": "seduction",
+          "fromPairIndex": 0,
+          "fromPair": "R->B",
+          "toPairIndex": 11,
+          "toPair": "O->I",
+          "address": "1541585260625",
+          "addressString": "1541585260625",
+          "base12": "20A92994BA95",
+          "believ": 0.788462500982251,
+          "deltaBeliev": 0.1921127542805634,
+          "contradictionCount": 0,
+          "passesFiveRules": true,
+          "widowLifeVoid": true,
+          "belindoTourNarrowVoid": false
+        },
+        {
+          "deedIndex": 8,
+          "roman": "IX",
+          "deed": "seduction",
+          "fromPairIndex": 0,
+          "fromPair": "R->B",
+          "toPairIndex": 10,
+          "toPair": "O->B",
+          "address": "1541585258897",
+          "addressString": "1541585258897",
+          "base12": "20A92994AA95",
+          "believ": 0.777060050138842,
+          "deltaBeliev": 0.18071030343715444,
+          "contradictionCount": 0,
+          "passesFiveRules": true,
+          "widowLifeVoid": true,
+          "belindoTourNarrowVoid": false
+        },
+        {
+          "deedIndex": 8,
+          "roman": "IX",
+          "deed": "seduction",
+          "fromPairIndex": 0,
+          "fromPair": "R->B",
+          "toPairIndex": 8,
+          "toPair": "I->O",
+          "address": "1541585255441",
+          "addressString": "1541585255441",
+          "base12": "20A929948A95",
+          "believ": 0.7661023864153016,
+          "deltaBeliev": 0.16975263971361398,
+          "contradictionCount": 0,
+          "passesFiveRules": true,
+          "widowLifeVoid": true,
+          "belindoTourNarrowVoid": false
+        },
+        {
+          "deedIndex": 6,
+          "roman": "VII",
+          "deed": "tying",
+          "fromPairIndex": 9,
+          "fromPair": "O->R",
+          "toPairIndex": 4,
+          "toPair": "B->I",
+          "address": "1541583997457",
+          "addressString": "1541583997457",
+          "base12": "20A929440A95",
+          "believ": 0.7551947123619877,
+          "deltaBeliev": 0.15884496566030004,
+          "contradictionCount": 0,
+          "passesFiveRules": true,
+          "widowLifeVoid": true,
+          "belindoTourNarrowVoid": false
+        }
+      ]
+    },
+    "chronologyReorderProof": {
+      "moveSeductionBeforeTying": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          6,
+          7,
+          9,
+          10,
+          11
+        ],
+        "romanOrder": [
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "VI",
+          "IX",
+          "VII",
+          "VIII",
+          "X",
+          "XI",
+          "XII"
+        ],
+        "believ": 0.7621149564869892,
+        "deltaBeliev": 0.16576520978530163,
+        "contradictionCount": 0,
+        "contradictions": []
+      },
+      "swapTyingAndSeduction": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          7,
+          6,
+          9,
+          10,
+          11
+        ],
+        "romanOrder": [
+          "I",
+          "II",
+          "III",
+          "IV",
+          "V",
+          "VI",
+          "IX",
+          "VIII",
+          "VII",
+          "X",
+          "XI",
+          "XII"
+        ],
+        "believ": 0.7621149564869892,
+        "deltaBeliev": 0.16576520978530163,
+        "contradictionCount": 0,
+        "contradictions": []
+      },
+      "twoDeedTranspositionAudit": {
+        "totalTwoDeedSwaps": 66,
+        "clearingTwoDeedSwapCount": 8,
+        "totalAdjacentSwaps": 11,
+        "clearingAdjacentSwapCount": 2,
+        "clearingSwaps": [
+          {
+            "posA": 2,
+            "posB": 8,
+            "adjacent": false,
+            "romanSwap": "III <-> IX",
+            "deeds": "incitement <-> seduction",
+            "believ": 0.7676374257698133,
+            "contradictionCount": 0
+          },
+          {
+            "posA": 5,
+            "posB": 6,
+            "adjacent": true,
+            "romanSwap": "VI <-> VII",
+            "deeds": "gun <-> tying",
+            "believ": 0.731562135192368,
+            "contradictionCount": 0
+          },
+          {
+            "posA": 5,
+            "posB": 8,
+            "adjacent": false,
+            "romanSwap": "VI <-> IX",
+            "deeds": "gun <-> seduction",
+            "believ": 0.7271037792243145,
+            "contradictionCount": 0
+          },
+          {
+            "posA": 6,
+            "posB": 8,
+            "adjacent": false,
+            "romanSwap": "VII <-> IX",
+            "deeds": "tying <-> seduction",
+            "believ": 0.7621149564869892,
+            "contradictionCount": 0
+          },
+          {
+            "posA": 6,
+            "posB": 9,
+            "adjacent": false,
+            "romanSwap": "VII <-> X",
+            "deeds": "tying <-> slander",
+            "believ": 0.7663686132418969,
+            "contradictionCount": 0
+          },
+          {
+            "posA": 6,
+            "posB": 10,
+            "adjacent": false,
+            "romanSwap": "VII <-> XI",
+            "deeds": "tying <-> snooping",
+            "believ": 0.7665173481061226,
+            "contradictionCount": 0
+          },
+          {
+            "posA": 8,
+            "posB": 9,
+            "adjacent": true,
+            "romanSwap": "IX <-> X",
+            "deeds": "seduction <-> slander",
+            "believ": 0.7640278179280093,
+            "contradictionCount": 0
+          },
+          {
+            "posA": 8,
+            "posB": 10,
+            "adjacent": false,
+            "romanSwap": "IX <-> XI",
+            "deeds": "seduction <-> snooping",
+            "believ": 0.7601064631941721,
+            "contradictionCount": 0
+          }
+        ]
+      }
+    }
+  },
+  "mentalFilmTogglesAudit": {
+    "waldemarStagedSuicide": {
+      "canonicalSpecimen": {
+        "address": "1542444230416",
+        "addressFormatted": "1,542,444,230,416",
+        "base12": "20AB29550A94",
+        "castingSummary": "XII Strangling = B->I (Belindo strangles Inigo); IV Knifing = O->I (Ogiva knifes Inigo post-mortem to stage suicide).",
+        "passesStaticRuleR8": false,
+        "earlyOrder_XII_before_IV": {
+          "order": [
+            0,
+            1,
+            2,
+            11,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "withoutToggle": {
+            "contradictionCount": 1,
+            "contradictions": [
+              {
+                "k": 4,
+                "deedIndex": 3,
+                "deed": "knifing",
+                "who": "I",
+                "role": "victim",
+                "why": "dead"
+              }
+            ],
+            "believ": 0.5720159415831806
+          },
+          "withStagedSuicideToggle": {
+            "contradictionCount": 0,
+            "fabricatedEvidence": [
+              {
+                "k": 4,
+                "deedIndex": 3,
+                "deed": "knifing",
+                "A": "O",
+                "V": "I",
+                "priorDeadAt": 3,
+                "priorDeadDeedIndex": 11,
+                "priorCauseOfDeath": "strangling",
+                "stagedAs": "suicide",
+                "fabricatedEvidence": true
+              }
+            ],
+            "believ": 0.7661515675275854
+          }
+        },
+        "terminalOrder_IV_after_XII": {
+          "order": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            3
+          ],
+          "withoutToggle": {
+            "contradictionCount": 1,
+            "contradictions": [
+              {
+                "k": 11,
+                "deedIndex": 3,
+                "deed": "knifing",
+                "who": "I",
+                "role": "victim",
+                "why": "dead"
+              }
+            ],
+            "believ": 0.5498130510610713
+          },
+          "withStagedSuicideToggle": {
+            "contradictionCount": 0,
+            "fabricatedEvidence": [
+              {
+                "k": 11,
+                "deedIndex": 3,
+                "deed": "knifing",
+                "A": "O",
+                "V": "I",
+                "priorDeadAt": 10,
+                "priorDeadDeedIndex": 11,
+                "priorCauseOfDeath": "strangling",
+                "stagedAs": "suicide",
+                "fabricatedEvidence": true
+              }
+            ],
+            "believ": 0.7364132715457001
+          }
+        }
+      },
+      "soloCoverUpSpecimen": {
+        "address": "1542444209687",
+        "addressFormatted": "1,542,444,209,687",
+        "castingSummary": "XII Strangling = O->I and IV Knifing = O->I (Ogiva strangles Inigo and stages suicide herself).",
+        "order": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          3
+        ],
+        "withoutToggle": {
+          "contradictionCount": 1,
+          "believ": 0.5149911684244887
+        },
+        "withStagedSuicideToggle": {
+          "contradictionCount": 0,
+          "fabricatedEvidence": [
+            {
+              "k": 11,
+              "deedIndex": 3,
+              "deed": "knifing",
+              "A": "O",
+              "V": "I",
+              "priorDeadAt": 10,
+              "priorDeadDeedIndex": 11,
+              "priorCauseOfDeath": "strangling",
+              "stagedAs": "suicide",
+              "fabricatedEvidence": true
+            }
+          ],
+          "believ": 0.6897732427862922
+        }
+      }
+    },
+    "deedIXMirrorTest": {
+      "screenedCutAlphabetical": {
+        "deedIXStep": 8,
+        "locationsBeforeIX": {
+          "R": "cellar",
+          "B": "bedroom",
+          "I": "bedroom",
+          "O": "cellar"
+        },
+        "curtainAtIX": "drawn_back_alcove",
+        "mirrorObservers": [
+          {
+            "observer": "I",
+            "observerName": "Inigo",
+            "observerRoom": "bedroom",
+            "newlyLearnedDeedIX": false,
+            "reflectedTraces": []
+          },
+          {
+            "observer": "O",
+            "observerName": "Ogiva",
+            "observerRoom": "cellar",
+            "newlyLearnedDeedIX": true,
+            "reflectedTraces": [
+              {
+                "k": 7,
+                "deedIndex": 7,
+                "mat": "curtain"
+              }
+            ]
+          }
+        ],
+        "snoopingEpistemicShift": {
+          "snooper": "O",
+          "snooped": "R",
+          "snoopingStep": 10,
+          "knewDeedIXBeforeSnooping_Blocked": false,
+          "knewDeedIXBeforeSnooping_Mirror": true,
+          "mirrorBypassedKeyholeForIX": true
+        },
+        "blockedScore": 0.5963497467016876,
+        "mirrorScore": 0.6018971452076293
+      },
+      "screenedCutReorderedIXBeforeVII": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          6,
+          7,
+          9,
+          10,
+          11
+        ],
+        "deedIXStep": 6,
+        "locationsBeforeIX": {
+          "R": "stairwell",
+          "B": "attic",
+          "I": "attic",
+          "O": "stairwell"
+        },
+        "curtainAtIX": "raised",
+        "mirrorObservers": [
+          {
+            "observer": "O",
+            "observerName": "Ogiva",
+            "observerRoom": "stairwell",
+            "newlyLearnedDeedIX": true,
+            "reflectedTraces": []
+          }
+        ],
+        "snoopingEpistemicShift": {
+          "snooper": "O",
+          "snooped": "R",
+          "snoopingStep": 10,
+          "knewDeedIXBeforeSnooping_Blocked": false,
+          "knewDeedIXBeforeSnooping_Mirror": true,
+          "mirrorBypassedKeyholeForIX": true
+        },
+        "blockedScore": 0.7621149564869892,
+        "mirrorScore": 0.7662974851134651
+      }
+    },
+    "saltedIndexSlotTest": {
+      "screenedCutSweep": {
+        "address": "1541585241617",
+        "baselineWidowLife": "VOID",
+        "baselineWidowLedgerMortality": "PAYS",
+        "baselineContradictions": 1,
+        "widowVoidToPayFlipSlots": [
+          3
+        ],
+        "contradictionClearingSlots": [
+          6,
+          8
+        ],
+        "slotIV_SaltedResult": {
+          "saltedDeedIndex": 3,
+          "roman": "IV",
+          "deed": "knifing",
+          "deedName": "Knifing",
+          "pairIndex": 9,
+          "A": "O",
+          "V": "R",
+          "believ": 0.5433076777368967,
+          "deltaBeliev": -0.05304206896479091,
+          "contradictionCount": 1,
+          "deltaContradictions": 0,
+          "clearsAllContradictions": false,
+          "widowLifeStaticStatus": "PAYS",
+          "widowLifeFlipsVoidToPay": true,
+          "widowLifeLedgerStatus": "PAYS",
+          "belindoTourNarrowStatus": "PAYS",
+          "belindoTourFlipsVoidToPay": false,
+          "survivors": [
+            "R",
+            "B",
+            "I"
+          ]
+        },
+        "slotVII_SaltedResult": {
+          "saltedDeedIndex": 6,
+          "roman": "VII",
+          "deed": "tying",
+          "deedName": "Tying and Gagging",
+          "pairIndex": 9,
+          "A": "O",
+          "V": "R",
+          "believ": 0.7557425150706443,
+          "deltaBeliev": 0.15939276836895666,
+          "contradictionCount": 0,
+          "deltaContradictions": -1,
+          "clearsAllContradictions": true,
+          "widowLifeStaticStatus": "VOID",
+          "widowLifeFlipsVoidToPay": false,
+          "widowLifeLedgerStatus": "PAYS",
+          "belindoTourNarrowStatus": "PAYS",
+          "belindoTourFlipsVoidToPay": false,
+          "survivors": [
+            "R",
+            "B",
+            "I"
+          ]
+        }
+      },
+      "caseDPairComparison": {
+        "voidSpecimenAddress": "3399208098824",
+        "paysSpecimenAddress": "3397918153736",
+        "voidSpecimenWidowFlipSlots": [
+          3
+        ],
+        "slotIV_SaltedOnVoidSpecimen": {
+          "saltedDeedIndex": 3,
+          "roman": "IV",
+          "deed": "knifing",
+          "deedName": "Knifing",
+          "pairIndex": 9,
+          "A": "O",
+          "V": "R",
+          "believ": 0.28802122496167515,
+          "deltaBeliev": -0.025073320186268067,
+          "contradictionCount": 0,
+          "deltaContradictions": 0,
+          "clearsAllContradictions": false,
+          "widowLifeStaticStatus": "PAYS",
+          "widowLifeFlipsVoidToPay": true,
+          "widowLifeLedgerStatus": "PAYS",
+          "belindoTourNarrowStatus": "PAYS",
+          "belindoTourFlipsVoidToPay": false,
+          "survivors": [
+            "R",
+            "B",
+            "I"
+          ]
+        }
+      }
+    }
+  },
+  "symmetryAudit": {
+    "numbersHtmlBalanced3x3": {
+      "validZeroDiagonal3x3Matrices": 138,
+      "exactCount": "5112676800",
+      "formatted": "5,112,676,800",
+      "shareOf12pow12": 0.0005734207268829106,
+      "definition": "Each of the 4 characters is perpetrator 3 times and victim 3 times across the 12 deeds, allowing repeated directed pairs across deeds."
+    },
+    "calvinoProseEtAnticombinatoire746496": {
+      "exactCount": 746496,
+      "formatted": "746,496",
+      "ratioBalancedToCalvino": 6848.900462962963,
+      "sourceCitation": "Fournel & Calvino, \"Prose and Anticombinatorics\" (1981 [2003], New Media Reader pp. 185-186)",
+      "combinatorialDerivation": {
+        "objectiveClasses": "4 objective classes of 3 deeds each (appropriation of will, appropriation of a secret, sexual appropriation, murder)",
+        "estheticConstraints": [
+          "1. No autocrimes (12 distinct directed pairs X->Y, X != Y).",
+          "2. Bijection: each of the 4 characters perpetrates 3 actions (one on each other character) and suffers 3 actions -> all 12 directed edges of DK_4 used once.",
+          "3. Each character's 3 perpetrated actions belong to 3 different objective classes (3 distinct perpetrators per 3-deed class).",
+          "4. Each character's 3 suffered actions belong to 3 different objective classes (3 distinct victims per 3-deed class).",
+          "5. No commutativity (no reciprocal X->Y and Y->X) within the same objective class."
+        ],
+        "valid3PairClassSubsets": 32,
+        "subsetBreakdown": {
+          "directed3Cycles": 8,
+          "spanning3Paths": 24
+        },
+        "ordered4ClassPartitionsOfDK4": 576,
+        "withinClassDeedAssignments_3factPow4": 1296,
+        "exactProductFormula": "576 * (3!)^4 = 576 * 1296 = 746,496",
+        "noteOnThreeClassesOfFourDeeds": {
+          "directed4CyclesInDK4": 6,
+          "ordered3ClassDecompositions": 0,
+          "proofWhyZero": "Every non-reciprocal 1-regular 4-edge subset of DK_4 is a directed 4-cycle C_i = K_4 \\ M_i omitting one of the 3 perfect matchings M_1, M_2, M_3 of K_4. Disjointness forces using all three matchings, and orienting C_1 on M_2 U M_3 and C_2 oppositely on M_3 forces the remaining 4 edges on M_1 U M_2 to have in-degree 2 / out-degree 0 at two vertices (not a 4-cycle). Hence 3 classes of 4 deeds = 0, whereas Calvino's actual 4 objective classes of 3 deeds = 746,496."
+        }
+      },
+      "ledgerEvaluation_pae04CanonicalClasses": {
+        "classes": [
+          [
+            1,
+            5,
+            6
+          ],
+          [
+            0,
+            9,
+            10
+          ],
+          [
+            4,
+            7,
+            8
+          ],
+          [
+            2,
+            3,
+            11
+          ]
+        ],
+        "classNames": [
+          [
+            "drugging",
+            "gun",
+            "tying"
+          ],
+          [
+            "blackmail",
+            "slander",
+            "snooping"
+          ],
+          [
+            "prostitution",
+            "assault",
+            "seduction"
+          ],
+          [
+            "incitement",
+            "knifing",
+            "strangling"
+          ]
+        ],
+        "totalSymmetricCastings": 746496,
+        "zeroLedgerContradictionsInAlphabeticalOrder": 307584,
+        "zeroContradictionShare": 0.41203703703703703,
+        "passesFiveRuleFilter": 329184,
+        "zeroContradictionsAndFiveRules": 147024,
+        "topValidSpecimens": [
+          {
+            "address": "1964590225708",
+            "addressFormatted": "1,964,590,225,708",
+            "base12": "27890135BA64",
+            "digits": [
+              2,
+              7,
+              8,
+              9,
+              0,
+              1,
+              3,
+              5,
+              11,
+              10,
+              6,
+              4
+            ],
+            "pairs": [
+              "R->O",
+              "I->B",
+              "I->O",
+              "O->R",
+              "R->B",
+              "R->I",
+              "B->R",
+              "B->O",
+              "O->I",
+              "O->B",
+              "I->R",
+              "B->I"
+            ],
+            "believ": 0.7077942275615466,
+            "tier": "PROBABLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "VOID",
+            "belindoTourStatus": "PAYS"
+          },
+          {
+            "address": "4203599928484",
+            "addressFormatted": "4,203,599,928,484",
+            "base12": "57A82913B604",
+            "digits": [
+              5,
+              7,
+              10,
+              8,
+              2,
+              9,
+              1,
+              3,
+              11,
+              6,
+              0,
+              4
+            ],
+            "pairs": [
+              "B->O",
+              "I->B",
+              "O->B",
+              "I->O",
+              "R->O",
+              "O->R",
+              "R->I",
+              "B->R",
+              "O->I",
+              "I->R",
+              "R->B",
+              "B->I"
+            ],
+            "believ": 0.538644421104761,
+            "tier": "PLAUSIBLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "PAYS",
+            "belindoTourStatus": "PAYS"
+          },
+          {
+            "address": "798131369871",
+            "addressFormatted": "798,131,369,871",
+            "base12": "10A8246B7953",
+            "digits": [
+              1,
+              0,
+              10,
+              8,
+              2,
+              4,
+              6,
+              11,
+              7,
+              9,
+              5,
+              3
+            ],
+            "pairs": [
+              "R->I",
+              "R->B",
+              "O->B",
+              "I->O",
+              "R->O",
+              "B->I",
+              "I->R",
+              "O->I",
+              "I->B",
+              "O->R",
+              "B->O",
+              "B->R"
+            ],
+            "believ": 0.5245475591060514,
+            "tier": "PLAUSIBLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "PAYS",
+            "belindoTourStatus": "PAYS"
+          },
+          {
+            "address": "7087431173867",
+            "addressFormatted": "7,087,431,173,867",
+            "base12": "96571243A08B",
+            "digits": [
+              9,
+              6,
+              5,
+              7,
+              1,
+              2,
+              4,
+              3,
+              10,
+              0,
+              8,
+              11
+            ],
+            "pairs": [
+              "O->R",
+              "I->R",
+              "B->O",
+              "I->B",
+              "R->I",
+              "R->O",
+              "B->I",
+              "B->R",
+              "O->B",
+              "R->B",
+              "I->O",
+              "O->I"
+            ],
+            "believ": 0.5114813800307694,
+            "tier": "PLAUSIBLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "PAYS",
+            "belindoTourStatus": "PAYS"
+          },
+          {
+            "address": "798131369343",
+            "addressFormatted": "798,131,369,343",
+            "base12": "10A8246B7593",
+            "digits": [
+              1,
+              0,
+              10,
+              8,
+              2,
+              4,
+              6,
+              11,
+              7,
+              5,
+              9,
+              3
+            ],
+            "pairs": [
+              "R->I",
+              "R->B",
+              "O->B",
+              "I->O",
+              "R->O",
+              "B->I",
+              "I->R",
+              "O->I",
+              "I->B",
+              "B->O",
+              "O->R",
+              "B->R"
+            ],
+            "believ": 0.5024785003357809,
+            "tier": "PLAUSIBLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "PAYS",
+            "belindoTourStatus": "PAYS"
+          },
+          {
+            "address": "798131293839",
+            "addressFormatted": "798,131,293,839",
+            "base12": "10A82467B953",
+            "digits": [
+              1,
+              0,
+              10,
+              8,
+              2,
+              4,
+              6,
+              7,
+              11,
+              9,
+              5,
+              3
+            ],
+            "pairs": [
+              "R->I",
+              "R->B",
+              "O->B",
+              "I->O",
+              "R->O",
+              "B->I",
+              "I->R",
+              "I->B",
+              "O->I",
+              "O->R",
+              "B->O",
+              "B->R"
+            ],
+            "believ": 0.5008998047676736,
+            "tier": "PLAUSIBLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "PAYS",
+            "belindoTourStatus": "PAYS"
+          },
+          {
+            "address": "5327647328663",
+            "addressFormatted": "5,327,647,328,663",
+            "base12": "72064A38915B",
+            "digits": [
+              7,
+              2,
+              0,
+              6,
+              4,
+              10,
+              3,
+              8,
+              9,
+              1,
+              5,
+              11
+            ],
+            "pairs": [
+              "I->B",
+              "R->O",
+              "R->B",
+              "I->R",
+              "B->I",
+              "O->B",
+              "B->R",
+              "I->O",
+              "O->R",
+              "R->I",
+              "B->O",
+              "O->I"
+            ],
+            "believ": 0.49734298908408436,
+            "tier": "PLAUSIBLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "PAYS",
+            "belindoTourStatus": "VOID"
+          },
+          {
+            "address": "788671696527",
+            "addressFormatted": "788,671,696,527",
+            "base12": "108A2467B953",
+            "digits": [
+              1,
+              0,
+              8,
+              10,
+              2,
+              4,
+              6,
+              7,
+              11,
+              9,
+              5,
+              3
+            ],
+            "pairs": [
+              "R->I",
+              "R->B",
+              "I->O",
+              "O->B",
+              "R->O",
+              "B->I",
+              "I->R",
+              "I->B",
+              "O->I",
+              "O->R",
+              "B->O",
+              "B->R"
+            ],
+            "believ": 0.4928378760997078,
+            "tier": "PLAUSIBLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "PAYS",
+            "belindoTourStatus": "PAYS"
+          },
+          {
+            "address": "4565645580232",
+            "addressFormatted": "4,565,645,580,232",
+            "base12": "618A295730B4",
+            "digits": [
+              6,
+              1,
+              8,
+              10,
+              2,
+              9,
+              5,
+              7,
+              3,
+              0,
+              11,
+              4
+            ],
+            "pairs": [
+              "I->R",
+              "R->I",
+              "I->O",
+              "O->B",
+              "R->O",
+              "O->R",
+              "B->O",
+              "I->B",
+              "B->R",
+              "R->B",
+              "O->I",
+              "B->I"
+            ],
+            "believ": 0.4920320897815011,
+            "tier": "PLAUSIBLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "PAYS",
+            "belindoTourStatus": "PAYS"
+          },
+          {
+            "address": "1189341262780",
+            "addressFormatted": "1,189,341,262,780",
+            "base12": "172603B958A4",
+            "digits": [
+              1,
+              7,
+              2,
+              6,
+              0,
+              3,
+              11,
+              9,
+              5,
+              8,
+              10,
+              4
+            ],
+            "pairs": [
+              "R->I",
+              "I->B",
+              "R->O",
+              "I->R",
+              "R->B",
+              "B->R",
+              "O->I",
+              "O->R",
+              "B->O",
+              "I->O",
+              "O->B",
+              "B->I"
+            ],
+            "believ": 0.48934319538870563,
+            "tier": "PLAUSIBLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "PAYS",
+            "belindoTourStatus": "PAYS"
+          }
+        ]
+      },
+      "ledgerEvaluation_calvinoAltWillSecretClasses": {
+        "classes": [
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            6,
+            9,
+            10
+          ],
+          [
+            4,
+            7,
+            8
+          ],
+          [
+            2,
+            3,
+            11
+          ]
+        ],
+        "classNames": [
+          [
+            "blackmail",
+            "drugging",
+            "gun"
+          ],
+          [
+            "tying",
+            "slander",
+            "snooping"
+          ],
+          [
+            "prostitution",
+            "assault",
+            "seduction"
+          ],
+          [
+            "incitement",
+            "knifing",
+            "strangling"
+          ]
+        ],
+        "totalSymmetricCastings": 746496,
+        "zeroLedgerContradictionsInAlphabeticalOrder": 311040,
+        "zeroContradictionShare": 0.4166666666666667,
+        "passesFiveRuleFilter": 355968,
+        "zeroContradictionsAndFiveRules": 155640,
+        "topValidSpecimens": [
+          {
+            "address": "7195747787547",
+            "addressFormatted": "7,195,747,787,547",
+            "base12": "98270145B6A3",
+            "digits": [
+              9,
+              8,
+              2,
+              7,
+              0,
+              1,
+              4,
+              5,
+              11,
+              6,
+              10,
+              3
+            ],
+            "pairs": [
+              "O->R",
+              "I->O",
+              "R->O",
+              "I->B",
+              "R->B",
+              "R->I",
+              "B->I",
+              "B->O",
+              "O->I",
+              "I->R",
+              "O->B",
+              "B->R"
+            ],
+            "believ": 0.6086780435437791,
+            "tier": "PLAUSIBLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "PAYS",
+            "belindoTourStatus": "PAYS"
+          },
+          {
+            "address": "5275903268548",
+            "addressFormatted": "5,275,903,268,548",
+            "base12": "7126093B5A84",
+            "digits": [
+              7,
+              1,
+              2,
+              6,
+              0,
+              9,
+              3,
+              11,
+              5,
+              10,
+              8,
+              4
+            ],
+            "pairs": [
+              "I->B",
+              "R->I",
+              "R->O",
+              "I->R",
+              "R->B",
+              "O->R",
+              "B->R",
+              "O->I",
+              "B->O",
+              "O->B",
+              "I->O",
+              "B->I"
+            ],
+            "believ": 0.5488036239590519,
+            "tier": "PLAUSIBLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "PAYS",
+            "belindoTourStatus": "PAYS"
+          },
+          {
+            "address": "4641826854687",
+            "addressFormatted": "4,641,826,854,687",
+            "base12": "62B74A508913",
+            "digits": [
+              6,
+              2,
+              11,
+              7,
+              4,
+              10,
+              5,
+              0,
+              8,
+              9,
+              1,
+              3
+            ],
+            "pairs": [
+              "I->R",
+              "R->O",
+              "O->I",
+              "I->B",
+              "B->I",
+              "O->B",
+              "B->O",
+              "R->B",
+              "I->O",
+              "O->R",
+              "R->I",
+              "B->R"
+            ],
+            "believ": 0.5469314523004991,
+            "tier": "PLAUSIBLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "PAYS",
+            "belindoTourStatus": "PAYS"
+          },
+          {
+            "address": "5086511505317",
+            "addressFormatted": "5,086,511,505,317",
+            "base12": "6A19724B3085",
+            "digits": [
+              6,
+              10,
+              1,
+              9,
+              7,
+              2,
+              4,
+              11,
+              3,
+              0,
+              8,
+              5
+            ],
+            "pairs": [
+              "I->R",
+              "O->B",
+              "R->I",
+              "O->R",
+              "I->B",
+              "R->O",
+              "B->I",
+              "O->I",
+              "B->R",
+              "R->B",
+              "I->O",
+              "B->O"
+            ],
+            "believ": 0.5445743706019773,
+            "tier": "PLAUSIBLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "VOID",
+            "belindoTourStatus": "PAYS"
+          },
+          {
+            "address": "2145403748257",
+            "addressFormatted": "2,145,403,748,257",
+            "base12": "2A796345B081",
+            "digits": [
+              2,
+              10,
+              7,
+              9,
+              6,
+              3,
+              4,
+              5,
+              11,
+              0,
+              8,
+              1
+            ],
+            "pairs": [
+              "R->O",
+              "O->B",
+              "I->B",
+              "O->R",
+              "I->R",
+              "B->R",
+              "B->I",
+              "B->O",
+              "O->I",
+              "R->B",
+              "I->O",
+              "R->I"
+            ],
+            "believ": 0.5211304406529054,
+            "tier": "PLAUSIBLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "VOID",
+            "belindoTourStatus": "PAYS"
+          },
+          {
+            "address": "535734167353",
+            "addressFormatted": "535,734,167,353",
+            "base12": "0879B4356A21",
+            "digits": [
+              0,
+              8,
+              7,
+              9,
+              11,
+              4,
+              3,
+              5,
+              6,
+              10,
+              2,
+              1
+            ],
+            "pairs": [
+              "R->B",
+              "I->O",
+              "I->B",
+              "O->R",
+              "O->I",
+              "B->I",
+              "B->R",
+              "B->O",
+              "I->R",
+              "O->B",
+              "R->O",
+              "R->I"
+            ],
+            "believ": 0.5172617113367579,
+            "tier": "PLAUSIBLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "VOID",
+            "belindoTourStatus": "PAYS"
+          },
+          {
+            "address": "1180100655789",
+            "addressFormatted": "1,180,100,655,789",
+            "base12": "1708653A42B9",
+            "digits": [
+              1,
+              7,
+              0,
+              8,
+              6,
+              5,
+              3,
+              10,
+              4,
+              2,
+              11,
+              9
+            ],
+            "pairs": [
+              "R->I",
+              "I->B",
+              "R->B",
+              "I->O",
+              "I->R",
+              "B->O",
+              "B->R",
+              "O->B",
+              "B->I",
+              "R->O",
+              "O->I",
+              "O->R"
+            ],
+            "believ": 0.4785769771806925,
+            "tier": "PLAUSIBLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "VOID",
+            "belindoTourStatus": "VOID"
+          },
+          {
+            "address": "3756266685171",
+            "addressFormatted": "3,756,266,685,171",
+            "base12": "507BA6142983",
+            "digits": [
+              5,
+              0,
+              7,
+              11,
+              10,
+              6,
+              1,
+              4,
+              2,
+              9,
+              8,
+              3
+            ],
+            "pairs": [
+              "B->O",
+              "R->B",
+              "I->B",
+              "O->I",
+              "O->B",
+              "I->R",
+              "R->I",
+              "B->I",
+              "R->O",
+              "O->R",
+              "I->O",
+              "B->R"
+            ],
+            "believ": 0.47512381892422223,
+            "tier": "PLAUSIBLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "PAYS",
+            "belindoTourStatus": "PAYS"
+          },
+          {
+            "address": "302976334287",
+            "addressFormatted": "302,976,334,287",
+            "base12": "04A8761B2953",
+            "digits": [
+              0,
+              4,
+              10,
+              8,
+              7,
+              6,
+              1,
+              11,
+              2,
+              9,
+              5,
+              3
+            ],
+            "pairs": [
+              "R->B",
+              "B->I",
+              "O->B",
+              "I->O",
+              "I->B",
+              "I->R",
+              "R->I",
+              "O->I",
+              "R->O",
+              "O->R",
+              "B->O",
+              "B->R"
+            ],
+            "believ": 0.4725192075910012,
+            "tier": "PLAUSIBLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "PAYS",
+            "belindoTourStatus": "PAYS"
+          },
+          {
+            "address": "302976163215",
+            "addressFormatted": "302,976,163,215",
+            "base12": "04A87612B953",
+            "digits": [
+              0,
+              4,
+              10,
+              8,
+              7,
+              6,
+              1,
+              2,
+              11,
+              9,
+              5,
+              3
+            ],
+            "pairs": [
+              "R->B",
+              "B->I",
+              "O->B",
+              "I->O",
+              "I->B",
+              "I->R",
+              "R->I",
+              "R->O",
+              "O->I",
+              "O->R",
+              "B->O",
+              "B->R"
+            ],
+            "believ": 0.4670493906503338,
+            "tier": "PLAUSIBLE",
+            "contradictionCount": 0,
+            "passesFiveRules": true,
+            "widowLifeStatus": "PAYS",
+            "belindoTourStatus": "PAYS"
+          }
+        ]
+      }
+    }
+  },
+  "symmetry": {
+    "balancedCount": "5112676800",
+    "calvinoSymmetricCount": 746496,
+    "zeroContradictionsAlphabeticalOrder": 307584,
+    "sampleValidAddresses": [
+      "1964590225708",
+      "4203599928484",
+      "798131369871",
+      "7087431173867",
+      "798131369343",
+      "798131293839",
+      "5327647328663",
+      "788671696527",
+      "4565645580232",
+      "1189341262780"
+    ]
+  },
+  "braffortSpecimensAudit": {
+    "cast": [
+      "Arno",
+      "Beba",
+      "Clem",
+      "Dani"
+    ],
+    "SELEC1": [
+      {
+        "id": "SELEC1_1",
+        "program": "SELEC1",
+        "scenario": 1,
+        "source": "Fournel & Calvino (1981 [2003], NMR p. 187)",
+        "calvinoNote": null,
+        "autocrimeCount": 3,
+        "autocrimes": [
+          {
+            "step": 3,
+            "who": "Arno",
+            "verb": "CONSTRAINS",
+            "description": "Arno constrains Arno (autocrime)"
+          },
+          {
+            "step": 11,
+            "who": "Arno",
+            "verb": "ABUSES",
+            "description": "Arno abuses the confidence of Arno (autocrime)"
+          },
+          {
+            "step": 12,
+            "who": "Clem",
+            "verb": "EXTORTS",
+            "description": "Clem extorts a confession from Clem (autocrime)"
+          }
+        ],
+        "isBijective12Pairs": false,
+        "chronologyContradictionCount": 4,
+        "chronologyContradictions": [
+          {
+            "step": 7,
+            "kind": "dead_actor",
+            "who": "Dani",
+            "verb": "CONSTRAINS",
+            "target": "Beba",
+            "killedAtStep": 6,
+            "killedBy": "Arno cuts the throat of Dani",
+            "description": "Dani cannot constrains Beba at #7 (Dani already killed at #6: Arno cuts the throat of Dani)"
+          },
+          {
+            "step": 10,
+            "kind": "dead_actor",
+            "who": "Dani",
+            "verb": "EXTORTS",
+            "target": "Clem",
+            "killedAtStep": 6,
+            "killedBy": "Arno cuts the throat of Dani",
+            "description": "Dani cannot extorts a confession from Clem at #10 (Dani already killed at #6: Arno cuts the throat of Dani)"
+          },
+          {
+            "step": 11,
+            "kind": "dead_actor",
+            "who": "Arno",
+            "verb": "ABUSES",
+            "target": "Arno",
+            "killedAtStep": 9,
+            "killedBy": "Clem poisons Arno",
+            "description": "Arno cannot abuses the confidence of Arno at #11 (Arno already killed at #9: Clem poisons Arno)"
+          },
+          {
+            "step": 11,
+            "kind": "dead_victim",
+            "who": "Arno",
+            "actor": "Arno",
+            "verb": "ABUSES",
+            "killedAtStep": 9,
+            "killedBy": "Clem poisons Arno",
+            "description": "Arno cannot abuses the confidence of Arno at #11 (Arno already killed at #9: Clem poisons Arno)"
+          }
+        ],
+        "finalAlive": {
+          "Arno": false,
+          "Beba": true,
+          "Clem": true,
+          "Dani": false
+        },
+        "steps": [
+          {
+            "step": 1,
+            "A": "Arno",
+            "verb": "BUYS",
+            "verbLabel": "buys the sexual favors of",
+            "V": "Clem",
+            "text": "1. Arno buys the sexual favors of Clem",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 2,
+            "A": "Clem",
+            "verb": "EXTORTS",
+            "verbLabel": "extorts a confession from",
+            "V": "Arno",
+            "text": "2. Clem extorts a confession from Arno",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 3,
+            "A": "Arno",
+            "verb": "CONSTRAINS",
+            "verbLabel": "constrains",
+            "V": "Arno",
+            "text": "3. Arno constrains Arno",
+            "lethal": false,
+            "issues": [
+              "Arno constrains Arno (autocrime)"
+            ]
+          },
+          {
+            "step": 4,
+            "A": "Arno",
+            "verb": "EXTORTS",
+            "verbLabel": "extorts a confession from",
+            "V": "Beba",
+            "text": "4. Arno extorts a confession from Beba",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 5,
+            "A": "Clem",
+            "verb": "RAPES",
+            "verbLabel": "rapes",
+            "V": "Dani",
+            "text": "5. Clem rapes Dani",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 6,
+            "A": "Arno",
+            "verb": "CUTS_THROAT",
+            "verbLabel": "cuts the throat of",
+            "V": "Dani",
+            "text": "6. Arno cuts the throat of Dani",
+            "lethal": true,
+            "issues": []
+          },
+          {
+            "step": 7,
+            "A": "Dani",
+            "verb": "CONSTRAINS",
+            "verbLabel": "constrains",
+            "V": "Beba",
+            "text": "7. Dani constrains Beba",
+            "lethal": false,
+            "issues": [
+              "Dani cannot constrains Beba at #7 (Dani already killed at #6: Arno cuts the throat of Dani)"
+            ]
+          },
+          {
+            "step": 8,
+            "A": "Beba",
+            "verb": "EXTORTS",
+            "verbLabel": "extorts a confession from",
+            "V": "Arno",
+            "text": "8. Beba extorts a confession from Arno",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 9,
+            "A": "Clem",
+            "verb": "POISONS",
+            "verbLabel": "poisons",
+            "V": "Arno",
+            "text": "9. Clem poisons Arno",
+            "lethal": true,
+            "issues": []
+          },
+          {
+            "step": 10,
+            "A": "Dani",
+            "verb": "EXTORTS",
+            "verbLabel": "extorts a confession from",
+            "V": "Clem",
+            "text": "10. Dani extorts a confession from Clem",
+            "lethal": false,
+            "issues": [
+              "Dani cannot extorts a confession from Clem at #10 (Dani already killed at #6: Arno cuts the throat of Dani)"
+            ]
+          },
+          {
+            "step": 11,
+            "A": "Arno",
+            "verb": "ABUSES",
+            "verbLabel": "abuses the confidence of",
+            "V": "Arno",
+            "text": "11. Arno abuses the confidence of Arno",
+            "lethal": false,
+            "issues": [
+              "Arno abuses the confidence of Arno (autocrime)",
+              "Arno cannot abuses the confidence of Arno at #11 (Arno already killed at #9: Clem poisons Arno)",
+              "Arno cannot abuses the confidence of Arno at #11 (Arno already killed at #9: Clem poisons Arno)"
+            ]
+          },
+          {
+            "step": 12,
+            "A": "Clem",
+            "verb": "EXTORTS",
+            "verbLabel": "extorts a confession from",
+            "V": "Clem",
+            "text": "12. Clem extorts a confession from Clem",
+            "lethal": false,
+            "issues": [
+              "Clem extorts a confession from Clem (autocrime)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "SELEC1_2",
+        "program": "SELEC1",
+        "scenario": 2,
+        "source": "Fournel & Calvino (1981 [2003], NMR p. 187)",
+        "calvinoNote": null,
+        "autocrimeCount": 3,
+        "autocrimes": [
+          {
+            "step": 1,
+            "who": "Arno",
+            "verb": "POISONS",
+            "description": "Arno poisons Arno (autocrime)"
+          },
+          {
+            "step": 2,
+            "who": "Dani",
+            "verb": "SEDUCES",
+            "description": "Dani seduces Dani (autocrime)"
+          },
+          {
+            "step": 7,
+            "who": "Clem",
+            "verb": "THREATENS",
+            "description": "Clem threatens Clem (autocrime)"
+          }
+        ],
+        "isBijective12Pairs": false,
+        "chronologyContradictionCount": 3,
+        "chronologyContradictions": [
+          {
+            "step": 6,
+            "kind": "dead_victim",
+            "who": "Arno",
+            "actor": "Clem",
+            "verb": "SPIES",
+            "killedAtStep": 1,
+            "killedBy": "Arno poisons Arno",
+            "description": "Clem cannot spies upon Arno at #6 (Arno already killed at #1: Arno poisons Arno)"
+          },
+          {
+            "step": 10,
+            "kind": "dead_victim",
+            "who": "Arno",
+            "actor": "Dani",
+            "verb": "EXTORTS",
+            "killedAtStep": 1,
+            "killedBy": "Arno poisons Arno",
+            "description": "Dani cannot extorts a confession from Arno at #10 (Arno already killed at #1: Arno poisons Arno)"
+          },
+          {
+            "step": 12,
+            "kind": "dead_victim",
+            "who": "Arno",
+            "actor": "Beba",
+            "verb": "BLACKMAILS",
+            "killedAtStep": 1,
+            "killedBy": "Arno poisons Arno",
+            "description": "Beba cannot blackmails Arno at #12 (Arno already killed at #1: Arno poisons Arno)"
+          }
+        ],
+        "finalAlive": {
+          "Arno": false,
+          "Beba": true,
+          "Clem": true,
+          "Dani": true
+        },
+        "steps": [
+          {
+            "step": 1,
+            "A": "Arno",
+            "verb": "POISONS",
+            "verbLabel": "poisons",
+            "V": "Arno",
+            "text": "1. Arno poisons Arno",
+            "lethal": true,
+            "issues": [
+              "Arno poisons Arno (autocrime)"
+            ]
+          },
+          {
+            "step": 2,
+            "A": "Dani",
+            "verb": "SEDUCES",
+            "verbLabel": "seduces",
+            "V": "Dani",
+            "text": "2. Dani seduces Dani",
+            "lethal": false,
+            "issues": [
+              "Dani seduces Dani (autocrime)"
+            ]
+          },
+          {
+            "step": 3,
+            "A": "Beba",
+            "verb": "SPIES",
+            "verbLabel": "spies upon",
+            "V": "Clem",
+            "text": "3. Beba spies upon Clem",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 4,
+            "A": "Beba",
+            "verb": "RAPES",
+            "verbLabel": "rapes",
+            "V": "Clem",
+            "text": "4. Beba rapes Clem",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 5,
+            "A": "Beba",
+            "verb": "EXTORTS",
+            "verbLabel": "extorts a confession from",
+            "V": "Dani",
+            "text": "5. Beba extorts a confession from Dani",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 6,
+            "A": "Clem",
+            "verb": "SPIES",
+            "verbLabel": "spies upon",
+            "V": "Arno",
+            "text": "6. Clem spies upon Arno",
+            "lethal": false,
+            "issues": [
+              "Clem cannot spies upon Arno at #6 (Arno already killed at #1: Arno poisons Arno)"
+            ]
+          },
+          {
+            "step": 7,
+            "A": "Clem",
+            "verb": "THREATENS",
+            "verbLabel": "threatens",
+            "V": "Clem",
+            "text": "7. Clem threatens Clem",
+            "lethal": false,
+            "issues": [
+              "Clem threatens Clem (autocrime)"
+            ]
+          },
+          {
+            "step": 8,
+            "A": "Dani",
+            "verb": "CONSTRAINS",
+            "verbLabel": "constrains",
+            "V": "Beba",
+            "text": "8. Dani constrains Beba",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 9,
+            "A": "Dani",
+            "verb": "EXTORTS",
+            "verbLabel": "extorts a confession from",
+            "V": "Beba",
+            "text": "9. Dani extorts a confession from Beba",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 10,
+            "A": "Dani",
+            "verb": "EXTORTS",
+            "verbLabel": "extorts a confession from",
+            "V": "Arno",
+            "text": "10. Dani extorts a confession from Arno",
+            "lethal": false,
+            "issues": [
+              "Dani cannot extorts a confession from Arno at #10 (Arno already killed at #1: Arno poisons Arno)"
+            ]
+          },
+          {
+            "step": 11,
+            "A": "Clem",
+            "verb": "ABUSES",
+            "verbLabel": "abuses the confidence of",
+            "V": "Beba",
+            "text": "11. Clem abuses the confidence of Beba",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 12,
+            "A": "Beba",
+            "verb": "BLACKMAILS",
+            "verbLabel": "blackmails",
+            "V": "Arno",
+            "text": "12. Beba blackmails Arno",
+            "lethal": false,
+            "issues": [
+              "Beba cannot blackmails Arno at #12 (Arno already killed at #1: Arno poisons Arno)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "SELEC1_3",
+        "program": "SELEC1",
+        "scenario": 3,
+        "source": "Fournel & Calvino (1981 [2003], NMR p. 187)",
+        "calvinoNote": null,
+        "autocrimeCount": 3,
+        "autocrimes": [
+          {
+            "step": 5,
+            "who": "Clem",
+            "verb": "RAPES",
+            "description": "Clem rapes Clem (autocrime)"
+          },
+          {
+            "step": 7,
+            "who": "Arno",
+            "verb": "STRANGLES",
+            "description": "Arno strangles Arno (autocrime)"
+          },
+          {
+            "step": 9,
+            "who": "Arno",
+            "verb": "ABUSES",
+            "description": "Arno abuses the confidence of Arno (autocrime)"
+          }
+        ],
+        "isBijective12Pairs": false,
+        "chronologyContradictionCount": 8,
+        "chronologyContradictions": [
+          {
+            "step": 8,
+            "kind": "dead_actor",
+            "who": "Dani",
+            "verb": "BUYS",
+            "target": "Arno",
+            "killedAtStep": 6,
+            "killedBy": "Beba cuts the throat of Dani",
+            "description": "Dani cannot buys the sexual favors of Arno at #8 (Dani already killed at #6: Beba cuts the throat of Dani)"
+          },
+          {
+            "step": 8,
+            "kind": "dead_victim",
+            "who": "Arno",
+            "actor": "Dani",
+            "verb": "BUYS",
+            "killedAtStep": 7,
+            "killedBy": "Arno strangles Arno",
+            "description": "Dani cannot buys the sexual favors of Arno at #8 (Arno already killed at #7: Arno strangles Arno)"
+          },
+          {
+            "step": 9,
+            "kind": "dead_actor",
+            "who": "Arno",
+            "verb": "ABUSES",
+            "target": "Arno",
+            "killedAtStep": 7,
+            "killedBy": "Arno strangles Arno",
+            "description": "Arno cannot abuses the confidence of Arno at #9 (Arno already killed at #7: Arno strangles Arno)"
+          },
+          {
+            "step": 9,
+            "kind": "dead_victim",
+            "who": "Arno",
+            "actor": "Arno",
+            "verb": "ABUSES",
+            "killedAtStep": 7,
+            "killedBy": "Arno strangles Arno",
+            "description": "Arno cannot abuses the confidence of Arno at #9 (Arno already killed at #7: Arno strangles Arno)"
+          },
+          {
+            "step": 10,
+            "kind": "dead_actor",
+            "who": "Dani",
+            "verb": "CUTS_THROAT",
+            "target": "Clem",
+            "killedAtStep": 6,
+            "killedBy": "Beba cuts the throat of Dani",
+            "description": "Dani cannot cuts the throat of Clem at #10 (Dani already killed at #6: Beba cuts the throat of Dani)"
+          },
+          {
+            "step": 11,
+            "kind": "dead_actor",
+            "who": "Dani",
+            "verb": "SEDUCES",
+            "target": "Clem",
+            "killedAtStep": 6,
+            "killedBy": "Beba cuts the throat of Dani",
+            "description": "Dani cannot seduces Clem at #11 (Dani already killed at #6: Beba cuts the throat of Dani)"
+          },
+          {
+            "step": 11,
+            "kind": "dead_victim",
+            "who": "Clem",
+            "actor": "Dani",
+            "verb": "SEDUCES",
+            "killedAtStep": 10,
+            "killedBy": "Dani cuts the throat of Clem",
+            "description": "Dani cannot seduces Clem at #11 (Clem already killed at #10: Dani cuts the throat of Clem)"
+          },
+          {
+            "step": 12,
+            "kind": "dead_actor",
+            "who": "Arno",
+            "verb": "CONSTRAINS",
+            "target": "Beba",
+            "killedAtStep": 7,
+            "killedBy": "Arno strangles Arno",
+            "description": "Arno cannot constrains Beba at #12 (Arno already killed at #7: Arno strangles Arno)"
+          }
+        ],
+        "finalAlive": {
+          "Arno": false,
+          "Beba": true,
+          "Clem": false,
+          "Dani": false
+        },
+        "steps": [
+          {
+            "step": 1,
+            "A": "Dani",
+            "verb": "SEDUCES",
+            "verbLabel": "seduces",
+            "V": "Arno",
+            "text": "1. Dani seduces Arno",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 2,
+            "A": "Beba",
+            "verb": "CONSTRAINS",
+            "verbLabel": "constrains",
+            "V": "Arno",
+            "text": "2. Beba constrains Arno",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 3,
+            "A": "Arno",
+            "verb": "SPIES",
+            "verbLabel": "spies upon",
+            "V": "Dani",
+            "text": "3. Arno spies upon Dani",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 4,
+            "A": "Beba",
+            "verb": "ABUSES",
+            "verbLabel": "abuses the confidence of",
+            "V": "Arno",
+            "text": "4. Beba abuses the confidence of Arno",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 5,
+            "A": "Clem",
+            "verb": "RAPES",
+            "verbLabel": "rapes",
+            "V": "Clem",
+            "text": "5. Clem rapes Clem",
+            "lethal": false,
+            "issues": [
+              "Clem rapes Clem (autocrime)"
+            ]
+          },
+          {
+            "step": 6,
+            "A": "Beba",
+            "verb": "CUTS_THROAT",
+            "verbLabel": "cuts the throat of",
+            "V": "Dani",
+            "text": "6. Beba cuts the throat of Dani",
+            "lethal": true,
+            "issues": []
+          },
+          {
+            "step": 7,
+            "A": "Arno",
+            "verb": "STRANGLES",
+            "verbLabel": "strangles",
+            "V": "Arno",
+            "text": "7. Arno strangles Arno",
+            "lethal": true,
+            "issues": [
+              "Arno strangles Arno (autocrime)"
+            ]
+          },
+          {
+            "step": 8,
+            "A": "Dani",
+            "verb": "BUYS",
+            "verbLabel": "buys the sexual favors of",
+            "V": "Arno",
+            "text": "8. Dani buys the sexual favors of Arno",
+            "lethal": false,
+            "issues": [
+              "Dani cannot buys the sexual favors of Arno at #8 (Dani already killed at #6: Beba cuts the throat of Dani)",
+              "Dani cannot buys the sexual favors of Arno at #8 (Arno already killed at #7: Arno strangles Arno)"
+            ]
+          },
+          {
+            "step": 9,
+            "A": "Arno",
+            "verb": "ABUSES",
+            "verbLabel": "abuses the confidence of",
+            "V": "Arno",
+            "text": "9. Arno abuses the confidence of Arno",
+            "lethal": false,
+            "issues": [
+              "Arno abuses the confidence of Arno (autocrime)",
+              "Arno cannot abuses the confidence of Arno at #9 (Arno already killed at #7: Arno strangles Arno)",
+              "Arno cannot abuses the confidence of Arno at #9 (Arno already killed at #7: Arno strangles Arno)"
+            ]
+          },
+          {
+            "step": 10,
+            "A": "Dani",
+            "verb": "CUTS_THROAT",
+            "verbLabel": "cuts the throat of",
+            "V": "Clem",
+            "text": "10. Dani cuts the throat of Clem",
+            "lethal": true,
+            "issues": [
+              "Dani cannot cuts the throat of Clem at #10 (Dani already killed at #6: Beba cuts the throat of Dani)"
+            ]
+          },
+          {
+            "step": 11,
+            "A": "Dani",
+            "verb": "SEDUCES",
+            "verbLabel": "seduces",
+            "V": "Clem",
+            "text": "11. Dani seduces Clem",
+            "lethal": false,
+            "issues": [
+              "Dani cannot seduces Clem at #11 (Dani already killed at #6: Beba cuts the throat of Dani)",
+              "Dani cannot seduces Clem at #11 (Clem already killed at #10: Dani cuts the throat of Clem)"
+            ]
+          },
+          {
+            "step": 12,
+            "A": "Arno",
+            "verb": "CONSTRAINS",
+            "verbLabel": "constrains",
+            "V": "Beba",
+            "text": "12. Arno constrains Beba",
+            "lethal": false,
+            "issues": [
+              "Arno cannot constrains Beba at #12 (Arno already killed at #7: Arno strangles Arno)"
+            ]
+          }
+        ]
+      }
+    ],
+    "SELEC2": [
+      {
+        "id": "SELEC2_1",
+        "program": "SELEC2",
+        "scenario": 1,
+        "source": "Fournel & Calvino (1981 [2003], NMR p. 187); Duncan (2012, p. 102)",
+        "calvinoNote": "In the first scenario, Clem cannot blackmail Arno (#4), because Dani has already poisoned him (#1); nor can Clem buy Dani (#12) after Dani strangled Clem (#7) and Beba cut Dani's throat (#9).",
+        "autocrimeCount": 0,
+        "autocrimes": [],
+        "isBijective12Pairs": true,
+        "chronologyContradictionCount": 9,
+        "chronologyContradictions": [
+          {
+            "step": 3,
+            "kind": "dead_victim",
+            "who": "Arno",
+            "actor": "Beba",
+            "verb": "SPIES",
+            "killedAtStep": 1,
+            "killedBy": "Dani poisons Arno",
+            "description": "Beba cannot spies upon Arno at #3 (Arno already killed at #1: Dani poisons Arno)"
+          },
+          {
+            "step": 4,
+            "kind": "dead_victim",
+            "who": "Arno",
+            "actor": "Clem",
+            "verb": "BLACKMAILS",
+            "killedAtStep": 1,
+            "killedBy": "Dani poisons Arno",
+            "description": "Clem cannot blackmails Arno at #4 (Arno already killed at #1: Dani poisons Arno)"
+          },
+          {
+            "step": 8,
+            "kind": "dead_actor",
+            "who": "Arno",
+            "verb": "RAPES",
+            "target": "Beba",
+            "killedAtStep": 1,
+            "killedBy": "Dani poisons Arno",
+            "description": "Arno cannot rapes Beba at #8 (Arno already killed at #1: Dani poisons Arno)"
+          },
+          {
+            "step": 10,
+            "kind": "dead_actor",
+            "who": "Arno",
+            "verb": "CONSTRAINS",
+            "target": "Clem",
+            "killedAtStep": 1,
+            "killedBy": "Dani poisons Arno",
+            "description": "Arno cannot constrains Clem at #10 (Arno already killed at #1: Dani poisons Arno)"
+          },
+          {
+            "step": 10,
+            "kind": "dead_victim",
+            "who": "Clem",
+            "actor": "Arno",
+            "verb": "CONSTRAINS",
+            "killedAtStep": 7,
+            "killedBy": "Dani strangles Clem",
+            "description": "Arno cannot constrains Clem at #10 (Clem already killed at #7: Dani strangles Clem)"
+          },
+          {
+            "step": 11,
+            "kind": "dead_actor",
+            "who": "Arno",
+            "verb": "ABUSES",
+            "target": "Dani",
+            "killedAtStep": 1,
+            "killedBy": "Dani poisons Arno",
+            "description": "Arno cannot abuses the confidence of Dani at #11 (Arno already killed at #1: Dani poisons Arno)"
+          },
+          {
+            "step": 11,
+            "kind": "dead_victim",
+            "who": "Dani",
+            "actor": "Arno",
+            "verb": "ABUSES",
+            "killedAtStep": 9,
+            "killedBy": "Beba cuts the throat of Dani",
+            "description": "Arno cannot abuses the confidence of Dani at #11 (Dani already killed at #9: Beba cuts the throat of Dani)"
+          },
+          {
+            "step": 12,
+            "kind": "dead_actor",
+            "who": "Clem",
+            "verb": "BUYS",
+            "target": "Dani",
+            "killedAtStep": 7,
+            "killedBy": "Dani strangles Clem",
+            "description": "Clem cannot buys the sexual favors of Dani at #12 (Clem already killed at #7: Dani strangles Clem)"
+          },
+          {
+            "step": 12,
+            "kind": "dead_victim",
+            "who": "Dani",
+            "actor": "Clem",
+            "verb": "BUYS",
+            "killedAtStep": 9,
+            "killedBy": "Beba cuts the throat of Dani",
+            "description": "Clem cannot buys the sexual favors of Dani at #12 (Dani already killed at #9: Beba cuts the throat of Dani)"
+          }
+        ],
+        "finalAlive": {
+          "Arno": false,
+          "Beba": true,
+          "Clem": false,
+          "Dani": false
+        },
+        "steps": [
+          {
+            "step": 1,
+            "A": "Dani",
+            "verb": "POISONS",
+            "verbLabel": "poisons",
+            "V": "Arno",
+            "text": "1. Dani poisons Arno",
+            "lethal": true,
+            "issues": []
+          },
+          {
+            "step": 2,
+            "A": "Beba",
+            "verb": "THREATENS",
+            "verbLabel": "threatens",
+            "V": "Clem",
+            "text": "2. Beba threatens Clem",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 3,
+            "A": "Beba",
+            "verb": "SPIES",
+            "verbLabel": "spies upon",
+            "V": "Arno",
+            "text": "3. Beba spies upon Arno",
+            "lethal": false,
+            "issues": [
+              "Beba cannot spies upon Arno at #3 (Arno already killed at #1: Dani poisons Arno)"
+            ]
+          },
+          {
+            "step": 4,
+            "A": "Clem",
+            "verb": "BLACKMAILS",
+            "verbLabel": "blackmails",
+            "V": "Arno",
+            "text": "4. Clem blackmails Arno",
+            "lethal": false,
+            "issues": [
+              "Clem cannot blackmails Arno at #4 (Arno already killed at #1: Dani poisons Arno)"
+            ]
+          },
+          {
+            "step": 5,
+            "A": "Clem",
+            "verb": "EXTORTS",
+            "verbLabel": "extorts a confession from",
+            "V": "Beba",
+            "text": "5. Clem extorts a confession from Beba",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 6,
+            "A": "Dani",
+            "verb": "SEDUCES",
+            "verbLabel": "seduces",
+            "V": "Beba",
+            "text": "6. Dani seduces Beba",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 7,
+            "A": "Dani",
+            "verb": "STRANGLES",
+            "verbLabel": "strangles",
+            "V": "Clem",
+            "text": "7. Dani strangles Clem",
+            "lethal": true,
+            "issues": []
+          },
+          {
+            "step": 8,
+            "A": "Arno",
+            "verb": "RAPES",
+            "verbLabel": "rapes",
+            "V": "Beba",
+            "text": "8. Arno rapes Beba",
+            "lethal": false,
+            "issues": [
+              "Arno cannot rapes Beba at #8 (Arno already killed at #1: Dani poisons Arno)"
+            ]
+          },
+          {
+            "step": 9,
+            "A": "Beba",
+            "verb": "CUTS_THROAT",
+            "verbLabel": "cuts the throat of",
+            "V": "Dani",
+            "text": "9. Beba cuts the throat of Dani",
+            "lethal": true,
+            "issues": []
+          },
+          {
+            "step": 10,
+            "A": "Arno",
+            "verb": "CONSTRAINS",
+            "verbLabel": "constrains",
+            "V": "Clem",
+            "text": "10. Arno constrains Clem",
+            "lethal": false,
+            "issues": [
+              "Arno cannot constrains Clem at #10 (Arno already killed at #1: Dani poisons Arno)",
+              "Arno cannot constrains Clem at #10 (Clem already killed at #7: Dani strangles Clem)"
+            ]
+          },
+          {
+            "step": 11,
+            "A": "Arno",
+            "verb": "ABUSES",
+            "verbLabel": "abuses the confidence of",
+            "V": "Dani",
+            "text": "11. Arno abuses the confidence of Dani",
+            "lethal": false,
+            "issues": [
+              "Arno cannot abuses the confidence of Dani at #11 (Arno already killed at #1: Dani poisons Arno)",
+              "Arno cannot abuses the confidence of Dani at #11 (Dani already killed at #9: Beba cuts the throat of Dani)"
+            ]
+          },
+          {
+            "step": 12,
+            "A": "Clem",
+            "verb": "BUYS",
+            "verbLabel": "buys the sexual favors of",
+            "V": "Dani",
+            "text": "12. Clem buys the sexual favors of Dani",
+            "lethal": false,
+            "issues": [
+              "Clem cannot buys the sexual favors of Dani at #12 (Clem already killed at #7: Dani strangles Clem)",
+              "Clem cannot buys the sexual favors of Dani at #12 (Dani already killed at #9: Beba cuts the throat of Dani)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "SELEC2_2",
+        "program": "SELEC2",
+        "scenario": 2,
+        "source": "Fournel & Calvino (1981 [2003], NMR p. 187)",
+        "calvinoNote": "In the second scenario, Beba [Baby] cannot rape Clem (#6) because Arno has already cut Beba's throat (#4) [French \"Arno lui a déjà tranché la gorge\", rendered \"the latter's\" in Motte's English].",
+        "autocrimeCount": 0,
+        "autocrimes": [],
+        "isBijective12Pairs": true,
+        "chronologyContradictionCount": 6,
+        "chronologyContradictions": [
+          {
+            "step": 6,
+            "kind": "dead_actor",
+            "who": "Beba",
+            "verb": "RAPES",
+            "target": "Clem",
+            "killedAtStep": 4,
+            "killedBy": "Arno cuts the throat of Beba",
+            "description": "Beba cannot rapes Clem at #6 (Beba already killed at #4: Arno cuts the throat of Beba)"
+          },
+          {
+            "step": 7,
+            "kind": "dead_victim",
+            "who": "Beba",
+            "actor": "Clem",
+            "verb": "SEDUCES",
+            "killedAtStep": 4,
+            "killedBy": "Arno cuts the throat of Beba",
+            "description": "Clem cannot seduces Beba at #7 (Beba already killed at #4: Arno cuts the throat of Beba)"
+          },
+          {
+            "step": 10,
+            "kind": "dead_actor",
+            "who": "Beba",
+            "verb": "STRANGLES",
+            "target": "Dani",
+            "killedAtStep": 4,
+            "killedBy": "Arno cuts the throat of Beba",
+            "description": "Beba cannot strangles Dani at #10 (Beba already killed at #4: Arno cuts the throat of Beba)"
+          },
+          {
+            "step": 11,
+            "kind": "dead_actor",
+            "who": "Beba",
+            "verb": "POISONS",
+            "target": "Arno",
+            "killedAtStep": 4,
+            "killedBy": "Arno cuts the throat of Beba",
+            "description": "Beba cannot poisons Arno at #11 (Beba already killed at #4: Arno cuts the throat of Beba)"
+          },
+          {
+            "step": 12,
+            "kind": "dead_actor",
+            "who": "Dani",
+            "verb": "SPIES",
+            "target": "Beba",
+            "killedAtStep": 10,
+            "killedBy": "Beba strangles Dani",
+            "description": "Dani cannot spies upon Beba at #12 (Dani already killed at #10: Beba strangles Dani)"
+          },
+          {
+            "step": 12,
+            "kind": "dead_victim",
+            "who": "Beba",
+            "actor": "Dani",
+            "verb": "SPIES",
+            "killedAtStep": 4,
+            "killedBy": "Arno cuts the throat of Beba",
+            "description": "Dani cannot spies upon Beba at #12 (Beba already killed at #4: Arno cuts the throat of Beba)"
+          }
+        ],
+        "finalAlive": {
+          "Arno": false,
+          "Beba": false,
+          "Clem": true,
+          "Dani": false
+        },
+        "steps": [
+          {
+            "step": 1,
+            "A": "Arno",
+            "verb": "CONSTRAINS",
+            "verbLabel": "constrains",
+            "V": "Clem",
+            "text": "1. Arno constrains Clem",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 2,
+            "A": "Clem",
+            "verb": "BLACKMAILS",
+            "verbLabel": "blackmails",
+            "V": "Arno",
+            "text": "2. Clem blackmails Arno",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 3,
+            "A": "Dani",
+            "verb": "BUYS",
+            "verbLabel": "buys the sexual favors of",
+            "V": "Arno",
+            "text": "3. Dani buys the sexual favors of Arno",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 4,
+            "A": "Arno",
+            "verb": "CUTS_THROAT",
+            "verbLabel": "cuts the throat of",
+            "V": "Beba",
+            "text": "4. Arno cuts the throat of Beba",
+            "lethal": true,
+            "issues": []
+          },
+          {
+            "step": 5,
+            "A": "Arno",
+            "verb": "EXTORTS",
+            "verbLabel": "extorts a confession from",
+            "V": "Dani",
+            "text": "5. Arno extorts a confession from Dani",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 6,
+            "A": "Beba",
+            "verb": "RAPES",
+            "verbLabel": "rapes",
+            "V": "Clem",
+            "text": "6. Beba rapes Clem",
+            "lethal": false,
+            "issues": [
+              "Beba cannot rapes Clem at #6 (Beba already killed at #4: Arno cuts the throat of Beba)"
+            ]
+          },
+          {
+            "step": 7,
+            "A": "Clem",
+            "verb": "SEDUCES",
+            "verbLabel": "seduces",
+            "V": "Beba",
+            "text": "7. Clem seduces Beba",
+            "lethal": false,
+            "issues": [
+              "Clem cannot seduces Beba at #7 (Beba already killed at #4: Arno cuts the throat of Beba)"
+            ]
+          },
+          {
+            "step": 8,
+            "A": "Dani",
+            "verb": "THREATENS",
+            "verbLabel": "threatens",
+            "V": "Clem",
+            "text": "8. Dani threatens Clem",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 9,
+            "A": "Clem",
+            "verb": "ABUSES",
+            "verbLabel": "abuses the confidence of",
+            "V": "Dani",
+            "text": "9. Clem abuses the confidence of Dani",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 10,
+            "A": "Beba",
+            "verb": "STRANGLES",
+            "verbLabel": "strangles",
+            "V": "Dani",
+            "text": "10. Beba strangles Dani",
+            "lethal": true,
+            "issues": [
+              "Beba cannot strangles Dani at #10 (Beba already killed at #4: Arno cuts the throat of Beba)"
+            ]
+          },
+          {
+            "step": 11,
+            "A": "Beba",
+            "verb": "POISONS",
+            "verbLabel": "poisons",
+            "V": "Arno",
+            "text": "11. Beba poisons Arno",
+            "lethal": true,
+            "issues": [
+              "Beba cannot poisons Arno at #11 (Beba already killed at #4: Arno cuts the throat of Beba)"
+            ]
+          },
+          {
+            "step": 12,
+            "A": "Dani",
+            "verb": "SPIES",
+            "verbLabel": "spies upon",
+            "V": "Beba",
+            "text": "12. Dani spies upon Beba",
+            "lethal": false,
+            "issues": [
+              "Dani cannot spies upon Beba at #12 (Dani already killed at #10: Beba strangles Dani)",
+              "Dani cannot spies upon Beba at #12 (Beba already killed at #4: Arno cuts the throat of Beba)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "SELEC2_3",
+        "program": "SELEC2",
+        "scenario": 3,
+        "source": "Fournel & Calvino (1981 [2003], NMR p. 187)",
+        "calvinoNote": "In the third scenario, Arno cuts Dani's throat at #2, yet Dani strangles Clem at #3, threatens Arno at #4, and buys Beba at #6.",
+        "autocrimeCount": 0,
+        "autocrimes": [],
+        "isBijective12Pairs": true,
+        "chronologyContradictionCount": 9,
+        "chronologyContradictions": [
+          {
+            "step": 3,
+            "kind": "dead_actor",
+            "who": "Dani",
+            "verb": "STRANGLES",
+            "target": "Clem",
+            "killedAtStep": 2,
+            "killedBy": "Arno cuts the throat of Dani",
+            "description": "Dani cannot strangles Clem at #3 (Dani already killed at #2: Arno cuts the throat of Dani)"
+          },
+          {
+            "step": 4,
+            "kind": "dead_actor",
+            "who": "Dani",
+            "verb": "THREATENS",
+            "target": "Arno",
+            "killedAtStep": 2,
+            "killedBy": "Arno cuts the throat of Dani",
+            "description": "Dani cannot threatens Arno at #4 (Dani already killed at #2: Arno cuts the throat of Dani)"
+          },
+          {
+            "step": 6,
+            "kind": "dead_actor",
+            "who": "Dani",
+            "verb": "BUYS",
+            "target": "Beba",
+            "killedAtStep": 2,
+            "killedBy": "Arno cuts the throat of Dani",
+            "description": "Dani cannot buys the sexual favors of Beba at #6 (Dani already killed at #2: Arno cuts the throat of Dani)"
+          },
+          {
+            "step": 7,
+            "kind": "dead_actor",
+            "who": "Clem",
+            "verb": "EXTORTS",
+            "target": "Beba",
+            "killedAtStep": 3,
+            "killedBy": "Dani strangles Clem",
+            "description": "Clem cannot extorts a confession from Beba at #7 (Clem already killed at #3: Dani strangles Clem)"
+          },
+          {
+            "step": 8,
+            "kind": "dead_victim",
+            "who": "Dani",
+            "actor": "Beba",
+            "verb": "RAPES",
+            "killedAtStep": 2,
+            "killedBy": "Arno cuts the throat of Dani",
+            "description": "Beba cannot rapes Dani at #8 (Dani already killed at #2: Arno cuts the throat of Dani)"
+          },
+          {
+            "step": 9,
+            "kind": "dead_actor",
+            "who": "Clem",
+            "verb": "CONSTRAINS",
+            "target": "Dani",
+            "killedAtStep": 3,
+            "killedBy": "Dani strangles Clem",
+            "description": "Clem cannot constrains Dani at #9 (Clem already killed at #3: Dani strangles Clem)"
+          },
+          {
+            "step": 9,
+            "kind": "dead_victim",
+            "who": "Dani",
+            "actor": "Clem",
+            "verb": "CONSTRAINS",
+            "killedAtStep": 2,
+            "killedBy": "Arno cuts the throat of Dani",
+            "description": "Clem cannot constrains Dani at #9 (Dani already killed at #2: Arno cuts the throat of Dani)"
+          },
+          {
+            "step": 11,
+            "kind": "dead_victim",
+            "who": "Clem",
+            "actor": "Arno",
+            "verb": "SEDUCES",
+            "killedAtStep": 3,
+            "killedBy": "Dani strangles Clem",
+            "description": "Arno cannot seduces Clem at #11 (Clem already killed at #3: Dani strangles Clem)"
+          },
+          {
+            "step": 12,
+            "kind": "dead_actor",
+            "who": "Clem",
+            "verb": "POISONS",
+            "target": "Arno",
+            "killedAtStep": 3,
+            "killedBy": "Dani strangles Clem",
+            "description": "Clem cannot poisons Arno at #12 (Clem already killed at #3: Dani strangles Clem)"
+          }
+        ],
+        "finalAlive": {
+          "Arno": false,
+          "Beba": true,
+          "Clem": false,
+          "Dani": false
+        },
+        "steps": [
+          {
+            "step": 1,
+            "A": "Beba",
+            "verb": "SPIES",
+            "verbLabel": "spies upon",
+            "V": "Clem",
+            "text": "1. Beba spies upon Clem",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 2,
+            "A": "Arno",
+            "verb": "CUTS_THROAT",
+            "verbLabel": "cuts the throat of",
+            "V": "Dani",
+            "text": "2. Arno cuts the throat of Dani",
+            "lethal": true,
+            "issues": []
+          },
+          {
+            "step": 3,
+            "A": "Dani",
+            "verb": "STRANGLES",
+            "verbLabel": "strangles",
+            "V": "Clem",
+            "text": "3. Dani strangles Clem",
+            "lethal": true,
+            "issues": [
+              "Dani cannot strangles Clem at #3 (Dani already killed at #2: Arno cuts the throat of Dani)"
+            ]
+          },
+          {
+            "step": 4,
+            "A": "Dani",
+            "verb": "THREATENS",
+            "verbLabel": "threatens",
+            "V": "Arno",
+            "text": "4. Dani threatens Arno",
+            "lethal": false,
+            "issues": [
+              "Dani cannot threatens Arno at #4 (Dani already killed at #2: Arno cuts the throat of Dani)"
+            ]
+          },
+          {
+            "step": 5,
+            "A": "Beba",
+            "verb": "BLACKMAILS",
+            "verbLabel": "blackmails",
+            "V": "Arno",
+            "text": "5. Beba blackmails Arno",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 6,
+            "A": "Dani",
+            "verb": "BUYS",
+            "verbLabel": "buys the sexual favors of",
+            "V": "Beba",
+            "text": "6. Dani buys the sexual favors of Beba",
+            "lethal": false,
+            "issues": [
+              "Dani cannot buys the sexual favors of Beba at #6 (Dani already killed at #2: Arno cuts the throat of Dani)"
+            ]
+          },
+          {
+            "step": 7,
+            "A": "Clem",
+            "verb": "EXTORTS",
+            "verbLabel": "extorts a confession from",
+            "V": "Beba",
+            "text": "7. Clem extorts a confession from Beba",
+            "lethal": false,
+            "issues": [
+              "Clem cannot extorts a confession from Beba at #7 (Clem already killed at #3: Dani strangles Clem)"
+            ]
+          },
+          {
+            "step": 8,
+            "A": "Beba",
+            "verb": "RAPES",
+            "verbLabel": "rapes",
+            "V": "Dani",
+            "text": "8. Beba rapes Dani",
+            "lethal": false,
+            "issues": [
+              "Beba cannot rapes Dani at #8 (Dani already killed at #2: Arno cuts the throat of Dani)"
+            ]
+          },
+          {
+            "step": 9,
+            "A": "Clem",
+            "verb": "CONSTRAINS",
+            "verbLabel": "constrains",
+            "V": "Dani",
+            "text": "9. Clem constrains Dani",
+            "lethal": false,
+            "issues": [
+              "Clem cannot constrains Dani at #9 (Clem already killed at #3: Dani strangles Clem)",
+              "Clem cannot constrains Dani at #9 (Dani already killed at #2: Arno cuts the throat of Dani)"
+            ]
+          },
+          {
+            "step": 10,
+            "A": "Arno",
+            "verb": "ABUSES",
+            "verbLabel": "abuses the confidence of",
+            "V": "Beba",
+            "text": "10. Arno abuses the confidence of Beba",
+            "lethal": false,
+            "issues": []
+          },
+          {
+            "step": 11,
+            "A": "Arno",
+            "verb": "SEDUCES",
+            "verbLabel": "seduces",
+            "V": "Clem",
+            "text": "11. Arno seduces Clem",
+            "lethal": false,
+            "issues": [
+              "Arno cannot seduces Clem at #11 (Clem already killed at #3: Dani strangles Clem)"
+            ]
+          },
+          {
+            "step": 12,
+            "A": "Clem",
+            "verb": "POISONS",
+            "verbLabel": "poisons",
+            "V": "Arno",
+            "text": "12. Clem poisons Arno",
+            "lethal": true,
+            "issues": [
+              "Clem cannot poisons Arno at #12 (Clem already killed at #3: Dani strangles Clem)"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

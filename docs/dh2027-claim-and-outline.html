@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multi-Beam Architecture &amp; Selection Matrix (beam_width=3 → top_k=2) — burning-house</title>
+  <meta name="description" content="Non-overlap firewall against By What Light, side-by-side comparison of Beams 1–3, and section-by-section word budgets." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Galway Portfolio &amp; Evidence</div>
+        <div class="rail-stats">
+          <span>3,488 words</span>
+          <span>· ~15 min read</span>
+          <span>· 9 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#1-boundary-check-zero-overlap-with-companion-paper-by-what-light-dh2027">1. Boundary Check: Zero Overlap With Companion Paper By What Light (DH2027_Abominable_House.pdf)</a></li>
+<li class="toc-item lvl-2"><a href="#2-side-by-side-beam-width-3-evaluation-matrix">2. Side-by-Side beam_width = 3 Evaluation Matrix</a></li>
+<li class="toc-item lvl-2"><a href="#3-selection-verdict-select-top-k-2-from-beam-width-3">3. Selection Verdict (select_top_k = 2 from beam_width = 3)</a></li>
+<li class="toc-item lvl-3"><a href="#selected-top-2-portfolio-top-k-2-beam-3-primary-long-paper-26502850w-bea">Selected Top-2 Portfolio (top_k = 2): Beam 3 (Primary Long Paper, 2,650–2,850w) + Beam 2 enriched with Beam 1’s Deed IX Witness/Tie Check (Primary Short Paper, 1,125–1,175w)</a></li>
+<li class="toc-item lvl-2"><a href="#4-detailed-section-by-section-outlines-word-budgets">4. Detailed Section-by-Section Outlines &amp; Word Budgets</a></li>
+<li class="toc-item lvl-3"><a href="#41-selected-beam-a-flagship-long-paper-beam-3">4.1 Selected Beam A (Flagship Long Paper — Beam 3):</a></li>
+<li class="toc-item lvl-3"><a href="#42-selected-beam-b-high-precision-short-paper-beam-2">4.2 Selected Beam B (High-Precision Short Paper — Beam 2):</a></li>
+<li class="toc-item lvl-3"><a href="#43-retained-reference-outline-beam-1-the-flour-sack-and-the-sieve-short">4.3 Retained Reference Outline — Beam 1 (The Flour Sack and the Sieve, Short Paper 1,135–1,170w, Rank #3 Backup)</a></li>
+<li class="toc-item lvl-2"><a href="#5-strategic-conftool-execution-note-for-coordinator-author-presenting-au">5. Strategic ConfTool Execution Note for @coordinator &amp; Author (Presenting-Author Rule)</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Galway Portfolio &amp; Evidence · dh2027-abominable-house/claim-and-outline.md</div>
+        <h1 class="doc-title">Multi-Beam Architecture &amp; Selection Matrix (beam_width=3 → top_k=2)</h1>
+        <p class="doc-subtitle">Non-overlap firewall against By What Light, side-by-side comparison of Beams 1–3, and section-by-section word budgets.</p>
+        <div class="doc-byline">
+          <span>3,488 words · ~15 min read · 9 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/claim-and-outline.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/claim-and-outline.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="multi-beam-portfolio-architecture-outlines-claim-and-outlinemd">Multi-Beam Portfolio Architecture &amp; Outlines (<code>claim-and-outline.md</code>)</h1>
+<p><strong>Author</strong>: <code>dh-comparator</code><br />
+<strong>Design Regime</strong>: <code>beam_width = 3 -&gt; select_top_k = 2</code> (synthesizing <a href="../SCION%20SWARMS/SCION_PAE04_DH2027_Paper_Swarm.poml">SCION_PAE04_DH2027_Paper_Swarm.poml</a> and <a href="../SCION%20SWARMS/SCION_DH2027_Abominable_House.xml">SCION_DH2027_Abominable_House.xml</a>)<br />
+<strong>Target Venue</strong>: ADHO DH2027 (&ldquo;Creativity&rdquo;, University of Galway, June 28 – July 3, 2027), <strong>Digital Art(s) Track</strong> designation (<code>Deadline: November 20, 2026, 11:59 PM AoE</code>).</p>
+<hr />
+<h2 id="1-boundary-check-zero-overlap-with-companion-paper-by-what-light-dh2027">1. Boundary Check: Zero Overlap With Companion Paper <em>By What Light</em> (<code>DH2027_Abominable_House.pdf</code>)<a class="h-anchor" href="#1-boundary-check-zero-overlap-with-companion-paper-by-what-light-dh2027" aria-label="Link to section">#</a></h2>
+<p>Before comparing our three candidate beams, we enforce a <strong>hard non-overlap firewall</strong> against the companion Lab 7 paper (<a href="../ESSAY-TRACES/DH2027_Abominable_House.pdf">ESSAY-TRACES/DH2027_Abominable_House.pdf</a>, <em>&ldquo;Who Can Act Next? Executable Witness Rules in Calvino&rsquo;s Abominable House&rdquo;</em>, repo <code>hartswf0/2700-fa26</code>):</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Feature</th>
+<th style="text-align: left;"><em>By What Light</em> (<code>2700-fa26</code> — <strong>OFF LIMITS</strong>)</th>
+<th style="text-align: left;"><code>PAE-04</code> (<em>The Burning of the Abominable House</em>, <code>bolas</code> — <strong>OUR PAPER</strong>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Core Engine</strong></td>
+<td style="text-align: left;"><code>by-what-light/film-src/engine.js</code> (<code>85,008</code>-state bitmask DP)</td>
+<td style="text-align: left;"><code>paeleo/abominable-house/live/ledger.js</code>, <code>story.js</code>, <code>agents.js</code>, <code>crossed.js</code>, <code>policies.html</code>, <code>film.html</code>, <code>player.html</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Headline Count</strong></td>
+<td style="text-align: left;"><span class="md-math">3,790,040,669,283,834,371,506,176</span> (<span class="md-math"> ≈  3.79  ×  10<sup>24</sup></span>) framed room-and-light histories</td>
+<td style="text-align: left;"><span class="md-math">12<sup>12</sup> = 8,916,100,448,256 <span class="math-xarrow"><span class="math-xarrow-lbl">5-rule sieve</span><span class="math-xarrow-line">───▶</span></span> 2,663,172,255,744</span> (<span class="md-math">29.87\%</span>) &amp; Ledger vitality <span class="md-math">3,316,025,558,016</span> (<span class="md-math">37.19\%</span>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Primary Question</strong></td>
+<td style="text-align: left;">How 6 architectural rooms, 4 shuttable doors, and 4 light levels (<code>moonlight</code>, <code>candle</code>, <code>lamp</code>, <code>fire</code>) govern third-tenant witness eligibility (<code>64%</code> discovery).</td>
+<td style="text-align: left;">How an <strong>editable 96-rig flour-sack browser film</strong> (<code>film.html</code>) and <strong>exact actuarial policy counter</strong> (<code>policies.html</code>) operationalize Oulipian anticombinatorics, reveal non-local constraint confounding (<code>84.0% -&gt; 79.4%</code>), and critique cognitive-AI interiority models (<code>crossed.js</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong> DH2027 Presenting-Author Constraint (<code>dh-2027-faq</code>)</strong></td>
+<td style="text-align: left;">Per official <a href="https://dh2027.adho.org/dh-2027-faq/">DH2027 FAQ</a>, <strong>authors may submit multiple paper proposals for review</strong>, <em>but an individual sole author may normally serve as presenting author on at most </em><em>ONE accepted paper (long OR short total)</em><em>, ONE poster, and ONE workshop/mini-conference</em> (unless a co-author presents the second paper or an exception is granted). See Section 5 below for exact portfolio execution!</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-side-by-side-beam-width-3-evaluation-matrix">2. Side-by-Side <code>beam_width = 3</code> Evaluation Matrix<a class="h-anchor" href="#2-side-by-side-beam-width-3-evaluation-matrix" aria-label="Link to section">#</a></h2>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Criterion</th>
+<th style="text-align: left;"><strong>Beam 1</strong>: <em>&ldquo;The Flour Sack and the Sieve: Reading Calvino Through an Editable Film&rdquo;</em> (Short Paper, <code>1,125–1,175w</code>)</th>
+<th style="text-align: left;"><strong>Beam 2</strong>: <em>&ldquo;The Widow&rsquo;s Policy and the Wrestler&rsquo;s Knife: Executable Constraint Entanglement in Calvino&rsquo;s Abominable House&rdquo;</em> (Short Paper, <code>1,125–1,175w</code>)</th>
+<th style="text-align: left;"><strong>Beam 3</strong>: <em>&ldquo;Reading Over the Machine&rsquo;s Shoulder: Editable Flour-Sack Cinema, Actuarial Sieves, and the Limits of Cognitive Storytelling in Calvino&rsquo;s Abominable House&rdquo;</em> (Long Paper, <code>2,650–2,850w</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Source Lineage</strong></td>
+<td style="text-align: left;"><code>&lt;poml&gt;</code> Short Paper + <code>ESSAY-TRACES/The_Flour_Sack_and_the_Sieve_DH2027 (1).pdf</code></td>
+<td style="text-align: left;"><code>&lt;xml&gt;</code> (<code>SCION_DH2027_Abominable_House.xml</code>) Short Paper</td>
+<td style="text-align: left;"><code>Reading_Over_the_Machines_Shoulder_DH2027.pdf</code> expanded to full ADHO Long Paper (<code>Anthology of Computers and the Humanities</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Micro-Edit Anchor (<code>film.html</code>)</strong></td>
+<td style="text-align: left;"><strong>Deed IX (<code>Seduction</code>)</strong>: <code>#1541585241617 -&gt; #1541585260625</code> (<code>+11 × 12^3</code>): flipping <code>R-&gt;B</code> to <code>O-&gt;I</code> keeps Canvas choreography invariant in structure while mutating costume/body physics and propagating witness/grudge memory forward into <strong>Deed XI (<code>Snooping</code>)</strong>.</td>
+<td style="text-align: left;"><strong>Deed IV (<code>Knifing</code>)</strong>: <code>#3399208098824 -&gt; #3397918153736</code> (<code>-3 × 12^8</code>): flipping <code>O-&gt;R</code> (<code>Ogiva knifes Widow Roessler</code>) to <code>I-&gt;R</code> (<code>Inigo knifes Widow Roessler</code>) keeps <code>Roessler</code> dying at <code>k=3</code> (<code>ledger.js</code>), yet flips <code>Widow: life</code> directly from <strong>VOID (<code>$0</code>)</strong> to <strong>PAYS</strong>!</td>
+<td style="text-align: left;"><strong>Unified Dual Experiment</strong>: Contrasts <strong>both</strong> micro-edits—Deed IX (<code>#1541585241617 -&gt; #1541585260625</code>, cinematic/epistemic propagation without lethal change) <strong>and</strong> Deed IV (<code>#3399208098824 -&gt; #3397918153736</code>, invariant death with inverted actuarial liability)—plus the <strong>Cognitive Watcher failure test</strong> (<code>crossed.js</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Macro-Sieve Anchor (<code>policies.html</code>)</strong></td>
+<td style="text-align: left;"><code>12^12 = 8,916,100,448,256 -&gt; 2,663,172,255,744</code>; Widow life <code>121/144 (84.0%) -&gt; 50/63 (79.4%)</code>.</td>
+<td style="text-align: left;">Same exact <code>policies.html</code> sieve (<code>84.0% -&gt; 79.4%</code>), creating a <strong>razor-sharp two-scale symmetry</strong>: local Deed IV flip (<code>VOID -&gt; PAYS</code> on Widow&rsquo;s life) vs. global Belindo rule flip (<code>84.0% -&gt; 79.4%</code> on that <strong>exact same policy</strong>!).</td>
+<td style="text-align: left;">Full <strong>4-projection non-commuting synthesis</strong> (<span class="md-math">\Pi<sub>1</sub></span> Canvas 96 rigs + 17 SCION critic rounds; <span class="md-math">\Pi<sub>2</sub></span> <code>ledger.js</code> <code>3.32T</code> vs. <span class="md-math">\Pi<sub>4</sub></span> <code>policies.html</code> <code>2.66T</code>; <span class="md-math">\Pi<sub>3</sub></span> <code>story.js</code>/<code>agents.js</code>/<code>crossed.js</code> <code>333,333</code>-film <code>PIE</code> &amp; Bayesian watcher critique).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Digital Arts vs. Literary Balance</strong></td>
+<td style="text-align: left;"><strong>Strongest cinema-first Short Paper</strong>: foregrounds Geertzian twitch/wink visual reading on the flour-sack stage (<code>Deed IX -&gt; Deed XI</code>), then pivots to <code>policies.html</code>.</td>
+<td style="text-align: left;"><strong>Tightest causal/actuarial Short Paper</strong>: every paragraph converges on <strong>one single contract</strong> (Widow Roessler&rsquo;s life policy) at both scenario scale and <span class="md-math">12<sup>12</sup></span> ensemble scale; slightly lighter on multi-beat animation propagation unless paired with rope/corpse residue.</td>
+<td style="text-align: left;"><strong>Strongest overall scholarly &amp; artistic contribution</strong>: published as a peer-reviewed <strong>Proceedings article</strong> in <em>Anthology of Computers and the Humanities</em>; room to do full justice to DH2025 comparators, Naur (1985), SCION critic loop (<code>C09</code>), and the cognitive-AI critique.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Word-Budget Fit</strong></td>
+<td style="text-align: left;"><strong>9.2 / 10</strong>: Fits <code>1,125–1,175w</code> cleanly if cognitive layers (<code>BDI</code>/<code>PLoT</code>/<code>crossed.js</code>) are explicitly scoped out to one sentence.</td>
+<td style="text-align: left;"><strong>9.6 / 10</strong>: Highest compression efficiency in <code>1,125–1,175w</code> because the micro-edit (<code>O-&gt;R</code> vs <code>I-&gt;R</code>) and macro-sieve (<code>121/144 -&gt; 50/63</code>) share the <strong>exact same target variable</strong> (<code>Widow: life</code>), saving ~180 words of setup!</td>
+<td style="text-align: left;"><strong>9.8 / 10</strong>: Resolves the exact length squeeze that trapped <code>Reading_Over_the_Machines_Shoulder_DH2027.pdf</code> at ~1,650w; <code>2,650–2,850w</code> (with 250w safety margin below <code>3,000w</code> cap) fits all 4 projections without rushing.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Distinctness from <em>By What Light</em></strong></td>
+<td style="text-align: left;"><strong>100% Distinct</strong> (zero room/lamp DP; pure <code>PAE-04</code> Film Bank + Policies).</td>
+<td style="text-align: left;"><strong>100% Distinct</strong> (even further from <em>By What Light</em>&lsquo;s witness-room theme because it centers on knife-doer identity and insurance voiding rather than who witnessed a room!).</td>
+<td style="text-align: left;"><strong>100% Distinct</strong> (explicitly cites <em>By What Light</em> in 1 sentence as an external architectural-lighting companion while owning the entire <code>PAE-04</code> Film Bank, SCION animation studio, Policy Counter, and Cognitive Critique).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Risk Profile</strong></td>
+<td style="text-align: left;"><em>Scope trade-off</em>: Centers on clearing the <code>tied</code> contradiction (<code>VII O-&gt;R</code> sets <code>tiedUntil.R = 9</code>, which <code>IX R-&gt;B</code> violates on <code>#1541585241617</code> and <code>IX O-&gt;I</code> clears <code>1 -&gt; 0</code> on <code>#1541585260625</code>, <code>believ</code> <code>0.5963 -&gt; 0.7885</code>, <code>4:3</code> Whitney rose <code>440 Hz -&gt; 880 Hz</code>, swapping <code>bedroom</code> witness <code>Inigo -&gt; Belindo</code>), while <code>Widow: life</code> stays <code>VOID</code> in <code>policies.html</code> (<code>f=1</code>) even though unweakened <code>R</code> survives IV in <code>ledger.js</code>—requiring extra words to bridge the micro-edit and the macro policy shift.</td>
+<td style="text-align: left;"><em>Minor risk</em>: Can feel &ldquo;too actuarial / game-theoretic&rdquo; for the Digital Arts Track unless §2 explicitly grounds the flour-sack posture, <code>04-knifing.js</code> Foldès stiletto vs. curved ear blade (<code>#8</code>), <code>R</code> <code>drowsy</code> + <code>MEMORIES.R.flash</code> of Deed II, and ethical non-figurative staging.</td>
+<td style="text-align: left;"><em>Execution requirement</em>: Per DH2027 FAQ, Long Papers must report <strong>completed research</strong> ready for proceedings publication (<em>Anthology of Computers and the Humanities</em>). Since <code>PAE-04</code> is 100% built, deployed (<code>HTTP 200</code>), and mathematically verified (<code>C01–C12</code>, <code>C15</code> resolved; <code>C13</code>/<code>C14</code> cleanly scoped), <code>PAE-04</code> <strong>genuinely meets the completed-research bar</strong>!</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-selection-verdict-select-top-k-2-from-beam-width-3">3. Selection Verdict (<code>select_top_k = 2</code> from <code>beam_width = 3</code>)<a class="h-anchor" href="#3-selection-verdict-select-top-k-2-from-beam-width-3" aria-label="Link to section">#</a></h2>
+<h3 id="selected-top-2-portfolio-top-k-2-beam-3-primary-long-paper-26502850w-bea">Selected Top-2 Portfolio (<code>top_k = 2</code>): <strong>Beam 3 (Primary Long Paper, <code>2,650–2,850w</code>)</strong> + <strong>Beam 2 enriched with Beam 1&rsquo;s Deed IX Witness/Tie Check (Primary Short Paper, <code>1,125–1,175w</code>)</strong><a class="h-anchor" href="#selected-top-2-portfolio-top-k-2-beam-3-primary-long-paper-26502850w-bea" aria-label="Link to section">#</a></h3>
+<p>Why <strong>Beam 3 + Beam 2</strong> beats <strong>Beam 1 + Beam 2</strong> (while preserving Beam 1&rsquo;s entire Deed VII–VIII–IX arc inside Beam 3):</p>
+<ol>
+<li><strong>Why Beam 2 edges out Beam 1 for the <code>1,000–1,250w</code> Short Paper slot</strong>:
+   - First, <strong>separation from <em>By What Light</em></strong>: Beam 1&rsquo;s <code>bedroom</code> witness/trace chain (<code>ledger.js</code> <code>SITE</code>/<code>lightAt</code> alerting <code>inh</code> and propagating <code>curtain</code> into XI <code>Snooping</code>) sits much closer conceptually to <em>By What Light</em>&lsquo;s room-and-lamp witness thesis (<code>DH2027_Abominable_House.pdf</code>) than Beam 2&rsquo;s knife-doer / insurance-clause flip.
+   - Second, <strong>explanatory economy</strong>: Beam 2&rsquo;s Deed IV (<code>Knifing</code>) edit (<code>#3399208098824 -&gt; #3397918153736</code>, flipping <code>Ogiva -&gt; Roessler</code> to <code>Inigo -&gt; Roessler</code> after II <code>I-&gt;R</code> made <code>R</code> <code>drowsy</code>) holds <strong>Widow Roessler&rsquo;s death at Deed IV (<code>alive.R = false</code>) and <code>0</code> <code>impossible</code> flags constant</strong> across both films, while switching the <code>04-knifing.js</code> blade choreography (Foldès stiletto + <code>Inigo</code> witness + <code>Ogiva</code> <code>cup</code> discovery <span class="md-math"> → </span> curved ear blade + <code>[]</code> witness + Inigo&rsquo;s Kurosawa lie breaking at <code>k=3</code>) and flipping Skiller&rsquo;s <code>Widow: life</code> policy directly from <strong>VOID</strong> to <strong>PAYS</strong>—setting up the <strong>exact same policy&rsquo;s</strong> counter-intuitive ensemble drop (<code>121/144 = 84.0% -&gt; 50/63 = 79.4%</code>) when Belindo&rsquo;s wrestler rules are switched on! One contract, two scales (Hamming-1 film edit vs. <span class="md-math">12<sup>12</sup></span> rule sieve), zero wasted words.</li>
+<li><strong>Why Beam 3 is the Flagship Deliverable (<code>2,650–2,850w</code> Long Paper)</strong>:
+   - DH2027 publishes accepted Long Papers as full peer-reviewed articles in a dedicated proceedings volume of the <strong><em>Anthology of Computers and the Humanities</em></strong> (whereas Short Papers appear only in the <em>Book of Abstracts</em>).
+   - <code>PAE-04</code> is not &ldquo;early-stage work in progress&rdquo; (the CFP definition of Short Papers); it is a <strong>completed, live, 50-module executable digital-arts &amp; philological instrument</strong> with exact closed-form theorems (<code>50/63</code>, plus <code>FILM ∩ LEDGER = 1,105,927,357,284</code> exposing <code>78,022,624,680</code> <code>f=1</code> false-void stories where unweakened <code>R</code> survives Ogiva&rsquo;s knife!), <code>333,333</code>-run multi-agent experiments, <code>17</code> logged SCION critic rounds, and a novel humanistic critique of cognitive storytelling models (<code>Reading_Over_the_Machines_Shoulder_DH2027.pdf</code>). Beam 3 incorporates <strong>both</strong> Beam 1&rsquo;s Deed VII–VIII–IX–XI arc (<code>#1541585241617 -&gt; #1541585260625</code>) and Beam 2&rsquo;s Deed IV actuarial flip (<code>#3399208098824 -&gt; #3397918153736</code>) alongside the full DH2025 comparator synthesis.</li>
+</ol>
+<hr />
+<h2 id="4-detailed-section-by-section-outlines-word-budgets">4. Detailed Section-by-Section Outlines &amp; Word Budgets<a class="h-anchor" href="#4-detailed-section-by-section-outlines-word-budgets" aria-label="Link to section">#</a></h2>
+<h3 id="41-selected-beam-a-flagship-long-paper-beam-3">4.1 Selected Beam A (Flagship Long Paper — Beam 3):<a class="h-anchor" href="#41-selected-beam-a-flagship-long-paper-beam-3" aria-label="Link to section">#</a></h3>
+<p><strong>Working Title</strong>: <em>Reading Over the Machine&rsquo;s Shoulder: Editable Flour-Sack Cinema, Anticombinatorial Sieves, and the Limits of Cognitive Storytelling in Calvino&rsquo;s &ldquo;Abominable House&rdquo;</em><br />
+<strong>Format &amp; Track</strong>: <strong>Long Paper (<code>2,500–3,000</code> words; strict target <code>2,700–2,825</code> words including captions)</strong> · <strong>Digital Art(s) Track</strong><br />
+<em>(Tables, References, Appendix, and Mandatory AI Disclosure Statement excluded from word count per DH2027 CFP/FAQ.)</em></p>
+<ol>
+<li><strong>§1 · Introduction: 1973—The Charred Index and the Thick Wink (<code>375w</code>)</strong>
+   - Opens on the 1973 convergence of Calvino&rsquo;s <em>&ldquo;The Burning of the Abominable House&rdquo;</em> (<em>Playboy</em> Italia, Feb. 1973), Clifford Geertz&rsquo;s <em>The Interpretation of Cultures</em> (twitch vs. wink), and Solomon Marcus&rsquo;s <em>Mathematische Poetik</em> (Jokisch &amp; Rojas Castro 2025).
+   - States the <span class="md-math">12<sup>12</sup> = 8,916,100,448,256</span> problem (noting Calvino&rsquo;s <code>8,874,296,672,256 = 12^6(12^6 - 14,000)</code> 1973 calculator slip, Roeder 2025) and its exact <span class="md-math">27:25</span> prime-lattice twinship with <strong>Pierazzo (2025)</strong> (<code>8,255,648,563,200</code> variants in Chiesa&rsquo;s <em>Capitolo dei Frati</em>).
+   - <strong>Central Thesis</strong>: Whereas fluid manuscript philology compresses trillions of variants into an <code>"average manuscript"</code> centroid (Pierazzo 2025) and prompt-based AI collapses narrative perspective into pretraining priors (Pichler &amp; Pagel 2025; Onal et al. 2025), Oulipian mystery and digital art require <strong>executable theory building</strong> (Naur 1985; McCarty 2004): an open-box <strong>video-text</strong> (<code>PAE-04</code>) whose four formal projections—rendered flour-sack stage, physical/epistemic ledger, soft cognitive reading, and actuarial policy sieve—intentionally <strong>fail to commute</strong>.</li>
+<li><strong>§2 · Ethical Materiality &amp; Studio Process: Waldemar&rsquo;s Split Mind, the <em>Clinamen<em>, and Four Flour Sacks (<code>475w</code>)</em><em>
+   - </em><em>Two-Phase Oulipian Combinatorics &amp; the </em>Clinamen</em></strong> (<strong>Duncan 2012, 93–94, 101–8</strong>; <a href="../ESSAY-TRACES/Duncan_2012_Calvino_Llull_Lucretius.pdf">Duncan_2012_Calvino_Llull_Lucretius.pdf</a>): grounds Calvino&rsquo;s 1972–1977 shift from rigid Llullian structuralism (<em>&ldquo;à la Queneau&rdquo;</em>) toward second-wave <em>&ldquo;exception to the rule&rdquo;</em> (<em>&ldquo;à la Perec&rdquo;</em>) and Lucretius&rsquo;s <strong><em>clinamen</em></strong> (Calvino 2003 [1981], 187), where computer filtering liberates the author to focus on the narrative swerve (exemplified when Waldemar rescinds his <code>Strangling + Knifing</code> ban upon imagining staged suicide).
+   - <strong>Making Both Halves of Waldemar&rsquo;s Mind Visible</strong>: quotes Waldemar&rsquo;s split in <em>&ldquo;The Burning of the Abominable House&rdquo;</em> (<code>Calvino 1995, 161</code> [Cape] / <code>181</code> [Pantheon] / <code>155</code> [Kindle]; <code>Duncan 2012, 103</code>)—half <em>&ldquo;constructing algebraic models where factors and functions are anonymous and interchangeable, thus dismissing the faces and gestures of those four phantoms from my thoughts,&rdquo;</em> and half <em>&ldquo;identifying with the characters, evoking the scenes in a mental film packed with fades and metamorphoses.&rdquo;</em>
+   - Why flour sacks (Thomas &amp; Johnston 1981; Whitney 1980; Broadwell et al. 2025): stripping <code>"those four phantoms"</code> (<code>R</code>, <code>B</code>, <code>I</code>, <code>O</code>) to faceless weighted Canvas 2D volumes with four costume accents makes posture, leverage, drowsiness, and rope restraint carry dramatic legibility while refusing figurative spectacle across sexual/lethal crimes (Risam 2025; ADHO Criterion 4).
+   - Exact architecture of the Deed &amp; Film Banks (<code>player.html</code>, <code>film.html</code>): <code>144</code> playable ordered-pair cells composed from <code>96</code> single-sack role rigs (<code>12 deeds × 4 sacks × 2 roles</code>) across 12 animation lineages, developed via compiled SCION studio prompts where builders cannot award their own pass (<code>17</code> logged independent critic rounds on the Flour Tower proof-of-method, <code>C09</code>; Calado et al. 2025 on critical code verification).
+   - Stereoscopic Watch/Read coupling putting both halves of Waldemar&rsquo;s split mind (<code>1920×1080</code> mental film + <code>460px</code> algebraic <code>#panel</code>) on screen simultaneously (Casavola, Colombo, &amp; Dörk 2025; Wardrip-Fruin 2009) as an algorithmic URL-addressable edition (Enns, Michel, &amp; Kuczera 2025; Portela &amp; Rito Silva 2017).</li>
+<li><strong>§3 · Editing the Film vs. Sieving the House: Two Non-Commuting Experiments (<code>625w</code>)</strong>
+   - <strong>Experiment 1 (Local Hamming-1 Edits in <code>film.html</code> + <code>ledger.js</code>)</strong>:<ul>
+<li><em>Case 1a (Constraint Repair &amp; Witness/Trace Relay)</em>: Recasting <strong>Deed IX (<code>Seduction</code>)</strong> (<code>#1541585241617 -&gt; #1541585260625</code>, <code>R-&gt;B</code> to <code>O-&gt;I</code>): clears the <code>tied</code> contradiction from VII <code>O-&gt;R</code> (<code>1 -&gt; 0</code>, <code>believ</code> <code>0.5963 PLAUSIBLE -&gt; 0.7885 PROBABLE</code>, <code>4/4</code> strands holding), preserves the <code>4:3</code> Whitney rose while shifting WebAudio unison <code>440 Hz -&gt; 880 Hz</code>, swaps the <code>bedroom</code> witness of IX (<code>Inigo -&gt; Belindo</code>), and alters how VIII&rsquo;s <code>curtain</code> trace relays into XI (<code>Snooping</code>, <code>O-&gt;R</code>, <code>ledger.js</code> L85–90).</li>
+<li><em>Case 1b (Actuarial Flip with Invariant Death)</em>: Recasting <strong>Deed IV (<code>Knifing</code>)</strong> (<code>#3399208098824 -&gt; #3397918153736</code>, <code>O-&gt;R</code> to <code>I-&gt;R</code> after II <code>I-&gt;R</code> drugging): Widow Roessler dies at <code>k=3</code> with <code>0</code> <code>impossible</code> flags in both films, while <code>04-knifing.js</code> swaps Foldès stiletto (<code>Inigo</code> witness + <code>Ogiva</code> <code>cup</code> discovery) for curved ear blade (<code>[]</code> witness + Inigo&rsquo;s Kurosawa lie broken at <code>k=3</code>), flipping Skiller&rsquo;s <code>Widow: life</code> policy from <strong>VOID</strong> to <strong>PAYS</strong>.</li>
+<li><strong>Experiment 2 (Global Constraint Entanglement in <code>policies.html</code>)</strong>:</li>
+<li>Reconstructs Braffort &amp; Calvino&rsquo;s 1977 A.R.T.A. anticombinatorial sieve (Calvino 1981 [2003]; Braffort 1997; Albani ca. 2024; Charlesworth &amp; Warwick 2025 on relational absence; Richardson &amp; Butterworth 2025 on upstream flow-filter sluice-gates; Camps et al. 2025 on witness survival/authenticity prior <code>q</code>).</li>
+<li>Proves the exact closed-form factorization <span class="md-math">Z = 88,452  ×  1,728  ×  1,452  ×  12 = 2,663,172,255,744</span> (<span class="md-math">29.87\%</span>), distinct from <code>ledger.js</code>&lsquo;s temporal vitality sieve (<code>3,316,025,558,016</code>, <span class="md-math">37.19\%</span>; companion room-lighting DP noted in 1 sentence as separate work).</li>
+<li>Connects <strong>Šeļa, Haider, &amp; Plecháč (2025)</strong> on formal-constraint confounding to our headline theorem: imposing Belindo&rsquo;s wrestler rules (<code>Belindo never knifes</code>, <code>nobody strangles Belindo</code>, <code>distinct knifing/strangling victims</code>) mentions neither Ogiva nor Roessler, yet concentrates murder mass onto <code>Ogiva -&gt; Roessler</code> and drives Widow Roessler&rsquo;s rational life-policy payout from <strong><span class="md-math">121/144</span> (<code>84.03%</code>) <span class="md-math"> →  64/81</span> (<code>79.01%</code>) <span class="md-math"> →  50/63</span> (<code>79.37%</code>)</strong>.</li>
+</ul>
+</li>
+<li><strong>§4 · Reading Over the Machine&rsquo;s Shoulder: Where Cognitive Storytelling Breaks (<code>675w</code>)</strong>
+   - Audits the soft cognitive stack (<code>story.js</code>, <code>agents.js</code>, <code>crossed.js</code>) against DH2025 computational-literary benchmarks (Pichler &amp; Pagel 2025 on LLM focalization failure; Pianzola et al. 2025 on narrative ontology; Giovannini 2025 on Yarkho self-interest; Yeager 2025 on <code>T ZERO</code> pause; Jacomy et al. 2025 on <code>atlas.js</code> <code>6,030</code>-film <em>Six Memos</em> MAP-Elites archive; Battisti &amp; Daquino 2025 on <em>Atlante Calvino</em> and uncertainty).
+   - Reports exact empirical divergence across <code>333,333</code> simulated stories per <code>PIE</code> mode (<code>numbers.html</code>, <code>C10</code>): switching from <code>Practical</code> self-interest to <code>Symbolic</code> Barthesian mythos (<code>BRUTE</code>) drives Belindo&rsquo;s knifing share from <code>0.073</code> to <code>0.386</code> and drugging from <code>0.068</code> to <code>0.427</code>, directly violating the narrator&rsquo;s wrestler law!
+   - <strong>Core Humanistic Finding</strong>: Putting Bayesian inverse-planning watchers (Chandra et al. 2023/2024), PLoT probabilistic beliefs, BDI + Park et al. (2023) memory streams, and Kurosawa&rsquo;s egoistic lies onto four faceless flour sacks exposes <strong>productive model breakdown</strong> (McCarty 2004). Cognitive-science narrative models assume realist psychological interiority; Calvino&rsquo;s 1973 story is built deliberately as an <em>exterior combinatorial trap</em> where insurance contracts and structural exclusions—not inner feelings—drive the plot, until <code>Deed XIII</code> (<code>Arson</code>) burns the computer&rsquo;s workspace from outside the index.</li>
+<li><strong>§5 · Conclusion: Irreductionist Editions &amp; Executable Criticism (<code>325w</code>)</strong>
+   - Synthesizes what Digital Arts and Digital Philology gain from non-commuting executable editions: keeping the gap open between rendered body (<span class="md-math">\Pi<sub>1</sub></span>), forensic ledger (<span class="md-math">\Pi<sub>2</sub></span>), psychological projection (<span class="md-math">\Pi<sub>3</sub></span>), and actuarial law (<span class="md-math">\Pi<sub>4</sub></span>) rather than averaging variants or prompting an opaque model for a single story.
+   - Open-source reproducibility pointer (<code>hartswf0.github.io/bolas/paeleo/abominable-house/</code>).</li>
+<li><strong>Captions Budget (<code>~275w</code> inside word limit) + Tables &amp; Non-Counted Elements</strong>:
+   - <strong>Table 1</strong> <em>(table cells excluded from word count)</em>: Exact four-projection comparison (<span class="md-math">\Omega<sub>raw</sub></span>, <code>ledger.js</code> <code>3.32T</code>, <code>policies.html</code> <code>2.66T</code>, <code>PIE</code> <code>333,333</code>-run shares, and closed-form Widow payout <code>121/144 -&gt; 64/81 -&gt; 50/63</code>).
+   - <strong>Figure 1</strong> <em>(caption ~90w)</em>: Stereoscopic split-screen of <code>film.html</code> (<code>#3399208098824</code> vs. <code>#3397918153736</code> at Deed IV <code>Knifing</code> + <code>T ZERO</code> fan-out).
+   - <strong>Figure 2</strong> <em>(caption ~95w)</em>: <code>policies.html</code> critical sluice-gate view showing scenario graph, <span class="md-math">12  ×  12</span> marginal heat-grid (<code>v</code> voiding cells), and rule-sweep brackets <code>[lo, hi]</code>.
+   - <strong>Figure 3</strong> <em>(caption ~90w)</em>: Non-commuting diagram of <span class="md-math">\Pi<sub>1</sub>, \Pi<sub>2</sub>, \Pi<sub>3</sub>, \Pi<sub>4</sub></span> + <code>PIE</code> practical vs. symbolic culprit shift (<code>numbers.html</code>).
+   - <strong>Mandatory Generative AI Disclosure Statement</strong> <em>(excluded from word count)</em>: Transparently discloses (a) that <code>PAE-04</code>&lsquo;s 12 procedural Canvas 2D animation modules (<code>deeds/*.js</code>, <code>conseq/*.js</code>) were authored via compiled multi-agent SCION studio specifications audited across <code>17</code> independent critic rounds (<code>agents.js</code> runs deterministic template/utility math in-browser with zero runtime LLM calls), and (b) how multi-agent research/verification assistance was used and human-verified in preparing the manuscript.</li>
+</ol>
+<hr />
+<h3 id="42-selected-beam-b-high-precision-short-paper-beam-2">4.2 Selected Beam B (High-Precision Short Paper — Beam 2):<a class="h-anchor" href="#42-selected-beam-b-high-precision-short-paper-beam-2" aria-label="Link to section">#</a></h3>
+<p><strong>Working Title</strong>: <em>The Widow&rsquo;s Policy and the Wrestler&rsquo;s Knife: Executable Constraint Entanglement in Calvino&rsquo;s &ldquo;Abominable House&rdquo;</em><br />
+<strong>Format &amp; Track</strong>: <strong>Short Paper (<code>1,000–1,250</code> words; strict target <code>1,135–1,170</code> words including captions)</strong> · <strong>Digital Art(s) Track</strong></p>
+<ol>
+<li><strong>§1 · The Charred Index, the Centroid Trap, and the Editable Film (<code>260w</code>)</strong>
+   - Calvino&rsquo;s 1973 burned-house index (<span class="md-math">12<sup>12</sup> = 8,916,100,448,256</span>; paratextual <code>8,874,296,672,256</code>) juxtaposed with <strong>Pierazzo (2025)</strong> (<code>8,255,648,563,200</code> variants in <em>Il Capitolo dei Frati</em>): why detective mysteries and Skiller&rsquo;s four insurance policies forbid <code>"average manuscript"</code> centroid reduction and require an executable algorithmic edition (Enns, Michel, &amp; Kuczera 2025; Portela &amp; Rito Silva 2017; Naur 1985).</li>
+<li><strong>§2 · Four Faceless Flour Sacks &amp; the <em>Clinamen<em>: Single-Deed Flip at Deed IV (<code>310w</code>)</em><em>
+   - Grounds <code>PAE-04</code> in </em><em>Duncan (2012, 94, 101–8)</em><em> on Calvino&rsquo;s modulation from rigid structuralism (</em>&ldquo;à la Queneau&rdquo;<em>) toward </em>&ldquo;the exception to the rule&rdquo;<em> (</em>&ldquo;à la Perec&rdquo;*) and Lucretius&rsquo;s </em></strong>clinamen<strong><em>, quoting Waldemar&rsquo;s split between anonymous </em>&ldquo;algebraic models &hellip; dismissing the faces and gestures of those four phantoms&rdquo;<em> and </em>&ldquo;a mental film packed with fades and metamorphoses&rdquo;* (<code>Calvino 1995, 161</code> [Cape] / <code>181</code> [Pantheon] / <code>155</code> [Kindle]).
+   - Introduces <code>PAE-04</code>&lsquo;s stereoscopic browser workbench (<code>film.html</code>, <code>player.html</code>; Casavola, Colombo, &amp; Dörk 2025): <code>144</code> ordered-pair shots from <code>96</code> single-sack Canvas 2D rigs (<code>17</code> SCION critic rounds; Calado et al. 2025), using faceless weighted flour sacks (Thomas &amp; Johnston 1981) for non-exploitative staging of violent crimes (Risam 2025) and continuity immune to multimodal drift (Onal et al. 2025).
+   - </strong>Micro-Experiment (<code>#3399208098824 -&gt; #3397918153736</code>)<strong>: Changing </strong>Deed IV (<code>Knifing</code>)<strong> from <code>Ogiva -&gt; Widow Roessler</code> (<code>d_3 = 9</code>) to <code>Inigo -&gt; Widow Roessler</code> (<code>d_3 = 6</code>) leaves Widow Roessler&rsquo;s mortality (<code>alive.R = false</code> at <code>k = 3</code>), collapsed corpse persistence, and <code>0</code>-contradiction legality (<code>impossible.length === 0</code>) invariant across Deeds V–XII (<code>ledger.js</code>; Jokisch &amp; Rojas Castro 2025), yet flips Skiller&rsquo;s <code>Widow: life</code> policy directly from </strong>VOID (<code>$0</code>)<strong> to </strong>PAYS<em><em>. </em>(Adds 2 sentences noting how non-lethal edits such as Deed IX <code>#1541585241617 -&gt; #1541585260625</code> instead propagate covert knowledge through Deed XI <code>Snooping</code>.)</em></li>
+<li><strong>§3 · The Anticombinatorial Sieve: Why the Wrestler&rsquo;s Rules Cost the Widow (<code>340w</code>)</strong>
+   - Pivots from single-film editing to <code>policies.html</code> (Calvino 1981 [2003]; Braffort 1997; Albani ca. 2024; Charlesworth &amp; Warwick 2025; Richardson &amp; Butterworth 2025): exact three-group factorization reducing <span class="md-math">12<sup>12</sup></span> to <strong><code>2,663,172,255,744</code></strong> (<span class="md-math">29.87\%</span>; contrasted in 1 clause with <code>ledger.js</code>&lsquo;s <code>3,316,025,558,016</code> vitality sieve).
+   - Proves the closed-form shift <span class="md-math">121/144</span> (<code>84.03%</code>) <span class="md-math"> →  64/81</span> (<code>79.01%</code>) <span class="md-math"> →  50/63</span> (<code>79.37%</code>) on <code>Widow: life</code> and links it directly to <strong>Šeļa, Haider, &amp; Plecháč (2025)</strong>: local exclusions on Belindo Kid mechanically concentrate lethal assignments onto <code>Ogiva -&gt; Roessler</code>, demonstrating structural confounding as an interactive critical instrument.</li>
+<li><strong>§4 · Conclusion: Video-Text as Executable Criticism (<code>135w</code>)</strong>
+   - Why pairing procedural flour-sack performance with exact <code>BigInt</code>/factored constraint counters turns Oulipian anticombinatorics into a playable medium for humanities inquiry, stopping deliberately at <code>Deed XIII</code> (<code>Arson</code>) where Calvino burns the model&rsquo;s frame.</li>
+<li><strong>Captions (<code>~110w</code> inside word limit) + Table 1 &amp; Mandatory AI Disclosure Statement (<code>excluded</code>)</strong>:
+   - <strong>Figure 1</strong> <em>(~55w caption)</em>: <code>film.html</code> Deed IV recast (<code>#3399208098824</code> vs. <code>#3397918153736</code>) + downstream corpse persistence.
+   - <strong>Figure 2</strong> <em>(~55w caption)</em>: <code>policies.html</code> marginal heat-grid + rule-sweep brackets (<code>84.0% -&gt; 79.4%</code>).
+   - <strong>Table 1</strong> <em>(excluded from word count)</em>: Exact regime counts and Widow life-policy closed-form fractions (<code>12^12</code>, wrestler-only, 5-rule <code>FILM</code>, and <code>ledger.js</code> vitality).</li>
+</ol>
+<hr />
+<h3 id="43-retained-reference-outline-beam-1-the-flour-sack-and-the-sieve-short">4.3 Retained Reference Outline — Beam 1 (<em>The Flour Sack and the Sieve</em>, Short Paper <code>1,135–1,170w</code>, Rank #3 Backup)<a class="h-anchor" href="#43-retained-reference-outline-beam-1-the-flour-sack-and-the-sieve-short" aria-label="Link to section">#</a></h3>
+<ul>
+<li><strong>§1 (<code>260w</code>)</strong>: 1973 Calvino + Pierazzo (2025) <span class="md-math">25:27</span> twinship + executable edition thesis.</li>
+<li><strong>§2 (<code>320w</code>)</strong>: Flour-sack Deed &amp; Film Banks (<code>96</code> rigs / <code>144</code> pair cells) + <strong>Deed IX (<code>Seduction</code>)</strong> recast (<code>#1541585241617 -&gt; #1541585260625</code>, <code>R-&gt;B</code> to <code>O-&gt;I</code>) transferring covert <code>know</code> records into <strong>Deed XI (<code>Snooping</code>)</strong> (<code>ledger.js</code> L85) without altering mortality.</li>
+<li><strong>§3 (<code>330w</code>)</strong>: <code>policies.html</code> 5-rule sieve (<code>12^12 -&gt; 2,663,172,255,744</code>) + Šeļa et al. (2025) structural confounding (<code>Widow: life</code> <code>121/144 -&gt; 50/63</code>).</li>
+<li><strong>§4 (<code>135w</code>) + Captions (<code>95w</code>)</strong>: Synthesis &amp; <code>Deed XIII</code> boundary.</li>
+</ul>
+<hr />
+<h2 id="5-strategic-conftool-execution-note-for-coordinator-author-presenting-au">5. Strategic ConfTool Execution Note for <code>@coordinator</code> &amp; Author (<code>Presenting-Author Rule</code>)<a class="h-anchor" href="#5-strategic-conftool-execution-note-for-coordinator-author-presenting-au" aria-label="Link to section">#</a></h2>
+<p>Per our Wave 0 verification of the official <a href="https://dh2027.adho.org/dh-2027-faq/">DH2027 FAQ</a> (<code>manifest.md</code> §3):
+1. <strong>At Submission (<code>Nov 20, 2026</code>)</strong>: ConfTool places <strong>no limit</strong> on the number of paper proposals an author may submit for review.
+2. <strong>At Acceptance (<code>Feb 2027</code>)</strong>: A sole author may normally serve as presenting author on <strong>at most ONE accepted paper (Long OR Short)</strong>, <strong>ONE accepted poster (<code>500–750w</code>)</strong>, and <strong>ONE workshop/mini-conference</strong> (unless a co-author presents a second accepted paper or PC chairs grant an exception).
+3. <strong>Actionable Portfolio Recommendation</strong>:
+   - <strong>Draft and polish Beam 3 (Long Paper, <code>2,700–2,825w</code>, targeting <em>Anthology of Computers and the Humanities</em>) as the primary PAE-04 paper</strong>, while keeping <strong>Beam 2 (<code>1,135–1,170w</code>)</strong> ready as the compact Short-Paper alternative (or easily adaptable into a <code>500–750w</code> Digital Arts <strong>Poster/Demo</strong> companion if the author is already presenting <em>By What Light</em> in the paper slot and wants <strong>both</strong> <em>By What Light</em> and <em>PAE-04</em> presented in Galway without a sole-author presenting-limit collision!).</p>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-author-handoff.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">ConfTool Upload Guide, Filing Options &amp; Galway Presentation Blueprint</div></a><a class="pager-card" href="./dh2027-close-reading.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Frame-Accurate Close Reading of Canvas Stagecraft &amp; WebAudio</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

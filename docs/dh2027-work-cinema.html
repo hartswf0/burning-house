@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wave 1 Browser Cinema, Visual/Audio Staging &amp; Side-Panel Technical Audit (cinema-eye) — burning-house</title>
+  <meta name="description" content="Primary Wave 1–4 specialist audit note (dh2027-abominable-house/working/cinema.md)." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Specialist Audits &amp; Wave Logs</div>
+        <div class="rail-stats">
+          <span>5,670 words</span>
+          <span>· ~25 min read</span>
+          <span>· 13 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#1-four-film-master-technical-timeline-matrix">1. Four-Film Master Technical &amp; Timeline Matrix</a></li>
+<li class="toc-item lvl-2"><a href="#2-exact-segment-by-segment-jukebox-timelines">2. Exact Segment-by-Segment Jukebox Timelines</a></li>
+<li class="toc-item lvl-3"><a href="#2a-pair-1-1541585241617-vs-1541585260625-deeds-vii---viii---ix-xi">2A. Pair 1 (1541585241617 vs 1541585260625) — Deeds VII -&gt; VIII -&gt; IX &amp; XI</a></li>
+<li class="toc-item lvl-3"><a href="#2b-pair-2-3399208098824-vs-3397918153736-deeds-iv-knifing-xi-snooping">2B. Pair 2 (3399208098824 vs 3397918153736) — Deeds IV (Knifing) &amp; XI (Snooping)</a></li>
+<li class="toc-item lvl-2"><a href="#3-empirical-screen-vs-ledger-answers-the-three-core-mandate-questions">3. Empirical Screen-vs-Ledger Answers (The Three Core Mandate Questions)</a></li>
+<li class="toc-item lvl-3"><a href="#question-1-deed-iv-3399208098824-o-r-vs-3397918153736-i-r-canvas-vs-side">Question 1: Deed IV (3399208098824 O-&gt;R vs 3397918153736 I-&gt;R) — Canvas vs. Side-Panel Disclosure</a></li>
+<li class="toc-item lvl-3"><a href="#question-2-deed-vii---viii---ix-1541585241617-vs-1541585260625-rope-curt">Question 2: Deed VII -&gt; VIII -&gt; IX (1541585241617 vs 1541585260625) — Rope, Curtain, Whitney 4:3 Unison &amp; Green Scanlines</a></li>
+<li class="toc-item lvl-3"><a href="#question-3-complete-filmhtml-side-panel-control-anatomy-and-code-vs-guid">Question 3: Complete film.html Side-Panel &amp; Control Anatomy (and Code-vs-Guide/Paper Discrepancies)</a></li>
+<li class="toc-item lvl-2"><a href="#4-static-contact-sheets-sheetsjpg-vs-addressed-filmhtml-frames">4. Static Contact Sheets (sheets/*.jpg) vs. Addressed film.html Frames</a></li>
+<li class="toc-item lvl-2"><a href="#5-slow-time-trace-reading-companion-note-on-by-what-light-lab7">5. slow_time Trace Reading &amp; Companion Note on By What Light (lab7)</a></li>
+<li class="toc-item lvl-3"><a href="#5a-slow-time-trace-reading-real-time-jukebox-duration-vs-scrubbertable-s">5A. slow_time Trace Reading: Real-Time Jukebox Duration vs. Scrubber/Table Skimming</a></li>
+<li class="toc-item lvl-3"><a href="#5b-companion-note-by-what-light-lab7by-what-lightindexhtml">5B. Companion Note: By What Light (lab7/by-what-light/index.html)</a></li>
+<li class="toc-item lvl-2"><a href="#6-wave-1-handoff-contract-evidence-rows-cinema-eye---verifier-drafter">6. Wave 1 handoff_contract Evidence Rows (cinema-eye -&gt; @verifier &amp; @drafter)</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Specialist Audits &amp; Wave Logs · dh2027-abominable-house/working/cinema.md</div>
+        <h1 class="doc-title">Wave 1 Browser Cinema, Visual/Audio Staging &amp; Side-Panel Technical Audit (cinema-eye)</h1>
+        <p class="doc-subtitle">Primary Wave 1–4 specialist audit note (dh2027-abominable-house/working/cinema.md).</p>
+        <div class="doc-byline">
+          <span>5,670 words · ~25 min read · 13 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/working/cinema.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/working/cinema.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="wave-1-browser-cinema-visualaudio-staging-side-panel-technical-audit-cin">Wave 1 Browser Cinema, Visual/Audio Staging &amp; Side-Panel Technical Audit (<code>cinema-eye</code>)</h1>
+<h2 id="1-four-film-master-technical-timeline-matrix">1. Four-Film Master Technical &amp; Timeline Matrix<a class="h-anchor" href="#1-four-film-master-technical-timeline-matrix" aria-label="Link to section">#</a></h2>
+<p>All values below were computed deterministically against <code>/Users/gaia/burning house/paeleo/abominable-house/live/</code> (<code>ledger.js</code>, <code>story.js</code>, <code>agents.js</code>, <code>crossed.js</code>, <code>film.html</code>, and all 41 visual/audio modules) and cross-verified in headless Google Chrome (<code>v23.6.0</code> CDP harness -&gt; <code>film.html?n=&lt;N&gt;</code>).</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Metric / Property</th>
+<th>Film <code>1541585241617</code> (MCTS &ldquo;Most Likely&rdquo;)</th>
+<th>Film <code>1541585260625</code> (<code>T ZERO</code> Repair at <code>IX</code>)</th>
+<th>Film <code>3399208098824</code> (Deed <code>IV</code> <code>Ogiva -&gt; Roessler</code>)</th>
+<th>Film <code>3397918153736</code> (Deed <code>IV</code> <code>Inigo -&gt; Roessler</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Base-12 Address</strong></td>
+<td><code>20A929940A95</code></td>
+<td><code>20A92994BA95</code></td>
+<td><code>46A957AB8548</code></td>
+<td><code>46A657AB8548</code></td>
+</tr>
+<tr>
+<td><strong>12 Ordered Pairs (<code>I..XII</code>)</strong></td>
+<td><code>1:R-&gt;O \| 2:R-&gt;B \| 3:O-&gt;B \| 4:O-&gt;R \| 5:R-&gt;O \| 6:O-&gt;R \| 7:O-&gt;R \| 8:B-&gt;I \| 9:R-&gt;B \| 10:O-&gt;B \| 11:O-&gt;R \| 12:B-&gt;O</code></td>
+<td><code>1:R-&gt;O \| 2:R-&gt;B \| 3:O-&gt;B \| 4:O-&gt;R \| 5:R-&gt;O \| 6:O-&gt;R \| 7:O-&gt;R \| 8:B-&gt;I \| 9:O-&gt;I \| 10:O-&gt;B \| 11:O-&gt;R \| 12:B-&gt;O</code></td>
+<td><code>1:B-&gt;I \| 2:I-&gt;R \| 3:O-&gt;B \| 4:O-&gt;R \| 5:B-&gt;O \| 6:I-&gt;B \| 7:O-&gt;B \| 8:O-&gt;I \| 9:I-&gt;O \| 10:B-&gt;O \| 11:B-&gt;I \| 12:I-&gt;O</code></td>
+<td><code>1:B-&gt;I \| 2:I-&gt;R \| 3:O-&gt;B \| 4:I-&gt;R \| 5:B-&gt;O \| 6:I-&gt;B \| 7:O-&gt;B \| 8:O-&gt;I \| 9:I-&gt;O \| 10:B-&gt;O \| 11:B-&gt;I \| 12:I-&gt;O</code></td>
+</tr>
+<tr>
+<td><strong>Whole-Film Believability</strong></td>
+<td><code>0.5963</code> (<code>PLAUSIBLE</code>)</td>
+<td><code>0.7885</code> (<code>PROBABLE</code>)</td>
+<td><code>0.3131</code> (<code>PLAUSIBLE</code>)</td>
+<td><code>0.2994</code> (<code>POSSIBLE</code>)</td>
+</tr>
+<tr>
+<td><strong>Agent Policy <code>log P</code> (default PIE)</strong></td>
+<td><code>-25.422</code></td>
+<td><code>-22.129</code></td>
+<td><code>-27.483</code></td>
+<td><code>-28.115</code></td>
+</tr>
+<tr>
+<td><strong>Physical Contradictions (<code>impossible</code>)</strong></td>
+<td><code>1</code> (<code>k=8</code> Deed <code>IX</code>, <code>who:'R'</code>, <code>why:'tied'</code>)</td>
+<td><code>0</code></td>
+<td><code>0</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><strong>Strands Holding (<code>&gt;=0.30</code> &amp; <code>contra=0</code>)</strong></td>
+<td><code>2 of 4</code> (<code>B=0.372</code>, <code>O=0.869</code>; <code>R=0.614</code> fails on <code>contra=1</code>, <code>I=0.274</code>)</td>
+<td><code>4 of 4</code> (<code>R=0.730</code>, <code>B=0.372</code>, <code>I=0.500</code>, <code>O=0.880</code>; weakest <code>B</code>/<code>I</code> UI <code>0.50</code> pre-<code>XII</code>)</td>
+<td><code>3 of 4</code> (weakest <code>B = 0.251</code>)</td>
+<td><code>2 of 4</code> (weakest <code>B = 0.249</code>, <code>I</code> also drops)</td>
+</tr>
+<tr>
+<td><strong>Kurosawa Lies (<code>broken</code> 0-idx / <code>dead</code> 0-idx)</strong></td>
+<td><code>R: 3 / —</code> · <code>B: 1 / —</code> · <code>I: holds / —</code> · <code>O: holds / 11</code></td>
+<td><code>R: 3 / —</code> · <code>B: 1 / —</code> · <code>I: holds / —</code> · <code>O: holds / 11</code></td>
+<td><code>R: 3 / 3</code> · <code>B: 2 / —</code> · <code>I: 11 / —</code> · <code>O: 9 / 11</code></td>
+<td><code>R: 3 / 3</code> · <code>B: 2 / —</code> · <code>I: 3 / —</code> · <code>O: 9 / 11</code></td>
+</tr>
+<tr>
+<td><strong><code>PACE='cut'</code> Duration (default)</strong></td>
+<td><code>203.4s</code> (<code>3:23</code>)</td>
+<td><code>203.4s</code> (<code>3:23</code>)</td>
+<td><code>203.8s</code> (<code>3:24</code>)</td>
+<td><code>203.8s</code> (<code>3:24</code>)</td>
+</tr>
+<tr>
+<td><strong><code>PACE='cut'</code> Kept Consequences (<code>k</code> 0-idx)</strong></td>
+<td><code>[0, 3, 4, 5, 7, 8, 11]</code> (7 of 12; <strong><code>k=6</code> Tying omitted</strong>)</td>
+<td><code>[0, 3, 4, 5, 7, 8, 11]</code> (7 of 12; <strong><code>k=6</code> Tying omitted</strong>)</td>
+<td><code>[3, 4, 5, 6, 8, 9, 11]</code> (7 of 12; <strong><code>k=3</code> Knifing kept</strong>)</td>
+<td><code>[3, 4, 5, 6, 8, 9, 11]</code> (7 of 12; <strong><code>k=3</code> Knifing kept</strong>)</td>
+</tr>
+<tr>
+<td><strong><code>PACE='watch'</code> Duration (full beats)</strong></td>
+<td><code>222.3s</code> (<code>3:42</code>)</td>
+<td><code>224.8s</code> (<code>3:45</code>, <code>+2.5s</code> <code>memory O</code> at <code>k=9</code>)</td>
+<td><code>224.8s</code> (<code>3:45</code>, <code>+2.5s</code> <code>memory O</code> at <code>k=7</code> from <code>cup</code> trace)</td>
+<td><code>222.3s</code> (<code>3:42</code>)</td>
+</tr>
+<tr>
+<td><strong><code>PACE='fast'</code> Duration (no cards/holds)</strong></td>
+<td><code>174.3s</code> (<code>2:54</code>)</td>
+<td><code>176.8s</code> (<code>2:57</code>)</td>
+<td><code>176.8s</code> (<code>2:57</code>)</td>
+<td><code>174.3s</code> (<code>2:54</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-exact-segment-by-segment-jukebox-timelines">2. Exact Segment-by-Segment Jukebox Timelines<a class="h-anchor" href="#2-exact-segment-by-segment-jukebox-timelines" aria-label="Link to section">#</a></h2>
+<p>In <code>film.html</code> (<code>build()</code>, lines 484–493), each deed <code>k in 0..11</code> assembles up to five beat types in strict order:
+1. <code>card</code> (<code>1.8s</code> in <code>cut</code>/<code>watch</code>; omitted in <code>fast</code>)
+2. <code>memory</code> (<code>2.5s</code>, inserted <strong>only</strong> if <code>LEDGER.memories(L, e.A, k)</code> contains an entry with <code>m.other === e.V</code> whose <code>weight &gt; 0.6</code> in <code>cut</code> or <code>weight &gt; 0.3</code> in <code>watch</code>/<code>fast</code>)
+3. <code>trans[k]</code> (<code>TRANS[k].dur</code>, <code>3.0–3.5s</code>)
+4. <code>deed</code> (<code>8.2s</code> in <code>cut</code>/<code>watch</code> = <code>1.0s</code> <code>PRE</code> freeze on <code>lt=0</code> + <code>6.0s</code> action <code>lt in [0,6)</code> + <code>1.2s</code> <code>POST</code> freeze on <code>lt=5.999</code>; <code>6.0s</code> in <code>fast</code>)
+5. <code>conseq</code> (<code>CONSEQS[e.deed].dur</code>, <code>3.0–3.5s</code>; all 12 kept in <code>watch</code>/<code>fast</code>, top 7 by <code>importance(k)</code> kept in <code>cut</code>)
+Followed after <code>k=11</code> by <code>trans[12]</code> (<code>3.5s</code>) + <code>fire</code> (<code>6.0s</code> Arson end-card).</p>
+<h3 id="2a-pair-1-1541585241617-vs-1541585260625-deeds-vii---viii---ix-xi">2A. Pair 1 (<code>1541585241617</code> vs <code>1541585260625</code>) — Deeds <code>VII -&gt; VIII -&gt; IX</code> &amp; <code>XI</code><a class="h-anchor" href="#2a-pair-1-1541585241617-vs-1541585260625-deeds-vii---viii---ix-xi" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Deed (<code>k</code>)</th>
+<th>Pair &amp; Rating</th>
+<th><code>PACE='cut'</code> Segments (<code>[t0..t1]</code> s)</th>
+<th><code>PACE='watch'</code> Segments (<code>[t0..t1]</code> s)</th>
+<th>SCION Lineage &amp; Staging / Sound Mechanics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>VII</code> (<code>k=6</code>)</strong> <em>Tying and Gagging</em></td>
+<td><code>Ogiva -&gt; Roessler</code> (<code>9</code>), <code>raw=0.946</code> (<code>PROBABLE</code>), <code>p=0.196</code></td>
+<td><code>card [99.9..101.7]</code> -&gt; <code>memory O [101.7..104.2]</code> -&gt; <code>trans 06 [104.2..107.4]</code> -&gt; <code>deed [107.4..115.6]</code> <em>(no <code>conseq</code>: <code>imp=0.075 &lt; 1.40</code>)</em></td>
+<td><code>card [106.5..108.3]</code> -&gt; <code>memory O [108.3..110.8]</code> -&gt; <code>trans 06 [110.8..114.0]</code> -&gt; <code>deed [114.0..122.2]</code> -&gt; <code>conseq 07 [122.2..125.6]</code></td>
+<td><strong>Memory <code>O</code> (<code>SCION 26</code> Mirror Shards):</strong> 4 <code>weight=1.0</code> shards of <code>R</code> (<code>blackmail</code>, <code>knifing</code>, <code>prostitution</code>, <code>gun</code>). <strong>Trans <code>06</code> (<code>SCION 12</code> BBW Isolines):</strong> revolver lowered to floor, crossfade into green CRT. <strong>Deed <code>07</code> (<code>SCION 1</code> Sutherland Sketchpad):</strong> dark cellar (<code>light=0</code>), green phosphor grid; <code>CONTACT=3.2s</code> (<code>t=111.6s</code> in <code>cut</code>), 3 white constraint lines + 6 reticles + stitched gag lock <code>R</code>; in-deed flashes <code>O</code> <code>[0.1..1.6s]</code> &amp; <code>R</code> <code>[1.4..2.9s]</code>. Ledger sets <code>body.R += ['rope','gag']</code>, <code>tiedUntil.R = 9</code>. <em>(In <code>watch</code>, <code>conseq 07</code> <code>SCION 32</code> FK rig strains ropes for <code>3.4s</code> without loosening <code>ledger.js</code>.)</em></td>
+</tr>
+<tr>
+<td><strong><code>VIII</code> (<code>k=7</code>)</strong> <em>Rape</em> (<code>assault</code>)</td>
+<td><code>Belindo -&gt; Inigo</code> (<code>4</code>), <code>raw=0.274</code> (<code>POSSIBLE</code>), <code>p=0.103</code></td>
+<td><code>card [115.6..117.4]</code> -&gt; <code>trans 07 [117.4..120.4]</code> -&gt; <code>deed [120.4..128.6]</code> -&gt; <code>conseq 08 [128.6..131.8]</code></td>
+<td><code>card [125.6..127.4]</code> -&gt; <code>trans 07 [127.4..130.4]</code> -&gt; <code>deed [130.4..138.6]</code> -&gt; <code>conseq 08 [138.6..141.8]</code></td>
+<td><strong>Trans <code>07</code> (<code>SCION 13</code> 48 Hoisted Ribbons):</strong> green phosphor lines hoist up to reveal warm candle bedroom + pelmet drop. <strong>Deed <code>08</code> (<code>SCION 45</code> Occlusion Compositing):</strong> <code>B</code> corners <code>I</code>; striped curtain (<code>#1f2a37</code>/<code>#34475b</code>) drops <code>lt=2.45..2.90s</code>, holds as <code>destination-out</code> matte <code>lt=2.95..4.75s</code> gating all character audio (leaving candle crackle, 2Hz clock ticks, rain) while wax burns <code>64px -&gt; 22px</code>; <code>B</code> slips out left (<code>lt=3.55..5.30s</code>, visible in room from <code>lt~4.3s</code>, captured at <code>lt=4.58s</code> / <code>t=125.98s</code>); curtain rises <code>lt=4.8..5.4s</code> on <code>I</code> alone, slumped, <code>torn</code>. <strong>Conseq <code>08</code> (<code>SCION 20</code> Toon Boom):</strong> <code>I</code> bolts door, mends seam on 12fps twos, flinches at <code>B</code>&lsquo;s under-door shadow.</td>
+</tr>
+<tr>
+<td><strong><code>IX</code> (<code>k=8</code>) in <code>1541585241617</code></strong> <em>Seduction</em></td>
+<td><code>Roessler -&gt; Belindo</code> (<code>0</code>), <code>raw=0.031</code> (<code>PREPOSTEROUS</code>), <code>p=0.008</code> (<code>T ZERO</code> <code>p=0.0006</code>)</td>
+<td><code>card [131.8..133.6]</code> -&gt; <code>trans 08 [133.6..137.0]</code> -&gt; <code>deed [137.0..145.2]</code> -&gt; <code>conseq 09 [145.2..148.4]</code></td>
+<td><code>card [141.8..143.6]</code> -&gt; <code>trans 08 [143.6..147.0]</code> -&gt; <code>deed [147.0..155.2]</code> -&gt; <code>conseq 09 [155.2..158.4]</code> <em>(no <code>memory R</code>: <code>R</code>&lsquo;s <code>k=1</code> memory of <code>B</code> has <code>w=0.10 &lt;= 0.30</code>)</em></td>
+<td><strong>Trans <code>08</code> (<code>SCION 42</code> Layered Puppet):</strong> mesh visibility handoff; <code>impI</code> fades in green scanlines over <code>u=0.9..2.5s</code>. <strong>Deed <code>09</code> (<code>SCION 6</code> Whitney Harmonic Motion):</strong> <code>R:4</code> (<code>440Hz</code>) + <code>B:3</code> (<code>330Hz</code>) -&gt; <code>4:3</code> 8-lobed rose (<code>840</code> dots), <code>TC=3.0s</code> (<code>t=141.0s</code> in <code>cut</code>) <code>A4</code> unison pluck; <code>R</code> wears <code>['coins','emptied','torn','rope','gag']</code>, <code>B</code> wears <code>['drowsy','greyed']</code>; <code>film.html</code> overlays <code>180</code> green scanlines (<code>rgba(120,220,150,.06)</code>). <strong>Conseq <code>09</code> (<code>SCION 23</code> Spine Mesh):</strong> <code>R</code> (<code>guilt=0</code>) bows, turns away from <code>B</code>.</td>
+</tr>
+<tr>
+<td><strong><code>IX</code> (<code>k=8</code>) in <code>1541585260625</code></strong> <em>Seduction</em></td>
+<td><code>Ogiva -&gt; Inigo</code> (<code>11</code>), <code>raw=0.903</code> (<code>PROBABLE</code>), <code>p=0.225</code> (<code>T ZERO</code> #1 <code>p=0.2299</code>)</td>
+<td><code>card [131.8..133.6]</code> -&gt; <code>trans 08 [133.6..137.0]</code> -&gt; <code>deed [137.0..145.2]</code> -&gt; <code>conseq 09 [145.2..148.4]</code></td>
+<td><code>card [141.8..143.6]</code> -&gt; <code>trans 08 [143.6..147.0]</code> -&gt; <code>deed [147.0..155.2]</code> -&gt; <code>conseq 09 [155.2..158.4]</code> <em>(note: <code>+2.5s</code> <code>watch</code> shift vs <code>...41617</code> enters at <code>k=9</code> <code>memory O [160.2..162.7]</code>)</em></td>
+<td><strong>Trans <code>08</code>:</strong> clean mesh swap, zero green scanlines. <strong>Deed <code>09</code> (<code>SCION 6</code>):</strong> <code>O:8</code> (<code>880Hz</code>) + <code>I:6</code> (<code>660Hz</code>) reduces by <code>gcd(8,6)=2</code> to the <strong>identical <code>4:3</code> 8-lobed Whitney rose</strong>, pitched <strong>one octave higher</strong> (<code>A5 = 880 Hz</code> unison); <code>O</code> wears <code>['coins']</code> (<code>halo=0.096, loom=0.468</code>), <code>I</code> wears <code>['torn']</code>; <strong>zero green scanlines</strong>.</td>
+</tr>
+<tr>
+<td><strong><code>XI</code> (<code>k=10</code>)</strong> <em>Snooping</em></td>
+<td><code>Ogiva -&gt; Roessler</code> (<code>9</code>), <code>raw=0.961</code> (<code>CERTAIN</code>) in <code>...41617</code> / <code>0.921</code> (<code>PROBABLE</code>) in <code>...60625</code></td>
+<td><code>...41617</code>: <code>deed [169.1..177.3]</code> (<code>no conseq</code> in <code>cut</code>) / <code>...60625</code>: <code>deed [169.1..177.3]</code></td>
+<td><code>...41617</code>: <code>deed [182.3..190.5]</code> -&gt; <code>conseq 11 [190.5..193.7]</code> / <code>...60625</code>: <code>deed [184.8..193.0]</code> -&gt; <code>conseq 11 [193.0..196.2]</code></td>
+<td><strong>Deed <code>11</code> (<code>SCION 8</code> Lumière Cinematograph):</strong> keyhole iris matte; <code>O</code> spies on <code>R</code> (<code>tiedUntil=9</code> has expired at <code>k=9</code>, though <code>rope</code>/<code>gag</code> body marks persist visually!).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2b-pair-2-3399208098824-vs-3397918153736-deeds-iv-knifing-xi-snooping">2B. Pair 2 (<code>3399208098824</code> vs <code>3397918153736</code>) — Deeds <code>IV</code> (<em>Knifing</em>) &amp; <code>XI</code> (<em>Snooping</em>)<a class="h-anchor" href="#2b-pair-2-3399208098824-vs-3397918153736-deeds-iv-knifing-xi-snooping" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Deed (<code>k</code>)</th>
+<th>Film <code>3399208098824</code> (<code>46A957AB8548</code>, <code>O-&gt;R</code>)</th>
+<th>Film <code>3397918153736</code> (<code>46A657AB8548</code>, <code>I-&gt;R</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shared Prefix (<code>k=0..2</code>)</strong></td>
+<td><code>1: Blackmail B-&gt;I</code> (<code>parlour</code>), <code>2: Drugging I-&gt;R</code> (<code>kitchen</code>, leaves <code>R</code> <code>drowsy</code>, <code>cup</code> trace, <code>I</code> in <code>kitchen</code>), <code>3: Incitement O-&gt;B</code> (<code>attic</code>)</td>
+<td>Identical (<code>4, 6, A</code>)</td>
+</tr>
+<tr>
+<td><strong><code>IV</code> (<code>k=3</code>) <em>Knifing</em> Rating</strong></td>
+<td><code>raw = 0.640</code> (<code>PLAUSIBLE</code>), <code>p = 0.135</code> (<code>T ZERO</code> <code>p = 0.1302</code>)</td>
+<td><code>raw = 0.389</code> (<code>PLAUSIBLE</code>), <code>p = 0.082</code> (<code>T ZERO</code> <code>p = 0.0788</code>)</td>
+</tr>
+<tr>
+<td><strong><code>IV</code> (<code>k=3</code>) <code>PACE='cut'</code> Timeline</strong></td>
+<td><code>card [39.5..41.3]</code> -&gt; <code>trans 03 [41.3..44.5]</code> -&gt; <code>deed [44.5..52.7]</code> -&gt; <code>conseq 04 [52.7..56.2]</code></td>
+<td><code>card [39.5..41.3]</code> -&gt; <code>trans 03 [41.3..44.5]</code> -&gt; <code>deed [44.5..52.7]</code> -&gt; <code>conseq 04 [52.7..56.2]</code></td>
+</tr>
+<tr>
+<td><strong><code>IV</code> (<code>k=3</code>) <code>PACE='watch'</code> Timeline</strong></td>
+<td><code>card [49.1..50.9]</code> -&gt; <code>trans 03 [50.9..54.1]</code> -&gt; <code>deed [54.1..62.3]</code> -&gt; <code>conseq 04 [62.3..65.8]</code> <em>(no <code>memory O</code> at <code>k=3</code>, but <code>O</code> finding <code>I</code>&lsquo;s <code>cup</code> creates a <code>w=0.35 &gt; 0.30</code> trace memory that inserts <code>memory O [122.4..124.9]</code> before <code>k=7</code> <code>O-&gt;I</code>, giving <code>224.8s</code> total)</em></td>
+<td><code>card [49.1..50.9]</code> -&gt; <code>trans 03 [50.9..54.1]</code> -&gt; <code>deed [54.1..62.3]</code> -&gt; <code>conseq 04 [62.3..65.8]</code> <em>(no <code>memory I</code> at <code>k=3</code>: <code>I</code>&lsquo;s doer guilt memory of <code>k=1</code> has <code>w = 0.4 * 0.5 = 0.20 &lt;= 0.30</code>, and losing <code>O</code>&lsquo;s <code>cup</code> trace drops <code>k=7</code> <code>memory O</code>, giving <code>222.3s</code> total)</em></td>
+</tr>
+<tr>
+<td><strong><code>IV</code> Ledger Outcome</strong></td>
+<td><code>alive.R: true -&gt; false</code> (<code>R</code> dies at <code>k=3</code>!); <code>inhabitants: ['I']</code> (<code>Inigo</code> witnesses!); <code>found: [{who:'O', k:1, mat:'cup'}]</code> (<code>Ogiva</code> finds <code>I</code>&lsquo;s drugged cup!); <code>know1.I = [0,1,3]</code>, <code>know1.O = [2,3,1]</code></td>
+<td><code>alive.R: true -&gt; false</code> (<code>R</code> dies at <code>k=3</code>!); <code>inhabitants: []</code> (<code>I</code> is the doer, so <strong>no third-party witness</strong>!); <code>found: []</code> (doer <code>I</code> left the <code>cup</code> himself at <code>k=1</code>, so <code>found</code> ignores self-traces!); <code>know1.I = [0,1,3]</code>, <code>know1.O = [2]</code></td>
+</tr>
+<tr>
+<td><strong>Downstream Cascade to <code>XI</code> (<code>k=10</code> <code>B-&gt;I</code> Snooping)</strong></td>
+<td><code>B</code> snoops on <code>I</code> and absorbs <code>I</code>&lsquo;s knowledge <code>[1,3,7,8]</code>, learning that <strong><code>Ogiva</code> killed <code>Roessler</code></strong>; <code>Inigo</code>&lsquo;s lie (<code>"Nothing I do counts."</code>) holds until <code>k=11</code>; whole-film believability stays <code>0.3131 PLAUSIBLE</code></td>
+<td><code>B</code> snoops on <code>I</code> and absorbs <code>[1,3,7,8]</code>, learning that <strong><code>Inigo</code> himself killed <code>Roessler</code></strong>; <code>Inigo</code>&lsquo;s lie shatters immediately at <code>k=3</code>; <code>k=6</code> (<code>O-&gt;B</code> Tying) drops <code>0.055 POSSIBLE -&gt; 0.046 PREPOSTEROUS</code> because <code>O</code> lacks witness-verified <code>danger</code> from <code>k=3</code>; whole-film believability drops across <code>0.30</code> to <code>0.2994 POSSIBLE</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-empirical-screen-vs-ledger-answers-the-three-core-mandate-questions">3. Empirical Screen-vs-Ledger Answers (The Three Core Mandate Questions)<a class="h-anchor" href="#3-empirical-screen-vs-ledger-answers-the-three-core-mandate-questions" aria-label="Link to section">#</a></h2>
+<h3 id="question-1-deed-iv-3399208098824-o-r-vs-3397918153736-i-r-canvas-vs-side">Question 1: Deed <code>IV</code> (<code>3399208098824</code> <code>O-&gt;R</code> vs <code>3397918153736</code> <code>I-&gt;R</code>) — Canvas vs. Side-Panel Disclosure<a class="h-anchor" href="#question-1-deed-iv-3399208098824-o-r-vs-3397918153736-i-r-canvas-vs-side" aria-label="Link to section">#</a></h3>
+<ol>
+<li>
+<p><strong>What visibly and aurally changes on the <code>&lt;canvas&gt;</code> in <code>deeds/04-knifing.js</code> (<code>SCION 7</code>, Peter Foldès 5-landmark contour metamorphosis, <code>contact = 2.60s</code>):</strong>
+   - <strong>Shared Victim State (<code>Roessler</code>):</strong> In both films, <code>Roessler</code> enters carrying <code>['drowsy']</code> from Deed <code>II</code> (<code>I-&gt;R</code> Drugging), which droops her ear-corner vertices (<code>q[1] -= 0.08 * ew(i)</code>), and drains over <code>Td = 1.8s</code> into her collapsed <code>empty</code> contour (<code>alive.R = false</code>, leaving <code>['drowsy','emptied','torn']</code>) as white flour streams from her seam into a floor mound. Because <code>drawDeed</code> (<code>film.html</code> line 508) triggers <code>MEMORIES[V].flash</code> over <code>lt in [1.4, 2.9]</code> whenever <code>V</code> holds <em>any</em> memory with <code>weight &gt; 0.25</code>, <strong>both</strong> films also composite <code>MEMORIES.R.flash</code> (<code>SCION 10</code> Moving Least Squares pinned index card) onto <code>Roessler</code>&lsquo;s upper-right flank (<code>deed-iv-a</code> and <code>deed-iv-b</code> at <code>lt = 2.76s</code>), displaying a red-circled miniature of Deed <code>II</code> (<code>I-&gt;R</code> Drugging, <code>weight = 0.402</code>).
+   - <strong>Doer Silhouette, Blade Topology, Levers &amp; In-Deed Flash:</strong></p>
+<ul>
+<li><strong>In <code>3399208098824</code> (<code>Ogiva -&gt; Roessler</code>, <code>deed-iv-a-3399208098824.png</code>):</strong> <code>Ogiva</code> (<code>#f0e4c8</code> tall sack, <code>#7a3b8f</code> purple wig, <code>marks</code> scaled by <code>loom = 0.274</code> -&gt; <code>+3.8%</code>, <code>shadow = 0.274</code>, and wrapped in a bright warm golden <code>halo = 0.537</code> drop-shadow from her <code>IDOL</code> mask) glides in without vertical bob (<code>lt = 0.4..1.5s</code>), morphs her right shoulder into a thin, rigid horizontal <strong><code>stiletto</code></strong> (<code>W:9</code>, <code>m = 1.0</code> over <code>lt = 2.35..2.95s</code>), draws a <strong>horizontal slit</strong> across <code>Roessler</code>&lsquo;s chest (<code>lt = 2.60..2.85s</code>), and finishes with a vain vertical stretch and purple wig toss (<code>lt = 3.35..3.60s</code>). She has <strong>no</strong> in-deed <code>flashA</code> (<code>memACount = 0</code>: her <code>k=2</code> <code>O-&gt;B</code> memory has <code>weight = 0.20 &lt;= 0.25</code>). Aurally, her approach plays <code>5200 Hz</code> glass footsteps (<code>S.say('O', ..., 'step')</code>), a <code>700 -&gt; 3300 Hz</code> bandpass scratch on draw, a <code>0.25s</code> rip cloud (<code>2400 Hz</code>), and a crystalline post-cut <code>tick</code> at <code>lt = 3.55s</code>.</li>
+<li><strong>In <code>3397918153736</code> (<code>Inigo -&gt; Roessler</code>, <code>deed-iv-b-3397918153736.png</code>):</strong> <code>Inigo</code> (<code>#e2cea5</code> slumped sack carrying three stacked gold <strong><code>coins</code></strong> at his right hem from <code>k=0</code> Blackmail <code>B-&gt;I</code>, <code>halo = 0</code>, <code>loom = 0.038</code>, <code>shrink = 0.105</code> -&gt; <code>-1.8%</code> scale) sways in with a sinusoidal lean (<code>lt = 0.4..2.1s</code>). Over <code>lt = 0.1..1.6s</code>, <code>film.html</code> composites <code>MEMORIES.I.flash</code> (<code>SCION 10</code> dream bubble of <code>k=0</code> Blackmail <code>B-&gt;I</code>, <code>weight = 0.682</code>) above <code>Inigo</code>. At <code>lt = 1.9..2.4s</code>, <code>Inigo</code>&lsquo;s hanging ear lifts overhead into a wide curved <strong><code>ear</code> blade</strong> (<code>W:22</code>), flicks a quick <strong>upward-angled slit</strong> (<code>lt = 2.60..2.70s</code>, <code>0.10s</code>) leaving three pale motion-trail arcs (<code>lt = 2.50..2.85s</code>), and droops back down. Aurally, <code>Inigo</code> enters on a soft <code>1800 Hz</code> noise cloud instead of hard steps, cuts with a <code>0.10s</code> <code>2800 Hz</code> rip, and exhales (<code>2400 Hz</code> breath) at <code>lt = 3.20s</code>.</li>
+<li><strong>What changes in <code>conseq/04-knifing.js</code> (<code>SCION 29</code> GrabCut Cutout Extraction, <code>[52.7..56.2s]</code> in <code>cut</code>):</strong></li>
+<li><code>Ogiva</code> (<code>TEMP.O.pride = 0.9 &gt;= 0.85</code>) triggers <strong><code>mode = 'erase'</code></strong>: after the GrabCut node lattice cuts <code>Roessler</code>&lsquo;s body out onto a transparency checkerboard, blue background-seed zigzags scrub the clean kitchen plate back over both the hole and 90% of the spilled flour, leaving one tiny unsegmented flour speck ringed by a red dashed failure contour (<code>#ff3b30</code>).</li>
+<li><code>Inigo</code> (<code>TEMP.I.pride = 0.4 &lt; 0.5</code>) triggers <strong><code>mode = 'flee'</code></strong>: the dashed seed box aborts at <code>62%</code>, the lattice leaves <code>60%</code> of nodes unlabeled, no cutout is lifted, and <code>Inigo</code> bolts off-screen left in 7 rapid footsteps (<code>lt = 1.4..2.66s</code>) while red failure contours flag the entire uncleaned flour spill.</li>
+</ul>
+</li>
+<li>
+<p><strong>Strict Screen-vs-Ledger Verdict on Witness <code>Inigo</code> and Deed <code>II</code>&lsquo;s <code>cup</code>:</strong>
+   - <strong>Does <code>deeds/04-knifing.js</code> draw room witness <code>Inigo</code> or <code>Ogiva</code> finding Deed <code>II</code>&lsquo;s <code>cup</code>?</strong> <strong>No.</strong> <code>04-knifing.js</code> takes <code>(g, t, A, V, K, opt)</code>—it has no reference to <code>L.states</code>, <code>frame.inhabitants</code>, or <code>frame.found</code>, and renders strictly a two-character (<code>A</code>, <code>V</code>) stage.
+   - <strong>Does <code>conseq/04-knifing.js</code> draw <code>Ogiva</code> finding Deed <code>II</code>&lsquo;s <code>cup</code> or read <code>frame.inhabitants</code>?</strong> <strong>No—and it exhibits an undocumented ledger divergence.</strong> First, <code>CUP</code> in <code>conseq/04-knifing.js</code> (<code>{x:1694, y:642, w:206, h:292}</code>) is an under-stair <em>cupboard</em> prop (used only in <code>mode === 'hide'</code> or <code>'survive'</code>), never Deed <code>II</code>&lsquo;s drugged teacup. Second, <code>conseq/04-knifing.js</code>&lsquo;s <code>plan(ev, st)</code> (lines 28–32) <strong>never reads <code>st.frames[k].inhabitants</code></strong>. Instead, it scores every living third sack <code>s</code> by counting prior known deeds involving <code>A</code> or <code>V</code> plus <code>grudge + fear + 0.5*desire</code> toward <code>A</code>. In <code>3399208098824</code> (<code>O-&gt;R</code>), <code>Belindo</code> (<code>k=2</code> <code>O-&gt;B</code>, <code>sc = 1.0</code>) ties <code>Inigo</code> (<code>k=1</code> <code>I-&gt;R</code>, <code>sc = 1.0</code>) and wins because <code>IDS = ['R','B','I','O']</code> tests <code>'B'</code> before <code>'I'</code> (<code>chosenDoorwayWitness = 'B'</code>, even though the ledger&rsquo;s room witness is <code>'I'</code>!). Worse, in <code>3397918153736</code> (<code>I-&gt;R</code>), where <code>ledgerInhabitants = []</code> (no one else is in the kitchen!), <code>plan()</code> still scores <code>Belindo</code> at <code>sc = 1.0</code> (from <code>k=0</code> <code>B-&gt;I</code>) and opens the back door to show <code>Belindo</code> boxing <code>Inigo</code> at <code>tF = 2.0s</code>—a purely visual GrabCut flourish that <strong>never updates <code>ledger.js</code>&lsquo;s <code>know.B</code></strong>!
+   - <strong>Where DO <code>seen by Inigo</code> and <code>Ogiva finds the cup</code> actually appear?</strong></p>
+<ol>
+<li>Briefly as centered monospace text on the <strong><code>1.8s</code> pre-deed Chapter Card</strong> (<code>drawCard</code> in <code>film.html</code> lines 537–541: <code>"seen by Inigo"</code> at <code>y = 1012</code> in <code>#efe6d3</code> and <code>"Ogiva finds the cup"</code> at <code>y = 1056</code> in <code>#e0a070</code>, vs <code>"seen by no one else"</code> and no 5th line in <code>3397918153736</code>).</li>
+<li>Persistently in <strong><code>film.html</code>&lsquo;s right-hand DOM inspector</strong>: <code>#tab</code> (<code>THE TABLEAU</code> places a witness dot <code>·</code> in <code>Inigo</code>&lsquo;s row at column <code>IV</code> in <code>3399208098824</code>, blank in <code>3397918153736</code>), <code>#reading</code> (<code>ACTIVE SCENE</code> prints <code>a deed of flour / in the kitchen / by one candle / seen by Inigo / Ogiva finds the cup</code>), <code>PLOT</code> (updates house belief only via witnesses/trace-finders), and <code>#minds</code> (<code>THE MINDS</code> adds observation records on subsequent beats).</li>
+</ol>
+</li>
+</ol>
+<hr />
+<h3 id="question-2-deed-vii---viii---ix-1541585241617-vs-1541585260625-rope-curt">Question 2: Deed <code>VII -&gt; VIII -&gt; IX</code> (<code>1541585241617</code> vs <code>1541585260625</code>) — Rope, Curtain, Whitney <code>4:3</code> Unison &amp; Green Scanlines<a class="h-anchor" href="#question-2-deed-vii---viii---ix-1541585241617-vs-1541585260625-rope-curt" aria-label="Link to section">#</a></h3>
+<ol>
+<li>
+<p><strong>How <code>rope</code> and <code>gag</code> enter at Deed <code>VII</code> (<code>07-tying.js</code>, <code>deed-vii-tying-1541585241617.png</code>):</strong>
+   - Preceded in <code>PACE='cut'</code> by <code>memory O</code> (<code>[101.7..104.2s]</code>, <code>SCION 26</code> four <code>weight=1.0</code> mirror shards of <code>Roessler</code>) and <code>trans 06</code> (<code>[104.2..107.4s]</code>, <code>SCION 12</code> Bounded Biharmonic Weights isoline rig setting down Deed <code>VI</code>&lsquo;s revolver and crossfading into green phosphor).
+   - <code>07-tying.js</code> (<code>SCION 1</code>, Ivan Sutherland&rsquo;s 1963 <em>Sketchpad</em>) stages the dark cellar (<code>light = 0</code>) as a <code>#05130d</code> vector CRT with a <code>48px</code> dot grid. <code>Ogiva</code> (with carried gold <code>coins</code>) approaches <code>Roessler</code> (already carrying <code>['coins','emptied','torn']</code>). A glowing light-pen cursor draws three horizontal white constraint lines (<code>y</code> fractions <code>0.30, 0.52, 0.74</code>) with six target reticles locking <code>Roessler</code>&lsquo;s left and right contours (<code>lt = 1.55..3.05s</code>) plus diagonal stitched gag hash marks across her mouth (<code>lt = 2.85..3.20s</code>), snapping rigid at <code>CONTACT = 3.20s</code> (<code>filmT = 111.60s</code>; captured at <code>lt = 3.55s</code> / <code>filmT = 111.95s</code>).
+   - <code>ledger.js</code> appends <code>'rope'</code> and <code>'gag'</code> to <code>body.R</code> and sets <code>tiedUntil.R = 9</code> (barring <code>Roessler</code> from acting at <code>k = 7</code> and <code>k = 8</code>). In <code>PACE='cut'</code>, <code>conseq/07-tying.js</code> (<code>SCION 32</code> FK struggle) is <strong>cut</strong> (<code>imp[6] = 0.075 &lt; cutoff = 1.40</code>); in <code>PACE='watch'</code> (<code>[122.2..125.6s]</code>), <code>Roessler</code> tests the ropes via a 4-joint FK chain and fails to escape.</p>
+</li>
+<li>
+<p><strong>How Deed <code>VIII</code> (<code>08-assault.js</code>, <code>deed-viii-curtain-1541585241617.png</code>) stages trauma via Holdout Occlusion:</strong>
+   - In both <code>1541585241617</code> and <code>1541585260625</code>, Deed <code>VIII</code> (<code>k=7</code>) is <strong><code>Belindo -&gt; Inigo</code></strong> (while <code>Roessler</code> remains tied in the cellar). <code>trans 07</code> (<code>[117.4..120.4s]</code>, <code>SCION 13</code>) hoists 48 spring-damper green phosphor ribbons upward to reveal the one-candle bedroom and drops a wooden pelmet (<code>y = TOP + 62</code>).
+   - <code>08-assault.js</code> (<code>SCION 45</code>, Occlusion Compositing) backs <code>Inigo</code> into the right corner (<code>x = 1624</code>) as <code>Belindo</code> (<code>drowsy</code>, <code>greyed</code>, <code>shrink = 0.265</code>) stamps across the floorboards and projects a sconce-cast wall shadow over <code>Inigo</code>. At <code>lt = 2.45..2.90s</code> (<code>CONTACT = 2.90s</code>), a 26-pleat slate-blue curtain (<code>#1f2a37</code> / <code>#34475b</code>) drops to <code>hem = 1100</code>.
+   - Across <code>lt = 2.95..4.75s</code> (<code>filmT = 124.35..126.15s</code>), the curtain acts on both <code>V</code> and <code>A</code> offscreen canvases via <code>globalCompositeOperation = 'destination-out'</code> (a <strong>holdout matte</strong>): nothing behind the curtain is drawn, and <code>sound()</code> gates all character voices to silence while amplifying a <code>2 Hz</code> clock tick, candle crackle, and rain as the colour grade cools (<code>coldK = sm(3.0, 4.4, lt)</code>) and the candle wax burns from <code>64px</code> down to <code>22px</code>.
+   - From <code>lt = 3.55..5.30s</code>, <code>Belindo</code> slips leftward out from behind the pulled curtain edge (<code>deed-viii-curtain-1541585241617.png</code> at <code>lt = 4.58s</code> / <code>filmT = 125.98s</code> catches <code>Belindo</code> at <code>x = 633</code> beneath the <code>22px</code> candle stub on his way to the doorway while <code>Inigo</code> remains 100% held out behind the curtain). At <code>lt = 4.80..5.40s</code>, the curtain rises to reveal <code>Inigo</code> alone, slumped, with a <code>torn</code> seam spilling flour. <code>conseq/08-assault.js</code> (<code>[128.6..131.8s]</code>, <code>SCION 20</code> Toon Boom) then shows <code>Inigo</code> bolting the partition door, retreating, stitching his torn seam on 12fps twos, and flinching as <code>Belindo</code>&lsquo;s shadow passes under the door crack.</p>
+</li>
+<li>
+<p><strong>How Deed <code>IX</code> (<code>09-seduction.js</code>, <code>fig1-a</code> vs <code>fig1-b</code>) computes Whitney <code>4:3</code> Harmonic Unison &amp; Contradiction Scanlines:</strong>
+   - <code>09-seduction.js</code> (<code>SCION 6</code>, John Whitney <em>Catalog</em> / <em>Matrix</em> differential motion) assigns each tenant an integer harmonic <code>n</code> over a <code>1/8 Hz</code> orbital fundamental and <code>110 Hz</code> (<code>A2</code>) WebAudio pitch root:</p>
+<ul>
+<li><code>Belindo</code>: <code>n = 3</code> (<code>330 Hz</code>, <code>E4</code>)</li>
+<li><code>Roessler</code>: <code>n = 4</code> (<code>440 Hz</code>, <code>A4</code>)</li>
+<li><code>Inigo</code>: <code>n = 6</code> (<code>660 Hz</code>, <code>E5</code>)</li>
+<li><code>Ogiva</code>: <code>n = 8</code> (<code>880 Hz</code>, <code>A5</code>)</li>
+<li><strong>Identical <code>4:3</code> 8-Lobed Visual Rose Topology:</strong> Lines 296–309 of <code>09-seduction.js</code> reduce <code>(cA.n, cV.n)</code> by greatest common divisor (<code>q = gcd(n, d); n /= q; d /= q; k = n / d</code>) before plotting <code>P = 280 * d = 840</code> polar phase dots along <code>r = Rr * cos(k * a)</code> across <code>span = TAU * d = 6*pi</code> (yielding <code>2n = 8</code> petals for even <code>n = 4</code>). Consequently:</li>
+<li>In <code>1541585241617</code> (<code>Roessler -&gt; Belindo</code>), <code>(4, 3)</code> has <code>gcd = 1 -&gt; n:d = 4:3</code> (<code>span = 6*pi</code>, perfect fourth).</li>
+<li>In <code>1541585260625</code> (<code>Ogiva -&gt; Inigo</code>), <code>(8, 6)</code> has <code>gcd = 2 -&gt; n:d = 4:3</code> (<code>span = 6*pi</code>, perfect fourth).</li>
+<li><strong>Both films draw the exact same reduced 8-lobed <code>4:3</code> Whitney rose curve</strong> above the coupled pair at <code>TC = 3.0s</code> (<code>filmT = 141.0s</code> in <code>cut</code>)!</li>
+<li><strong>What Diverges Visually &amp; Aurally Between <code>1541585241617</code> (<code>fig1-a</code>) and <code>1541585260625</code> (<code>fig1-b</code>):</strong>
+ 1. <strong>WebAudio Octave (<code>440 Hz</code> vs <code>880 Hz</code>):</strong> <code>sound()</code> (lines 341–387) does <em>not</em> divide frequencies by <code>gcd</code>. Over <code>lt = 0..3.0s</code>, <code>V</code>&lsquo;s voice glides from <code>110 * cV.n</code> up to lock onto <code>A</code>&lsquo;s <code>110 * cA.n</code> at <code>TC = 3.0s</code>. Thus <code>R-&gt;B</code> pulls <code>330 Hz -&gt; 440 Hz</code> (<code>A4</code> unison, plucking MIDI <code>[69, 64, 81]</code> + cloud <code>[69, 81, 88]</code>), whereas <code>O-&gt;I</code> pulls <code>660 Hz -&gt; 880 Hz</code> (<code>A5</code> unison, <strong>one full octave higher</strong>, plucking MIDI <code>[81, 76, 93]</code> + cloud <code>[81, 93, 100]</code>).
+ 2. <strong>Carried Body Marks &amp; Archetype Levers:</strong> In <code>fig1-a</code> (<code>1541585241617</code>), <code>Roessler</code> visibly wears all five accumulated marks (<code>coins</code>, <code>emptied</code>, <code>torn</code>, <code>rope</code>, <code>gag</code>—still bound!) with <code>shrink = 0.371</code> (<code>-9.7%</code> scale), courting a desaturated <code>greyed</code>, <code>drowsy</code> <code>Belindo</code>. In <code>fig1-b</code> (<code>1541585260625</code>), <code>Ogiva</code> (<code>coins</code>, <code>loom = 0.468</code>, <code>halo = 0.096</code>, <code>shadow = 0.298</code>, <code>+4.2%</code> scale) courts <code>Inigo</code>, who carries the <code>torn</code> seam just inflicted behind the curtain in Deed <code>VIII</code> (<code>shrink = 0.210</code>, <code>-8.5%</code> scale).
+ 3. <strong>Green Contradiction Scanlines (<code>rgba(120,220,150,.06)</code>):</strong> Because <code>tiedUntil.R = 9 &gt; 8</code>, <code>ledger.js</code> logs <code>impossible: [{k:8, who:'R', why:'tied'}]</code>. First, <code>trans/08.js</code> (<code>SCION 42</code>) anticipates the violation by fading in <code>2px</code> green scanlines (<code>0.055 * impI</code> alpha) over <code>u = 0.9..2.5s</code>. Then <code>drawDeed</code> (<code>film.html</code> line 511) paints <strong><code>180</code> horizontal <code>2px</code> bars every <code>6px</code> (<code>y = 0, 6, ..., 1074</code>) in <code>rgba(120,220,150,.06)</code></strong> across the entire <code>1920×1080</code> canvas (<code>fig1-a</code>). Rewriting digit <code>8</code> via <code>T ZERO</code> (<code>tzero-ix-1541585241617.png</code>) from <code>0</code> (<code>R-&gt;B</code>, <code>p = 0.0006</code>, <code>"cannot act"</code>) to <code>11</code> (<code>O-&gt;I</code>, <code>p = 0.2299</code>, <code>PROBABLE</code>) eliminates the contradiction and clears every scanline (<code>fig1-b</code>).</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h3 id="question-3-complete-filmhtml-side-panel-control-anatomy-and-code-vs-guid">Question 3: Complete <code>film.html</code> Side-Panel &amp; Control Anatomy (and Code-vs-Guide/Paper Discrepancies)<a class="h-anchor" href="#question-3-complete-filmhtml-side-panel-control-anatomy-and-code-vs-guid" aria-label="Link to section">#</a></h3>
+<p><code>film.html</code> divides the viewport into a flexible left <code>#stage</code> (<code>1920×1080</code> <code>&lt;canvas id="c"&gt;</code> + <code>#scrub</code> transport bar) and a <code>460px</code> right-hand <code>#panel</code> (<code>film.html:10</code>) (<code>#141210</code> dark ledger column). Below is every UI module in DOM order, what computes it, and where <code>live/guide.html</code> (9-slide deck + field guide) and <code>paper.html</code> explain or under-explain it:</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Panel / Control Section</th>
+<th>DOM ID &amp; Source Function</th>
+<th>Exact Computation &amp; Visual Indicators</th>
+<th>Coverage &amp; Discrepancies in <code>guide.html</code> / <code>paper.html</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Top Header &amp; Address Bar</strong></td>
+<td><code>#num</code> (<code>#go</code>), <code>PLAY FILM</code> (<code>#pp</code>), <code>ROLL</code>, <code>ATLAS</code> (<code>#atl</code>)</td>
+<td>Base-10 integer input (<code>0 .. 8,916,100,448,255</code> = <code>12^12 - 1</code>), decoded into 12 base-12 digits (<code>0..B</code>). <code>ROLL</code> samples a random film; <code>ATLAS</code> opens the <code>atlas.js</code> (<code>atlasdata.js</code>) curated corpus &amp; memo drawer.</td>
+<td>Explained in <code>paper.html</code> §1–2 and <code>guide.html</code> Slide 01.</td>
+</tr>
+<tr>
+<td><strong>Mode Tabs (<code>1·SCREENING</code>, <code>2·AUTHOR &amp; PIE</code>, <code>3·GUIDE DECK</code>)</strong></td>
+<td><code>.mtab</code> tabs</td>
+<td>Switches between screening controls (<code>PACE</code>, <code>LEVERS</code>, <code>T ZERO</code>, <code>WATCH RENDER</code>—which loads <code>1541585241617</code>), authoring/PIE controls (<code>pP</code>, <code>pI</code>, <code>pE</code> sliders in <code>0..100</code> setting <code>tau = 0.08 + 1.6*E</code>, plus <code>MOST LIKELY</code> MCTS <code>#mc</code>, <code>CROSSED.author</code> <code>#a_*</code>, <code>OPENINGS</code> <code>#op</code>, and <code>AGENTS.generate</code> <code>#gen</code>), and an inline 9-slide drawer synced to <code>guide.html</code>.</td>
+<td><code>PIE</code> is detailed in <code>paper.html</code> §4 and <code>guide.html</code> Slide 04, though <code>tau = 0.08 + 1.6*E</code>&lsquo;s direct effect on <code>T ZERO</code> probabilities is only visible by experimenting in Tab 2.</td>
+</tr>
+<tr>
+<td><strong>Staging Bar (<code>PACE</code>, <code>LEVERS</code>, <code>T ZERO</code>, <code>WATCH RENDER</code>)</strong></td>
+<td><code>#paceFast</code>, <code>#paceWatch</code>, <code>#paceCut</code>, <code>#lev</code>, <code>#tz</code></td>
+<td><code>FAST</code> strips cards &amp; pre/post holds; <code>WATCH</code> keeps all 12 consequences + <code>w&gt;0.3</code> memories; <code>CUT</code> (default) keeps top-7 <code>importance(k)</code> consequences + <code>w&gt;0.6</code> memories. <code>LEVERS</code> toggles <code>leverComposite</code>; <code>T ZERO</code> pauses and draws the 4×3 12-branch canvas fan (<code>drawFan</code>).</td>
+<td><strong>Discrepancy 1:</strong> <code>guide.html</code> Slide 09 hardcodes <code>CONSEQ 2.5s</code>, <code>TRANS 2.4s</code>, and <code>.1s / .4s</code> memory flashes; in actual <code>film.html</code>, consequences run <code>3.0–3.5s</code>, transitions run <code>3.0–3.5s</code>, and in-deed <code>M.flash</code> overlays run <strong><code>1.5s</code> each</strong> (<code>lt=[0.1..1.6s]</code> for <code>A</code> and <code>[1.4..2.9s]</code> for <code>V</code>). <strong>Discrepancy 2:</strong> In <code>drawFan</code> (<code>film.html</code> line 576), <code>" · cannot act"</code> overflows its <code>440px</code> column width and slightly overlaps <code>p 0.00</code> of the adjacent cell (<code>tzero-ix-1541585241617.png</code> row 3).</td>
+</tr>
+<tr>
+<td><strong>1. <code>THE TABLEAU · crossed strands</code></strong></td>
+<td><code>#tab</code> (<code>renderTab</code>)</td>
+<td>4×12 matrix (<code>R, B, I, O</code> × <code>I..XII</code>): filled colored cell (<code>→V</code>) = doer, outlined cell (<code>←A</code>) = victim, centered dot (<code>·</code>) = room witness (<code>frame.inhabitants</code>), red <code>!</code> badge = physical contradiction (<code>impossible</code>), right badge = per-character strand modal tier (<code>PROB/PLAU/POSS/PREP</code>). Clicking any column seeks that deed.</td>
+<td>Inspired by Calvino&rsquo;s <em>Castle of Crossed Destinies</em>; <strong>undocumented as a UI widget in <code>paper.html</code></strong> and only briefly summarized in <code>guide.html</code> Slide 08.</td>
+</tr>
+<tr>
+<td><strong>2. <code>THE AUDIENCE · inverse planning</code></strong></td>
+<td><code>#aud</code> (<code>renderAud</code>, <code>CROSSED.audience</code>, <code>crossed.js:2–41</code>)</td>
+<td>Idealized Bayesian watcher after Chandra et al. (2024), with its own dials <code>PIE = (0.5, 0.5, 0.3)</code>, <code>τ = 0.56</code>, 10 intention hypotheses per sack and <code>ε = 0.06</code> prior mix-back. Per deed (<code>crossed.js:30–35</code>): <code>surprise = min(1.5, −log₂ P(observed)/log₂ 12)</code>, <code>twist = Σ_sacks KL(post_after ‖ post_before)</code> in bits, <code>suspense = H_b(p_d)</code> (binary entropy of the next lethal deed killing), <code>irony = p_H · (1 − clamp(belief[V][A].harm))</code>; plus per-tenant suspected vs actual plan and <code>strands holding: X of 4</code> (<code>CROSSED.strands</code>).</td>
+<td>Covered in <code>paper.html</code> §5 and <code>guide.html</code> Slide 07. Formal observer only: <code>VTX-0.1</code> has <code>0</code> human ballots.</td>
+</tr>
+<tr>
+<td><strong>3. <code>ACTIVE SCENE · House of Dust &amp; Believability</code></strong></td>
+<td><code>#reading</code> (<code>panel</code>)</td>
+<td>Prints Barthesian headline (<code>WIDOW SEDUCES WRESTLER</code>), Knowles–Tenney 4- or 5-line quatrain (<code>material / site / lightName / seen by ... / X finds the Y</code>), modal believability badge (<code>0..1</code>, 5 tiers), normalized agent probability <code>p</code>, and natural-language <code>STORY.rate</code> reasons (<code>why</code>).</td>
+<td>Covered in <code>paper.html</code> §3 and <code>guide.html</code> Slides 02–03. <strong>Bug Flag (<code>film.html</code> line 587):</strong> On the <code>fire</code> end-card, <code>#reading</code> prints <code>"1 contradictions in this film: a dead sack acted 1 time(s)"</code> even when <code>why === 'tied'</code> (as in <code>1541585241617</code>!).</td>
+</tr>
+<tr>
+<td><strong>4. <code>PLOT · tug-of-war update (house belief)</code></strong></td>
+<td><code>#reading</code> (<code>panel</code>, <code>LEDGER</code>)</td>
+<td>Probabilistic Language of Thought (<code>Tenenbaum</code>) latent <code>strength</code> and <code>danger</code> bars before -&gt; after deed <code>k</code>, updated <strong>strictly</strong> among tenants who participated, witnessed in-room, or found a physical trace.</td>
+<td>Covered in <code>paper.html</code> §4 and <code>guide.html</code> Slide 05.</td>
+</tr>
+<tr>
+<td><strong>5. <code>BARTHES · the match</code></strong></td>
+<td><code>#reading</code> (<code>panel</code>)</td>
+<td>Dominant moral archetype pair (<code>IDOL</code>, <code>MISER</code>, <code>FALLEN LORD</code>, <code>GENTLE GIANT</code>, <code>PREDATOR</code>, <code>VICTIM</code>, <code>BRUTE</code>, <code>CORPSE</code>, <code>SEDUCER</code>, <code>DREAMER</code>) of <code>Doer vs Victim</code> before -&gt; after the deed.</td>
+<td>Covered in <code>paper.html</code> §6 and <code>guide.html</code> Slide 06 (after Barthes&rsquo;s <em>&ldquo;The World of Wrestling&rdquo;</em>).</td>
+</tr>
+<tr>
+<td><strong>6. <code>THE MINDS · BDI + Park memory stream</code></strong></td>
+<td><code>#minds</code> (<code>panel</code>, <code>AGENTS</code>, <code>LEDGER</code>)</td>
+<td>Per-tenant fixed <code>goal</code> and protective <code>lie</code>, private <code>B</code> (PLoT <code>str</code>/<code>harm</code> estimates), <code>D</code> (strongest <code>fear</code>/<code>guilt</code>/<code>grudge</code>/<code>desire</code>/<code>debt</code>), <code>I</code> (<code>2.2×</code> utility-boosting committed plan), and Park et al. (2023) <code>O</code>/<code>R</code>/<code>P</code> stream (<code>deed# · type · poignancy · text</code>, highlighted in ember when recalled now).</td>
+<td>Covered in <code>paper.html</code> §4 and <code>guide.html</code> Slides 04–05. Crucial site of epistemic disclosure when third-party observations do not appear on <code>&lt;canvas&gt;</code>.</td>
+</tr>
+<tr>
+<td><strong>7. <code>THE FOUR · archetype &amp; stage levers</code></strong></td>
+<td><code>#four</code> (<code>panel</code>, <code>leverComposite</code>)</td>
+<td>Top-3 Barthesian mask weights, 7 horizontal lever meters (<code>loom</code>, <code>weight</code>, <code>tempo</code>, <code>halo</code>, <code>shadow</code>, <code>shrink</code>, <code>grey</code>), and carried <code>body</code> tags (<code>coins, emptied, torn, rope, gag, drowsy, greyed, blot, tag, wig</code>).</td>
+<td><strong>Discrepancy 3 (Critical):</strong> Both <code>#four</code>&lsquo;s subtitle and <code>guide.html</code> Slide 06 describe all <strong>7</strong> levers as &ldquo;active canvas compositing levers.&rdquo; In reality, <code>leverComposite()</code> (<code>film.html</code> lines 497–504) applies <strong>only 5 spatial/filter levers</strong> to deeds (<code>loom</code> <code>+14%</code>, <code>shrink</code> <code>-22%</code>, <code>grey</code> CSS <code>grayscale+brightness</code>, <code>halo</code> warm <code>drop-shadow</code>, <code>shadow</code> dark offset <code>drop-shadow</code>); <code>weight</code> and <code>tempo</code> have <strong>zero effect on <code>deeds/*.js</code></strong> and act only inside <code>memory/*.js</code>, <code>conseq/*.js</code>, and <code>trans/*.js</code>!</td>
+</tr>
+<tr>
+<td><strong>8. <code>THE LIES · Kurosawa</code></strong></td>
+<td><code>#lies</code> (<code>panel</code>, <code>STORY.lies</code>)</td>
+<td>Each tenant&rsquo;s protective egoistic lie (<code>R</code>: <em>&ldquo;Possession equals safety&rdquo;</em>; <code>B</code>: <em>&ldquo;Strength makes me safe&rdquo;</em>; <code>I</code>: <em>&ldquo;Nothing I do counts&rdquo;</em>; <code>O</code>: <em>&ldquo;Being looked at is being safe&rdquo;</em>) and the 1-indexed deed where it breaks or the tenant dies.</td>
+<td>Covered in <code>guide.html</code> Slide 08; lightly treated in <code>paper.html</code>.</td>
+</tr>
+<tr>
+<td><strong>9. <code>THE INDEX · 12 deeds &amp; modal tiers</code></strong></td>
+<td><code>#idx</code> (<code>buildIndex</code>)</td>
+<td>Copybook list (<code>1..12</code>) with pair arrow, modal tier badge, <code>(impossible)</code> tag, and click-to-seek. <em>(Minor CSS concatenation in <code>.innerText</code>: tier text abuts victim name without space, rendered visually as a right-floated badge.)</em></td>
+<td>Self-explanatory navigation index; green stage scanlines for <code>(impossible)</code> deeds are <strong>undocumented</strong> in both <code>guide.html</code> and <code>paper.html</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Companion interfaces: <code>live/player.html</code> is the standalone 12×12 </em><em>Deed Bank</em><em> inspector testing individual <code>deeds/*.js</code> pairs at unlevered rig level without ledger state; <code>live/array.html</code> is </em><em>The Array</em><em>, a macroscopic lattice/projection explorer over sampled films and trajectory policies; <code>live/policies.html</code> (</em>The Policies<em>) prices Calvino&rsquo;s </em><em>four insurance policies</em><em> (<code>Inigo: fire</code>, <code>Widow: life</code>, <code>Ogiva: wigs</code>, <code>Belindo: tour</code>) by exact factored count over <code>12^12</code> under 9 exclusion-rule weights (<code>FILM</code>, <code>WIDE</code>, baseline). Film <code>1541585241617</code> (<code>20A929940A95</code>) is surfaced as <code>"The most likely story"</code> / <code>"Most Likely (MCTS)"</code> in <code>index.html</code> (L135), <code>whole-house.html</code> (L42), <code>live/guide.html</code> (L160), and <code>live/array.html</code> (L112).)</em></p>
+<hr />
+<h2 id="4-static-contact-sheets-sheetsjpg-vs-addressed-filmhtml-frames">4. Static Contact Sheets (<code>sheets/*.jpg</code>) vs. Addressed <code>film.html</code> Frames<a class="h-anchor" href="#4-static-contact-sheets-sheetsjpg-vs-addressed-filmhtml-frames" aria-label="Link to section">#</a></h2>
+<p>Visual inspection of <code>/Users/gaia/burning house/paeleo/abominable-house/sheets/{04,07,08,09,conseq-07-tying}.jpg</code> confirms a strict methodological rule for the paper:
+- <strong><code>sheets/04.jpg</code>, <code>07.jpg</code>, <code>08.jpg</code>, <code>09.jpg</code></strong> are 4×3 <strong>12-pair rig contact sheets</strong> rendered at early approach (<code>lt ~ 0.5s</code>, well before <code>contact</code>), with <strong>no carried <code>body</code> damage</strong>, <strong>no <code>leverComposite</code> scaling/halos/shadows</strong>, <strong>no in-deed <code>M.flash</code> cards</strong>, and <strong>no contradiction scanlines</strong>. For instance, <code>sheets/08.jpg</code> shows all 12 pairs standing in the open bedroom before the holdout curtain ever drops, and <code>sheets/09.jpg</code> shows all 12 pairs before the Whitney harmonic rose blooms.
+- <strong><code>sheets/conseq-07-tying.jpg</code></strong> renders <code>conseq/07-tying.js</code> (<code>SCION 32</code>) under synthetic test harnesses rather than an addressed 12-deed ledger state—and in <code>PACE='cut'</code> on <code>1541585241617</code>, <code>conseq 07</code> is trimmed anyway.
+- Therefore, <strong>addressed claims about films <code>1541585241617</code>, <code>1541585260625</code>, <code>3399208098824</code>, and <code>3397918153736</code> must cite deterministic <code>film.html?n=&lt;N&gt;</code> captures (<code>exhibit/*.png</code>), never <code>sheets/*.jpg</code>.</strong></p>
+<hr />
+<h2 id="5-slow-time-trace-reading-companion-note-on-by-what-light-lab7">5. <code>slow_time</code> Trace Reading &amp; Companion Note on <code>By What Light</code> (<code>lab7</code>)<a class="h-anchor" href="#5-slow-time-trace-reading-companion-note-on-by-what-light-lab7" aria-label="Link to section">#</a></h2>
+<h3 id="5a-slow-time-trace-reading-real-time-jukebox-duration-vs-scrubbertable-s">5A. <code>slow_time</code> Trace Reading: Real-Time Jukebox Duration vs. Scrubber/Table Skimming<a class="h-anchor" href="#5a-slow-time-trace-reading-real-time-jukebox-duration-vs-scrubbertable-s" aria-label="Link to section">#</a></h3>
+<p>Skimming <code>THE TABLEAU</code> or clicking deed rows in <code>THE INDEX</code> collapses a film into a timeless 12-cell symbolic matrix, making <code>1541585241617</code>&lsquo;s failure at Deed <code>IX</code> look like a trivial typo (<code>!</code>). Watching <code>film.html?n=1541585241617</code> unfold continuously across <strong><code>203.4s</code> (<code>3:23</code> in <code>CUT</code>) or <code>222.3s</code> (<code>3:42</code> in <code>WATCH</code>)</strong> produces a fundamentally different temporal phenomenology:
+1. <strong>Accumulated Somatic &amp; Material Drag (<code>0.0s -&gt; 115.6s</code>):</strong> Across nearly two full minutes before Deed <code>VIII</code>, the viewer watches Widow <code>Roessler</code> accumulate <code>coins</code>, drain flour (<code>emptied</code>, <code>torn</code>) at <code>k=3</code>, get held at gunpoint at <code>k=5</code>, and endure <code>Ogiva</code>&lsquo;s <code>2.5s</code> mirror-shard memory burst (<code>[101.7..104.2s]</code>) before three Sketchpad constraint lines and six reticles lock her rigid in the dark cellar at <code>t = 111.6s</code>.
+2. <strong>Dead-Air Duration Under the Holdout Matte (<code>120.4s -&gt; 131.8s</code>):</strong> Rather than cutting past Deed <code>VIII</code>, <code>08-assault.js</code> forces the viewer to sit before a closed slate-blue curtain for <code>1.8s</code> of vocal dead air (<code>t = 124.35..126.15s</code>)—listening only to a <code>2 Hz</code> clock, rain, and burning wax—followed by <code>3.2s</code> of <code>Inigo</code> bolting the door and stitching his own torn seam on 12fps twos (<code>[128.6..131.8s]</code>).
+3. <strong>The Shock of False Grace (<code>133.6s -&gt; 145.2s</code>):</strong> When <code>trans 08</code> (<code>[133.6..137.0s]</code>) begins bleeding faint green scanlines over the bedroom and <code>Roessler</code> glides onstage at <code>137.0s</code> still wrapped in <code>rope</code> and <code>gag</code> to bow into a <code>440 Hz</code> John Whitney rose (<code>t = 141.0s</code>), the contradiction lands as <strong>earned uncanniness</strong>: a formally serene harmonic dance performed by a body the viewer watched get bound twenty-five seconds earlier.</p>
+<h3 id="5b-companion-note-by-what-light-lab7by-what-lightindexhtml">5B. Companion Note: <em>By What Light</em> (<code>lab7/by-what-light/index.html</code>)<a class="h-anchor" href="#5b-companion-note-by-what-light-lab7by-what-lightindexhtml" aria-label="Link to section">#</a></h3>
+<p><em>By What Light</em> (Hartsoe 2026c) is a companion Abominable House piece, not a foil from another story: its page calls itself &ldquo;a ledger for the Abominable House: room, light, witness, and an exact count&rdquo; (<code>index.html:44</code>) and continues from PAE-04&rsquo;s <code>12^12</code> count by giving each deed the four <em>House of Dust</em> slots. PAE-04 keeps the house schedule fixed and instead couples each of its twelve digits to actuarial policy pricing (<code>policies.html</code>) and to the cognitive watchers in <code>#panel</code> (BDI/Park minds, PLoT, Barthes, Kurosawa lies). To keep the two submissions separate, the manuscripts name <em>By What Light</em> in one subordinate clause and do not reuse its room-lighting counterfactuals.
+<em>(Wave 4 correction: an earlier draft of this section described By What Light as a single-crime Rashomon testimony scrubber with four witness tabs. That description was wrong and is withdrawn.)</em></p>
+<hr />
+<h2 id="6-wave-1-handoff-contract-evidence-rows-cinema-eye---verifier-drafter">6. Wave 1 <code>handoff_contract</code> Evidence Rows (<code>cinema-eye</code> -&gt; <code>@verifier</code> &amp; <code>@drafter</code>)<a class="h-anchor" href="#6-wave-1-handoff-contract-evidence-rows-cinema-eye---verifier-drafter" aria-label="Link to section">#</a></h2>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Evidence File or Run</th>
+<th>Exact Value</th>
+<th>Confidence</th>
+<th>Limitation / Boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1541585241617</code> (<code>20A929940A95</code>) vs <code>1541585260625</code> (<code>20A92994BA95</code>) metrics &amp; <code>PACE</code> runtimes</td>
+<td><code>live/{ledger,story,crossed,film}.js/html</code> via <code>film.html</code> <code>build()</code> &amp; <code>scratch/chrome-report.json</code></td>
+<td><code>believ: 0.5963 PLAUSIBLE (log P -25.422, 1 contra at k=8 why:'tied', 2/4 strands)</code> -&gt; <code>0.7885 PROBABLE (log P -22.129, 0 contra, 4/4 strands)</code>; <code>CUT = 203.4s</code>, <code>WATCH = 222.3s</code> (<code>...41617</code>) / <code>224.8s</code> (<code>...60625</code>), <code>FAST = 174.3s</code> / <code>176.8s</code>, <code>keepConseq = [0,3,4,5,7,8,11]</code></td>
+<td><code>1.00</code> (exact deterministic execution)</td>
+<td>Fire end-card UI (<code>film.html:587</code>) mislabels <code>why:'tied'</code> as <code>"a dead sack acted 1 time(s)"</code>.</td>
+</tr>
+<tr>
+<td><code>09-seduction.js</code> Whitney rose identity vs WebAudio octave shift between <code>R-&gt;B</code> (<code>1541585241617</code>) and <code>O-&gt;I</code> (<code>1541585260625</code>)</td>
+<td><code>live/deeds/09-seduction.js</code> lines 296–309, 341–387; <code>exhibit/fig1-a-1541585241617.png</code>, <code>exhibit/fig1-b-1541585260625.png</code></td>
+<td>Cast harmonics <code>(R:4, B:3)</code> and <code>(O:8, I:6)</code> both reduce via <code>gcd</code> to <strong><code>4:3</code> 8-lobed rose</strong> (<code>840</code> dots, <code>span=6*pi</code>); audio unison shifts <strong><code>440 Hz</code> (<code>A4</code>) -&gt; <code>880 Hz</code> (<code>A5</code>)</strong>; <code>180</code> green scanlines (<code>rgba(120,220,150,.06)</code>) vanish</td>
+<td><code>1.00</code> (code + pixel verified)</td>
+<td>WebAudio synthesis verified structurally from <code>sound()</code> node graph; headless screenshot captures visual state only.</td>
+</tr>
+<tr>
+<td>Deed <code>VII</code> (<code>07-tying.js</code>) &amp; Deed <code>VIII</code> (<code>08-assault.js</code>) staging and occlusion</td>
+<td><code>live/deeds/{07-tying,08-assault}.js</code>; <code>exhibit/deed-vii-tying-1541585241617.png</code> (<code>lt=3.55s</code>), <code>exhibit/deed-viii-curtain-1541585241617.png</code> (<code>lt=4.58s</code>)</td>
+<td><code>VII</code>: 3 Sketchpad constraint bands + 6 reticles + gag lock at <code>CONTACT=3.20s</code>, <code>tiedUntil.R=9</code>, <code>conseq 07</code> omitted in <code>CUT</code>; <code>VIII</code> (<code>B-&gt;I</code>): <code>destination-out</code> holdout curtain <code>lt=2.95..4.75s</code> silences voices, burns wax <code>64-&gt;22px</code>, releases <code>B</code> left at <code>lt~4.3..5.3s</code></td>
+<td><code>1.00</code> (code + pixel verified)</td>
+<td>Note Deed <code>VIII</code> in <code>1541585241617</code> is <code>Belindo -&gt; Inigo</code> (<code>digit 4</code>), while <code>Roessler</code> remains bound off-stage in the cellar.</td>
+</tr>
+<tr>
+<td><code>3399208098824</code> (<code>O-&gt;R</code>) vs <code>3397918153736</code> (<code>I-&gt;R</code>) Deed <code>IV</code> canvas vs DOM witness/cup boundary</td>
+<td><code>live/deeds/04-knifing.js</code>, <code>live/conseq/04-knifing.js</code> lines 25–46, <code>film.html</code> lines 505–541; <code>exhibit/deed-iv-a-3399208098824.png</code>, <code>exhibit/deed-iv-b-3397918153736.png</code> (<code>lt=2.76s</code>)</td>
+<td><code>believ: 0.3131 PLAUSIBLE</code> -&gt; <code>0.2994 POSSIBLE</code>; <code>O</code> straight <code>stiletto</code> + <code>halo=0.537</code> + <code>erase</code> vs <code>I</code> curved <code>ear</code> blade + <code>coins</code> + <code>flashA</code> + <code>flee</code>; <strong>neither <code>04-knifing.js</code> nor <code>conseq/04-knifing.js</code> draws room witness <code>Inigo</code> or <code>Ogiva</code> finding Deed <code>II</code>&lsquo;s <code>cup</code></strong> (disclosed on <code>1.8s</code> card + DOM panel; <code>conseq/04</code> heuristic draws <code>Belindo</code> in both!)</td>
+<td><code>1.00</code> (code + pixel verified)</td>
+<td>In-deed <code>MEMORIES.R.flash</code> (<code>lt=[1.4..2.9s]</code>) pins an index card of Deed <code>II</code> (<code>I-&gt;R</code>) onto <code>R</code> in both frames; do not confuse with <code>Ogiva</code> finding the <code>cup</code>.</td>
+</tr>
+<tr>
+<td><code>film.html</code> side-panel levers &amp; guide timing discrepancies</td>
+<td><code>live/film.html</code> lines 488–511, <code>live/guide.html</code> Slides 06 &amp; 09; <code>exhibit/tzero-ix-1541585241617.png</code></td>
+<td><code>leverComposite</code> applies <strong>5</strong> levers (<code>loom, shrink, grey, halo, shadow</code>) to deeds (<code>weight, tempo</code> act only in <code>memory/conseq/trans</code>); <code>M.flash</code> runs <code>1.5s</code> (not <code>.1s/.4s</code>); <code>conseq</code>/<code>trans</code> run <code>3.0–3.5s</code> (not <code>2.5s/2.4s</code>)</td>
+<td><code>1.00</code> (exact code audit)</td>
+<td>Human perceptual salience of these 5 vs 7 levers and green scanlines is <strong>untested</strong> (<code>vtx01_build</code> has <code>0</code> collected human ballots).</td>
+</tr>
+</tbody>
+</table></div>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-critic-method.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">Cold Peer Review — Computational Method &amp; Combinatorics Referee</div></a><a class="pager-card" href="./dh2027-work-dh.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Deep DH2025 &amp; Digital Arts Comparator Audit (working/dh.md)</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

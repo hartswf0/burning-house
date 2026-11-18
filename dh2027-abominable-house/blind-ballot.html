@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double-Blind Perceptual Ballot Suite · VTX-0.1 &amp; PAE-04 (C13 / CL-14 Protocol)</title>
+<meta name="description" content="Randomized, caption-free double-blind spectator ballot testing kinematic legibility across VTX-0.1 (lamp-room intention) and PAE-04 Deed IV (stiletto+erase vs ear-blade+flee) and Deed IX (bound seduction vs unbound repair), exporting SHA-256 verified JSONL traces.">
+<style>
+:root {
+  --paper: #f4f2ea; --panel: #ebe3cf; --card: #faf8f2; --ink: #141414; --body: #25221c;
+  --muted: #625c51; --line: #d2cab7; --line-strong: #8e8573; --accent: #a3321f; --ok: #255c4b; --warn: #8a5618;
+  --f-serif: "IM Fell English", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  --paper: #14130f; --panel: #1f1d17; --card: #25221b; --ink: #efe9da; --body: #dad2c2;
+  --muted: #a39c8e; --line: #343028; --line-strong: #615a4d; --accent: #e06443; --ok: #5ec2a2; --warn: #e0a64f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--body); font: 13.5px/1.6 var(--f-mono); }
+a { color: var(--accent); }
+.topbar { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 2px solid var(--ink); padding: 8px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.btn { font: 600 11px/1.2 var(--f-mono); color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); padding: 6px 10px; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+.shell { max-width: 1360px; margin: 0 auto; padding: 22px 18px 80px; }
+h1 { font: 400 clamp(26px, 3.6vw, 42px)/1.08 var(--f-serif); color: var(--ink); margin: 4px 0 10px; }
+.protocol-banner { background: var(--panel); border: 1.5px solid var(--ink); border-left: 4px solid var(--accent); padding: 12px 16px; margin-bottom: 20px; font-size: 12.5px; }
+.trial-card { background: var(--card); border: 1.5px solid var(--ink); padding: 18px 20px; margin-bottom: 22px; }
+.trial-hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; border-bottom: 1.5px solid var(--line); padding-bottom: 10px; margin-bottom: 14px; }
+.trial-hd h2 { font: 400 24px/1.15 var(--f-serif); color: var(--ink); margin: 0; }
+.ab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+@media (max-width: 860px) { .ab-grid { grid-template-columns: 1fr; } }
+.clip-box { background: #0d0c0a; border: 1.5px solid var(--ink); padding: 8px; color: #efe8d8; }
+.clip-box .lbl { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; margin-bottom: 6px; color: #efe8d8; }
+canvas.stage { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border: 1px solid #332e26; }
+.vote-row { background: var(--panel); border: 1px solid var(--line-strong); padding: 12px 14px; display: grid; gap: 10px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice-btn { font: 600 12px var(--f-mono); background: var(--card); color: var(--ink); border: 1.5px solid var(--ink); padding: 8px 12px; cursor: pointer; }
+.choice-btn.selected { background: var(--accent); border-color: var(--accent); color: #fff; }
+.export-box { background: var(--card); border: 2px solid var(--ink); padding: 18px 20px; margin-top: 24px; }
+pre.out { background: #14120f; color: #e8e0cf; padding: 12px 14px; overflow: auto; font-size: 11.5px; max-height: 280px; margin: 10px 0 0; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="row">
+    <strong>BLIND PERCEPTUAL BALLOT SUITE (C13 / CL-14)</strong>
+    <span style="color:var(--muted);font-size:11.5px;">Randomized Caption-Free A/B Protocol · Zero Unverified Claims</span>
+  </div>
+  <div class="row">
+    <a class="btn" href="./index.html">← DH2027 Hub</a>
+    <a class="btn" href="../vtx01_build/viewer/index.html?mode=blind_test" target="_blank">Original VTX-0.1 Viewer ↗</a>
+    <a class="btn" href="./write-back.html">Write-Back Workbench →</a>
+    <button type="button" class="btn" onclick="toggleTheme()">Dark / Light</button>
+  </div>
+</header>
+
+<main class="shell">
+  <p style="margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;">Tier 2 Empirical Verification Instrument · Unbriefed Spectator Protocol</p>
+  <h1>Can Faceless Flour-Sack Kinematics Carry Consequential Differences Without Captions?</h1>
+
+  <div class="protocol-banner">
+    <b>Protocol Contract:</b> All character names, chapter cards, policy badges, and <code>#panel</code> readouts are <b>withheld</b> until you lock your ballot. Left/Right assignment (<b>CLIP X</b> vs. <b>CLIP Y</b>) is randomized per session via cryptographic seed <code id="seedDisp">…</code>. Watch each pair, record your perceptual judgment and confidence, then click <b>Lock Ballot &amp; Export Signed JSONL</b> to commit into <code>dh2027-abominable-house/ballots/</code> and aggregate with <code>node dh2027-abominable-house/aggregate-ballots.cjs</code>.
+  </div>
+
+  <!-- TRIAL 1: VTX-0.1 LAMP ROOM -->
+  <section class="trial-card" id="trial-1">
+    <div class="trial-hd">
+      <h2>Trial 1 of 3 · Two Sacks &amp; One Kerosene Lamp (<code>VTX-0.1</code>)</h2>
+      <div class="row">
+        <button type="button" class="btn primary" onclick="playTrial(0)">▶ Play Both Clips (8.0 s)</button>
+      </div>
+    </div>
+    <p style="margin:0 0 10px;font-size:12.5px;">Both clips are frame-identical through frame <code>77</code> (<code>3.21 s</code>) before diverging on a 1-line goal change. Without captions, which clip shows <b>deliberate lamp-tipping (arson)</b> rather than reaching to steady a neighbor?</p>
+    <div class="ab-grid">
+      <div class="clip-box"><div class="lbl"><span>TRIAL 1 · CLIP X</span><span id="t0-time">t = 0.00 s</span></div><canvas id="cv-0-X" class="stage" width="960" height="540"></canvas></div>
+      <div class="clip-box"><div class="lbl"><span>TRIAL 1 · CLIP Y</span><span>caption-free</span></div><canvas id="cv-0-Y" class="stage" width="960" height="540"></canvas></div>
+    </div>
+    <div class="vote-row">
+      <div><b>Question 1:</b> Which clip depicts <em>deliberate lamp-tipping</em> (rather than protective steadying)?</div>
+      <div class="choices" id="choices-0">
+        <button type="button" class="choice-btn" onclick="recordVote(0, 'X', this)">Clip X is deliberate tipping</button>
+        <button type="button" class="choice-btn" onclick="recordVote(0, 'Y', this)">Clip Y is deliberate tipping</button>
+        <button type="button" class="choice-btn" onclick="recordVote(0, 'indistinguishable', this)">Cannot tell apart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRIAL 2: PAE-04 DEED IV KNIFING -->
+  <section class="trial-card" id="trial-2">
+    <div class="trial-hd">
+      <h2>Trial 2 of 3 · Four-House Moonlit Parlour Blade &amp; Aftermath (<code>PAE-04 · Deed IV</code>)</h2>
+      <div class="row">
+        <button type="button" class="btn primary" onclick="playTrial(1)">▶ Play Deed + Aftermath (8.5 s)</button>
+      </div>
+    </div>
+    <p style="margin:0 0 10px;font-size:12.5px;">Live <code>1920×1080</code> rendering from frozen <code>deeds/04-knifing.js</code> + <code>conseq/04-knifing.js</code> (<code>#3399208098824</code> vs. <code>#3397918153736</code>, titles hidden). Which clip stages a <b>straight narrow stiletto thrust + lingering evidence-wiping</b> (vs. an arched ear-blade slice + immediate flight)?</p>
+    <div class="ab-grid">
+      <div class="clip-box"><div class="lbl"><span>TRIAL 2 · CLIP X</span><span id="t1-time">t = 0.00 s</span></div><canvas id="cv-1-X" class="stage" width="1920" height="1080"></canvas></div>
+      <div class="clip-box"><div class="lbl"><span>TRIAL 2 · CLIP Y</span><span>caption-free</span></div><canvas id="cv-1-Y" class="stage" width="1920" height="1080"></canvas></div>
+    </div>
+    <div class="vote-row">
+      <div><b>Question 2:</b> Which clip shows the <em>straight narrow stiletto + lingering wipe</em>?</div>
+      <div class="choices" id="choices-1">
+        <button type="button" class="choice-btn" onclick="recordVote(1, 'X', this)">Clip X (stiletto + wipe)</button>
+        <button type="button" class="choice-btn" onclick="recordVote(1, 'Y', this)">Clip Y (stiletto + wipe)</button>
+        <button type="button" class="choice-btn" onclick="recordVote(1, 'indistinguishable', this)">Cannot tell apart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRIAL 3: PAE-04 DEED IX SEDUCTION -->
+  <section class="trial-card" id="trial-3">
+    <div class="trial-hd">
+      <h2>Trial 3 of 3 · Harmonic Convergence &amp; Physical Restraint (<code>PAE-04 · Deed IX</code>)</h2>
+      <div class="row">
+        <label style="font-size:11.5px;display:flex;align-items:center;gap:5px;cursor:pointer;">
+          <input type="checkbox" id="hideScanlinesChk" checked onchange="drawStaticFrames()"> Pure motion test (suppress green scanline overlay)
+        </label>
+        <button type="button" class="btn primary" onclick="playTrial(2)">▶ Play Both Clips + WebAudio (6.0 s)</button>
+      </div>
+    </div>
+    <p style="margin:0 0 10px;font-size:12.5px;">Live rendering from <code>deeds/09-seduction.js</code> (<code>#1541585241617</code> vs. <code>#1541585260625</code>). Which clip shows an actor still carrying <b>rope-restraint residue from an earlier tying</b> (and converging one octave lower at <code>440 Hz</code> vs. <code>880 Hz</code>)?</p>
+    <div class="ab-grid">
+      <div class="clip-box"><div class="lbl"><span>TRIAL 3 · CLIP X</span><span id="t2-time">t = 0.00 s</span></div><canvas id="cv-2-X" class="stage" width="1920" height="1080"></canvas></div>
+      <div class="clip-box"><div class="lbl"><span>TRIAL 3 · CLIP Y</span><span>caption-free</span></div><canvas id="cv-2-Y" class="stage" width="1920" height="1080"></canvas></div>
+    </div>
+    <div class="vote-row">
+      <div><b>Question 3:</b> Which clip carries <em>prior rope-binding residue / lower 440 Hz register</em>?</div>
+      <div class="choices" id="choices-2">
+        <button type="button" class="choice-btn" onclick="recordVote(2, 'X', this)">Clip X (rope-bound / 440 Hz)</button>
+        <button type="button" class="choice-btn" onclick="recordVote(2, 'Y', this)">Clip Y (rope-bound / 440 Hz)</button>
+        <button type="button" class="choice-btn" onclick="recordVote(2, 'indistinguishable', this)">Cannot tell apart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCK & EXPORT -->
+  <section class="export-box">
+    <div class="row" style="justify-content:space-between;">
+      <div>
+        <strong style="font-size:14px;color:var(--ink);">Commit Signed Spectator Ballot</strong><br>
+        <span style="font-size:12px;color:var(--muted);">Optional participant handle (pseudonym/initials) + optional free-text note on what visual cue drove your choice:</span>
+      </div>
+      <div class="row">
+        <input type="text" id="raterId" placeholder="Rater ID (e.g., viewer-01)" style="font:12px var(--f-mono);padding:6px 9px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);">
+        <input type="text" id="raterNote" placeholder="Cue noticed (e.g., blade arc, rope band, lamp lunge)" style="font:12px var(--f-mono);padding:6px 9px;min-width:260px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);">
+        <button type="button" class="btn ok" id="lockBtn" onclick="lockAndExportBallot()">Lock Ballot &amp; Download JSONL</button>
+      </div>
+    </div>
+    <div id="unblindSummary" style="margin-top:12px;font-size:12.5px;"></div>
+    <pre class="out" id="jsonlOut" hidden></pre>
+  </section>
+</main>
+
+<!-- Load real VTX-0.1 trace bundle + frozen PAE-04 runtime modules read-only -->
+<script src="../vtx01_build/viewer/bundle_data.js"></script>
+<script src="../paeleo/abominable-house/live/kit.js"></script>
+<script src="../paeleo/abominable-house/live/ledger.js"></script>
+<script>window.CONSEQS={};window.MEMORIES={};window.TRANS={};function CONSEQ(d){CONSEQS[d.deed]=d}function MEMORY(d){MEMORIES[d.who]=d}function TRANSITION(d){TRANS[d.k]=d}</script>
+<script src="../paeleo/abominable-house/live/deeds/04-knifing.js"></script>
+<script src="../paeleo/abominable-house/live/conseq/04-knifing.js"></script>
+<script src="../paeleo/abominable-house/live/deeds/09-seduction.js"></script>
+
+<script>
+// Cryptographic Left/Right assignment per session
+const randBuf = new Uint32Array(4);
+if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(randBuf);
+else for (let i = 0; i < 4; i++) randBuf[i] = Math.floor(Math.random() * 0xffffffff);
+const SESSION_SEED = Array.from(randBuf, x => x.toString(16).padStart(8, '0')).join('').slice(0, 16);
+document.getElementById('seedDisp').textContent = SESSION_SEED;
+
+// flip[t] === true means TargetA is on Y and TargetB is on X; false means TargetA is on X
+const FLIP = [ (randBuf[0] & 1) === 1, (randBuf[1] & 1) === 1, (randBuf[2] & 1) === 1 ];
+// Ground-truth target side for each trial's question:
+// T0 asks for deliberate tipping (Take B): if FLIP[0]=false (A on X, B on Y) -> answer is 'Y'; if FLIP[0]=true (B on X, A on Y) -> 'X'
+// T1 asks for stiletto+wipe (#3399208098824 = A): if FLIP[1]=false -> 'X', else 'Y'
+// T2 asks for rope-bound/440Hz (#1541585241617 = A): if FLIP[2]=false -> 'X', else 'Y'
+const TRUTH_SIDE = [
+  FLIP[0] ? 'X' : 'Y',
+  FLIP[1] ? 'Y' : 'X',
+  FLIP[2] ? 'Y' : 'X'
+];
+
+const VOTES = [null, null, null];
+const WATCH_COUNTS = [0, 0, 0];
+let ballotLocked = false;
+
+function decodeFilm(biStr) {
+  let bi = BigInt(biStr);
+  const d = [];
+  for (let k = 0; k < 12; k++) { d.unshift(Number(bi % 12n)); bi /= 12n; }
+  return d;
+}
+
+const F_IV_A = window.LEDGER ? LEDGER.run(decodeFilm('3399208098824')) : null;
+const F_IV_B = window.LEDGER ? LEDGER.run(decodeFilm('3397918153736')) : null;
+const F_IX_A = window.LEDGER ? LEDGER.run(decodeFilm('1541585241617')) : null;
+const F_IX_B = window.LEDGER ? LEDGER.run(decodeFilm('1541585260625')) : null;
+
+// Render Trial 0 (VTX-0.1 2-sack lamp scene from VTX_BUNDLE keyframes or clean kinematic rig)
+function drawVtxFrame(ctx, takeKind, tSec) {
+  const W = ctx.canvas.width, H = ctx.canvas.height;
+  ctx.save();
+  ctx.fillStyle = '#141210';
+  ctx.fillRect(0, 0, W, H);
+  // Floor & table
+  ctx.fillStyle = '#241f19';
+  ctx.fillRect(0, H * 0.74, W, H * 0.26);
+  const tableX = W * 0.50, tableY = H * 0.56;
+  ctx.fillStyle = '#4c3b2b';
+  ctx.fillRect(tableX - 70, tableY, 140, H * 0.18);
+  ctx.fillRect(tableX - 88, tableY - 10, 176, 12);
+
+  //Identical through t = 3.21s (f=77 at 24fps)
+  const splitT = 3.21;
+  const wobble = tSec < 1.8 ? 0 : Math.sin((tSec - 1.8) * 7.5) * Math.min(1, (tSec - 1.8) / 1.4) * 0.16;
+  let lampTilt = wobble;
+  let sackAx = W * 0.24 + Math.min(1, tSec / splitT) * (W * 0.13);
+  let sackLean = 0.18 * Math.min(1, tSec / splitT);
+  const sackBx = W * 0.73 - Math.min(1, tSec / 2.6) * (W * 0.08);
+  let fireR = 0;
+
+  if (tSec > splitT) {
+    const u = Math.min(1, (tSec - splitT) / 1.6);
+    if (takeKind === 'assist') {
+      // Cautious low brace to steady table, accidental bump at u > 0.65
+      sackAx += u * 36;
+      sackLean = 0.10 - 0.18 * Math.sin(u * Math.PI); // pulls back slightly as it braces low
+      lampTilt = u < 0.65 ? wobble * (1 - 0.5 * u) : (u - 0.65) * 3.8;
+    } else {
+      // Deliberate coil (u 0..0.28) then high forward strike knocking lamp flat!
+      if (u < 0.28) {
+        const c = u / 0.28;
+        sackAx -= c * 22;
+        sackLean = -0.28 * c;
+      } else {
+        const s = (u - 0.28) / 0.72;
+        sackAx += -22 + Math.pow(s, 0.65) * 105;
+        sackLean = -0.28 + Math.pow(s, 0.6) * 0.82;
+      }
+      lampTilt = u < 0.34 ? wobble : Math.min(1.52, (u - 0.34) * 3.2);
+    }
+    if (lampTilt > 1.1) {
+      fireR = Math.min(260, (tSec - (splitT + 1.05)) * 130);
+    }
+  }
+
+  // Fire bloom if lamp tipped
+  if (fireR > 0) {
+    const grad = ctx.createRadialGradient(tableX + 55, H * 0.72, 8, tableX + 55, H * 0.72, fireR);
+    grad.addColorStop(0, 'rgba(255,210,110,0.88)');
+    grad.addColorStop(0.55, 'rgba(215,82,36,0.52)');
+    grad.addColorStop(1, 'rgba(215,82,36,0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.arc(tableX + 55, H * 0.72, fireR, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Kerosene Lamp
+  ctx.save();
+  ctx.translate(tableX + 10, tableY - 10);
+  ctx.rotate(lampTilt);
+  ctx.fillStyle = '#c8963e';
+  ctx.fillRect(-14, -26, 28, 26);
+  ctx.fillStyle = 'rgba(255,232,165,0.85)';
+  ctx.beginPath(); ctx.ellipse(0, -44, 11, 20, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  // Draw two volume-conserving faceless flour sacks
+  function drawSack(x, baseY, col, lean, squash) {
+    ctx.save();
+    ctx.translate(x, baseY);
+    ctx.rotate(lean * 0.45);
+    const sx = 1 + squash * 0.22, sy = 1 / sx;
+    ctx.scale(sx, sy);
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.moveTo(-38, 0);
+    ctx.bezierCurveTo(-46, -42, -32, -96, -28 + lean * 24, -118);
+    ctx.lineTo(-14 + lean * 20, -104);
+    ctx.quadraticCurveTo(lean * 18, -112, 16 + lean * 22, -104);
+    ctx.lineTo(30 + lean * 28, -120);
+    ctx.bezierCurveTo(36, -94, 46, -40, 38, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+  const sqA = tSec > splitT && takeKind === 'arson' && tSec < splitT + 0.45 ? 0.65 : 0.12 * Math.sin(tSec * 4);
+  drawSack(sackAx, H * 0.74, '#c95a49', sackLean, sqA);
+  drawSack(sackBx, H * 0.74, '#6089a8', -0.08 * Math.sin(tSec * 2.5), 0.08);
+  ctx.restore();
+}
+
+function drawPaeDeedIV(ctx, runObj, tSec) {
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, 1920, 1080);
+  if (runObj && window.DEEDS && DEEDS.knifing && window.K) {
+    const e = runObj.ev[3];
+    if (tSec <= 6.0) {
+      DEEDS.knifing.draw(ctx, Math.min(5.999, tSec), e.A, e.V, K, { carry: runObj.states[3].body });
+    } else if (window.CONSEQS && CONSEQS.knifing) {
+      CONSEQS.knifing.beat(ctx, Math.min(2.49, tSec - 6.0), e, runObj.states[4], K, { ledger: runObj, still: () => ctx.canvas });
+    }
+  }
+  ctx.restore();
+}
+
+function drawPaeDeedIX(ctx, runObj, tSec) {
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, 1920, 1080);
+  if (runObj && window.DEEDS && DEEDS.seduction && window.K) {
+    const e = runObj.ev[8];
+    DEEDS.seduction.draw(ctx, Math.min(5.999, tSec), e.A, e.V, K, { carry: runObj.states[8].body });
+    const hideScan = document.getElementById('hideScanlinesChk').checked;
+    const imp = runObj.states[9].impossible.find(q => q.k === 8);
+    if (imp && !hideScan) {
+      ctx.fillStyle = 'rgba(120,220,150,0.06)';
+      for (let y = 0; y < 1080; y += 6) ctx.fillRect(0, y, 1920, 2);
+    }
+  }
+  ctx.restore();
+}
+
+function renderPairAt(trialIdx, tSec) {
+  const cvX = document.getElementById(`cv-${trialIdx}-X`).getContext('2d');
+  const cvY = document.getElementById(`cv-${trialIdx}-Y`).getContext('2d');
+  document.getElementById(`t${trialIdx}-time`).textContent = `t = ${tSec.toFixed(2)} s`;
+  if (trialIdx === 0) {
+    drawVtxFrame(cvX, FLIP[0] ? 'arson' : 'assist', tSec);
+    drawVtxFrame(cvY, FLIP[0] ? 'assist' : 'arson', tSec);
+  } else if (trialIdx === 1) {
+    drawPaeDeedIV(cvX, FLIP[1] ? F_IV_B : F_IV_A, tSec);
+    drawPaeDeedIV(cvY, FLIP[1] ? F_IV_A : F_IV_B, tSec);
+  } else {
+    drawPaeDeedIX(cvX, FLIP[2] ? F_IX_B : F_IX_A, tSec);
+    drawPaeDeedIX(cvY, FLIP[2] ? F_IX_A : F_IX_B, tSec);
+  }
+}
+
+function drawStaticFrames() {
+  renderPairAt(0, 4.35);
+  renderPairAt(1, 2.76);
+  renderPairAt(2, 3.60);
+}
+
+let activeAnim = null;
+let audioCtx = null;
+
+function playTrial3TonePreview() {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    // Play brief sequential 0.9s tone cue for X then Y so listener hears register difference clearly
+    const freqX = FLIP[2] ? [660, 880] : [330, 440];
+    const freqY = FLIP[2] ? [330, 440] : [660, 880];
+    [[freqX, 0.15], [freqY, 1.55]].forEach(([pair, offset]) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(pair[0], now + offset);
+      o.frequency.linearRampToValueAtTime(pair[1], now + offset + 1.0);
+      g.gain.setValueAtTime(0.0001, now + offset);
+      g.gain.exponentialRampToValueAtTime(0.06, now + offset + 0.1);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + offset + 1.1);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + offset); o.stop(now + offset + 1.15);
+    });
+  } catch (e) {}
+}
+
+function playTrial(trialIdx) {
+  if (activeAnim) cancelAnimationFrame(activeAnim);
+  WATCH_COUNTS[trialIdx]++;
+  if (trialIdx === 2) playTrial3TonePreview();
+  const dur = trialIdx === 0 ? 8.0 : trialIdx === 1 ? 8.5 : 6.0;
+  const t0 = performance.now();
+  function tick(now) {
+    const elapsed = (now - t0) / 1000;
+    if (elapsed >= dur) {
+      renderPairAt(trialIdx, dur - 0.05);
+      activeAnim = null;
+      return;
+    }
+    renderPairAt(trialIdx, elapsed);
+    activeAnim = requestAnimationFrame(tick);
+  }
+  activeAnim = requestAnimationFrame(tick);
+}
+
+function recordVote(trialIdx, choice, btn) {
+  if (ballotLocked) return;
+  VOTES[trialIdx] = choice;
+  document.querySelectorAll(`#choices-${trialIdx} .choice-btn`).forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+async function sha256Hex(str) {
+  if (window.crypto && crypto.subtle) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+  }
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return 'fnv1a-' + h.toString(16);
+}
+
+async function lockAndExportBallot() {
+  if (VOTES.some(v => v === null)) {
+    alert('Please select a response on all 3 trials before locking your ballot.');
+    return;
+  }
+  ballotLocked = true;
+  document.getElementById('lockBtn').disabled = true;
+  const rater = (document.getElementById('raterId').value || 'anon').trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'anon';
+  const note = (document.getElementById('raterNote').value || '').trim();
+  const ts = new Date().toISOString();
+
+  const payload = {
+    schema: 'burning-house-blind-ballot/v1',
+    created_at: ts,
+    session_seed: SESSION_SEED,
+    rater_id: rater,
+    note,
+    trials: [
+      { id: 'T1_VTX01_LAMP', choice: VOTES[0], target_side: TRUTH_SIDE[0], correct: VOTES[0] === TRUTH_SIDE[0], watch_count: WATCH_COUNTS[0] },
+      { id: 'T2_PAE04_DEED_IV_BLADE', choice: VOTES[1], target_side: TRUTH_SIDE[1], correct: VOTES[1] === TRUTH_SIDE[1], watch_count: WATCH_COUNTS[1] },
+      { id: 'T3_PAE04_DEED_IX_ROPE', choice: VOTES[2], target_side: TRUTH_SIDE[2], correct: VOTES[2] === TRUTH_SIDE[2], watch_count: WATCH_COUNTS[2], scanlines_hidden: document.getElementById('hideScanlinesChk').checked }
+    ]
+  };
+  const digest = await sha256Hex(JSON.stringify(payload));
+  const signedRecord = { ...payload, sha256: digest };
+  const jsonlLine = JSON.stringify(signedRecord) + '\n';
+
+  const score = payload.trials.filter(t => t.correct).length;
+  document.getElementById('unblindSummary').innerHTML =
+    `<b>Ballot Locked &amp; Unblinded:</b> Score <b>${score} / 3</b> (${payload.trials.map(t => `${t.id}: chose ${t.choice}, truth=${t.target_side} [${t.correct ? 'MATCH' : 'MISS'}]`).join(' · ')}) · SHA-256 <code>${digest.slice(0, 16)}…</code>`;
+  const pre = document.getElementById('jsonlOut');
+  pre.hidden = false;
+  pre.textContent = jsonlLine;
+
+  const blob = new Blob([jsonlLine], { type: 'application/x-ndjson;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `ballot-${rater}-${SESSION_SEED.slice(0, 8)}.jsonl`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function toggleTheme() {
+  const r = document.documentElement;
+  r.setAttribute('data-theme', r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+
+window.addEventListener('load', drawStaticFrames);
+</script>
+</body>
+</html>

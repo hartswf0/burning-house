@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Theoretical Synthesis: Executable Philology &amp; Non-Commuting Projections — burning-house</title>
+  <meta name="description" content="Connects Calvino, Geertz, Naur, McCarty, Krämer, Wardrip-Fruin, and 19 DH2025 comparators to PAE-04&#x27;s four projections." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Galway Portfolio &amp; Evidence</div>
+        <div class="rail-stats">
+          <span>3,144 words</span>
+          <span>· ~14 min read</span>
+          <span>· 10 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#1-unified-genome-literature-digital-arts">1. Unified Genome (LITERATURE  ×  DIGITAL ART(S))</a></li>
+<li class="toc-item lvl-3"><a href="#11-calvinos-two-combinatorial-phases-à-la-queneau-à-la-perec-waldemars-s">1.1 Calvino’s Two Combinatorial Phases (&quot;à la Queneau&quot;  →  &quot;à la Perec&quot;), Waldemar’s Split Mind, and the Lucretian Clinamen</a></li>
+<li class="toc-item lvl-2"><a href="#2-strict-architectural-separation-vtx-01-vs-pae-04-vs-by-what-light">2. Strict Architectural Separation: VTX-0.1 vs. PAE-04 vs. By What Light</a></li>
+<li class="toc-item lvl-3"><a href="#critical-cast-indexing-translation-table-rbio-vs-roib">Critical Cast-Indexing Translation Table (R,B,I,O vs. R,O,I,B)</a></li>
+<li class="toc-item lvl-3"><a href="#exact-verified-base-12-coordinates-for-the-two-candidate-micro-edits-fil">Exact Verified Base-12 Coordinates for the Two Candidate Micro-Edits (film.html Codec [&#x27;R&#x27;,&#x27;B&#x27;,&#x27;I&#x27;,&#x27;O&#x27;])</a></li>
+<li class="toc-item lvl-2"><a href="#3-synthesized-categorical-olog-poml-xml-unified">3. Synthesized Categorical Olog (&lt;poml&gt; + &lt;xml&gt; Unified)</a></li>
+<li class="toc-item lvl-3"><a href="#31-objects-spencer-brown-marked-distinctions">3.1 Objects (Spencer-Brown Marked Distinctions ◻)</a></li>
+<li class="toc-item lvl-3"><a href="#32-morphisms-exact-closed-form-factorization">3.2 Morphisms &amp; Exact Closed-Form Factorization</a></li>
+<li class="toc-item lvl-2"><a href="#4-four-non-commuting-projections-why-pae-04-cannot-collapse-into-one-sco">4. Four Non-Commuting Projections: Why PAE-04 Cannot Collapse Into One Score</a></li>
+<li class="toc-item lvl-2"><a href="#5-peter-naurs-1985-programming-as-theory-building-as-methodological-spin">5. Peter Naur’s (1985) Programming as Theory Building as Methodological Spine</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Galway Portfolio &amp; Evidence · dh2027-abominable-house/theory.md</div>
+        <h1 class="doc-title">Theoretical Synthesis: Executable Philology &amp; Non-Commuting Projections</h1>
+        <p class="doc-subtitle">Connects Calvino, Geertz, Naur, McCarty, Krämer, Wardrip-Fruin, and 19 DH2025 comparators to PAE-04&#x27;s four projections.</p>
+        <div class="doc-byline">
+          <span>3,144 words · ~14 min read · 10 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/theory.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/theory.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="wave-0-unified-genome-categorical-olog-naurian-theory-non-commuting-diag">Wave 0 Unified Genome, Categorical Olog, Naurian Theory &amp; Non-Commuting Diagrams (<code>theory.md</code>)</h1>
+<p><strong>Author</strong>: <code>dh-comparator</code><br />
+<strong>Sources Synthesized</strong>: <a href="../SCION%20SWARMS/SCION_PAE04_DH2027_Paper_Swarm.poml">SCION_PAE04_DH2027_Paper_Swarm.poml</a>, <a href="../SCION%20SWARMS/SCION_DH2027_Abominable_House.xml">SCION_DH2027_Abominable_House.xml</a>, <a href="../paeleo/abominable-house/live/ledger.js">ledger.js</a>, <a href="../paeleo/abominable-house/live/story.js">story.js</a>, <a href="../paeleo/abominable-house/live/agents.js">agents.js</a>, <a href="../paeleo/abominable-house/live/crossed.js">crossed.js</a>, <a href="../paeleo/abominable-house/live/policies.html">policies.html</a>, <a href="./vtx01-mvvt-memo-and-spec.html">VTX01_MVVT_Research_Memo_and_Spec.md</a>, and Peter Naur (1985), <em>&ldquo;Programming as Theory Building&rdquo;</em>, <em>Microprocessing and Microprogramming</em> 15(5): 253–261.</p>
+<hr />
+<h2 id="1-unified-genome-literature-digital-arts">1. Unified Genome (<code>LITERATURE</code> <span class="md-math"> × </span> <code>DIGITAL ART(S)</code>)<a class="h-anchor" href="#1-unified-genome-literature-digital-arts" aria-label="Link to section">#</a></h2>
+<p>Both swarm specifications converge on a dual-axis scholarly and artistic genome designed specifically for <strong>ADHO DH2027 (&ldquo;Creativity&rdquo;, University of Galway)</strong> under the <strong>Digital Art(s) Track</strong> designation:</p>
+<ol>
+<li><strong>Axis A — <code>LITERATURE</code> (Oulipian Anticombinatorics, Algorithmic Philology, &amp; Narratological Focalization)</strong>:
+   - Calvino&rsquo;s <em>&ldquo;The Burning of the Abominable House&rdquo;</em> (<em>Playboy</em> Italian ed., Feb.–Mar. 1973, pp. 47–48, 58–60; English trans. Tim Parks in <em>Numbers in the Dark</em>, 1995; tested via compatibility-matrix filters <code>SELEC1</code>/<code>SELEC2</code> with Paul Braffort at A.R.T.A., Centre Pompidou, 15 June 1977; Costagliola d&rsquo;Abele 2024, 76–77, 83) poses a double literary problem:<ul>
+<li><strong>Macro-combinatorial compression</strong>: How a charred twelve-verb index over four boarding-house tenants (<span class="md-math">12<sup>12</sup> = 8,916,100,448,256</span> raw assignments; misprinted as <span class="md-math">8,874,296,672,256 = 12<sup>6</sup>(12<sup>6</sup> - 14,000)</span> in 1973/1995 paratexts) is carved by structural, physical, psychological, and moral constraints (<em>anticombinatorics</em>, Calvino 1981 [2003]; Braffort 1997; Albani ca. 2024) without collapsing the irreducibly plural archive into a single &ldquo;centroid&rdquo; or canonical murder mystery solution (Pierazzo 2025; Jacomy et al. 2025).</li>
+<li><strong>Micro-epistemic &amp; actuarial entanglement</strong>: How local exclusions on one character (e.g., Belindo Kid never knifes and is never strangled) and single-deed edits (<code>edit(k, i -&gt; i')</code> in the Film Bank) propagate non-locally across subsequent witnesses, memory streams, dramatic irony, and Skiller&rsquo;s four insurance policies (Šeļa, Haider, &amp; Plecháč 2025; Kablitz 1988).</li>
+</ul>
+</li>
+<li><strong>Axis B — <code>DIGITAL ART(S)</code> (Minimum Viable Video-Text, Flour-Sack Stagecraft, &amp; Auditable Browser Instruments)</strong>:
+   - Rather than feeding Calvino&rsquo;s story to an opaque end-to-end video generator or single-pass LLM prompt (whose focalization and sequential continuity failures are documented at DH2025 by Pichler &amp; Pagel 2025 and Onal et al. 2025), <strong>PAE-04</strong> constructs a <strong>readable, editable browser film</strong> (<em>video-text</em>) out of <strong>four faceless weighted Canvas 2D flour sacks</strong> (Thomas &amp; Johnston 1981; Whitney 1980) governed by explicit, inspectable JavaScript ledgers.
+   - <strong>Ethical &amp; Aesthetic Necessity of the Flour Sack</strong>: Because Calvino&rsquo;s copybook names extreme violence (<code>Incitement to Suicide</code>, <code>Knifing</code>, <code>Prostitution</code>, <code>Rape</code>/<code>Assault</code>, <code>Strangling</code>), photorealistic or figurative human rendering would turn combinatorics into gratuitous spectacle. Stripping the cast to four faceless canvas sacks differentiated solely by volume, posture, center-of-gravity physics, and four muted costume accents (<code>R #6e3a33</code>, <code>B #2a2622</code>, <code>I #c9b089</code>, <code>O #7a3b8f</code>) makes physical asymmetry, restraint, occlusion, and evidentiary residue legible without bodily exploitation.</li>
+</ol>
+<h3 id="11-calvinos-two-combinatorial-phases-à-la-queneau-à-la-perec-waldemars-s">1.1 Calvino&rsquo;s Two Combinatorial Phases (<code>"à la Queneau"</code> <span class="md-math"> → </span> <code>"à la Perec"</code>), Waldemar&rsquo;s Split Mind, and the Lucretian <em>Clinamen</em><a class="h-anchor" href="#11-calvinos-two-combinatorial-phases-à-la-queneau-à-la-perec-waldemars-s" aria-label="Link to section">#</a></h3>
+<p>Dennis Duncan&rsquo;s (<a href="../ESSAY-TRACES/Duncan_2012_Calvino_Llull_Lucretius.pdf">Duncan_2012_Calvino_Llull_Lucretius.pdf</a>, 93–94, 101–8) philological distinction between two phases of Calvino&rsquo;s combinatorics furnishes the exact literary-theoretical hinge connecting <em>PAE-04</em>&lsquo;s algebraic sieves (<span class="md-math">\Pi<sub>2</sub>, \Pi<sub>4</sub></span>) to its animated stage (<span class="md-math">\Pi<sub>1</sub></span>):</p>
+<ol>
+<li><strong>Phase 1 (<code>"à la Queneau"</code> / Ramon Llull) <span class="md-math"> → </span> Phase 2 (<code>"à la Perec"</code> / Lucretius&rsquo;s <em>Clinamen<em>)</em><em>: Between 1967 (</em>&ldquo;Cybernetics and Ghosts&rdquo;<em>, echoing Barthes&rsquo;s </em>&ldquo;Death of the Author&rdquo;<em> and Llull&rsquo;s exhaustive </em>Ars Magna<em> wheels) and his 1973 Oulipo election, </em>&ldquo;Calvino&rsquo;s theoretical writing demonstrates a modulation from rigid structuralism to a looser approach based on the exception to the rule, from the death of the author to his reincarnation, from a position akin to that of the Oulipo&rsquo;s founders to that of its second wave, from &lsquo;à la Queneau&rsquo; to &lsquo;à la Perec&rsquo;&ldquo;<em> (Duncan 2012, 94). In </em>&ldquo;Prose and Anticombinatorics&rdquo;* (Calvino 2003 [1981], 187; Duncan 2012, 106–7), the computer no longer replaces the author; it liberates the artist from combinatory drudgery to concentrate on the Lucretian </em></strong>clinamen*<em><em>—the rule-bending swerve that Georges Perec called </em>anticonstraint</em>.</li>
+<li><strong>Making Both Halves of Waldemar&rsquo;s Split Mind Visible</strong>: Positioned halfway between 1967 automatism and the 1977 Centre Pompidou experiments, Waldemar confesses in <em>&ldquo;The Burning of the Abominable House&rdquo;</em> (Calvino 1995, 161 [Cape ed.]; p. 181 [Pantheon US ed.]; p. 155 [Kindle ed.]; quoted in Duncan 2012, 103):<blockquote>
+<p><em>&ldquo;Half I&rsquo;m concentrating on constructing algebraic models where factors and functions are anonymous and interchangeable, thus dismissing the faces and gestures of those four phantoms from my thoughts; and half I am identifying with the characters, evoking the scenes in a mental film packed with fades and metamorphoses.&rdquo;</em>
+   <em>PAE-04</em> literalizes both halves of Waldemar&rsquo;s split consciousness on a single browser screen: its faceless flour sacks stage <code>"those four phantoms"</code> inside a playable <code>"mental film packed with fades and metamorphoses"</code> (<span class="md-math">\Pi<sub>1</sub></span>, <code>film.html</code>), while its synchronized <code>460px</code> <code>#panel</code> and <code>policies.html</code> execute the <code>"algebraic models"</code> (<span class="md-math">\Pi<sub>2</sub>, \Pi<sub>4</sub></span>). Crucially, wherever Waldemar&rsquo;s staged imagination overrides a static rule—such as rescinding his ban on knifing a strangled victim (<code>w[8]=0</code>) once he pictures staged suicide, or exposing <code>78,022,624,680</code> syntactic false voids—the non-commuting gap between projections renders the Oulipian <em>clinamen</em> computationally inspectable.</p>
+</blockquote>
+</li>
+</ol>
+<hr />
+<h2 id="2-strict-architectural-separation-vtx-01-vs-pae-04-vs-by-what-light">2. Strict Architectural Separation: <code>VTX-0.1</code> vs. <code>PAE-04</code> vs. <em>By What Light</em><a class="h-anchor" href="#2-strict-architectural-separation-vtx-01-vs-pae-04-vs-by-what-light" aria-label="Link to section">#</a></h2>
+<p>A primary Naurian invariant across all DH2027 drafts is <strong>never conflating the three sibling codebases</strong> or the <strong>three distinct rule sieves</strong>:</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Dimension</th>
+<th style="text-align: left;"><code>VTX-0.1</code> (<em>Minimum Viable Video-Text</em> Study)</th>
+<th style="text-align: left;"><code>PAE-04</code> (<em>The Burning of the Abominable House</em>)</th>
+<th style="text-align: left;"><em>By What Light</em> (<code>Lab 7</code> Companion Piece)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Canonical Path / Repo</strong></td>
+<td style="text-align: left;"><code>/Users/gaia/burning house/vtx01_build/</code> (<code>hartswf0/burning-house</code>)</td>
+<td style="text-align: left;"><code>/Users/gaia/burning house/paeleo/abominable-house/</code> (<code>hartswf0/bolas</code> + <code>burning-house</code>)</td>
+<td style="text-align: left;"><code>/Users/gaia/burning house/lab7/by-what-light/</code> (<code>hartswf0/2700-fa26</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Scale &amp; Cast</strong></td>
+<td style="text-align: left;"><strong>2 sacks</strong> in 1 lamp-lit room; 1-line goal patch (<code>steady</code> vs. <code>tip</code> the lamp). Palette: rust <code>#c95a49</code>, slate <code>#6089a8</code>, ochre <code>#c8963e</code>, sage <code>#6f9169</code>.</td>
+<td style="text-align: left;"><strong>4 sacks</strong> (<code>R</code>, <code>B</code>, <code>I</code>, <code>O</code>), <strong>12 deeds</strong>, <span class="md-math">12<sup>12</sup> = 8,916,100,448,256</span> raw stories; <strong>144</strong> playable pair cells built from <strong>96</strong> single-sack role rigs (<code>12 deeds × 4 sacks × 2 roles</code>) across 12 SCION animation lineages (<code>17</code> critic rounds on Flour Tower).</td>
+<td style="text-align: left;"><strong>4 sacks</strong> (<code>R</code>, <code>O</code>, <code>I</code>, <code>B</code>), <strong>6 rooms</strong> (<code>4</code> with shuttable doors), <strong>4 light states</strong> (<code>moonlight</code>, <code>candle</code>, <code>lamp</code>, <code>fire</code>), third-tenant room co-presence.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Exact Combinatorial Sieve</strong></td>
+<td style="text-align: left;">Synthetic micro-clauses <code>P1</code>–<code>P4</code> (not Calvino&rsquo;s 4 policies). Camera-only human blind ballot (<code>?mode=blind_test</code>) remains <strong>OPEN (<code>C13</code>: 0 human ballots committed)</strong>.</td>
+<td style="text-align: left;"><strong>(a) Five-Rule Film Sieve</strong> (<code>policies.html</code> <code>FILM=[0,0,1,1,1,0,1,0,0]</code> &amp; <code>numbers.html</code>): <strong><code>2,663,172,255,744</code></strong> (<span class="md-math">29.87\%</span>).<br><strong>(b) Ledger Vitality Sieve</strong> (<code>dead</code> never act; <code>tied</code> waits 2 deeds; <code>28</code>-state Markov DP): <strong><code>3,316,025,558,016</code></strong> (<span class="md-math">37.19\%</span>).</td>
+<td style="text-align: left;"><strong>Framed-History Perception Sieve</strong> (<code>engine.js</code>, <code>85,008</code>-state bitmask DP over vitality, restraint, fire from Beat 7, grudges, room/door/light): <strong><code>3,790,040,669,283,834,371,506,176</code></strong> (<span class="md-math"> ≈  3.79  ×  10<sup>24</sup></span>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DH2027 Paper Ownership</strong></td>
+<td style="text-align: left;">Cited at most as future/sandbox micro-isolation; <strong>never</strong> claim <code>C13</code> human perceptual validation as completed.</td>
+<td style="text-align: left;"><strong>THIS SWARM&rsquo;S PAPER</strong> (<code>PAE-04</code> Film Bank <code>film.html</code> + Ledger <code>ledger.js</code> + Cognitive/Story <code>story.js</code>/<code>agents.js</code>/<code>crossed.js</code> + Actuarial Sieve <code>policies.html</code>).</td>
+<td style="text-align: left;"><strong>SEPARATE COMPANION PAPER</strong> (<a href="../ESSAY-TRACES/DH2027_Abominable_House.pdf">DH2027_Abominable_House.pdf</a>, <em>&ldquo;Who Can Act Next?&rdquo;</em>). Zero prose/figure overlap permitted.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="critical-cast-indexing-translation-table-rbio-vs-roib">Critical Cast-Indexing Translation Table (<code>R,B,I,O</code> vs. <code>R,O,I,B</code>)<a class="h-anchor" href="#critical-cast-indexing-translation-table-rbio-vs-roib" aria-label="Link to section">#</a></h3>
+<p>Any code-level verification or prose reference to base-12 film addresses <strong>must</strong> respect the cast-order convention of the specific module being queried:</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Module</th>
+<th style="text-align: left;">Tenant Array Order</th>
+<th style="text-align: left;">Ordered Non-Reflexive <code>PAIRS</code> (<code>0..11</code>)</th>
+<th style="text-align: left;">Base-12 Encoding Convention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>PAE-04</code> Film &amp; Deed Banks</strong> (<code>ledger.js</code> L4–5, <code>film.html</code>, <code>story.js</code>, <code>agents.js</code>, <code>crossed.js</code>, <code>array.html</code>)</td>
+<td style="text-align: left;"><code>IDS = ['R','B','I','O']</code> (Roessler <code>0</code>, Belindo <code>1</code>, Inigo <code>2</code>, Ogiva <code>3</code>)</td>
+<td style="text-align: left;"><code>0: R-&gt;B</code>, <code>1: R-&gt;I</code>, <code>2: R-&gt;O</code>, <code>3: B-&gt;R</code>, <code>4: B-&gt;I</code>, <code>5: B-&gt;O</code>, <code>6: I-&gt;R</code>, <code>7: I-&gt;B</code>, <code>8: I-&gt;O</code>, <code>9: O-&gt;R</code>, <code>10: O-&gt;B</code>, <code>11: O-&gt;I</code></td>
+<td style="text-align: left;">Big-endian base-12 rank <code>Σ film[k] * 12^(11-k)</code>. <strong>Both</strong> <code>1541585241617 -&gt; 1541585260625</code> and <code>3399208098824 -&gt; 3397918153736</code> use <strong>this <code>film.html</code> (<code>R,B,I,O</code>) address codec</strong>!</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>PAE-04</code> Policies Counter</strong> (<code>policies.html</code> L178–181) &amp; <strong><em>By What Light</em></strong> (<code>engine.js</code> L4, L14)</td>
+<td style="text-align: left;"><code>TS = ['R','O','I','B']</code> (Roessler <code>0</code>, Ogiva <code>1</code>, Inigo <code>2</code>, Belindo <code>3</code>)</td>
+<td style="text-align: left;"><code>0: R-&gt;O</code>, <code>1: R-&gt;I</code>, <code>2: R-&gt;B</code> (<code>WB=2</code>), <code>3: O-&gt;R</code> (<code>OW=3</code>), <code>4: O-&gt;I</code>, <code>5: O-&gt;B</code>, <code>6: I-&gt;R</code>, <code>7: I-&gt;O</code>, <code>8: I-&gt;B</code>, <code>9: B-&gt;R</code>, <code>10: B-&gt;O</code>, <code>11: B-&gt;I</code></td>
+<td style="text-align: left;"><code>policies.html</code> L335 draws sampled scenarios using <code>TS=['R','O','I','B']</code> (<code>WB=2</code>, <code>OW=3</code>). Because <code>compute(w,f)</code> sums symmetrically over all 12 pairs (<code>wA</code>, <code>wB</code>, <code>wC</code>), <strong>all aggregate counts (<code>2,663,172,255,744</code>) and policy payouts (<code>84.0% -&gt; 79.4%</code>) are permutation-invariant</strong>, whereas individual base-12 film addresses from <code>film.html</code> (<code>R,B,I,O</code>) must be translated pair-by-pair (e.g., <code>O-&gt;R</code> is digit <code>9</code> in <code>film.html</code> vs. digit <code>3</code> in <code>policies.html</code>)!</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="exact-verified-base-12-coordinates-for-the-two-candidate-micro-edits-fil">Exact Verified Base-12 Coordinates for the Two Candidate Micro-Edits (<code>film.html</code> Codec <code>['R','B','I','O']</code>)<a class="h-anchor" href="#exact-verified-base-12-coordinates-for-the-two-candidate-micro-edits-fil" aria-label="Link to section">#</a></h3>
+<ol>
+<li><strong>Beam 1 Edit (<code>#1541585241617</code> <span class="md-math"> → </span> <code>#1541585260625</code>, <span class="md-math">\Delta = +19,008 = +11  ×  12<sup>3</sup></span>)</strong>:
+   - <code>#1541585241617</code> <span class="md-math">= [2, 0, 10, 9, 2, 9, 9, 4, \mathbf{0}, 10, 9, 5]<sub>12</sub></span> (<code>k=8</code>, <strong>Deed IX: Seduction</strong> <span class="md-math">= 0 \implies R  →  B</span>, Widow Roessler seduces Belindo Kid in <code>bedroom</code> while still bound from Deed VII <code>O-&gt;R</code>, <code>tiedUntil.R = 9</code>, triggering <code>impossible: [{k:8, who:'R', why:'tied'}]</code>, <code>believ = 0.5963 PLAUSIBLE</code>; <code>Inigo</code>—left in <code>bedroom</code> from VIII <code>B-&gt;I</code>—witnesses IX, while <code>Roessler</code> discovers VIII&rsquo;s <code>curtain</code> trace and passes it to <code>Ogiva</code> at XI <code>Snooping</code> <code>O-&gt;R</code>).
+   - <code>#1541585260625</code> <span class="md-math">= [2, 0, 10, 9, 2, 9, 9, 4, \mathbf{11}, 10, 9, 5]<sub>12</sub></span> (<code>k=8</code>, <strong>Deed IX: Seduction</strong> <span class="md-math">= 11 \implies O  →  I</span>, Ogiva seduces Inigo: clears the <code>tied</code> contradiction <code>1 -&gt; 0</code>, raises <code>believ</code> to <code>0.7885 PROBABLE</code> with <code>4/4</code> <code>CROSSED.strands</code> holding, swaps the <code>bedroom</code> witness of IX from <code>Inigo</code> to <code>Belindo</code>, and leaves <code>Widow: life</code> invariant at <code>VOID</code> under <code>policies.html</code> <code>f=1</code> even though <code>alive.R === true</code> in <code>ledger.js</code> because <code>R</code> was unweakened at IV!).</li>
+<li><strong>Beam 2 Edit (<code>#3399208098824</code> <span class="md-math"> → </span> <code>#3397918153736</code>, <span class="md-math">\Delta = -1,289,945,088 = -3  ×  12<sup>8</sup></span>)</strong>:
+   - <code>#3399208098824</code> <span class="md-math">= [4, 6, 10, \mathbf{9}, 5, 7, 10, 11, 8, 5, 4, 8]<sub>12</sub></span> (<code>k=3</code>, <strong>Deed IV: Knifing</strong> <span class="md-math">= 9 \implies O  →  R</span> in <code>kitchen</code>: because II <code>I-&gt;R</code> already made <code>R</code> <code>drowsy</code>, <code>dies === true</code> at <code>k=3</code> with <code>0</code> <code>impossible</code> flags across V–XII; <code>Inigo</code>—still in <code>kitchen</code> from II—witnesses IV, <code>Ogiva</code> finds II&rsquo;s <code>cup</code> trace, and <strong>Widow&rsquo;s life policy VOIDS</strong>).
+   - <code>#3397918153736</code> <span class="md-math">= [4, 6, 10, \mathbf{6}, 5, 7, 10, 11, 8, 5, 4, 8]<sub>12</sub></span> (<code>k=3</code>, <strong>Deed IV: Knifing</strong> <span class="md-math">= 6 \implies I  →  R</span> in <code>kitchen</code>: <code>R</code> still dies at <code>k=3</code> with <code>0</code> <code>impossible</code> flags, but <code>inh = []</code> leaves <strong>zero room witness</strong>, <code>Ogiva</code> never finds II&rsquo;s <code>cup</code>, Inigo&rsquo;s Kurosawa lie breaks immediately at <code>k=3</code> instead of <code>k=11</code>, and <strong>Widow&rsquo;s life policy PAYS</strong>!).</li>
+</ol>
+<hr />
+<h2 id="3-synthesized-categorical-olog-poml-xml-unified">3. Synthesized Categorical Olog (<code>&lt;poml&gt;</code> + <code>&lt;xml&gt;</code> Unified)<a class="h-anchor" href="#3-synthesized-categorical-olog-poml-xml-unified" aria-label="Link to section">#</a></h2>
+<p>Synthesizing the typed morphism groups of <a href="../SCION%20SWARMS/SCION_PAE04_DH2027_Paper_Swarm.poml#L71-L97">SCION_PAE04_DH2027_Paper_Swarm.poml</a> with the Spencer-Brown marked distinctions <code>◻</code> of <a href="../SCION%20SWARMS/SCION_DH2027_Abominable_House.xml#L50-L57">SCION_DH2027_Abominable_House.xml</a>:</p>
+<h3 id="31-objects-spencer-brown-marked-distinctions">3.1 Objects (Spencer-Brown Marked Distinctions <code>◻</code>)<a class="h-anchor" href="#31-objects-spencer-brown-marked-distinctions" aria-label="Link to section">#</a></h3>
+<ul>
+<li><code>◻(I_copybook)</code>: Calvino&rsquo;s charred back-cover index of <span class="md-math">K = 12</span> deeds (<code>ORDER = ['blackmail','drugging','incitement','knifing','prostitution','gun','tying','assault','seduction','slander','snooping','strangling']</code>) and unindexed <code>Deed XIII</code> (<code>Arson</code>).</li>
+<li><code>◻(T_cast)</code>: Four boarding-house tenants <span class="md-math">T = \{R, B, I, O\}</span> plus external insurer/arsonist candidate <code>Skiller</code> (<code>S</code>), yielding <span class="md-math">P = \{(a,v) \in T<sup>2</sup> \mid a \neq v\}</span> with <span class="md-math">|P| = 12</span> ordered pairs per deed.</li>
+<li><code>◻(Ω_raw)</code>: Unconstrained story space <span class="md-math">\Omega = P<sup>12</sup></span>, <span class="md-math">|\Omega| = 12<sup>12</sup> = 8,916,100,448,256</span> (contrasted with <code>◻(Ω_paratext)</code> <span class="md-math">= 8,874,296,672,256</span> and Pierazzo&rsquo;s <code>◻(Ω_Chiesa)</code> <span class="md-math">= 8,255,648,563,200</span>).</li>
+<li><code>◻(Π_render)</code>: Rendered Canvas 2D performance state (<code>deeds/01..12.js</code>, <code>conseq/01..12.js</code>, <code>memory/R,B,I,O.js</code>, <code>trans/00..12.js</code>) in <code>film.html</code> / <code>player.html</code>.</li>
+<li><code>◻(Π_ledger)</code>: World-state, vitality, restraint, physical residue, and room-witness knowledge state $s_k = (\text{alive}, \text{tiedUntil}, \text{body}, \text{know}, \text{evidence}, \text{belief}, \text{myth}, \text{mind}, \text{impossible})$ in <a href="../paeleo/abominable-house/live/ledger.js#L65-L98">ledger.js</a>.</li>
+<li><code>◻(Π_soft)</code>: Soft narrative/cognitive reading tuple $(\text{believ}, \text{PIE utility}, \text{BDI/Park stream}, \text{I}^2\text{P surprise/twist/suspense/irony}, \text{Kurosawa lies})$ across <a href="../paeleo/abominable-house/live/story.js">story.js</a>, <a href="../paeleo/abominable-house/live/agents.js">agents.js</a>, and <a href="../paeleo/abominable-house/live/crossed.js">crossed.js</a>.</li>
+<li><code>◻(Π_actuarial)</code>: Factored constraint-satisfaction partition <span class="md-math">(Z<sub>A</sub>, Z<sub>B</sub>, Z<sub>C</sub>, Z<sub>DRG</sub>)</span> and conditional payout vector <span class="md-math">pay \in [0,1]<sup>4</sup></span> over Skiller&rsquo;s four policies (<code>Inigo: fire</code>, <code>Widow: life</code>, <code>Ogiva: wigs</code>, <code>Belindo: tour</code>) in <a href="../paeleo/abominable-house/live/policies.html#L186-L220">policies.html</a>.</li>
+</ul>
+<h3 id="32-morphisms-exact-closed-form-factorization">3.2 Morphisms &amp; Exact Closed-Form Factorization<a class="h-anchor" href="#32-morphisms-exact-closed-form-factorization" aria-label="Link to section">#</a></h3>
+<ol>
+<li><strong>Single-Coordinate Edit Morphism</strong>:</li>
+</ol>
+<div class="md-math-block">edit<sub>k, i  →  i&#x27;</sub> : \Omega  →  \Omega, \qquad (d<sub>0</sub>,\dots,d<sub>k</sub>,\dots,d<sub>11</sub>) \mapsto (d<sub>0</sub>,\dots,i&#x27;,\dots,d<sub>11</sub>)</div>
+<p>Operationalized in <code>film.html</code> via base-12 rank delta <span class="md-math">\Delta rank = (i&#x27; - i) ·  12<sup>11-k</sup></span> and in <code>policies.html</code> via scenario vector <code>scen.a[k] = i'</code>.
+2. <strong>State-Transition &amp; Closure Sieves</strong>:
+   - <span class="md-math">step<sub>k</sub> : S  ×  P  →  S</span> (<a href="../paeleo/abominable-house/live/ledger.js#L68-L98">ledger.js</a>): Advances history-dependent mortality (<code>knifing</code> kills iff <code>V !== 'B'</code> and <code>prior</code> body carries <code>rope|emptied|torn|drowsy</code>; <code>incitement</code> kills iff accumulated <code>fear + 0.6·grudge + 0.4·debt &gt; 1.5</code>; <code>strangling</code> kills iff <code>V !== 'B'</code>), 2-deed rope restraint (<code>tiedUntil[V] = k + 3</code>), room co-presence witnessing (<code>SITE[deed]</code>, <code>lightAt(site, k) &gt;= 1</code> alerting alive co-located inhabitants <code>inh</code> and revealing room <code>traces[site]</code> to <code>[e.A, e.V]</code>), <code>snooping</code> history transfer (<code>r.learns</code> copying <code>know[V]</code> into <code>know[A]</code>), PLoT strength/harm beliefs, and Barthesian archetype levers (<code>loom, weight, tempo, halo, shadow, shrink, grey</code>).
+   - <span class="md-math">\mathcal{C}<sub>5-rule</sub> : \Omega  →  \Omega<sub>adm</sub> \subset \Omega</span> (<a href="../paeleo/abominable-house/live/policies.html#L186-L215">policies.html</a>, <code>FILM = [0,0,1,1,1,0,1,0,0]</code>): Factors into three independent deed groups plus unconstrained <code>DRG</code> (<code>12</code> choices):
+     - <strong>Group A (<code>INC, KNF, GUN, TIE, STR</code>)</strong>: <code>INC</code> has <code>12</code> choices; <code>(GUN, TIE)</code> has <span class="md-math">3 ×  12 + 9 ×  9 = 117</span> choices (<code>VIC[TIE]==B =&gt; VIC[GUN]==B</code>, <span class="md-math">w<sub>1</sub>=0</span>); <code>(STR, KNF)</code> has <code>9</code> valid <code>STR</code> pairs (<code>VIC[STR] != B</code>, <span class="md-math">w<sub>0</sub>=0</span>), and for each valid <code>STR</code> victim <span class="md-math">v \in \{R,O,I\}</span>, <code>7</code> valid <code>KNF</code> pairs (<code>PER[KNF] != B</code> <span class="md-math">w<sub>7</sub>=0</span> and <code>VIC[KNF] != v</code> <span class="md-math">w<sub>8</sub>=0</span>), giving <span class="md-math">9 ×  7 = 63</span> <code>(STR, KNF)</code> pairs and <span class="md-math">Z<sub>A</sub> = 12  ×  117  ×  63 = \mathbf{88,452}</span>.
+     - <strong>Group B (<code>PRO, ASL, SED</code>)</strong>: <span class="md-math">w<sub>3</sub> = w<sub>4</sub> = 1</span> under <code>FILM</code>, giving <span class="md-math">Z<sub>B</sub> = 12<sup>3</sup> = \mathbf{1,728}</span>.
+     - <strong>Group C (<code>BLK, SLA, SNO</code>)</strong>: <code>SLA != SNO &amp;&amp; SLA != BLK</code> (<span class="md-math">w<sub>5</sub>=0</span>), giving <span class="md-math">Z<sub>C</sub> = 12  ×  11  ×  11 = \mathbf{1,452}</span>.
+     - <strong>Exact Total</strong>: <span class="md-math">Z = Z<sub>A</sub>  ·  Z<sub>B</sub>  ·  Z<sub>C</sub>  ·  12 = 88,452  ×  1,728  ×  1,452  ×  12 = \mathbf{2,663,172,255,744}</span> (<span class="md-math">29.869249\%</span>).
+     - <strong>Closed-Form Proof of Widow Life-Policy Shift (<code>121/144 -&gt; 64/81 -&gt; 50/63</code>)</strong>: Unconstrained, neither <code>KNF</code> nor <code>STR</code> is <code>O-&gt;R</code> in <span class="md-math">(11/12)<sup>2</sup> = 121/144  ≈  84.03\%</span> of cases. Enforcing only the wrestler&rsquo;s individual exclusions (<code>PER[KNF] != B</code> and <code>VIC[STR] != B</code>) leaves <span class="md-math">9  ×  9 = 81</span> <code>(STR, KNF)</code> pairs, of which <span class="md-math">8  ×  8 = 64</span> avoid <code>O-&gt;R</code> (<span class="md-math">64/81  ≈  79.01\%</span>). Adding <code>VIC[KNF] != VIC[STR]</code> (<span class="md-math">w<sub>8</sub>=0</span>) restricts <code>(STR, KNF)</code> to <code>63</code> pairs: when <code>VIC[STR] == R</code> (<code>3</code> pairs: <code>O-&gt;R</code>, <code>I-&gt;R</code>, <code>B-&gt;R</code>), <code>O-&gt;R</code> voids (<code>1</code> pair) while <code>I-&gt;R</code> and <code>B-&gt;R</code> (<code>2</code> pairs) force <code>VIC[KNF] != R</code> so all <code>7</code> valid <code>KNF</code> choices avoid <code>O-&gt;R</code> (<span class="md-math">2  ×  7 = 14</span> non-void pairs); when <code>VIC[STR] in {O, I}</code> (<code>6</code> pairs), <code>6</code> of the <code>7</code> valid <code>KNF</code> choices avoid <code>O-&gt;R</code> (<span class="md-math">6  ×  6 = 36</span> non-void pairs). Thus exactly <span class="md-math">14 + 36 = \mathbf{50}</span> of <span class="md-math">\mathbf{63}</span> pairs pay out: <strong><span class="md-math">50/63 = 0.79365079\dots  ≈  79.4\%</span></strong>.</p>
+<hr />
+<h2 id="4-four-non-commuting-projections-why-pae-04-cannot-collapse-into-one-sco">4. Four Non-Commuting Projections: Why <code>PAE-04</code> Cannot Collapse Into One Score<a class="h-anchor" href="#4-four-non-commuting-projections-why-pae-04-cannot-collapse-into-one-sco" aria-label="Link to section">#</a></h2>
+<div class="md-flow"><div class="md-flow-kicker">Architecture Flow Diagram</div><div class="md-flow-track"><div class="md-flow-node"><strong>◻(Ω_raw): 12^12 = 8,916,100,448,256 Film Vectors</strong></div><div class="md-flow-arrow"><span>→</span></div><div class="md-flow-node"><strong>edit(k, i -&gt; i&#x27;): Single-Deed Substitution</strong></div><div class="md-flow-arrow"><span>→</span></div><div class="md-flow-node"><strong>Π_1: Rendered Performance (deeds/*.js, conseq/*.js, film.html)</strong></div><div class="md-flow-arrow"><span>→</span></div><div class="md-flow-node"><strong>Π_2: World-State &amp; Knowledge Ledger (ledger.js: alive, tiedUntil, know, impossible)</strong></div><div class="md-flow-arrow"><span>→</span></div><div class="md-flow-node"><strong>Π_3: Soft Narrative &amp; Cognitive Reading (story.js, agents.js, crossed.js)</strong></div><div class="md-flow-arrow"><span>→</span></div><div class="md-flow-node"><strong>Π_4: Actuarial Sieve &amp; Policy Payouts (policies.html: Z_A·Z_B·Z_C·12, pay[0..3])</strong></div></div><div style="margin-top:10px;font-family:var(--font-mono);font-size:11.5px;color:var(--muted);">Feedback &amp; branch edges: <code>◻(Ω_raw): 12^12 = 8,916,100,448,256 Film Vectors → Π_1: Rendered Performance (deeds/*.js, conseq/*.js, film.html)</code> · <code>◻(Ω_raw): 12^12 = 8,916,100,448,256 Film Vectors → Π_2: World-State &amp; Knowledge Ledger (ledger.js: alive, tiedUntil, know, impossible)</code> · <code>◻(Ω_raw): 12^12 = 8,916,100,448,256 Film Vectors → Π_3: Soft Narrative &amp; Cognitive Reading (story.js, agents.js, crossed.js)</code> · <code>◻(Ω_raw): 12^12 = 8,916,100,448,256 Film Vectors → Π_4: Actuarial Sieve &amp; Policy Payouts (policies.html: Z_A·Z_B·Z_C·12, pay[0..3])</code></div></div>
+<p>A central theoretical contribution of PAE-04 is that <strong>the four projections <span class="md-math">\Pi<sub>1</sub>, \Pi<sub>2</sub>, \Pi<sub>3</sub>, \Pi<sub>4</sub></span> intentionally fail to commute</strong>:</p>
+<ol>
+<li><strong>Non-Commutativity 1 — Hard Ledger Contradictions (<span class="md-math">\Pi<sub>2</sub></span>) vs. Positive Soft Believability (<span class="md-math">\Pi<sub>3</sub></span>)</strong>:
+   - In <a href="../paeleo/abominable-house/live/ledger.js#L70-L72">ledger.js</a>, if a dead tenant acts or is targeted (<code>!st.alive[e.A] || !st.alive[e.V]</code>), or a tied tenant acts before <code>tiedUntil[e.A] = k + 3</code> (<code>e.k &lt; st.tiedUntil[e.A]</code>), <code>st.impossible</code> records a hard contradiction (<code>why: 'dead'</code> or <code>'tied'</code>), excluding the film from the <code>3,316,025,558,016</code> legal histories.
+   - In <a href="../paeleo/abominable-house/live/story.js#L27-L28">story.js</a> and <a href="../paeleo/abominable-house/live/agents.js#L34">agents.js</a>, however, those same events are <strong>penalized multiplicatively, not zeroed</strong> (<code>s *= .02</code>, <code>.03</code>, <code>.05</code>, floored at <code>1e-4</code> in <code>lograw</code>), so that ANY of the <span class="md-math">12<sup>12</sup></span> addresses typed into <code>film.html</code> still renders (<span class="md-math">\Pi<sub>1</sub></span>) and receives a non-degenerate diagnostic reading (&ldquo;PREPOSTEROUS: the doer is dead&rdquo;). Thus <span class="md-math">Support(\Pi<sub>3</sub>) = \Omega \neq Support(\Pi<sub>2</sub>)</span>.</li>
+<li><strong>Non-Commutativity 2 — Unordered Factored Policy Sieve (<span class="md-math">\Pi<sub>4</sub></span>) vs. Order-Sensitive Vitality Ledger (<span class="md-math">\Pi<sub>2</sub></span>)</strong>:
+   - <a href="../paeleo/abominable-house/live/policies.html#L170">policies.html</a> notes explicitly: <em>&ldquo;Deed order is used only where a rule needs it (gun threat before tying). The counter enumerates three independent groups of deeds exactly.&rdquo;</em>
+   - Consequently, <code>policies.html</code> (<code>2,663,172,255,744</code>) enforces Belindo&rsquo;s five rules (<code>FILM</code>) across <code>(INC,KNF,GUN,TIE,STR)</code> and <code>(BLK,SLA,SNO)</code> <strong>without</strong> enforcing post-knifing/post-incitement death order across deeds I–XII (<code>ledger.js</code>&lsquo;s <code>3,316,025,558,016</code> vitality sieve). Conversely, <code>ledger.js</code> enforces temporal mortality and 2-beat rope restraint (<code>tiedUntil = k + 3</code>), whereas <code>story.js</code> treats Belindo&rsquo;s rules as soft multipliers (<code>s *= .25</code> for strangling Belindo, <code>s *= .15</code> for tying Belindo without prior gunpoint, L34–36). Thus <span class="md-math">\Pi<sub>2</sub> \circ \mathcal{C}<sub>5-rule</sub> \neq \mathcal{C}<sub>5-rule</sub> \circ \Pi<sub>2</sub></span>: <strong>each sieve isolates a distinct formal hypothesis about what &ldquo;following the rules&rdquo; means in Calvino&rsquo;s text</strong>.</li>
+<li><strong>Non-Commutativity 3 — Direct Scenario Flip vs. Global Distributional Conditioning on Payouts (<span class="md-math">\Pi<sub>1</sub>/\Pi<sub>2</sub>  ≤ ftrightarrow \Pi<sub>4</sub></span>)</strong>:
+   - Flipping a single deed (<code>Deed IV: Knifing</code> from <code>Ogiva -&gt; Widow Roessler</code> to <code>Inigo -&gt; Widow Roessler</code>, <code>3399208098824 -&gt; 3397918153736</code>) flips a <strong>single scenario&rsquo;s</strong> <code>Widow: life</code> status directly from <strong>VOID (<code>$0</code>)</strong> to <strong>PAYS</strong>, whereas toggling the <strong>global rule slider</strong> (<code>Belindo uses a knife</code> <span class="md-math">w<sub>7</sub>: 1  →  0</span>, <code>Belindo is strangled</code> <span class="md-math">w<sub>0</sub>: 1  →  0</span>, <code>One victim both strangled and knifed</code> <span class="md-math">w<sub>8</sub>: 1  →  0</span>) shifts the <strong>marginal expectation over all surviving histories</strong> from <span class="md-math">121/144</span> (<code>84.0%</code>) to <span class="md-math">50/63</span> (<code>79.4%</code>) <strong>even though none of those rules mentions Ogiva or Widow Roessler</strong>!</li>
+<li><strong>Non-Commutativity 4 — Cognitive Watcher Surprise/Irony (<span class="md-math">\Pi<sub>3</sub></span>) vs. Oulipian Structural Admissibility (<span class="md-math">\Pi<sub>2</sub>, \Pi<sub>4</sub></span>)</strong>:
+   - In <a href="../paeleo/abominable-house/live/crossed.js#L29-L35">crossed.js</a>, the Bayesian inverse-planning watcher (after Chandra, Li, Tenenbaum, &amp; Ragan-Kelley 2023/2024) computes <code>surprise</code>, <code>twist</code> (KL divergence over <span class="md-math">10</span> intention hypotheses per sack), <code>suspense</code> (binary entropy <span class="md-math">H<sub>b</sub>(p<sub>death</sub>)</span> looking ahead to the next lethal deed <code>III</code>, <code>IV</code>, or <code>XII</code>), and <code>irony</code> (<span class="md-math">P<sub>aud</sub>(A hostile to V)  ×  (1 - belief<sub>V</sub>[A].harm)</span>).
+   - As <a href="../Reading_Over_the_Machines_Shoulder_DH2027.pdf">Reading_Over_the_Machines_Shoulder_DH2027.pdf</a> argues, when pushed onto Calvino&rsquo;s anti-psychological prose, this cognitive apparatus <strong>breaks productively</strong>: high <code>believability</code> (<code>story.js</code>) rewards stereotype alignment (<code>MOTIVE</code>), high <code>twist</code>/<code>irony</code> (<code>crossed.js</code>) rewards posterior reversal, and <code>Kurosawa lies</code> (<code>story.js</code> L82–85) tracks ego-shattering victimhood—none of which aligns monotonically with actuarial liability (<code>policies.html</code>) or physical consistency (<code>ledger.js</code>).</li>
+</ol>
+<hr />
+<h2 id="5-peter-naurs-1985-programming-as-theory-building-as-methodological-spin">5. Peter Naur&rsquo;s (1985) <em>Programming as Theory Building</em> as Methodological Spine<a class="h-anchor" href="#5-peter-naurs-1985-programming-as-theory-building-as-methodological-spin" aria-label="Link to section">#</a></h2>
+<p>In <em>&ldquo;Programming as Theory Building&rdquo;</em> (1985), Peter Naur argues that a program is <strong>not</strong> its source text; the primary artifact of programming is the <strong>theory</strong> held by its builders of how a structure of affairs in the world maps onto executable formal behavior, tested by three criteria: (1) explaining how systemic behavior arises from domain commitments, (2) justifying why each design choice was taken over plausible alternatives, and (3) responding coherently to <strong>new demands or modifications</strong> without breaking conceptual integrity.</p>
+<p>Applied to <code>PAE-04</code>, Naur&rsquo;s framework does double work for DH2027:</p>
+<ol>
+<li><strong>Against Opaque Prompt-to-Video Generation</strong>: A text-to-video prompt produces pixels without a Naurian theory—changing who commits Deed IX (<code>Seduction</code>) or Deed IV (<code>Knifing</code>) cannot propagate deterministically to who wears rope burns in Deed VIII, who holds a witness memory in Deed XI (<code>Snooping</code>), or whether Widow Roessler&rsquo;s life insurance voids. By compiling 54 SCION studio specifications (<code>17</code> logged critic rounds on the Flour Tower proof-of-method) into auditable browser modules (<code>ledger.js</code>, <code>deeds/*.js</code>, <code>policies.html</code>), <code>PAE-04</code> externalizes a <strong>playable Naurian theory of Calvino&rsquo;s story</strong>.</li>
+<li><strong>Against Single-Metric Literary Operationalization</strong>: Following McCarty (2004/2005) on modeling as productive failure and Pichler &amp; Reiter (2022) / Pichler &amp; Pagel (2025) on conceptual engineering, building four <em>non-commuting</em> JavaScript formalizations of the same 1973 story exposes <strong>where each imported theory breaks</strong>:
+   - Stemmatological centroid clustering (Pierazzo 2025) breaks on detective/actuarial outlier states;
+   - Local formal constraints (Šeļa, Haider, &amp; Plecháč 2025) unexpectedly warp third-party murder probabilities (<code>84.0% -&gt; 79.4%</code>);
+   - Cognitive-science BDI/PLoT/inverse-planning agents (<code>agents.js</code>, <code>crossed.js</code>) impose earnest psychological interiority onto four faceless Oulipian flour sacks, proving by counter-example why Calvino&rsquo;s story resists reduction to realist character psychology.</li>
+</ol>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-sources.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">Verified Bibliography, 1973 Stemma &amp; Citation Guardrails</div></a><a class="pager-card" href="./dh2027-witness-collation.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Six-Witness Textual &amp; Archival Collation (1972–2003) &amp; Arsenal ff. 53–84 Sight-Check Protocol</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

@@ -979,12 +979,13 @@
           <span class="mode-dot" aria-hidden="true">·</span>
           <button type="button" class="mode-opt" data-mode-btn="ochre" onclick="setPlate('ochre')">Ochre</button>
         </span>
+        <a class="nav-link" href="./dh2027-abominable-house/index.html">DH2027</a>
         <a class="nav-link" href="#compare">VTX-0.1</a>
         <a class="nav-link" href="#system">System</a>
         <a class="nav-link" href="#insights">Insights</a>
         <a class="nav-link" href="#pages">Workbench</a>
         <a class="nav-link" href="./paeleo/abominable-house/live/array.html#address">Address Map</a>
-        <a class="nav-link" href="./find.html">Find</a>
+        <a class="nav-link" href="./find.html" title="Press / or Cmd+K to search">Find (/)</a>
         <a class="nav-link" href="./read.html">Read</a>
         <a class="nav-link" href="./docs/index.html">Reading Room</a>
         <a class="archive-link" href="#archive">Archive</a>
@@ -995,7 +996,7 @@
       <img class="paper-art" src="./assets/hero-paper-sacks.jpg" alt="Two half-filled flour sacks and a fallen brass lamp in graphite and wash" />
       <div class="hero-cta-row">
         <a class="cta-btn" href="#compare">Compare takes · VTX-0.1</a>
-        <a class="cta-btn ghost" href="./paeleo/abominable-house/index.html">Abominable House (12¹²) →</a>
+        <a class="cta-btn ghost" href="./dh2027-abominable-house/index.html">DH2027 Hub &amp; Order →</a>
         <a class="cta-btn ghost" href="./paeleo/abominable-house/live/array.html#address">The Array · 12¹² Map →</a>
       </div>
     </div>
@@ -1913,6 +1914,27 @@
     "href": "./paeleo/abominable-house/live/array.html#address"
   },
   {
+    "group": "PAELEO Studio \u00b7 Meta-Essay & Write-Back",
+    "title": "The Ledger & the Curtain + Write-Back Workbench",
+    "meta": "dh2027-abominable-house/write-back.html",
+    "img": "./assets/thumbs/sys-paper.jpg",
+    "href": "./dh2027-abominable-house/write-back.html"
+  },
+  {
+    "group": "Oulipopo \u00b7 1920\u00d71080 Screening Room",
+    "title": "4-Reel Chronology Reorder, Optical Dissolve & Mirror",
+    "meta": "oulipopo-burned-house/screening.html",
+    "img": "./assets/thumbs/sys-array.jpg",
+    "href": "./oulipopo-burned-house/screening.html"
+  },
+  {
+    "group": "PAELEO Studio \u00b7 Essay PDF",
+    "title": "Against the Rearview Mirror: Worldtext & Formal Friction",
+    "meta": "Against_the_Rearview_Mirror.pdf",
+    "img": "./assets/thumbs/thumb-dh2027-short-paper.jpg",
+    "href": "./Against_the_Rearview_Mirror.pdf"
+  },
+  {
     "group": "DH2027 \u00b7 Short Paper PDF",
     "title": "Reading Over the Machine's Shoulder",
     "meta": "Reading_Over_the_Machines_Shoulder_DH2027.pdf",
@@ -2265,6 +2287,17 @@
     "ext": "MD",
     "cat": "Papers & Notes",
     "desc": "Top-level guide to burning-house, uniting PAE-03, PAE-04, Lab 7, VTX-0.1, Zettelkasten decks, and the complete archive.",
+    "inlineCode": false
+  },
+  {
+    "path": "Against_the_Rearview_Mirror.pdf",
+    "url": "./Against_the_Rearview_Mirror.pdf",
+    "styledUrl": "./docs/dh2027-against-rearview-mirror.html",
+    "size": "359.4 KB",
+    "bytes": 368029,
+    "ext": "PDF",
+    "cat": "Papers & Notes",
+    "desc": "Against the Rearview Mirror: Worldtext, Formal Friction, and the Paleofuture of the Literature Machine (PAELEO Studio essay across Queneau, Perec, ALAMO, Oucipo, PAE-00, PAE-02, and PAE-04).",
     "inlineCode": false
   },
   {
@@ -6962,7 +6995,14 @@
       }
     }
     function closeDrawer() { document.getElementById('drawerBackdrop').classList.remove('open'); }
-    window.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeDrawer(); return; }
+      const tag = (document.activeElement || {}).tagName;
+      if ((e.key === '/' && !['INPUT', 'TEXTAREA'].includes(tag)) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+        e.preventDefault();
+        location.href = './find.html';
+      }
+    });
 
     renderTabs();
     renderManifest();

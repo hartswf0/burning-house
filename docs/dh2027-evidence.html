@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" data-plate="paper" data-size="md" data-width="book">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Master Evidence &amp; Reproducibility Ledger (CL-01..CL-14) — burning-house</title>
+  <meta name="description" content="Human-readable companion to evidence.jsonl documenting every exact BigInt count, closed-form fraction, specimen address, and CLI check." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <link rel="shortcut icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var qp = new URLSearchParams(location.search).get('plate');
+        var p = qp || localStorage.getItem('bh_doc_plate') || localStorage.getItem('bh_plate') || 'paper';
+        if (['paper','notebook','ochre','night'].indexOf(p) !== -1) document.documentElement.setAttribute('data-plate', p);
+        var s = localStorage.getItem('bh_doc_size') || 'md';
+        if (['sm','md','lg'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+        var w = localStorage.getItem('bh_doc_width') || 'book';
+        if (['book','wide'].indexOf(w) !== -1) document.documentElement.setAttribute('data-width', w);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./reader.css" />
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button type="button" class="crumb-link mob-toc-btn" id="mobTocBtn">☰ Contents</button>
+      <a class="brand-pill" href="../index.html">burning-house</a>
+      <span class="crumb-sep">/</span>
+      <a class="crumb-link" href="./index.html">Reading Room</a>
+      <a class="crumb-link" href="../find.html">Find</a>
+      <a class="crumb-link" href="../dh2027-abominable-house/index.html">DH2027 Hub</a>
+      <a class="crumb-link" href="../paeleo/abominable-house/live/array.html#address">12¹² Array</a>
+    </div>
+    <div class="topbar-right">
+      <div class="ctrl-group" role="group" aria-label="Reading theme">
+        <button type="button" class="ctrl-btn active" data-set-plate="paper">Paper</button>
+        <button type="button" class="ctrl-btn" data-set-plate="notebook">Notebook</button>
+        <button type="button" class="ctrl-btn" data-set-plate="ochre">Ochre</button>
+        <button type="button" class="ctrl-btn" data-set-plate="night">Night</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Font size">
+        <button type="button" class="ctrl-btn" data-set-size="sm">A−</button>
+        <button type="button" class="ctrl-btn active" data-set-size="md">A</button>
+        <button type="button" class="ctrl-btn" data-set-size="lg">A+</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="Column width and plain prose">
+        <button type="button" class="ctrl-btn active" data-set-width="book">Book</button>
+        <button type="button" class="ctrl-btn" data-set-width="wide">Wide</button>
+        <button type="button" class="ctrl-btn" data-toggle-plain="1" title="Strip inline bold and code styling for continuous plain reading">Plain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-rail" id="readerRail" aria-label="Table of contents">
+      <div class="rail-meta-box">
+        <div class="rail-kicker">DH2027 Galway Portfolio &amp; Evidence</div>
+        <div class="rail-stats">
+          <span>2,569 words</span>
+          <span>· ~11 min read</span>
+          <span>· 7 sections</span>
+        </div>
+      </div>
+      <input type="search" id="tocFilter" class="toc-filter" placeholder="Filter contents…" aria-label="Filter table of contents" />
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li class="toc-item lvl-2"><a href="#1-corpus-freeze-cryptographic-parity-verification-environment-13-novembe">1. Corpus Freeze, Cryptographic Parity, &amp; Verification Environment (13 November 2026)</a></li>
+<li class="toc-item lvl-3"><a href="#pinned-cryptographic-digests-sha-256">Pinned Cryptographic Digests (SHA-256)</a></li>
+<li class="toc-item lvl-2"><a href="#2-four-non-commuting-projections-pi1-dots-pi4-address-involution-pi">2. Four Non-Commuting Projections (\Pi1 \dots \Pi4) &amp; Address Involution (\pi)</a></li>
+<li class="toc-item lvl-2"><a href="#3-deterministic-reproduction-suite">3. Deterministic Reproduction Suite</a></li>
+<li class="toc-item lvl-3"><a href="#canonical-specimen-films-across-beams-13-livefilmhtmlnaddr">Canonical Specimen Films Across Beams 1–3 (live/film.html?n=&lt;addr&gt;)</a></li>
+<li class="toc-item lvl-2"><a href="#4-master-audited-claim-ledger-cl-01-cl-14">4. Master Audited Claim Ledger (CL-01 – CL-14)</a></li>
+<li class="toc-item lvl-2"><a href="#5-re-entry-seeds-future-verification-hooks">5. Re-Entry Seeds &amp; Future Verification Hooks</a></li>
+      </ul>
+    </aside>
+
+    <main class="reader-main">
+      <header class="doc-header">
+        <div class="doc-kicker">DH2027 Galway Portfolio &amp; Evidence · dh2027-abominable-house/evidence.md</div>
+        <h1 class="doc-title">Master Evidence &amp; Reproducibility Ledger (CL-01..CL-14)</h1>
+        <p class="doc-subtitle">Human-readable companion to evidence.jsonl documenting every exact BigInt count, closed-form fraction, specimen address, and CLI check.</p>
+        <div class="doc-byline">
+          <span>2,569 words · ~11 min read · 7 sections</span>
+          <div class="doc-actions">
+            <button type="button" class="doc-act-btn" data-copy-url="">Copy URL</button>
+            <button type="button" class="doc-act-btn" onclick="window.print()">Print / PDF</button>
+            <a class="doc-act-btn" href="../dh2027-abominable-house/evidence.md">Raw .md</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="critic-banner"><div><span class="verdict-stamp verdict-pass">DH2027 VERIFIED</span><span style="margin-left:10px;font-family:var(--font-mono);font-size:12px;">dh2027-abominable-house/evidence.md</span></div><div class="doc-actions"><a class="doc-act-btn" href="../dh2027-abominable-house/index.html">DH2027 Hub &amp; Order of Ops</a><a class="doc-act-btn" href="../dh2027-abominable-house/side-panel-guide.html">Side-Panel Guide ↗</a><a class="doc-act-btn" href="../find.html#dh2027">Search All Claims</a></div></div>
+
+      <div class="md-prose">
+        <h1 id="master-multi-beam-evidence-ledger-deployment-freeze-re-entry-dossier-pae">Master Multi-Beam Evidence Ledger, Deployment Freeze, &amp; Re-Entry Dossier (<code>PAE-04</code>)</h1>
+<ul>
+<li><strong>Maintained By:</strong> <code>policy-sieve</code> (audited across Waves 1–4 by <code>verifier</code>)</li>
+<li><strong>Portfolio Scope (<code>beam_width = 3</code> + Poster/Demo + Interactive Inspector):</strong></li>
+<li><strong>Beam 3 (Flagship Long Paper, <code>long-paper.md</code>):</strong> <em>Reading Over the Machine&rsquo;s Shoulder: Editable Flour-Sack Cinema, Anticombinatorial Sieves, and the Limits of Cognitive Storytelling in Calvino&rsquo;s &ldquo;Abominable House&rdquo;</em> (<code>2,500–3,000w</code> CFP; <em>Anthology of Computers and the Humanities</em>)</li>
+<li><strong>Beam 2 (High-Precision Short Paper, <code>paper.md</code>):</strong> <em>The Widow&rsquo;s Policy and the Wrestler&rsquo;s Knife: Executable Constraint Entanglement in Calvino&rsquo;s &ldquo;Abominable House&rdquo;</em> (<code>1,000–1,250w</code> CFP)</li>
+<li><strong>Beam 1 (Stagecraft &amp; Trace-Relay Short Paper, <code>proposal.md</code>):</strong> <em>The Flour Sack and the Sieve: Reading Calvino through an Editable Film</em> (<code>1,000–1,250w</code> CFP)</li>
+<li><strong>Companion Exhibits:</strong> <code>poster-demo.md</code> (<code>500–750w</code> CFP) &amp; <code>side-panel-guide.html</code> (<em>Interactive Field Guide to the PAE-04 Film Bank Inspector</em>)</li>
+</ul>
+<hr />
+<h2 id="1-corpus-freeze-cryptographic-parity-verification-environment-13-novembe">1. Corpus Freeze, Cryptographic Parity, &amp; Verification Environment (13 November 2026)<a class="h-anchor" href="#1-corpus-freeze-cryptographic-parity-verification-environment-13-novembe" aria-label="Link to section">#</a></h2>
+<ul>
+<li><strong>Runtime:</strong> <code>Node.js v23.6.0</code> (macOS; deterministic zero-network verification via <code>reproduce.cjs</code>, <code>check-pae04.cjs</code>, <code>reproduce-deed-iv.cjs</code>, and <code>working/check-all-manuscripts.cjs</code>).</li>
+<li><strong>Venue Contract (<code>manifest.md</code> §3):</strong> ADHO Digital Humanities 2027 (University of Galway, 28 June – 3 July 2027), Theme: <em>Creativity</em>, Designation: <strong>Digital Art(s) Track</strong>, Deadline: <strong>20 November 2026, 23:59 AoE</strong> (<strong>Open Peer Review</strong> per <code>dh2027.adho.org/dh-2027-faq/</code>, permitting unredacted author metadata, live URLs, and self-citations; captions count toward word limits; table cells, references, and mandatory Generative AI Disclosure excluded).</li>
+<li><strong>Portfolio-Wide Citation Keys &amp; Deployment Parity (<code>manifest.md</code> §§1–5):</strong></li>
+<li><strong>DH2027 Verification Archive &amp; Research Mirror (<code>Hartsoe 2026a</code>):</strong> <code>https://github.com/hartswf0/burning-house</code> (<code>https://hartswf0.github.io/burning-house/</code>, commit <code>7d180ad6fb0d6e1924bdc232cab19d49a64ae159</code>, matching local <code>/Users/gaia/burning house/</code> byte-for-byte).</li>
+<li><strong>Canonical PAE-04 Live Artwork Hub (<code>Hartsoe 2026b</code>):</strong> <code>https://hartswf0.github.io/bolas/paeleo/abominable-house/</code> (<code>hartswf0/bolas</code>, pinned PR #14 merge commit <code>2f3a56e20b4ecfdaa5f7522d7741729cec9ac5ee</code>, live <code>main</code> HEAD <code>d57bb5972afc6c4bf82d156f58581501b6cb511d</code>).</li>
+<li><strong>Companion Optical-Witness Study (<code>Hartsoe 2026c</code>):</strong> <em>By What Light</em> (<code>Lab 7 · Film 29/32</code>, <code>2700-fa26</code>, commit <code>58d3c5808f1bcdd193a55ad776e55b05ce93f82d</code>, <code>https://hartswf0.github.io/2700-fa26/LAB%207%20-%20CLASSES/by-what-light/</code>, strictly firewalled external sibling study).</li>
+<li><strong>Verified Byte-Identical Core (<code>50</code> <code>.js</code> modules + <code>policies.html</code> <code>//CORE</code>):</strong> Every one of the <strong><code>50</code> <code>.js</code> modules</strong> in <code>paeleo/abominable-house/live/</code> (<code>9</code> engine/scoring modules, <code>12</code> <code>deeds/*.js</code>, <code>12</code> <code>conseq/*.js</code>, <code>4</code> <code>memory/*.js</code>, <code>13</code> <code>trans/*.js</code>) and the executable actuarial slice <code>policies.html</code> <code>//CORE</code> (<code>lines 177–238</code>) are <strong>100% byte-identical</strong> across local workspace, <code>bolas</code> pin <code>2f3a56e20b4e</code>, <code>bolas</code> <code>main</code> <code>d57bb5972a</code>, live <code>bolas</code> Pages, and live <code>burning-house</code> Pages.</li>
+<li><strong>URL Routing &amp; HTML Wrapper Discipline:</strong> <code>live/film.html</code> (<code>lines 682–685</code>) parses <strong><code>live/film.html?n=&lt;addr&gt;</code></strong> via <code>URLSearchParams(location.search)</code> (ignoring URL fragments, so <code>film.html?n=</code> is mandatory for deterministic deep links). <code>live/reorder.html</code> exists exclusively on <code>bolas</code> (<code>PR #17</code>), whereas <code>live/array.html</code> Views <code>5 ADDRESS</code> / <code>6 BEHAVIOUR</code> (<code>array.html#&lt;addr&gt;</code>) exist exclusively on <code>burning-house</code>. All paper claims anchor to the shared modules (<code>film.html</code>, <code>player.html</code>, <code>numbers.html</code>, <code>policies.html</code>).</li>
+</ul>
+<h3 id="pinned-cryptographic-digests-sha-256">Pinned Cryptographic Digests (<code>SHA-256</code>)<a class="h-anchor" href="#pinned-cryptographic-digests-sha-256" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Module / Slice</th>
+<th style="text-align: right;">Bytes</th>
+<th style="text-align: left;">Verified <code>SHA-256</code> Digest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>live/ledger.js</code></td>
+<td style="text-align: right;"><code>12,149</code></td>
+<td style="text-align: left;"><code>af09d91bf71d124468d0f732f267854232a0341244f793d3f3bcdf66d07ade31</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/story.js</code></td>
+<td style="text-align: right;"><code>10,085</code></td>
+<td style="text-align: left;"><code>e340c0bbc83579baa632503fa0fb746122b920546ff59cbf8a9a94b9a4edc842</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/agents.js</code></td>
+<td style="text-align: right;"><code>8,710</code></td>
+<td style="text-align: left;"><code>8f476b139dc06b0d1e82659e6f9ea4bff60e0e6b0d56e1fb508a34307d285807</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/crossed.js</code></td>
+<td style="text-align: right;"><code>9,560</code></td>
+<td style="text-align: left;"><code>31d01cadb96f15d2b4e3edd775fdfa751c7e7cc7ba46e4af67c9351211795456</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/atlas.js</code></td>
+<td style="text-align: right;"><code>20,635</code></td>
+<td style="text-align: left;"><code>f06f388f47a70963fb35a8459838ca62930a9e0cda6a84773d88ccebb03ab528</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/atlasdata.js</code></td>
+<td style="text-align: right;"><code>1,064,461</code></td>
+<td style="text-align: left;"><code>126fdf51af242f997ba190da542c13d1e347e5695de1d8dd99ea3072f580fc37</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/kit.js</code></td>
+<td style="text-align: right;"><code>4,640</code></td>
+<td style="text-align: left;"><code>32485768b649cccea9d441d16762a50405f9120456762b46480ead04930dd4b5</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/deeds/04-knifing.js</code></td>
+<td style="text-align: right;"><code>30,246</code></td>
+<td style="text-align: left;"><code>bf164545932a5b375745014694b22fb89deefff21d7a60b52883f837156d902f</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/deeds/09-seduction.js</code></td>
+<td style="text-align: right;"><code>23,068</code></td>
+<td style="text-align: left;"><code>dbb99dd3785f89e781d783c83ce2b8f43b302e74292158732826bec04213f4f0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/policies.html</code> (<code>//CORE</code>, <code>L177–238</code>)</td>
+<td style="text-align: right;"><code>3,418</code></td>
+<td style="text-align: left;"><code>2684d528ff3ee1ee2984788c782ca4411dbc4f43664577808f15ab9e91d59c0f</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/policies.html</code> (<code>bolas</code> full HTML)</td>
+<td style="text-align: right;"><code>22,150</code></td>
+<td style="text-align: left;"><code>bbabf6d05d285273bc7fbdddcff155d4f98b9b21f642725b26d0aec00f7aadad</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>live/policies.html</code> (<code>burning-house</code> full HTML)</td>
+<td style="text-align: right;"><code>22,502</code></td>
+<td style="text-align: left;"><code>9f0cbd3960c7fcd544884c256e0c81cadc2d8332d240ea9351b081dc59910ee9</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dh2027-abominable-house/reproduce.cjs</code></td>
+<td style="text-align: right;"><code>73,627</code></td>
+<td style="text-align: left;"><code>2a04da30c11c4451c220a3f67f6b22f0416bce93429c2279bb9e720327b6f1cf</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dh2027-abominable-house/check-pae04.cjs</code></td>
+<td style="text-align: right;"><code>9,067</code></td>
+<td style="text-align: left;"><code>697923770252fa737919f2f8faf51f50527c7273886ae5a56dfe0148bf3e4ecc</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dh2027-abominable-house/reproduce-deed-iv.cjs</code></td>
+<td style="text-align: right;"><code>3,171</code></td>
+<td style="text-align: left;"><code>24748ccaea5ca82967aefe7297f8419959057e12d653564629cfc7c60a5f0094</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-four-non-commuting-projections-pi1-dots-pi4-address-involution-pi">2. Four Non-Commuting Projections (<span class="md-math">\Pi<sub>1</sub> \dots \Pi<sub>4</sub></span>) &amp; Address Involution (<span class="md-math">\pi</span>)<a class="h-anchor" href="#2-four-non-commuting-projections-pi1-dots-pi4-address-involution-pi" aria-label="Link to section">#</a></h2>
+<p><code>PAE-04</code> maps every base-12 address <span class="md-math">n \in \{0, \dots, 12<sup>12</sup>-1\}</span> through four formal projections whose deliberate failure to commute anchors all three paper beams (<code>exhibit/fig-four-projections.png</code>):</p>
+<ol>
+<li><strong><span class="md-math">\Pi<sub>1</sub></span> · Rendered Flour-Sack Stage (<code>deeds/*.js</code>, <code>conseq/*.js</code>, <code>memory/*.js</code>, <code>trans/*.js</code>, <code>kit.js</code>):</strong> <code>144</code> playable ordered-pair shots composed from <code>96</code> role-parameterized single-sack configurations across <code>48</code> character-deed rigs, where <code>leverComposite()</code> consumes <code>5</code> of <code>#panel</code>&lsquo;s <code>7</code> displayed Barthesian archetype levers (<code>loom</code>, <code>shrink</code>, <code>grey</code>, <code>halo</code>, <code>shadow</code>) during <code>deeds/*.js</code> (<code>weight</code> and <code>tempo</code> act in <code>memory</code>/<code>conseq</code>/<code>trans</code>), paired with WebAudio synthesis and <code>180</code> green scanlines (<code>rgba(120,220,150,.06)</code>) on <code>(impossible)</code> beats, while third-party room witnesses and trace discoveries live on the <code>1.8s</code> chapter card and <code>460px</code> DOM <code>#panel</code>.</li>
+<li><strong><span class="md-math">\Pi<sub>2</sub></span> · Physical &amp; Epistemic House Ledger (<code>ledger.js</code>):</strong> Tracks mortality (<code>alive</code>), rope lock (<code>tiedUntil = k + 3</code>), body marks (<code>body</code>), Knowles–Tenney room/light occupancy (<code>SITE</code>, <code>lightAt</code>), persistent room <code>traces</code>, and flat <code>know</code> arrays (<code>|LEDGER_OK| = 3,316,025,558,016</code>, <code>37.1914%</code> of <span class="md-math">12<sup>12</sup></span>).</li>
+<li><strong><span class="md-math">\Pi<sub>3</sub></span> · Cognitive Storytelling &amp; Watcher Stack (<code>story.js</code>, <code>agents.js</code>, <code>crossed.js</code>, <code>atlas.js</code>):</strong> Computes geometric-mean modal believability (<code>STORY.score</code>, tier cutoffs <code>0.05 / 0.30 / 0.70 / 0.95</code>, plus UCT <code>STORY.mcts</code>), <code>PIE</code> proposal probabilities (<code>agents.js</code>, Hartsoe 2024 <em>Growing Entanglements</em>: <code>P</code> Practical [Obeyesekere] <span class="md-math"> ≤ ftrightarrow</span> Symbolic [Sahlins/Barthes], <code>I</code> Individual <span class="md-math"> ≤ ftrightarrow</span> Collective PLoT, <code>E</code> Entropy <span class="md-math">\tau = 0.08 + 1.6E</span> in <span class="md-math">p<sub>i</sub> \propto U<sub>i</sub><sup>1/\tau</sup></span>), Chandra et al. (2024) / Baker, Saxe, &amp; Tenenbaum (2009) Bayesian watcher curves (<code>CROSSED.audience</code>: base-12 capped <code>surprise</code>, summed-KL <code>twist</code>, Shannon-entropy <code>suspense</code>, and <code>irony</code>), Park et al. (2023) <code>O/R/P</code> memory streams, Kurosawa (1982) <code>lies</code>, and <em>Castle</em> <code>strands</code> / <code>openings</code>.</li>
+<li><strong><span class="md-math">\Pi<sub>4</sub></span> · Anticombinatorial Actuarial Sieve (<code>policies.html</code>):</strong> Prices Calvino&rsquo;s four boarding-house contracts (<code>[0] Inigo: fire</code>, <code>[1] Widow: life</code>, <code>[2] Ogiva: wigs</code>, <code>[3] Belindo: tour</code> narrow/broad) over <span class="md-math">12<sup>12</sup></span> under <code>9</code> graded rule weights (<code>|FILM| = 2,663,172,255,744</code>, <code>29.8692%</code> of <span class="md-math">12<sup>12</sup></span>; <code>|FILM ∩ LEDGER_OK| = 1,105,927,357,284</code>, <code>12.4037%</code>).</li>
+</ol>
+<ul>
+<li><strong>Cast-Order Bijection (<span class="md-math">\pi</span>):</strong> <code>ledger.js</code> / <code>film.html</code> index <code>IDS = ['R','B','I','O']</code>, whereas <code>policies.html</code> indexes <code>TS = ['R','O','I','B']</code> (<code>B &lt;-&gt; O</code> swap), inducing the self-inverse digit involution <span class="md-math">\pi = [2, 1, 0, 9, 11, 10, 6, 8, 7, 3, 5, 4]</span>.</li>
+</ul>
+<hr />
+<h2 id="3-deterministic-reproduction-suite">3. Deterministic Reproduction Suite<a class="h-anchor" href="#3-deterministic-reproduction-suite" aria-label="Link to section">#</a></h2>
+<div class="md-code-wrap"><div class="md-code-bar"><span>bash</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code># 1. Full master reproduction (read-only by default; pass --write-json working/replay-metrics.json to refresh JSON)
+node dh2027-abominable-house/reproduce.cjs &quot;paeleo/abominable-house/live&quot;
+
+# 2. Beam 1 focused Deed IX 12-branch sweep &amp; 7-slot independent Widow Life cross-check
+node dh2027-abominable-house/check-pae04.cjs &quot;paeleo/abominable-house/live&quot; &gt; dh2027-abominable-house/proof-output.json
+
+# 3. Beam 2 focused Deed IV controlled perpetrator flip (3399208098824 -&gt; 3397918153736)
+node dh2027-abominable-house/reproduce-deed-iv.cjs &quot;paeleo/abominable-house/live&quot; &gt; dh2027-abominable-house/reentry-deed-iv-output.json
+
+# 4. Programmatic portfolio gatekeeper (word-count windows, banned-string scan, CL-01..CL-14 DAG, PNG/SVG headers, HTML links)
+node dh2027-abominable-house/working/check-all-manuscripts.cjs</code></pre></div>
+<h3 id="canonical-specimen-films-across-beams-13-livefilmhtmlnaddr">Canonical Specimen Films Across Beams 1–3 (<code>live/film.html?n=&lt;addr&gt;</code>)<a class="h-anchor" href="#canonical-specimen-films-across-beams-13-livefilmhtmlnaddr" aria-label="Link to section">#</a></h3>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Specimen Role</th>
+<th style="text-align: left;"><code>film.html?n=</code> Address (<code>base-12</code>)</th>
+<th style="text-align: left;"><code>policies.html</code> Dual (<code>base-12</code>)</th>
+<th style="text-align: center;"><code>impossible</code></th>
+<th style="text-align: center;"><code>STORY.believ</code> (<code>Strands</code>)</th>
+<th style="text-align: center;"><code>WATCH</code> / <code>CUT</code></th>
+<th style="text-align: center;"><code>FILM</code></th>
+<th style="text-align: left;"><code>Widow: life</code> (<code>f=1, q=0</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Screened Cut (<code>IX: R-&gt;B</code>)</strong></td>
+<td style="text-align: left;"><strong><code>1541585241617</code></strong> (<code>20A929940A95₁₂</code>)</td>
+<td style="text-align: left;"><strong><code>150933512062</code></strong> (<code>0253033B253A₁₂</code>)</td>
+<td style="text-align: center;"><code>1</code> (<code>IX: R tied</code>)</td>
+<td style="text-align: center;"><code>0.596350</code> (<code>2/4</code>)</td>
+<td style="text-align: center;"><code>222.3s</code> / <code>203.4s</code></td>
+<td style="text-align: center;"><code>1</code></td>
+<td style="text-align: left;"><strong>VOID</strong> <em>(False Void outside <code>LEDGER_OK</code>: <code>R</code> survives <code>IV</code>)</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Deed <code>IX</code> Edit (<code>IX: O-&gt;I</code>)</strong></td>
+<td style="text-align: left;"><strong><code>1541585260625</code></strong> (<code>20A92994BA95₁₂</code>)</td>
+<td style="text-align: left;"><strong><code>150933515518</code></strong> (<code>0253033B453A₁₂</code>)</td>
+<td style="text-align: center;"><code>0</code></td>
+<td style="text-align: center;"><code>0.788463</code> (<code>4/4</code>, <code>#1</code> <code>PIE</code>)</td>
+<td style="text-align: center;"><code>224.8s</code> / <code>203.4s</code></td>
+<td style="text-align: center;"><code>1</code></td>
+<td style="text-align: left;"><strong>VOID</strong> <em>(False Void in <code>78.02B</code> <code>FILM ∩ LEDGER_OK</code>)</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>#1 <code>believ</code> Neighbor (<code>VII: B-&gt;O</code>)</strong></td>
+<td style="text-align: left;"><strong><code>1541584246289</code></strong> (<code>20A929540A95₁₂</code>)</td>
+<td style="text-align: left;"><strong><code>150935253886</code></strong> (<code>025303AB253A₁₂</code>)</td>
+<td style="text-align: center;"><code>0</code></td>
+<td style="text-align: center;"><code>0.791395</code> (<code>3/4</code>)</td>
+<td style="text-align: center;"><code>222.3s</code> / <code>203.4s</code></td>
+<td style="text-align: center;"><code>1</code></td>
+<td style="text-align: left;"><strong>VOID</strong> <em>(False Void in <code>78.02B</code> <code>FILM ∩ LEDGER_OK</code>)</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Deed <code>IV</code> Void (<code>IV: O-&gt;R</code>)</strong></td>
+<td style="text-align: left;"><strong><code>3399208098824</code></strong> (<code>46A957AB8548₁₂</code>)</td>
+<td style="text-align: left;"><strong><code>8572068656491</code></strong> (<code>B653A8547AB7₁₂</code>)</td>
+<td style="text-align: center;"><code>0</code></td>
+<td style="text-align: center;"><code>0.313095</code> (<code>3/4</code>)</td>
+<td style="text-align: center;"><code>224.8s</code> / <code>203.8s</code></td>
+<td style="text-align: center;"><code>1</code></td>
+<td style="text-align: left;"><strong>VOID (<code>$0</code>)</strong> <em>(True Fatal <code>O-&gt;R</code>)</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Deed <code>IV</code> Pays (<code>IV: I-&gt;R</code>)</strong></td>
+<td style="text-align: left;"><strong><code>3397918153736</code></strong> (<code>46A657AB8548₁₂</code>)</td>
+<td style="text-align: left;"><strong><code>8573358601579</code></strong> (<code>B656A8547AB7₁₂</code>)</td>
+<td style="text-align: center;"><code>0</code></td>
+<td style="text-align: center;"><code>0.299436</code> (<code>2/4</code>)</td>
+<td style="text-align: center;"><code>222.3s</code> / <code>203.8s</code></td>
+<td style="text-align: center;"><code>1</code></td>
+<td style="text-align: left;"><strong>PAYS (<code>100%</code>)</strong> <em>(True Fatal <code>I-&gt;R</code>)</em></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-master-audited-claim-ledger-cl-01-cl-14">4. Master Audited Claim Ledger (<code>CL-01</code> – <code>CL-14</code>)<a class="h-anchor" href="#4-master-audited-claim-ledger-cl-01-cl-14" aria-label="Link to section">#</a></h2>
+<p>Synchronized 1-for-1 with <code>dh2027-abominable-house/evidence.jsonl</code>:</p>
+<div class="md-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">ID</th>
+<th style="text-align: center;">Beams</th>
+<th style="text-align: center;">Type</th>
+<th style="text-align: center;">Status</th>
+<th style="text-align: left;">Verified Statement &amp; Exact Numbers</th>
+<th style="text-align: left;">Primary Locators &amp; Verification Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>CL-01</code></strong></td>
+<td style="text-align: center;"><code>1, 2, 3, P</code></td>
+<td style="text-align: center;"><code>STRUCTURAL</code></td>
+<td style="text-align: center;"><code>reproduced</code></td>
+<td style="text-align: left;">Fixing Tim Parks&rsquo;s (1995, Cape 156 [Pantheon 176]) printed English copybook order (<code>I–XII</code>, alphabetical from <code>Blackmail</code> to <code>Strangling</code> save for Parks&rsquo;s accidental inversion leaving <code>VI</code> <em>Threatening with a gun</em> and <code>VII</code> <em>Tying and gagging</em> ahead of <code>VIII</code> <em>Rape</em>, while keeping <code>IV</code> <em>Knifing</em> alphabetically ahead of <code>XII</code> <em>Strangling</em>) collapses <span class="md-math">12<sup>12</sup>  ×  12! = 4{,}270{,}826{,}380{,}475{,}341{,}209{,}600</span> to <span class="md-math">12<sup>12</sup> = 8{,}916{,}100{,}448{,}256</span> base-12 castings, resolving the 4-witness print stemma (<code>8,874,296,672,256 = 12^6(12^6-14,000)</code> manual multiplication slip in Calvino 1973 / Parks 1995 / Braffort 1997; <code>8,874,296,662,256</code> in <em>Atlas</em> 1981: 320 / Motte 2003: 184; <code>874,296,672,256</code> on Wikipedia).</td>
+<td style="text-align: left;"><code>live/ledger.js:3-4</code>; <code>live/numbers.html:72-74,165</code>; <code>working/literary.md</code> · <code>node dh2027-abominable-house/reproduce.cjs</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CL-02</code></strong></td>
+<td style="text-align: center;"><code>1, 2, 3, P</code></td>
+<td style="text-align: center;"><code>STRUCTURAL</code></td>
+<td style="text-align: center;"><code>reproduced</code></td>
+<td style="text-align: left;">All <code>50</code> PAE-04 <code>.js</code> modules and <code>policies.html</code> <code>//CORE</code> (<code>SHA-256: 2684d528...</code>) serve live with byte-identical parity across <code>burning-house</code> (<code>Hartsoe 2026a</code>, <code>7d180ad6fb</code>) and <code>bolas</code> (<code>Hartsoe 2026b</code>, <code>2f3a56e20b4e</code> / <code>d57bb5972a</code>), composing <code>144</code> ordered-pair shots from <code>96</code> role-parameterized single-sack configurations across <code>48</code> character-deed rigs (<code>17</code> independent critic rounds) and applying <code>5</code> of <code>7</code> archetype levers in <code>leverComposite()</code> during <code>deeds/*.js</code>.</td>
+<td style="text-align: left;"><code>manifest.md</code>; <code>live/film.html:497-504</code>; <code>live/player.html</code>; <code>live/policies.html:177-238</code> · <code>node dh2027-abominable-house/reproduce.cjs</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CL-03</code></strong></td>
+<td style="text-align: center;"><code>1, 3, P, G</code></td>
+<td style="text-align: center;"><code>MEASURED</code></td>
+<td style="text-align: center;"><code>reproduced</code></td>
+<td style="text-align: left;">Screened cut <code>live/film.html?n=1541585241617</code> (<code>20A929940A95₁₂</code>; dual <code>150933512062</code>) binds Widow Roessler at <code>VII</code> (<code>O-&gt;R</code>, <code>tiedUntil.R = 9</code>) and casts <code>R-&gt;B</code> at <code>IX</code>, raising <code>{k:8, who:'R', why:'tied'}</code> (<code>180</code> green scanlines; Fire card <code>film.html:587</code> prints <code>"a dead sack acted"</code>), scoring <code>STORY.believ = 0.596350</code> (<code>2/4</code> strands), and voiding <code>Widow: life</code> at <code>IV</code> even though unweakened <code>R</code> survives <code>IV</code> in <code>ledger.js</code>.</td>
+<td style="text-align: left;"><code>index.html:135</code>; <code>live/ledger.js:70-79</code>; <code>live/film.html:511,587,682-685</code> · <code>node dh2027-abominable-house/check-pae04.cjs</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CL-04</code></strong></td>
+<td style="text-align: center;"><code>1, 3, P, G</code></td>
+<td style="text-align: center;"><code>MEASURED</code></td>
+<td style="text-align: center;"><code>reproduced</code></td>
+<td style="text-align: left;">Across all <code>12</code> Deed <code>IX</code> branches (<code>3</code> <code>R-&gt;*</code> tied at <code>0.133%</code> total <code>T ZERO</code> weight; <code>0.057%</code> on <code>R-&gt;B</code>) and all <code>132</code> Hamming-1 neighbors of <code>1541585241617</code>, exactly <code>15/132</code> clear <code>impossible</code> (<code>6</code> at <code>VII</code>, <code>9</code> at <code>IX</code>, all keeping <code>FILM = 1</code>; <code>108</code> keep <code>1</code>; <code>9</code> worsen to <code>2</code> or <code>5</code>), splitting <code>#1</code> <code>believ</code> (<code>1541584246289</code>, <code>VII: B-&gt;O</code>, <code>0.791395</code>, <code>3/4</code> strands) from <code>#1</code> <code>PIE</code> (<code>live/film.html?n=1541585260625</code>, <code>IX: O-&gt;I</code>, <code>0.160804</code>, <code>believ = 0.788463</code>, <code>22.992%</code> raw <code>T ZERO</code> / <code>23.023%</code> analytical untied renormalization, <code>4/4</code> strands), with <code>0/132</code> both clearing <code>tied</code> and flipping <code>Widow: life</code>.</td>
+<td style="text-align: left;"><code>live/agents.js:6,17,33,58</code>; <code>working/replay.md</code>; <code>reproduce.cjs</code> · <code>node dh2027-abominable-house/reproduce.cjs</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CL-05</code></strong></td>
+<td style="text-align: center;"><code>1, 3, G</code></td>
+<td style="text-align: center;"><code>MEASURED</code></td>
+<td style="text-align: center;"><code>reproduced</code></td>
+<td style="text-align: left;">Recasting <code>IX</code> from <code>R-&gt;B</code> (<code>1541585241617</code>) to <code>O-&gt;I</code> (<code>1541585260625</code>) under the hanging lamp and <code>6</code> concentric rotating Whitney harmonic phase-rings preserves the reduced eight-lobed <code>4:3</code> polar rose (<code>gcd(8,6)=2</code>) while shifting WebAudio unison up one octave as the victim&rsquo;s pitch slides onto the doer&rsquo;s root (<code>Belindo</code> <code>330-&gt;440 Hz</code> <code>A4</code> onto <code>Roessler</code>; <code>Inigo</code> <code>660-&gt;880 Hz</code> <code>A5</code> onto <code>Ogiva</code>), clears <code>180</code> green scanlines, swaps bedroom witness (<code>I -&gt; B</code>) and <code>VIII</code> <code>curtain</code> finder (<code>R -&gt; O</code>), shifts <code>O</code>&lsquo;s knowledge of <code>VIII, IX</code> from <code>XI</code> to <code>IX</code>, and inserts a <code>2.5s</code> <code>memory O</code> beat at <code>X</code> (<code>WATCH</code> <code>222.3s -&gt; 224.8s</code>; <code>FAST</code> <code>174.3s -&gt; 176.8s</code>; <code>CUT</code> <code>203.4s</code>).</td>
+<td style="text-align: left;"><code>live/deeds/09-seduction.js:230-239,296-309,341-387</code>; <code>exhibit/fig1-*.png</code> · <code>node dh2027-abominable-house/check-pae04.cjs</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CL-06</code></strong></td>
+<td style="text-align: center;"><code>1, 2, 3, G</code></td>
+<td style="text-align: center;"><code>MEASURED</code></td>
+<td style="text-align: center;"><code>reproduced</code></td>
+<td style="text-align: left;">Recasting Deed <code>IV</code> (<em>Knifing</em>) from <code>O-&gt;R</code> (<code>live/film.html?n=3399208098824</code>, dual <code>8572068656491</code>) to <code>I-&gt;R</code> (<code>3397918153736</code>, dual <code>8573358601579</code>) after <code>II: I-&gt;R</code> drugging keeps <code>alive.R = false</code> at <code>k=3</code>, <code>impossible = []</code>, and <code>FILM = 1</code> invariant while flipping <code>Widow: life</code> from <code>VOID</code> (<code>$0</code>) to <code>PAYS</code> (<code>100%</code>), swapping Foldès <code>stiletto</code> + <code>'erase'</code> for curved <code>ear</code> blade + <code>'flee'</code>, dropping <code>#panel</code> witness (<code>['I'] -&gt; []</code>) and <code>O</code>&lsquo;s <code>cup</code> trace (<code>WATCH</code> <code>224.8s -&gt; 222.3s</code>), lowering <code>believ</code> (<code>0.313095 -&gt; 0.299436</code>), and shifting <code>Inigo</code>&lsquo;s Kurosawa lie break (<code>k=11 -&gt; k=3</code>).</td>
+<td style="text-align: left;"><code>live/deeds/04-knifing.js</code>; <code>exhibit/deed-iv-*.png</code>; <code>reproduce-deed-iv.cjs</code> · <code>node dh2027-abominable-house/reproduce-deed-iv.cjs</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CL-07</code></strong></td>
+<td style="text-align: center;"><code>1, 2, 3, P</code></td>
+<td style="text-align: center;"><code>MEASURED</code></td>
+<td style="text-align: center;"><code>reproduced</code></td>
+<td style="text-align: left;">Under <code>policies.html</code>&lsquo;s authored 5-rule <code>FILM</code> preset (<code>[0,0,1,1,1,0,1,0,0]</code>), subgroup factorization reduces <span class="md-math">12<sup>12</sup></span> to <span class="md-math">Z(FILM) = 63  ×  117  ×  1{,}452  ×  12<sup>5</sup> = 2{,}663{,}172{,}255{,}744</span> (<code>11,011/36,864 = 29.8692%</code>), graded <code>WIDE</code> yields exact rational <code>10,234,807,000,704 / 5 = 2,046,961,400,140.8</code> (<code>36,561,239/159,252,480 = 22.9580%</code>; IEEE-754 rounds to <code>...140</code>), and all <code>9</code> hard exclusions leave <code>1,699,032,360,960</code> (<code>126,445/663,552 = 19.0558%</code>).</td>
+<td style="text-align: left;"><code>live/policies.html:177-238</code>; <code>working/policy.md</code>; <code>working/policy-ablations.json</code> · <code>node dh2027-abominable-house/reproduce.cjs</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CL-08</code></strong></td>
+<td style="text-align: center;"><code>1, 2, 3, P</code></td>
+<td style="text-align: center;"><code>MEASURED</code></td>
+<td style="text-align: center;"><code>reproduced</code></td>
+<td style="text-align: left;">At <code>f=1, q=0</code>, <code>Widow: life</code> pays <code>121/144</code> (<code>84.0278%</code>) unconstrained, <code>22/27</code> (<code>81.4815%</code>) under <code>w[7]=0</code>, <code>64/81</code> (<code>79.0123%</code>) under <code>w[7]=w[0]=0</code> (invariant under <code>w[1]</code> and <code>w[5]</code>), and <code>50/63</code> (<code>79.3651%</code>, <code>2,113,628,774,400 / 2,663,172,255,744</code>) under <code>FILM</code> (<code>Belindo: tour</code> broad <code>14,641/20,736 -&gt; 605/864</code>, narrow <code>11/12</code>; <code>Inigo: fire</code> &amp; <code>Ogiva: wigs</code> <code>3/4</code> on 4-tenant arson prior or <code>4/5</code> on 5-way prior). Waldemar&rsquo;s <code>w[8]=0</code> lowers <code>Widow: life</code> alone (<code>121/144 -&gt; 5/6 = -1/144</code>) yet reverses sign inside Rules 1–4 (<code>64/81 -&gt; 50/63 = +2/567 = +0.3527 pp</code>).</td>
+<td style="text-align: left;"><code>live/policies.html:177-249</code>; <code>working/policy.md</code>; <code>exhibit/fig-policies-sieve.png</code> · <code>node dh2027-abominable-house/check-pae04.cjs</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CL-09</code></strong></td>
+<td style="text-align: center;"><code>1, 2, 3, P</code></td>
+<td style="text-align: center;"><code>MEASURED</code></td>
+<td style="text-align: center;"><code>reproduced</code></td>
+<td style="text-align: left;">Exact 28-state DP over <code>ledger.js</code> (<code>impossible.length === 0</code>, where only <code>Ogiva</code> dies at <code>III Incitement</code> across <code>27</code> openings with despair <code>1.522 &gt; 1.5</code> vs. max <code>R: 1.466, B: 1.086, I: 0.758</code>, and early <code>IV</code> deaths incur a <code>324:1</code> continuation penalty) yields <code>|LEDGER_OK| = 3,316,025,558,016</code> (<code>54,841/147,456 = 37.1914%</code>), lifting <code>Widow: life</code> to <code>46,799/54,841</code> (<code>85.3358%</code> syntactic; <code>50,264/54,841 = 91.6541%</code> actual mortality); across <code>|FILM ∩ LEDGER_OK| = 1,105,927,357,284</code> (<code>12.4037%</code>), <code>201,336,443,748</code> syntactic voids exceed <code>123,313,819,068</code> fatal <code>O-&gt;R</code> stories by <strong><code>78,022,624,680</code> false voids</strong> (<code>81.7948%</code> vs. <code>88.8497%</code>).</td>
+<td style="text-align: left;"><code>live/ledger.js:68-80</code>; <code>live/numbers.html:74</code>; <code>working/policy.md</code>; <code>exhibit/fig-four-projections.png</code> · <code>node dh2027-abominable-house/reproduce.cjs</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CL-10</code></strong></td>
+<td style="text-align: center;"><code>3, G</code></td>
+<td style="text-align: center;"><code>MEASURED</code></td>
+<td style="text-align: center;"><code>reproduced</code></td>
+<td style="text-align: left;"><code>ledger.js:90</code> (<code>found</code>) appends discovered <code>tr.k</code> directly to flat <code>st.know[person]</code> (feeding <code>memories</code>, <code>XI Snooping</code>, <code>strands</code>, and <code>ATLAS</code>) while skipping synchronous <code>PLoT</code> (<code>L95</code>) and <code>Park</code> stream (<code>agents.js:40</code>) updates: on <code>1541585241617</code>, <code>Roessler</code>&lsquo;s <code>IX</code> discovery of <code>VIII</code>&lsquo;s <code>curtain</code> cascades into <code>Ogiva</code> at <code>XI Snooping</code> (<code>O-&gt;R</code>, <code>11/12</code> deeds known), and on <code>3399208098824</code>, <code>Ogiva</code>&lsquo;s <code>IV</code> discovery of <code>II</code>&lsquo;s <code>cup</code> inserts a <code>+2.5s</code> <code>memory O</code> beat before <code>VIII</code> without updating <code>belief</code> or <code>stream</code>.</td>
+<td style="text-align: left;"><code>live/ledger.js:85-95</code>; <code>live/agents.js:40</code>; <code>working/replay.md</code> · <code>node dh2027-abominable-house/reproduce.cjs</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CL-11</code></strong></td>
+<td style="text-align: center;"><code>3, G</code></td>
+<td style="text-align: center;"><code>MEASURED</code></td>
+<td style="text-align: center;"><code>reproduced</code></td>
+<td style="text-align: left;"><code>CROSSED.openings({P:0.5, I:0.5, E:0.4})</code> partitions all <code>1,728</code> 3-deed prefixes (<code>0</code> rejected) into <code>589</code> <code>signature()</code> houses (<code>237</code> singletons, <code>352</code> multi-path up to size <code>14</code>), and <strong><code>325 / 352</code> (<code>92.3295%</code>)</strong> multi-path houses diverge into distinct greedy continuations across Deeds <code>IV–XII</code> because <code>signature()</code> omits <code>know</code>, <code>loc</code>, <code>traces</code>, <code>mind</code>, <code>belief</code>, and <code>stream</code>.</td>
+<td style="text-align: left;"><code>live/crossed.js:71-85</code>; <code>working/replay.md</code> · <code>node dh2027-abominable-house/reproduce.cjs</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CL-12</code></strong></td>
+<td style="text-align: center;"><code>3, G</code></td>
+<td style="text-align: center;"><code>MEASURED</code></td>
+<td style="text-align: center;"><code>reproduced</code></td>
+<td style="text-align: left;">Across <code>1,000,000</code> first-ledger runs in <code>numbers.html</code> (<code>333,334</code> Practical, <code>333,333</code> Hybrid, <code>333,333</code> Symbolic), shifting <code>PIE</code> from <code>Practical</code> to <code>Symbolic</code> (<code>BRUTE</code>) drives <code>Belindo</code>&lsquo;s knifing share <code>0.073 -&gt; 0.386</code> and drugging <code>0.068 -&gt; 0.427</code> (tying <code>0.701 -&gt; 0.359</code>, strangling <code>0.647 -&gt; 0.322</code>), violating the wrestler exclusion; in <code>atlasdata.js</code> (<code>6,030</code> room-and-light stories; <code>MAP-Elites</code> <code>91/125</code> <em>Six Memos</em> cells, champion <code>1975006913643</code> at <code>believ = 0.9236</code>), agent visibility is <code>63.8%–64.7%</code>.</td>
+<td style="text-align: left;"><code>live/numbers.html:165</code>; <code>live/atlasdata.js</code>; <code>CLAIMS.md</code> (<code>C10</code>) · <code>node dh2027-abominable-house/reproduce.cjs</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CL-13</code></strong></td>
+<td style="text-align: center;"><code>1, 2, 3, G</code></td>
+<td style="text-align: center;"><code>INSPECTED</code></td>
+<td style="text-align: center;"><code>reproduced</code></td>
+<td style="text-align: left;">In both micro-edit pairs (<code>1541585241617 -&gt; 1541585260625</code> and <code>3399208098824 -&gt; 3397918153736</code>), <code>deeds/*.js</code> stages strictly two-character (<code>A, V</code>) Canvas motion (<code>conseq/04-knifing.js</code> summons <code>Belindo</code> at the doorway in both Deed <code>IV</code> takes without updating <code>know.B</code>), placing third-party witnesses and trace discoveries on the <code>1.8s</code> chapter card and right-hand DOM <code>#panel</code>.</td>
+<td style="text-align: left;"><code>live/deeds/04-knifing.js</code>; <code>live/conseq/04-knifing.js:28-32</code>; <code>working/cinema.md</code> · <code>node dh2027-abominable-house/reproduce.cjs</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CL-14</code></strong></td>
+<td style="text-align: center;"><code>1, 2, 3, P</code></td>
+<td style="text-align: center;"><code>BOUNDARY</code></td>
+<td style="text-align: center;"><code>open_boundary</code></td>
+<td style="text-align: left;"><strong>Counterexamples &amp; Scope Firewall:</strong> Neither <code>STORY.score</code>, <code>CROSSED.audience</code>, nor <code>VTX-0.1</code> (<code>0</code> collected ballots; <code>CLAIMS.md</code> <code>C13</code>) measures human comprehension without captions; <code>1541585241617</code>&lsquo;s MP4 ranking seed is unlogged; physical sight-checks of 1973 Italian <em>Playboy</em> and 1995 Pantheon typography remain open (<code>C14</code>); <code>ledger.js</code> and <code>policies.html</code> are explicit authored operationalizations; and companion study <em>By What Light</em> (<code>Hartsoe 2026c</code>, <code>hartswf0/2700-fa26</code>) is strictly firewalled.</td>
+<td style="text-align: left;"><code>CLAIMS.md</code> (<code>C09, C13, C14</code>); <code>manifest.md</code>; <code>working/wave1-audit.md</code> · <code>node dh2027-abominable-house/working/check-all-manuscripts.cjs</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-re-entry-seeds-future-verification-hooks">5. Re-Entry Seeds &amp; Future Verification Hooks<a class="h-anchor" href="#5-re-entry-seeds-future-verification-hooks" aria-label="Link to section">#</a></h2>
+<ol>
+<li><strong>Seed A · Empirical Caption-Free Spectator Protocol (<code>CLAIMS.md</code> <code>C13</code>):</strong> Collect unbriefed human viewer ballots testing whether flour-sack silhouettes, <code>5</code>-lever posture shifts, and <code>180</code> green scanlines communicate role, restraint, and contradiction without intertitle cards or <code>#panel</code> text.</li>
+<li><strong>Seed B · Variable-Chronology Permutations (<code>live/reorder.html</code> on <code>bolas</code>):</strong> Extend the fixed-Parks <span class="md-math">12<sup>12</sup></span> Vitality/Policy intersection (<code>1,105,927,357,284</code>) to sample across Calvino&rsquo;s <span class="md-math">12!</span> chronological permutations—specifically quantifying regimes where <code>Strangling</code> precedes <code>Knifing</code> as a post-mortem staged suicide.</li>
+<li><strong>Seed C · Sibling Architectural-Lighting Firewall (<em>By What Light</em>, <code>Hartsoe 2026c</code>, <code>hartswf0/2700-fa26</code>):</strong> Maintained strictly as a separate companion project (<code>ESSAY-TRACES/DH2027_Abominable_House.pdf</code>) with zero engine or prose overlap inside the <code>PAE-04</code> DH2027 portfolio.</li>
+</ol>
+      </div>
+
+      <nav class="doc-pager" aria-label="Document pagination"><a class="pager-card" href="./dh2027-close-reading.html"><div class="pager-dir">← Previous Document</div><div class="pager-title">Frame-Accurate Close Reading of Canvas Stagecraft &amp; WebAudio</div></a><a class="pager-card" href="./dh2027-long-paper.html"><div class="pager-dir">Next Document →</div><div class="pager-title">Flagship Long Paper (Beam 3 · 97.00/100) — Reading Over the Machine&#x27;s Shoulder</div></a></nav>
+    </main>
+  </div>
+
+  <script src="./reader.js"></script>
+</body>
+</html>

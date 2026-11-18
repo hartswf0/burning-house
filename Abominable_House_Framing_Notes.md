@@ -64,14 +64,14 @@ To let **words assemble video-text** so that *"anything can become a video-text"
 ## 3. 1973: IBM, *Playboy*, *Double Indemnity*, & Deadly Numerification
 
 ### Calvino's Cybernetic Commission & Oulipian Anticombinatorics
-- **IBM & Italian *Playboy* (Feb. 1973):** Solicited in response to an **IBM** prompt asking whether a fiction story could be written with a computer, Calvino drafted *"L'incendio della casa abominevole"* manually on paper in Paris—publishing it in the February 1973 issue of Italian *Playboy* (pp. 58–63) alongside his essay on narrative combinatorics—before collaborating with computer scientist **Paul Braffort (1977)** at the Centre Pompidou (`Atelier de Recherches Avancées`) on FORTRAN/APL/PL1 implementations.
-- **"Anything in Text Could Be Otherwise":** In Oulipian theory (**Calvino 1967 [1986]**; **Braffort 1977**), combinatorics sparks narrative interest by treating every sentence or event as a slot that *could be otherwise* (cf. **Pierazzo DH2025: 1014–1015**, whose genetic-combinatorial edition of Manzoni yields `8,255,648,563,200` variants—nearly identical in scale to Calvino's $12^{12} = 8,916,100,448,256$; and **Roeder DH2025: 1041–1043** on 1975 punch-card/discrete literary formalisms).
+- **IBM, Italian *Playboy* (Feb.–Mar. 1973), & the 1977 Pompidou Experiment:** First pitched at the 8 November 1972 Oulipo luncheon (where François Le Lionnais suggested using electronic computers alongside Perec's *La Vie mode d'emploi*) and drafted in Paris in response to an **IBM** inquiry (**Esther Calvino 1995**; **Braffort 1997**; **Costagliola d'Abele 2024: 75–79**), Calvino's short story *"L'incendio della casa abominevole"* appeared alone in the Italian edition of *Playboy*, II (2–3), February–March 1973 (`pp. 47–48, 58–60` per Costagliola d'Abele; `pp. 46–49` per Cronin 2017)—before Calvino and Oulipo computer scientist **Paul Braffort** tested compatibility-matrix selection filters (`SELEC1`, `SELEC2`; programming language unrecorded in BnF Arsenal `Don Paul Braffort, 1, ff. 53–84`) at the Centre Pompidou (`A.R.T.A.`) on 15 June 1977 (**Calvino 1981 [2003]**; **Braffort 1997**).
+- **"Anything in Text Could Be Otherwise":** In Oulipian theory (**Calvino 1967 [1986]**; **Calvino 1981 [2003]**; **Duncan 2012**), combinatorics sparks narrative interest by treating every sentence or event as a slot that *could be otherwise* (cf. **Pierazzo DH2025: 1014–1015**, whose structural philology of Sebastiano Chiesa's *Il Capitolo dei Frati* yields `8,255,648,563,200` variants—nearly identical in scale to Calvino's $12^{12} = 8,916,100,448,256$; and **Roeder DH2025: 1041–1043** on retrocomputing and discrete literary formalisms).
 - **Anticombinatorics as Sieve:** Combinatorial explosion without constraint is white noise. Braffort coined **anticombinatorics** for the relational rules (victimhood, blackmail chains, murder irreversibility, spatial/lighting access) that carve a meaningful narrative needle out of an exponential haystack (**Cugliana et al. DH2025: 209–211**).
 
 ### *Double Indemnity* & The Actuarial Pricing of Human Life
 Why is Waldemar—the systems analyst hired by insurance agent **Skiller**—feeding Roessler's charred notebook (`Index of Abominable Deeds`, its page numbers burned away; cf. **Charlesworth & Warwick DH2025: 198–199**) into a computer in the first place? **Insurance.**
 - Like Walter Neff and Barton Keyes pricing murder and suicide riders in James M. Cain's (1936/1943) and Billy Wilder & Raymond Chandler's ***Double Indemnity* (1944)**, Calvino's mystery is a **deadly serious numerification of humanity**: four lives reduced to punch-card permutations to determine whether Skiller's company must pay out four policies signed the morning before the fire.
-- **Technical Contribution in *The Policies* (`policies.html`):** Prior computational treatments of Calvino's story stop at counting valid permutations. *The Policies* reconnects the combinatorial sieve to Skiller's balance sheet across three distinct rule regimes (**Nelson DH2025: 976–978**; **Downs-Tepper DH2025: 700–701**):
+- **Technical Contribution in *The Policies* (`policies.html`):** Prior computational treatments of Calvino's story stop at counting valid permutations. *The Policies* reconnects the combinatorial sieve to Skiller's balance sheet across distinct rule regimes (**Enns, Michel, & Kuczera DH2025: 231–234**; **Camps et al. DH2025: 956–959**):
 
 | Rule Regime in `PAE-04` | Valid Stories Surviving | Structural Constraint Logic | Actuarial Discovery (*The Policies*) |
 | :--- | ---: | :--- | :--- |
@@ -142,20 +142,23 @@ Two devices from Lem's *Bitistics* directly illuminate `PAE-04`:
 - **Anthropic.** (2026). Redesigning source control at Anthropic [*Scion* architecture engineering report, Oct. 2026]. San Francisco: Anthropic.
 - **Blair, P.** (1995). *Cartoon Animation*. Tustin, CA: Walter Foster Publishing.
 - **Bolter, J. D. and Grusin, R.** (1999). *Remediation: Understanding New Media*. Cambridge, MA: MIT Press.
-- **Braffort, P.** (1977 [1998]). Prose and anticombinatorics: Computing *The Burning of the Abominable House*. In Mathews, H. and Brotchie, A. (eds), *Oulipo Compendium*. London: Atlas Press (orig. *Atlas de littérature potentielle*, Paris: Gallimard, 1981).
+- **Braffort, P.** (1997). L'ordre dans le crime : une expérience cybernétique avec Italo Calvino. *Europe*, 815 (March): 128–139.
 - **Bratman, M. E.** (1987). *Intention, Plans, and Practical Reason*. Cambridge, MA: Harvard University Press.
 - **Cain, J. M.** (1943 [1936]). *Double Indemnity*. In *Three of a Kind*. New York: Alfred A. Knopf.
 - **Calvino, I.** (1967 [1986]). Cybernetics and ghosts (*Cibernetica e fantasmi*). In *The Uses of Literature*, trans. P. Creagh. San Diego: Harcourt Brace Jovanovich, pp. 3–27.
-- **Calvino, I.** (1973a). L'incendio della casa abominevole. *Playboy* [Italian edition], February 1973, pp. 58–63. English trans. T. Parks, "The Burning of the Abominable House," in *Numbers in the Dark and Other Stories* (1995), New York: Pantheon, pp. 156–169.
+- **Calvino, I.** (1973a). L'incendio della casa abominevole. *Playboy* [Italian edition], II (2–3), February–March 1973, pp. 47–48, 58–60. English trans. T. Parks, "The Burning of the Abominable House," in *Numbers in the Dark and Other Stories* (1995), London: Jonathan Cape, pp. 156–169 (US ed.: New York: Pantheon, pp. 176–89).
 - **Calvino, I.** (1973b). *Il castello dei destini incrociati* (*The Castle of Crossed Destinies*). Turin: Einaudi.
+- **Calvino, I.** (1981 [2003]). Prose et anticombinatoire. In Oulipo, *Atlas de littérature potentielle*. Paris: Gallimard, pp. 319–331 (trans. W. F. Motte Jr. in *The New Media Reader*, MIT Press, 2003, pp. 183–187).
 - **Calvino, I.** (1988). *Six Memos for the Next Millennium*. Cambridge, MA: Harvard University Press.
+- **Costagliola d'Abele, M.** (2024). La contribution de Calvino à l'esthétique oulipienne : la primauté de l'ordre sur le chaos du hasard. *Chroniques italiennes web*, 47(2): 73–86.
+- **Duncan, D.** (2012). Calvino, Llull, Lucretius: Two models of literary combinatorics. *Comparative Literature*, 64(1): 93–109.
 - **Geertz, C.** (1973). Deep play: Notes on the Balinese cockfight. In *The Interpretation of Cultures*. New York: Basic Books, pp. 412–453.
 - **Hassabis, D., Kumaran, D., Vann, S. D. and Maguire, E. A.** (2007). Patients with hippocampal amnesia cannot imagine new experiences. *Proceedings of the National Academy of Sciences*, 104(5): 1726–1731.
 - **Hassabis, D., Kumaran, D., Summerfield, C. and Botvinick, M.** (2017). Neuroscience-inspired artificial intelligence. *Neuron*, 95(2): 245–258.
 - **Hayles, N. K.** (2012). *How We Think: Digital Media and Contemporary Technogenesis*. Chicago: University of Chicago Press.
-- **Johnston, O. and Thomas, F.** (1981). *The Illusion of Life: Disney Animation*. New York: Abbeville Press.
+- **Thomas, F. and Johnston, O.** (1981). *The Illusion of Life: Disney Animation*. New York: Abbeville Press.
 - **Kablitz, A.** (1988). Erzählperspektive – Point of View – Focalisation. *Zeitschrift für französische Sprache und Literatur*, 98(3): 237–255.
-- **Krämer, S.** (2023). *Figuration, Anschauung, Erkenntnis: Grundlinien einer Diagrammatologie* / Cultural techniques of flattening. Berlin: Suhrkamp.
+- **Krämer, S.** (2023). Should we really 'hermeneutise' the Digital Humanities? A plea for the epistemic productivity of a 'cultural technique of flattening' in the Humanities. *Journal of Cultural Analytics*, 7(4).
 - **Lem, S.** (1973 [1984]). A history of bitic literature (*Historia literatury bitycznej*). In *Imaginary Magnitude* (*Wielkość urojona*), trans. M. E. Heine. San Diego: Harcourt Brace Jovanovich, pp. 39–96.
 - **Marcus, S.** (1970). *Poetica matematică* (*Mathematische Poetik*). Bucharest: Editura Academiei.
 - **Mitchell, W. J. T.** (1994). *Picture Theory: Essays on Verbal and Visual Representation*. Chicago: University of Chicago Press.
@@ -167,22 +170,22 @@ Two devices from Lem's *Bitistics* directly illuminate `PAE-04`:
 
 ### B. Concrete *DH2025* Anchor Set (*Book of Abstracts*, Lisbon, 2025)
 *(Full verbatim abstracts and internal bibliographies compiled in [DH2025_Concrete_Papers_and_Works_Cited.md](file:///Users/gaia/burning%20house/DH2025_Concrete_Papers_and_Works_Cited.md))*
-- **Broadwell, P., Leonard, P. and Mimno, D.** (2025). Tracking influence in dance across time and space. *DH2025 Book of Abstracts*, pp. 173–177.
-- **Calado, P., Zweibel, G., et al.** (2025). Machine learning and AI literacy in the Digital Humanities workshop [incl. Zweibel, "AI-Assisted Coding for Critical Inquiry"]. *DH2025 Book of Abstracts*, pp. 71–76.
-- **Casavola, F., Colombo, G. and Dörk, M.** (2025). Stereoscopic journals: Fostering new critical perspectives on archival collections through experimental visual interfaces. *DH2025 Book of Abstracts*, pp. 194–197.
-- **Cha, M.** (2025). Data science for humanity [Opening Keynote]. *DH2025 Book of Abstracts*, PDF pp. 6–7.
-- **Charlesworth, E. and Warwick, C.** (2025). Reimagining destroyed documents: Data visualisation as speculative reconstruction for lost archives. *DH2025 Book of Abstracts*, pp. 198–199.
-- **Cugliana, C., et al.** (2025). Combinatorial texts and *sortes* books modeled from the rooms. *DH2025 Book of Abstracts*, pp. 209–211.
-- **Downs-Tepper, H.** (2025). Forensic spatial histories and auditable pipelines. *DH2025 Book of Abstracts*, pp. 700–701.
-- **Giovannini, L.** (2025). Operationalizing Boris Yarkho's dramatic metrics and Sybille Krämer's flattening. *DH2025 Book of Abstracts*, pp. 261–264.
-- **Jacomy, M., et al.** (2025). Irreductionist visual exploration of multi-dimensional cultural collections. *DH2025 Book of Abstracts*, pp. 1286–1288.
-- **Jokisch, S. and Rojas Castro, A.** (2025). Dramatic character configurations and formalist metrics. *DH2025 Book of Abstracts*, pp. 798–799.
-- **Nelson, R. K.** (2025). Fire insurance cartography, redlining, and computational urban archives. *DH2025 Book of Abstracts*, pp. 976–978.
-- **Onal, E., Uren, Z. and Güngör, T.** (2025). Evaluating visual storytelling in generative AI: Sequential consistency, house-fire prompts, and animation principles. *DH2025 Book of Abstracts*, pp. 120–125.
-- **Pianzola, F., et al.** (2025). GOLEM: Ontology for narrative, fiction, `fabula`/`syuzhet`, and `E13` belief attribution. *DH2025 Book of Abstracts*, pp. 200–203.
-- **Pichler, A. and Pagel, J.** (2025). Computational detection of focalization and perceptual access in literary narrative. *DH2025 Book of Abstracts*, pp. 1011–1013.
-- **Pierazzo, E.** (2025). Combinatorial genetic editions at the trillion-variant scale (`8,255,648,563,200` permutations). *DH2025 Book of Abstracts*, pp. 1014–1015.
-- **Richardson, J. and Butterworth, A.** (2025). Sluice-gate interfaces for navigating combinatorial archives. *DH2025 Book of Abstracts*, pp. 1034–1036.
-- **Roeder, T.** (2025). Retrocomputing, 1975 punch-card humanities, and discrete formalisms. *DH2025 Book of Abstracts*, pp. 1041–1043.
-- **Šeļa, A., Haider, T. and Plecháč, P.** (2025). Formal constraints as statistical confounders in verse corpora. *DH2025 Book of Abstracts*, pp. 116–119.
-- **Yeager, K.** (2025). Genettean descriptive pause and temporal suspension (`T ZERO`). *DH2025 Book of Abstracts*, pp. 558–560.
+- **Broadwell, P., Rau, M., Wiles, S. and Abraham, V.** (2025). The director's signature: Stylometry of theater choreography via pose and action estimation. *DH2025 Book of Abstracts*, pp. 173–177.
+- **Calado, F., Smyth, P., Zweibel, S. and Portela, R. D.** (2025). What happens when 'hacking' becomes easy? Teaching Python in 2025. *DH2025 Book of Abstracts*, pp. 73–74.
+- **Camps, J.-B., Christensen, K., Godreau, U. and Moins, T.** (2025). One tree to Yule them all? Reflexions on intertextuality and text transmission. *DH2025 Book of Abstracts*, pp. 956–959.
+- **Casavola, S., Colombo, G. and Dörk, M.** (2025). Stereoscopic journals: An archive interface entangling diary segments with photo series. *DH2025 Book of Abstracts*, pp. 194–197.
+- **Cha, J.** (2025). DeepPast and modular AI for multiscale historical inquiry [Opening Keynote]. *DH2025 Book of Abstracts*, PDF pp. 6–7.
+- **Charlesworth, E. and Warwick, C.** (2025). Embracing absence in the digital humanities. *DH2025 Book of Abstracts*, pp. 198–199.
+- **Cugliana, E., Eide, Ø., Wilkens, L., Noori, N., Boisvert, P. and Haschke, J.** (2025). Playing the past, predicting the future: *Sortes* texts in virtual reality. *DH2025 Book of Abstracts*, pp. 209–211.
+- **Enns, S., Michel, M. and Kuczera, A.** (2025). Algorithmic edition. *DH2025 Book of Abstracts*, pp. 231–234.
+- **Giovannini, L.** (2025). A modest proposal for operationalising dramatic texts. *DH2025 Book of Abstracts*, pp. 261–264.
+- **Jacomy, M., et al.** (2025). The irreductionist hermeneutics of the Grounded AI Map. *DH2025 Book of Abstracts*, pp. 1286–1288.
+- **Jokisch, J. N. and Rojas Castro, A.** (2025). Revisiting network analysis in drama: Operational challenges and methodological insights. *DH2025 Book of Abstracts*, pp. 798–799.
+- **Onal, U., Sariel, S., Sezgin, M. and Akleman, E.** (2025). Comparing human and AI performance in visual storytelling through creation of comic strips: A case study. *DH2025 Book of Abstracts*, pp. 120–125.
+- **Pianzola, F., Pannach, F., Cheng, L. and Yang, X.** (2025). The GOLEM ontology for narrative and fiction. *DH2025 Book of Abstracts*, pp. 200–203.
+- **Pichler, A. and Pagel, J.** (2025). Investigating conceptual plasticity: On detecting a re-conceptualization of focalization with large language models. *DH2025 Book of Abstracts*, pp. 1011–1013.
+- **Pierazzo, E.** (2025). What do you do with 8 thousand billion variants? Toward structural and quantitative philology. *DH2025 Book of Abstracts*, pp. 1014–1015.
+- **Richardson, A. and Butterworth, A.** (2025). 'Flow Filter': Introducing an upstream exploratory visualisation and filtering of large and detailed datasets. *DH2025 Book of Abstracts*, pp. 1034–1036.
+- **Roeder, T.** (2025). Retrocomputing as an integral part of Digital Humanities practice? *DH2025 Book of Abstracts*, pp. 1041–1043.
+- **Šeļa, A., Haider, T. and Plecháč, P.** (2025). The unnatural language of poetic meters, or why you should be afraid of counting words. *DH2025 Book of Abstracts*, pp. 116–119.
+- **Yeager, S. A.** (2025). Postclassical time maps: Theory and interpretation. *DH2025 Book of Abstracts*, pp. 558–560.

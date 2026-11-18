@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 790" width="1200" height="790" role="img" aria-labelledby="title desc">
+  <title id="title">Four Non-Commuting Projections over Calvino's 12^12 Copybook Space in PAE-04</title>
+  <desc id="desc">Architectural diagram showing how PAE-04 maps 12^12 = 8,916,100,448,256 deed castings across four non-commuting projections: Pi_1 Audiovisual Stage (41 SCION modules, 5-of-7 deed levers), Pi_2 Causal World Ledger (3,316,025,558,016 valid stories), Pi_3 Cognitive and Narrative Watchers (PIE, PLoT, Barthes, Park BDI), and Pi_4 Actuarial Rule Sieve (2,663,172,255,744 FILM stories), converging on |FILM intersect LEDGER_OK| = 1,105,927,357,284 with 78,022,624,680 syntactic false-void stories.</desc>
+  <style>
+    .bg { fill: #f4f2ea; }
+    .card { fill: #ebe3cf; stroke: #141414; stroke-width: 1.5; }
+    .card-white { fill: #faf8f2; stroke: #141414; stroke-width: 1.4; }
+    .card-accent { fill: #f7ece8; stroke: #a3321f; stroke-width: 1.6; }
+    .card-ink { fill: #191713; stroke: #141414; stroke-width: 1.5; }
+    .pill { fill: #141414; }
+    .pill-red { fill: #a3321f; }
+    .pill-green { fill: #255c4b; }
+    .pill-purple { fill: #633375; }
+    .pill-amber { fill: #8a5618; }
+    .serif-h1 { font-family: "IM Fell English", Georgia, "Times New Roman", serif; font-size: 23px; fill: #141414; }
+    .serif-h2 { font-family: "IM Fell English", Georgia, "Times New Roman", serif; font-size: 16.5px; font-weight: bold; fill: #141414; }
+    .serif-inv { font-family: "IM Fell English", Georgia, "Times New Roman", serif; font-size: 17px; fill: #f4f2ea; }
+    .mono-tag { font-family: "IBM Plex Mono", "JetBrains Mono", Menlo, monospace; font-size: 10.5px; font-weight: 600; fill: #f4f2ea; letter-spacing: 0.05em; }
+    .mono-b { font-family: "IBM Plex Mono", "JetBrains Mono", Menlo, monospace; font-size: 11px; font-weight: 600; fill: #141414; }
+    .mono { font-family: "IBM Plex Mono", "JetBrains Mono", Menlo, monospace; font-size: 10.2px; fill: #26241f; }
+    .mono-sm { font-family: "IBM Plex Mono", "JetBrains Mono", Menlo, monospace; font-size: 9.5px; fill: #57534a; }
+    .mono-red { font-family: "IBM Plex Mono", "JetBrains Mono", Menlo, monospace; font-size: 10.2px; font-weight: 600; fill: #a3321f; }
+    .mono-green { font-family: "IBM Plex Mono", "JetBrains Mono", Menlo, monospace; font-size: 10.2px; font-weight: 600; fill: #255c4b; }
+    .mono-inv { font-family: "IBM Plex Mono", "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #e6dfd0; }
+    .mono-inv-b { font-family: "IBM Plex Mono", "JetBrains Mono", Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: #ffffff; }
+    .mono-inv-amber { font-family: "IBM Plex Mono", "JetBrains Mono", Menlo, monospace; font-size: 10.8px; font-weight: 600; fill: #f3a98f; }
+    .rule { stroke: #c5bdab; stroke-width: 1; }
+    .arrow { stroke: #141414; stroke-width: 1.5; fill: none; }
+    .arrow-dash { stroke: #a3321f; stroke-width: 1.5; stroke-dasharray: 5,4; fill: none; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#141414"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#a3321f"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="790"/>
+
+  <!-- Header -->
+  <text class="serif-h1" x="28" y="34">Four Non-Commuting Projections Over the Abominable Copybook (PAE-04)</text>
+  <text class="mono-sm" x="1172" y="33" text-anchor="end">4 TENANTS {R, B, I, O} · 12 ORDERED PAIRS · 12 FIXED DEEDS (I–XII)</text>
+  <line class="rule" x1="28" y1="44" x2="1172" y2="44"/>
+
+  <!-- Top Domain Box -->
+  <rect class="card" x="28" y="56" width="1144" height="94" rx="3"/>
+  <rect class="pill" x="42" y="68" width="188" height="20" rx="2"/>
+  <text class="mono-tag" x="136" y="82" text-anchor="middle">SHARED ADDRESS DOMAIN Ω</text>
+  <text class="serif-h2" x="244" y="83">12¹² = 8,916,100,448,256 Addressed Films (Base-12 Strings d₀…d₁₁ ∈ {0..B}¹²)</text>
+
+  <text class="mono" x="42" y="106">• Parks’s English index (Cape 1995: 156; Pantheon 1995: 176) is A–Z save VI Threatening &amp; VII Tying before VIII Rape; PAE-04 freezes it (vs. 12¹² × 12! = 4.27 × 10²¹).</text>
+  <text class="mono" x="42" y="123">• Print stemma: 8,916,100,448,256 exact  vs.  8,874,296,672,256 (Calvino 1973 / Parks 1995 multiplication slip: −41.80B)  vs.  8,874,296,662,256 (Atlas 1981: 320)  vs.  874.30B (Wikipedia).</text>
+  <text class="mono-red" x="42" y="140">• Cast-order involution π (B ↔ O): film.html/ledger.js [R,B,I,O] ↔ policies.html [R,O,I,B]  (e.g. #1541585241617 ↔ #150933512062 · #3399208098824 ↔ #8572068656491).</text>
+
+  <!-- Downward Fan Arrows from Omega to Pi_1..Pi_4 -->
+  <path class="arrow" d="M 164 150 L 164 178" marker-end="url(#arr)"/>
+  <path class="arrow" d="M 454 150 L 454 178" marker-end="url(#arr)"/>
+  <path class="arrow" d="M 746 150 L 746 178" marker-end="url(#arr)"/>
+  <path class="arrow" d="M 1036 150 L 1036 178" marker-end="url(#arr)"/>
+
+  <!-- COLUMN 1: Pi_1 Audiovisual Stage -->
+  <rect class="card-white" x="28" y="182" width="272" height="364" rx="3"/>
+  <rect class="pill-purple" x="40" y="194" width="248" height="22" rx="2"/>
+  <text class="mono-tag" x="164" y="209" text-anchor="middle">Π₁ · AUDIOVISUAL STAGE (CANVAS)</text>
+  <text class="serif-h2" x="40" y="236">41 SCION Jukebox Modules</text>
+  <text class="mono-sm" x="40" y="252">deeds/ · conseq/ · memory/ · trans/</text>
+  <line class="rule" x1="40" y1="260" x2="288" y2="260"/>
+  <text class="mono-b" x="40" y="278">144 pair cells (96 role configs)</text>
+  <text class="mono" x="40" y="295">• Flour-sack contours (Thomas &amp;</text>
+  <text class="mono" x="40" y="309">  Johnston 1981) + WebAudio grains</text>
+  <text class="mono" x="40" y="326">• PACE: CUT 203.4–203.8s (top-7</text>
+  <text class="mono" x="40" y="340">  conseq) | WATCH 222.3–224.8s</text>
+  <text class="mono" x="40" y="357">• 5-of-7 levers on deeds: loom,</text>
+  <text class="mono" x="40" y="371">  shrink, grey, halo, shadow</text>
+  <text class="mono-sm" x="40" y="385">  (weight &amp; tempo: mem/conseq/trans)</text>
+  <line class="rule" x1="40" y1="396" x2="288" y2="396"/>
+  <text class="mono-red" x="40" y="413">Canvas-vs-DOM Seam:</text>
+  <text class="mono" x="40" y="428">• IV Knifing swaps Foldès stiletto</text>
+  <text class="mono" x="40" y="442">  → curved ear blade; witness Inigo</text>
+  <text class="mono" x="40" y="456">  &amp; cup live ONLY on card/#panel</text>
+  <text class="mono" x="40" y="470">  (conseq/04 draws Belindo in both)</text>
+  <text class="mono" x="40" y="487">• IX Seduction: R→B &amp; O→I share</text>
+  <text class="mono" x="40" y="501">  one 8-lobed 4:3 rose; victim tone</text>
+  <text class="mono" x="40" y="515">  glides to doer root (440 vs 880 Hz)</text>
+  <text class="mono" x="40" y="529">  &amp; 180 green rows flag the tie</text>
+
+  <!-- COLUMN 2: Pi_2 Causal World Ledger -->
+  <rect class="card-white" x="318" y="182" width="272" height="364" rx="3"/>
+  <rect class="pill-green" x="330" y="194" width="248" height="22" rx="2"/>
+  <text class="mono-tag" x="454" y="209" text-anchor="middle">Π₂ · CAUSAL LEDGER (ledger.js)</text>
+  <text class="serif-h2" x="330" y="236">3,316,025,558,016 Valid</text>
+  <text class="mono-sm" x="330" y="252">LEDGER_OK = 54,841 / 147,456 (37.19%)</text>
+  <line class="rule" x1="330" y1="260" x2="578" y2="260"/>
+  <text class="mono-b" x="330" y="278">28-State Temporal Vitality DP</text>
+  <text class="mono" x="330" y="295">• Tracks alive, rooms, traces, body</text>
+  <text class="mono" x="330" y="309">  marks, know[], &amp; tiedUntil</text>
+  <text class="mono" x="330" y="326">• 0 deaths: 827.72B · 1 death:</text>
+  <text class="mono" x="330" y="340">  2,484.88B · 2 deaths: 3.43B</text>
+  <text class="mono" x="330" y="357">• Only Ogiva can die at III (load</text>
+  <text class="mono" x="330" y="371">  1.522 &gt; 1.5 in 27 openings;</text>
+  <text class="mono-sm" x="330" y="385">  R max 1.466, B 1.086, I 0.758)</text>
+  <line class="rule" x1="330" y1="396" x2="578" y2="396"/>
+  <text class="mono-red" x="330" y="413">ledger.js:90 Trace Half-Shortcut:</text>
+  <text class="mono" x="330" y="428">• Finding a trace pushes tr.k into</text>
+  <text class="mono" x="330" y="442">  flat know[] (feeding memories,</text>
+  <text class="mono" x="330" y="456">  XI Snooping, &amp; strands) while</text>
+  <text class="mono" x="330" y="470">  skipping PLoT (:95) &amp; Park (:40)</text>
+  <text class="mono" x="330" y="487">• IV pair: Ogiva’s found cup adds</text>
+  <text class="mono" x="330" y="501">  a +2.5s memory O beat before VIII</text>
+  <text class="mono" x="330" y="515">  (WATCH 222.3→224.8s) while no</text>
+  <text class="mono" x="330" y="529">  PLoT bar moves</text>
+
+  <!-- COLUMN 3: Pi_3 Cognitive Watchers -->
+  <rect class="card-white" x="610" y="182" width="272" height="364" rx="3"/>
+  <rect class="pill-amber" x="622" y="194" width="248" height="22" rx="2"/>
+  <text class="mono-tag" x="746" y="209" text-anchor="middle">Π₃ · COGNITIVE STACK (#panel)</text>
+  <text class="serif-h2" x="622" y="236">BDI · PLoT · ToM · Barthes</text>
+  <text class="mono-sm" x="622" y="252">story.js · agents.js · crossed.js</text>
+  <line class="rule" x1="622" y1="260" x2="870" y2="260"/>
+  <text class="mono-b" x="622" y="278">Multi-Observer Evaluation</text>
+  <text class="mono" x="622" y="295">• PIE utility (τ = 0.08 + 1.6E):</text>
+  <text class="mono" x="622" y="309">  Belindo knife 0.073 Practical vs.</text>
+  <text class="mono" x="622" y="323">  0.386 Symbolic (333,333 runs)</text>
+  <text class="mono" x="622" y="340">• THE AUDIENCE: Bayesian ToM</text>
+  <text class="mono" x="622" y="354">  surprise, twist, suspense, irony</text>
+  <text class="mono" x="622" y="371">• Park (2023) O/R/P stream + PLoT</text>
+  <text class="mono-sm" x="622" y="385">  tug-of-war + Kurosawa lies</text>
+  <line class="rule" x1="622" y1="396" x2="870" y2="396"/>
+  <text class="mono-red" x="622" y="413">Split Rankings &amp; Markov Leak:</text>
+  <text class="mono" x="622" y="428">• 132-sphere around #1541585241617</text>
+  <text class="mono" x="622" y="442">  (15/132 clean): #1541584246289</text>
+  <text class="mono" x="622" y="456">  wins believ (0.7914, 3/4), while</text>
+  <text class="mono" x="622" y="470">  #1541585260625 wins PIE (0.1608)</text>
+  <text class="mono" x="622" y="484">  &amp; 4/4 strands (believ 0.7885)</text>
+  <text class="mono" x="622" y="501">• CROSSED.openings: 1,728 → 589</text>
+  <text class="mono" x="622" y="515">  houses; 325/352 (92.3%) multi-</text>
+  <text class="mono" x="622" y="529">  path houses diverge in IV–XII</text>
+
+  <!-- COLUMN 4: Pi_4 Actuarial Sieve -->
+  <rect class="card-white" x="900" y="182" width="272" height="364" rx="3"/>
+  <rect class="pill-red" x="912" y="194" width="248" height="22" rx="2"/>
+  <text class="mono-tag" x="1036" y="209" text-anchor="middle">Π₄ · ACTUARIAL SIEVE (policies)</text>
+  <text class="serif-h2" x="912" y="236">2,663,172,255,744 FILM</text>
+  <text class="mono-sm" x="912" y="252">FILM = 11,011 / 36,864 (29.87%)</text>
+  <line class="rule" x1="912" y1="260" x2="1160" y2="260"/>
+  <text class="mono-b" x="912" y="278">Factored 3-Group Exact Counter</text>
+  <text class="mono" x="912" y="295">• 63 × 117 × 1,452 × 12⁵ (5 rules</text>
+  <text class="mono" x="912" y="309">  w = [0,0,1,1,1,0,1,0,0]); WIDE =</text>
+  <text class="mono" x="912" y="323">  10,234,807,000,704 / 5 (22.96%)</text>
+  <text class="mono" x="912" y="340">• Widow: life payout trajectory:</text>
+  <text class="mono" x="912" y="354">  121/144 → 22/27 → 64/81 → 50/63</text>
+  <text class="mono" x="912" y="368">  (79.37%; w[8] flips −1/144 alone</text>
+  <text class="mono-sm" x="912" y="382">  to +2/567 inside FILM context)</text>
+  <line class="rule" x1="912" y1="396" x2="1160" y2="396"/>
+  <text class="mono-red" x="912" y="413">Syntactic-vs-Causal Confounding:</text>
+  <text class="mono" x="912" y="428">• IV flip #3399208098824 (O→R) →</text>
+  <text class="mono" x="912" y="442">  #3397918153736 (I→R): invariant</text>
+  <text class="mono" x="912" y="456">  R death &amp; 0 flags, flips Widow</text>
+  <text class="mono" x="912" y="470">  policy VOID ($0) → PAYS (100%)</text>
+  <text class="mono" x="912" y="487">• 0/132 Hamming-1 edits around</text>
+  <text class="mono" x="912" y="501">  #1541585241617 both clear tied &amp;</text>
+  <text class="mono" x="912" y="515">  make Widow pay (requires d_H = 2:</text>
+  <text class="mono" x="912" y="529">  {VII or IX} + IV)</text>
+
+  <!-- Non-commuting arrows into Joint Intersection Banner -->
+  <path class="arrow" d="M 454 546 L 454 584" marker-end="url(#arr)"/>
+  <path class="arrow" d="M 1036 546 L 1036 584" marker-end="url(#arr)"/>
+  <path class="arrow-dash" d="M 164 546 L 164 566 L 430 566 L 430 584" marker-end="url(#arrRed)"/>
+  <path class="arrow-dash" d="M 746 546 L 746 566 L 1012 566 L 1012 584" marker-end="url(#arrRed)"/>
+
+  <!-- Bottom Intersection & False-Void Synthesis Box -->
+  <rect class="card-ink" x="28" y="588" width="1144" height="176" rx="3"/>
+  <rect class="pill-red" x="44" y="602" width="292" height="22" rx="2"/>
+  <text class="mono-tag" x="190" y="617" text-anchor="middle">EXACT JOINT INTERSECTION: Π₂ ∩ Π₄</text>
+  <text class="serif-inv" x="350" y="618">|FILM ∩ LEDGER_OK| = 1,105,927,357,284  (12.4037% of 12¹² · 41.5267% of FILM · 33.3510% of LEDGER_OK)</text>
+
+  <text class="mono-inv-b" x="44" y="646">1. The 78.02-Billion Syntactic False-Void Gap (Widow: life inside FILM ∩ LEDGER_OK):</text>
+  <text class="mono-inv" x="60" y="665">• Syntactic clause in policies.html (O→R at IV or XII, f=1): voids 201,336,443,748 stories → payout 930,649,088 / 1,137,785,347 (81.7948%).</text>
+  <text class="mono-inv" x="60" y="683">• Causal mortality in ledger.js (Ogiva actually kills Widow Roessler): 123,313,819,068 stories → payout 1,010,919,278 / 1,137,785,347 (88.8497%).</text>
+  <text class="mono-inv-amber" x="60" y="702">⇒ 78,022,624,680 FALSE-VOID STORIES (38.75% of all voids): unweakened Widow survives IV Knifing (O→R), including #1541585260625 &amp; #1541584246289.</text>
+
+  <line stroke="#3c3830" stroke-width="1" x1="44" y1="716" x2="1156" y2="716"/>
+  <text class="mono-inv" x="44" y="735">• Specimen Audit:  #1541585241617 (FILM=1, impossible=1 tied, False Void)  →  T ZERO #1541585260625 (FILM=1, LEDGER_OK=1, 4/4 strands, still False Void).</text>
+  <text class="mono-inv" x="44" y="752">• Controlled IV Pair:  #3399208098824 (O→R: True Fatal Void, 0.3131 PLAUSIBLE, 224.8s watch)  →  #3397918153736 (I→R: True Fatal PAYS, 0.2994 POSSIBLE, 222.3s watch).</text>
+</svg>
