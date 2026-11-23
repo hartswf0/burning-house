@@ -6,6 +6,14 @@
 
 ---
 
+## Research extension: Calvino's anticombinatorics (23 November 2026)
+
+A source-led research field on the computational literary machine, changing character dispositions, epistemic constraints, nonmonotonic fictional worlds, and aesthetic judgment. This is a companion inquiry, not a replacement for the PAE-04 apparatus.
+
+[**Open the offline SLIPCASE research desk**](./research/calvino-anticombinatorics-2026-11-23/index.html) · [**Working paper PDF**](./research/calvino-anticombinatorics-2026-11-23/what_constraints_cannot_decide__2026-11-23.pdf) · [**24 original zettels**](./research/calvino-anticombinatorics-2026-11-23/ZETTELS.txt) · [**Verification and return path**](./research/calvino-anticombinatorics-2026-11-23/000__RETURN_PATH.txt)
+
+---
+
 ## Start Here
 
 | To do this | Open |
