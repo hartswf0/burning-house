@@ -14,6 +14,12 @@ A source-led research field on the computational literary machine, changing char
 
 ---
 
+## Ten seeds (26 November 2026)
+
+Ten separate paper seeds on Calvino's anticombinatorics, each with one thesis, an abstract, an outline, a demonstration and its sources: [**seeds/**](https://hartswf0.github.io/burning-house/seeds/).
+
+---
+
 ## Start Here
 
 | To do this | Open |
